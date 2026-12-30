@@ -19,10 +19,26 @@ function getServiceKey(): string {
 // avoir réellement envoyé le virement). Comme pour notify-boost-confirmed,
 // on ne notifie que la transition réelle vers "paid" pour ne jamais
 // ré-envoyer l'email sur une autre mise à jour de la même ligne.
+// Texte saisi par un utilisateur : jamais injecté tel quel dans le HTML d'un email.
+function esc(v: unknown): string {
+  return String(v ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]!))
+}
+
+// L'adresse de cette fonction est publique : on ne croit jamais le contenu
+// reçu, seulement son identifiant, et on relit la ligne dans la base. Une
+// ligne ancienne est ignorée pour empêcher de renvoyer un email en boucle.
+async function freshRow(supabase: any, table: string, id: unknown, dateColumn = 'created_at') {
+  if (typeof id !== 'string') return null
+  const { data } = await supabase.from(table).select('*').eq('id', id).maybeSingle()
+  if (!data || !data[dateColumn] || Date.now() - new Date(data[dateColumn]).getTime() > 15 * 60000) return null
+  return data
+}
+
 Deno.serve(async (req) => {
   try {
     const payload = await req.json()
-    const claim = payload.record
+    const supabase = createClient(SUPABASE_URL, getServiceKey())
+    const claim = await freshRow(supabase, 'commission_claims', payload.record?.id, 'reviewed_at')
     const oldClaim = payload.old_record
     console.log('notify-commission-claim: reçu', JSON.stringify({ id: claim?.id, status: claim?.status, oldStatus: oldClaim?.status }))
 
@@ -30,8 +46,6 @@ Deno.serve(async (req) => {
     if (claim.status !== 'paid' || oldClaim?.status === 'paid') {
       return new Response('Pas un paiement', { status: 200 })
     }
-
-    const supabase = createClient(SUPABASE_URL, getServiceKey())
 
     const { data: claimantAuth, error: claimantErr } = await supabase.auth.admin.getUserById(claim.claimant_id)
     const claimantEmail = claimantAuth?.user?.email
@@ -56,7 +70,7 @@ Deno.serve(async (req) => {
     <div style="color:rgba(255,255,255,0.75);font-size:13px;margin-top:4px">SansAgents · Réclamation de commission</div>
   </div>
   <div style="padding:26px 24px 22px">
-    <p style="color:#555;font-size:14px;line-height:1.65;margin:0 0 20px">Votre réclamation pour le contrat signé avec <strong style="color:#111">${proName}</strong> a été validée. Un virement de <strong style="color:#111">${claim.reward_amount} €</strong> vient de vous être envoyé — comptez quelques jours ouvrés pour qu'il apparaisse sur votre compte.</p>
+    <p style="color:#555;font-size:14px;line-height:1.65;margin:0 0 20px">Votre réclamation pour le contrat signé avec <strong style="color:#111">${esc(proName)}</strong> a été validée. Un virement de <strong style="color:#111">${claim.reward_amount} €</strong> vient de vous être envoyé — comptez quelques jours ouvrés pour qu'il apparaisse sur votre compte.</p>
     <p style="color:#999;font-size:12px;line-height:1.6;margin:0">Merci d'avoir utilisé SansAgents pour trouver ce professionnel.</p>
   </div>
   <div style="border-top:1px solid #efefef;padding:16px 24px;background:#fafafa">

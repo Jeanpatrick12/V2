@@ -518,9 +518,9 @@ document.addEventListener('DOMContentLoaded',function(){setTimeout(_updateMenuAu
   <div class="m-panel-opt" onclick="setSort('surface_desc');closeAllPanels()">Surface décroissante <span id="sortSurface"></span></div>
 </div>
 
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.121.0/dist/umd/supabase.js" integrity="sha384-8iyj9fdzaHyaEbnrpV+/XO7DfQDpyCLUCXjvf8ZUSCdo2V6Tl2aFEkgp+PKsaN+p" crossorigin="anonymous"></script>
 <script src="../sa-config.js"></script>
-<script src="../sa-shared.js?v=50"></script>
+<script src="../sa-shared.js?v=51"></script>
 <script>
 var filters = { transaction: '', type: '', ville: '', rayon: 0, budgetMin: '', budgetMax: '', piecesMin: '', piecesMax: '', chambresMin: '', chambresMax: '', surfaceMin: '', surfaceMax: '', dpe: [], ges: [], motsCles: '' };
 var villeCoordsCache = {};
@@ -758,30 +758,7 @@ var poiConfigM = {
   sante:       { color:'#e0245e', icon:'ti-first-aid-kit', label:'établissement de santé', category:'healthcare' }
 };
 
-var leafletLoadPromise = null;
-function loadLeaflet() {
-  if (window.L && window.L.markerClusterGroup) return Promise.resolve();
-  if (leafletLoadPromise) return leafletLoadPromise;
-  leafletLoadPromise = new Promise(function(resolve){
-    ['https://unpkg.com/leaflet@1.9.4/dist/leaflet.css',
-     'https://unpkg.com/leaflet.markercluster@1.5.3/dist/MarkerCluster.css',
-     'https://unpkg.com/leaflet.markercluster@1.5.3/dist/MarkerCluster.Default.css'].forEach(function(href){
-      var l = document.createElement('link');
-      l.rel = 'stylesheet'; l.href = href;
-      document.head.appendChild(l);
-    });
-    var s1 = document.createElement('script');
-    s1.src = 'https://unpkg.com/leaflet@1.9.4/dist/leaflet.js';
-    s1.onload = function(){
-      var s2 = document.createElement('script');
-      s2.src = 'https://unpkg.com/leaflet.markercluster@1.5.3/dist/leaflet.markercluster.js';
-      s2.onload = resolve;
-      document.head.appendChild(s2);
-    };
-    document.head.appendChild(s1);
-  });
-  return leafletLoadPromise;
-}
+function loadLeaflet() { return SA.loadLeaflet(true); }
 function setResultsMode(mode) {
   resultsMode = mode;
   var listCont = document.getElementById('listingsContainer');
@@ -809,10 +786,7 @@ function initMapM() {
   if (saMapM) { markMapProgrammaticM(); setTimeout(function(){ markMapProgrammaticM(); saMapM.invalidateSize(); }, 0); return; }
   saMapM = L.map('saMapM', { zoomControl:false }).setView([46.6, 2.4], 6);
   saMapM.attributionControl.setPrefix(false);
-  L.tileLayer('https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png', {
-    attribution: '&copy; OpenStreetMap contributors &copy; CARTO',
-    maxZoom: 19
-  }).addTo(saMapM);
+  SA.addBaseMap(saMapM);
   mapMarkersLayerM = L.markerClusterGroup({
     maxClusterRadius: 50,
     spiderfyOnMaxZoom: true,
@@ -1094,7 +1068,7 @@ function filterVilles(q) {
   var filtered = q ? villes.filter(function(v){ return v.toLowerCase().indexOf(q.toLowerCase()) !== -1; }) : villes;
   document.getElementById('villeList').innerHTML = filtered.slice(0, 10).map(function(v){
     var active = filters.ville === v ? ' class="m-panel-opt active"' : ' class="m-panel-opt"';
-    return '<div'+active+' onclick="setFilter(\'ville\',\''+v+'\');closeAllPanels()">'+v+
+    return '<div'+active+' onclick="setFilter(\'ville\',\'' + SA.jsArg(v) + '\');closeAllPanels()">'+v+
       (filters.ville===v ? '<i class="ti ti-check m-panel-opt-check"></i>' : '') +
     '</div>';
   }).join('') + (filtered.length > 10 ? '<div style="font-size:12px;color:var(--text3);padding:8px 0">'+filtered.length+' villes — affinez la recherche</div>' : '');

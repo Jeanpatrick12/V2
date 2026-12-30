@@ -20,10 +20,26 @@ function getServiceKey(): string {
 // "old_record" (ancienne ligne) : on ne notifie que la transition réelle
 // vers "confirmed", pour ne jamais ré-envoyer l'email sur une autre mise à
 // jour de la même ligne.
+// Texte saisi par un utilisateur : jamais injecté tel quel dans le HTML d'un email.
+function esc(v: unknown): string {
+  return String(v ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]!))
+}
+
+// L'adresse de cette fonction est publique : on ne croit jamais le contenu
+// reçu, seulement son identifiant, et on relit la ligne dans la base. Une
+// ligne ancienne est ignorée pour empêcher de renvoyer un email en boucle.
+async function freshRow(supabase: any, table: string, id: unknown, dateColumn = 'created_at') {
+  if (typeof id !== 'string') return null
+  const { data } = await supabase.from(table).select('*').eq('id', id).maybeSingle()
+  if (!data || !data[dateColumn] || Date.now() - new Date(data[dateColumn]).getTime() > 15 * 60000) return null
+  return data
+}
+
 Deno.serve(async (req) => {
   try {
     const payload = await req.json()
-    const request = payload.record
+    const supabase = createClient(SUPABASE_URL, getServiceKey())
+    const request = await freshRow(supabase, 'boost_requests', payload.record?.id, 'confirmed_at')
     const oldRequest = payload.old_record
     console.log('notify-boost-confirmed: reçu', JSON.stringify({ id: request?.id, status: request?.status, oldStatus: oldRequest?.status }))
 
@@ -31,8 +47,6 @@ Deno.serve(async (req) => {
     if (request.status !== 'confirmed' || oldRequest?.status === 'confirmed') {
       return new Response('Pas une confirmation', { status: 200 })
     }
-
-    const supabase = createClient(SUPABASE_URL, getServiceKey())
 
     const { data: listing, error: listingErr } = await supabase
       .from('listings')
@@ -66,7 +80,7 @@ Deno.serve(async (req) => {
     <div style="color:rgba(255,255,255,0.75);font-size:13px;margin-top:4px">SansAgents · Immobilier sans agence</div>
   </div>
   <div style="padding:26px 24px 22px">
-    <p style="color:#555;font-size:14px;line-height:1.65;margin:0 0 20px">Votre virement a bien été reçu. Votre annonce <strong style="color:#111">${listingLabel}</strong> est désormais mise en avant pour ${request.duration_days} jours : elle remonte en tête des résultats de recherche et porte un badge "En avant".</p>
+    <p style="color:#555;font-size:14px;line-height:1.65;margin:0 0 20px">Votre virement a bien été reçu. Votre annonce <strong style="color:#111">${esc(listingLabel)}</strong> est désormais mise en avant pour ${request.duration_days} jours : elle remonte en tête des résultats de recherche et porte un badge "En avant".</p>
     <a href="${listingUrl}" style="display:block;text-align:center;background:#E84533;color:white;text-decoration:none;padding:14px 20px;border-radius:10px;font-weight:700;font-size:14px">Voir mon annonce</a>
   </div>
   <div style="border-top:1px solid #efefef;padding:16px 24px;background:#fafafa">

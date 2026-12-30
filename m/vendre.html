@@ -345,7 +345,7 @@ body { background: var(--bg); padding-bottom: calc(var(--bot-h) + 20px); overflo
     <div class="vh-body">
       <p class="vh-desc">Anticipez — certains documents (DDT, titre de propriété) peuvent prendre plusieurs semaines à obtenir. Cochez chaque document au fur et à mesure que vous le rassemblez.</p>
 
-      <div class="vh-tip" style="margin:0 14px 14px;background:#f0fdf4;border-color:#bbf7d0;color:#166534"><i class="ti ti-circle-check" style="color:#16a34a"></i><span><strong>Pas de panique.</strong> Vous n'avez pas besoin de tout réunir avant de publier. Les diagnostics et le titre de propriété ne sont exigibles qu'à la signature du compromis.</span></div>
+      <div class="vh-tip" style="margin:0 14px 14px;background:#f0fdf4;border-color:#bbf7d0;color:#166534"><i class="ti ti-circle-check" style="color:#16a34a"></i><span><strong>Pas de panique.</strong> Vous n'avez pas besoin de tout réunir avant de publier. Il faut le DPE dès l'annonce et, s'il est obligatoire, l'audit énergétique dès la première visite. Le reste n'est exigible qu'à la signature du compromis.</span></div>
 
       <!-- Catégorie 1 -->
       <div style="margin:0 14px 6px;background:#1e293b;border-left:4px solid #E84533;border-radius:9px;padding:9px 13px;display:flex;align-items:center;gap:10px;cursor:pointer" onclick="toggleSec('sec-vh-identite',this)"><i class="ti ti-shield-check" style="color:#ff7a68;font-size:16px;flex-shrink:0"></i><div style="flex:1"><div style="margin-bottom:6px"><span style="background:#E84533;color:white;font-size:9.5px;font-weight:800;padding:2px 7px;border-radius:20px;letter-spacing:.06em;text-transform:uppercase">Obligatoires</span></div><div style="font-size:12px;font-weight:700;color:white">Identité et propriété</div></div><i class="ti ti-chevron-right sec-chev" style="color:rgba(255,255,255,.4);font-size:14px;flex-shrink:0;transition:transform .25s;transform:rotate(90deg)"></i></div>
@@ -370,6 +370,11 @@ body { background: var(--bg); padding-bottom: calc(var(--bot-h) + 20px); overflo
           <div class="vh-check-box"></div>
           <div style="width:30px;height:30px;border-radius:7px;background:#fff5f4;display:flex;align-items:center;justify-content:center;flex-shrink:0"><i class="ti ti-leaf" style="color:#E84533;font-size:14px"></i></div>
           <div style="flex:1;min-width:0"><div class="vh-check-txt" style="font-weight:700;font-size:13px">DPE <span style="font-weight:400;color:#aaa;font-size:11.5px">— Diagnostic de Performance Énergétique</span></div><div style="font-size:11px;color:#888;margin-top:1px">Validité 10 ans — inclut les étiquettes énergie et climat</div></div>
+        </div>
+        <div class="vh-check" onclick="tc(this)" style="padding:9px 0">
+          <div class="vh-check-box"></div>
+          <div style="width:30px;height:30px;border-radius:7px;background:#fff5f4;display:flex;align-items:center;justify-content:center;flex-shrink:0"><i class="ti ti-clipboard-text" style="color:#E84533;font-size:14px"></i></div>
+          <div style="flex:1;min-width:0"><div class="vh-check-txt" style="font-weight:700;font-size:13px">Audit énergétique <span style="font-weight:400;color:#aaa;font-size:11.5px">— maison classée E, F ou G</span></div><div style="font-size:11px;color:#888;margin-top:1px">Obligatoire pour vendre une maison (ou un immeuble entier) classée E, F ou G au DPE, en plus du DPE. À remettre dès la première visite. Valable 5 ans. Non exigé pour un appartement en copropriété. Classe D concernée à partir de 2034.</div></div>
         </div>
         <div class="vh-check" onclick="tc(this)" style="padding:9px 0">
           <div class="vh-check-box"></div>
@@ -938,9 +943,9 @@ body { background: var(--bg); padding-bottom: calc(var(--bot-h) + 20px); overflo
   </div>
 </div>
 
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.121.0/dist/umd/supabase.js" integrity="sha384-8iyj9fdzaHyaEbnrpV+/XO7DfQDpyCLUCXjvf8ZUSCdo2V6Tl2aFEkgp+PKsaN+p" crossorigin="anonymous"></script>
 <script src="../sa-config.js"></script>
-<script src="../sa-shared.js?v=50"></script>
+<script src="../sa-shared.js?v=51"></script>
 <script>
 var done = JSON.parse(localStorage.getItem('sa_vendre_done')||'[]');
 var openSteps = new Set([1]);

@@ -8,6 +8,7 @@ on:
     branches: [main]
     paths-ignore:
       - "sitemap.xml"
+      - "annonce/**"
   workflow_dispatch: {}
 
 permissions:
@@ -26,14 +27,17 @@ jobs:
       - name: Générer sitemap.xml
         run: node scripts/generate-sitemap.mjs
 
-      - name: Commit et push si le sitemap a changé
+      - name: Générer une page par annonce
+        run: node scripts/generate-listing-pages.mjs
+
+      - name: Commit et push si quelque chose a changé
         run: |
-          if git diff --quiet -- sitemap.xml; then
-            echo "Sitemap déjà à jour."
+          git add -A sitemap.xml annonce
+          if git diff --cached --quiet; then
+            echo "Déjà à jour."
             exit 0
           fi
           git config user.name "sitemap-bot"
           git config user.email "actions@users.noreply.github.com"
-          git add sitemap.xml
-          git commit -m "Mise à jour automatique du sitemap"
+          git commit -m "Mise à jour automatique du sitemap et des annonces"
           git push

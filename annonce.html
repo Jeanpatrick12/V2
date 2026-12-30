@@ -31,9 +31,9 @@ gtag('consent', 'default', {'analytics_storage': (localStorage.getItem('sa_conse
 <title>SansAgents — Détail de l'annonce</title>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.19.0/dist/tabler-icons.min.css" media="print" onload="this.media='all'"><noscript><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.19.0/dist/tabler-icons.min.css"></noscript>
 <!-- Leaflet est chargé à la demande (voir loadLeaflet()) une fois les données de l'annonce disponibles -->
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.121.0/dist/umd/supabase.js" integrity="sha384-8iyj9fdzaHyaEbnrpV+/XO7DfQDpyCLUCXjvf8ZUSCdo2V6Tl2aFEkgp+PKsaN+p" crossorigin="anonymous"></script>
 <script src="sa-config.js"></script>
-<script src="sa-shared.js?v=50"></script>
+<script src="sa-shared.js?v=51"></script>
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
 body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;color:#111;background:#fff}
@@ -516,7 +516,6 @@ function render() {
   const fav = SA.isFavorite(l.id);
   const m2 = l.surface ? Math.round(l.price / l.surface) : null;
   const isNew = l.createdAt && (Date.now() - l.createdAt) < 7 * 86400000;
-  const exactAddress = l.adresse || l.adresseComplete || l.rue || null;
 
   const generalFacts = buildGeneralFacts(l);
   const equipFacts = buildEquipFacts(l);
@@ -714,7 +713,7 @@ function render() {
           <div class="sa-loc-card">
             <div class="sa-loc-card-icon"><i class="ti ti-map-pin"></i></div>
             <div class="sa-loc-card-text">
-              ${exactAddress ? `<strong>${SA.escapeHtml(exactAddress)}</strong><br>${SA.escapeHtml(l.ville)}${l.postal ? ' (' + l.postal + ')' : ''}` : `<strong>${SA.escapeHtml(l.ville)}</strong>${l.postal ? ' (' + l.postal + ')' : ''}`}
+              <strong>${SA.escapeHtml(l.ville)}</strong>${l.postal ? ' (' + l.postal + ')' : ''}<br><span style="font-size:12px;color:#888">Zone approximative. L'adresse exacte est communiquée par le propriétaire.</span>
             </div>
           </div>
           ${l.lat && l.lng ? `
@@ -897,7 +896,6 @@ function injectStructuredData(l) {
     "datePosted": l.createdAt ? new Date(l.createdAt).toISOString() : undefined,
     "address": {
       "@type": "PostalAddress",
-      "streetAddress": l.adresse || undefined,
       "addressLocality": l.ville || undefined,
       "postalCode": l.postal || undefined,
       "addressCountry": "FR"
@@ -961,26 +959,12 @@ function georisquesReportUrl(l, row) {
     codeInsee: (row && row.code_insee) || '',
     lon: l.lng, lat: l.lat,
     go_back: '/accueil-expert', propertiesType: 'housenumber',
-    adresse: l.adresse || l.ville || ''
+    adresse: l.ville || ''
   });
   return 'https://www.georisques.gouv.fr/mes-risques/connaitre-les-risques-pres-de-chez-moi/rapport2?' + params.toString();
 }
 
-let leafletLoadPromise = null;
-function loadLeaflet() {
-  if (window.L) return Promise.resolve();
-  if (leafletLoadPromise) return leafletLoadPromise;
-  leafletLoadPromise = new Promise(function(resolve){
-    const l = document.createElement('link');
-    l.rel = 'stylesheet'; l.href = 'https://unpkg.com/leaflet@1.9.4/dist/leaflet.css';
-    document.head.appendChild(l);
-    const s = document.createElement('script');
-    s.src = 'https://unpkg.com/leaflet@1.9.4/dist/leaflet.js';
-    s.onload = resolve;
-    document.head.appendChild(s);
-  });
-  return leafletLoadPromise;
-}
+function loadLeaflet() { return SA.loadLeaflet(); }
 let detailMap = null;
 const poiLayersDetail = { ecoles:null, universites:null, commerces:null, parcs:null, transports:null, sante:null };
 const poiConfigDetail = {
@@ -994,21 +978,12 @@ const poiConfigDetail = {
 
 function initDetailMap(l) {
   if (!l.lat || !l.lng || !document.getElementById('detailMap')) return;
-  const map = L.map('detailMap', { zoomControl: false, scrollWheelZoom: false, dragging: true }).setView([l.lat, l.lng], 15);
+  const map = L.map('detailMap', { zoomControl: false, scrollWheelZoom: false, dragging: true }).setView([l.lat, l.lng], 14);
   detailMap = map;
   L.control.zoom({ position: 'topright' }).addTo(map);
   map.attributionControl.setPrefix(false);
-  L.tileLayer('https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png', {
-    attribution: '&copy; OpenStreetMap contributors &copy; CARTO',
-    maxZoom: 19
-  }).addTo(map);
-  const icon = L.divIcon({
-    className: 'sa-map-pin',
-    html: '',
-    iconSize: [16, 16],
-    iconAnchor: [8, 8]
-  });
-  L.marker([l.lat, l.lng], { icon: icon }).addTo(map);
+  SA.addBaseMap(map);
+  SA.addApproxArea(map, l);
   map.on('moveend', function(){
     Object.keys(poiLayersDetail).forEach(function(k){ if (poiLayersDetail[k]) fetchPOIDetail(k); });
   });
@@ -1128,7 +1103,7 @@ function requestPlan(){
 function openInMaps(){
   const l = window.__currentListing;
   if (!l) return;
-  const q = l.adresse || [l.ville, l.postal].filter(Boolean).join(' ');
+  const q = [l.ville, l.postal].filter(Boolean).join(' ');
   window.open('https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(q), '_blank');
 }
 
@@ -1219,6 +1194,15 @@ function renderContact(l) {
   const hasRealCoords = !!(l.contactTel || l.contactEmail);
   const convo = SA.getConversationByListing(l.id);
   const unlocked = !!(convo && convo.contactShared);
+  // Coordonnées demandées au serveur seulement si le vendeur les a partagées.
+  if (unlocked && !hasRealCoords && !l.contactAsked && !SA.isDemoListing(l.id)) {
+    l.contactAsked = true;
+    SA.getListingContact(l.id).then(function(c) {
+      if (!c) return;
+      l.contactTel = c.contact_tel; l.contactEmail = c.contact_email;
+      renderContact(l);
+    });
+  }
 
   let body = '';
   if (!user) {
@@ -1245,7 +1229,7 @@ function renderContact(l) {
           <div class="sa-contact-coords-title"><i class="ti ti-lock-open"></i> Coordonnées partagées</div>
           ${l.contactTel ? `<div class="sa-contact-coords-row"><i class="ti ti-phone"></i> ${SA.escapeHtml(l.contactTel)}</div>` : ''}
           ${l.contactEmail ? `<div class="sa-contact-coords-row"><i class="ti ti-mail"></i> <a href="mailto:${SA.escapeHtml(l.contactEmail)}">${SA.escapeHtml(l.contactEmail)}</a></div>` : ''}
-          ${!hasRealCoords ? `<div class="sa-contact-coords-row" style="color:#aaa"><i class="ti ti-info-circle"></i> Annonce de démonstration — aucune coordonnée réelle.</div>` : ''}
+          ${!hasRealCoords ? `<div class="sa-contact-coords-row" style="color:#aaa"><i class="ti ti-info-circle"></i> ${SA.isDemoListing(l.id) ? 'Annonce de démonstration — aucune coordonnée réelle.' : 'Coordonnées en cours de chargement…'}</div>` : ''}
         </div>` : `
         <div class="sa-contact-coords" style="border-top:none;padding-top:0">
           <div style="font-size:12px;color:#888;display:flex;align-items:center;gap:7px;background:#f7f7f7;border-radius:9px;padding:9px 11px">${convo ? `<i class="ti ti-lock" style="flex-shrink:0;color:#bbb"></i><span>En attente que <strong>${SA.escapeHtml(contactName)}</strong> partage ses coordonnées avec vous.</span>` : `<i class="ti ti-lock" style="flex-shrink:0;color:#bbb"></i><span>Coordonnées masquées — l'annonceur choisit de les partager après contact.</span>`}</div>
@@ -1401,6 +1385,11 @@ function renderRegion(l) {
 
 document.addEventListener('keydown', e => { if (e.key === 'Escape') { closeLightbox(); closeFeatModal(); } });
 SA.init().then(function() {
+  // Lien court /annonce?id=<8 premiers caractères> : retrouve l'identifiant complet.
+  if (listingId && listingId.length === 8) {
+    const full = SA.getAllListings().find(function(l) { return l.id && l.id.startsWith(listingId); });
+    if (full) listingId = full.id;
+  }
   if (!listingId) {
     const slug = window.location.pathname.split('/').filter(Boolean).pop() || '';
     const prefix = slug.split('-').pop();

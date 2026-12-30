@@ -287,9 +287,9 @@ document.addEventListener('DOMContentLoaded',function(){setTimeout(_updateMenuAu
   <div class="m-panel-opt" onclick="setFilter('note',5);closeAllPanels()">5 étoiles uniquement <span id="n5"></span></div>
 </div>
 
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.121.0/dist/umd/supabase.js" integrity="sha384-8iyj9fdzaHyaEbnrpV+/XO7DfQDpyCLUCXjvf8ZUSCdo2V6Tl2aFEkgp+PKsaN+p" crossorigin="anonymous"></script>
 <script src="../sa-config.js"></script>
-<script src="../sa-shared.js?v=50"></script>
+<script src="../sa-shared.js?v=51"></script>
 <script>
 var filters = { cat: '', ville: '', note: 0 };
 var allPros = [];
@@ -424,7 +424,7 @@ function filterVilles(q) {
     .filter(function(v, i, arr){ return arr.indexOf(v) === i; });
   var filtered = q ? villes.filter(function(v){ return v.toLowerCase().indexOf(q.toLowerCase()) !== -1; }) : villes;
   document.getElementById('villeList').innerHTML = filtered.slice(0, 8).map(function(v){
-    return '<div class="m-panel-opt' + (filters.ville === v ? ' active' : '') + '" onclick="setFilter(\'ville\',\'' + v + '\');closeAllPanels()">' + v +
+    return '<div class="m-panel-opt' + (filters.ville === v ? ' active' : '') + '" onclick="setFilter(\'ville\',\'' + SA.jsArg(v) + '\');closeAllPanels()">' + v +
       (filters.ville === v ? '<i class="ti ti-check m-panel-opt-check"></i>' : '') +
     '</div>';
   }).join('');

@@ -40,9 +40,9 @@ gtag('consent', 'default', {'analytics_storage': (localStorage.getItem('sa_conse
 <meta name="viewport" content="width=device-width, initial-scale=1.0"><!--sa_mloader--><script>(function(){if(window.innerWidth>768||localStorage.sa_force_desktop||/[?&]desktop=1/.test(location.search))return;document.documentElement.style.visibility="hidden";document.addEventListener("DOMContentLoaded",function(){document.body.innerHTML="";document.body.style.margin="0";document.body.style.overflow="hidden";document.body.style.background="#0c1622";document.documentElement.style.background="#0c1622";var f=document.createElement("iframe");f.src="/m/deposer.html"+location.search;f.style.cssText="position:fixed;top:0;left:0;width:100%;height:100%;border:0;background:#0c1622";f.onload=function(){try{document.title=f.contentDocument.title}catch(e){}document.documentElement.style.visibility=""};f.setAttribute("scrolling","yes");document.body.appendChild(f);});})();</script>
   <title>SansAgents — Déposer une annonce</title>
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.19.0/dist/tabler-icons.min.css" media="print" onload="this.media='all'"><noscript><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.19.0/dist/tabler-icons.min.css"></noscript>
-  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.121.0/dist/umd/supabase.js" integrity="sha384-8iyj9fdzaHyaEbnrpV+/XO7DfQDpyCLUCXjvf8ZUSCdo2V6Tl2aFEkgp+PKsaN+p" crossorigin="anonymous"></script>
 <script src="sa-config.js"></script>
-<script src="sa-shared.js?v=50"></script>
+<script src="sa-shared.js?v=51"></script>
   <style>
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
@@ -1599,7 +1599,7 @@ function gfbPrevScreen(){
       <div class="d-step-badge"><i class="ti ti-files"></i> Étape 5 · Documents</div>
       <p class="step-title">Documents à préparer</p>
       <p class="step-sub">Les documents ci-dessous correspondent exactement à votre situation. Anticipez — certains peuvent prendre plusieurs semaines à obtenir.</p>
-      <div class="d-tip d-tip-blue"><i class="ti ti-info-circle"></i><span><strong>Pas de panique.</strong> Vous n'avez pas besoin de tout rassembler avant de publier votre annonce. Certains documents (diagnostic, titre de propriété) ne sont exigibles qu'à la signature du compromis.</span></div>
+      <div class="d-tip d-tip-blue"><i class="ti ti-info-circle"></i><span><strong>Pas de panique.</strong> Vous n'avez pas besoin de tout rassembler avant de publier votre annonce. Il faut le DPE dès l'annonce et, s'il est obligatoire, l'audit énergétique dès la première visite. Le reste n'est exigible qu'à la signature du compromis.</span></div>
       <div id="docsOutput"></div>
 
       <div style="margin-top:24px;background:#f8f9fb;border:1.5px solid #ebebeb;border-radius:14px;overflow:hidden">
@@ -1822,7 +1822,7 @@ function gfbPrevScreen(){
       h += di('ruler', 'Plans du bien', 'Permettent à l\'acheteur de visualiser la configuration et d\'anticiper les travaux', 'Recommandé', 'optional');
       h += di('tool', 'Factures de travaux + garanties décennales', 'Notamment toiture, structure, ravalement — rassure l\'acheteur et limite votre responsabilité', 'Recommandé', 'optional');
       if (isMaison || isLoft) h += di('file', 'Permis de construire + attestation fin de travaux', 'Si extension, construction ou modification nécessitant un permis', 'Si applicable', 'optional');
-      h += di('flame', 'Audit énergétique', 'Obligatoire depuis avril 2023 pour les biens classés F ou G (maisons individuelles et immeubles en monopropriété)', 'Si DPE F ou G', 'optional');
+      if (!isCopro) h += di('flame', 'Audit énergétique', 'Obligatoire pour vendre une maison ou un immeuble entier classé E, F ou G au DPE, à remettre dès la première visite', 'Si DPE E, F ou G');
       if (isMaison) h += di('shield-check', 'Attestation assurance dommages-ouvrage', 'Obligatoire pour les maisons construites depuis moins de 10 ans', 'Si -10 ans', 'optional');
       h += '</div>';
       h += `<div class="tip-box" style="margin-top:17px"><strong>Conseil pratique :</strong> Commencez par le titre de propriété${isCopro ? ' et le pré-état daté' : ''} — ce sont les documents qui prennent le plus de temps à obtenir.</div>`;

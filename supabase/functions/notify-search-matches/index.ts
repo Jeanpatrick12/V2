@@ -32,17 +32,31 @@ function matchesCriteria(listing: any, criteria: any): boolean {
   return true
 }
 
+// Texte saisi par un utilisateur : jamais injecté tel quel dans le HTML d'un email.
+function esc(v: unknown): string {
+  return String(v ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]!))
+}
+
+// L'adresse de cette fonction est publique : on ne croit jamais le contenu
+// reçu, seulement son identifiant, et on relit la ligne dans la base. Une
+// ligne ancienne est ignorée pour empêcher de renvoyer un email en boucle.
+async function freshRow(supabase: any, table: string, id: unknown, dateColumn = 'created_at') {
+  if (typeof id !== 'string') return null
+  const { data } = await supabase.from(table).select('*').eq('id', id).maybeSingle()
+  if (!data || !data[dateColumn] || Date.now() - new Date(data[dateColumn]).getTime() > 15 * 60000) return null
+  return data
+}
+
 Deno.serve(async (req) => {
   try {
     const payload = await req.json()
-    const listing = payload.record
+    const supabase = createClient(SUPABASE_URL, getServiceKey())
+    const listing = await freshRow(supabase, 'listings', payload.record?.id)
     console.log('notify-search-matches: annonce recue', JSON.stringify({ id: listing?.id, ville: listing?.ville, price: listing?.price, status: listing?.status, is_demo: listing?.is_demo }))
 
     if (!listing || listing.status !== 'active' || listing.is_demo) {
       return new Response('Ignoree (pas active ou demo)', { status: 200 })
     }
-
-    const supabase = createClient(SUPABASE_URL, getServiceKey())
 
     const { data: searches, error: searchesErr } = await supabase
       .from('saved_searches')
@@ -83,9 +97,9 @@ Deno.serve(async (req) => {
     <div style="color:rgba(255,255,255,0.75);font-size:13px;margin-top:4px">SansAgents · Immobilier sans agence</div>
   </div>
   <div style="padding:26px 24px 22px">
-    <p style="color:#555;font-size:14px;line-height:1.65;margin:0 0 20px">Une nouvelle annonce correspond à votre recherche enregistrée <strong style="color:#111">« ${search.label} »</strong>.</p>
+    <p style="color:#555;font-size:14px;line-height:1.65;margin:0 0 20px">Une nouvelle annonce correspond à votre recherche enregistrée <strong style="color:#111">« ${esc(search.label)} »</strong>.</p>
     <div style="background:#f7f7f7;border-radius:12px;padding:18px 20px;border-left:4px solid #E84533;margin-bottom:24px">
-      <p style="color:#111;font-size:16px;font-weight:700;margin:0 0 6px">${listingLabel}</p>
+      <p style="color:#111;font-size:16px;font-weight:700;margin:0 0 6px">${esc(listingLabel)}</p>
       ${priceLabel ? `<p style="color:#E84533;font-size:15px;font-weight:700;margin:0">${priceLabel}</p>` : ''}
     </div>
     <a href="${listingUrl}" style="display:block;text-align:center;background:#E84533;color:white;text-decoration:none;padding:14px 20px;border-radius:10px;font-weight:700;font-size:14px">Voir l'annonce</a>

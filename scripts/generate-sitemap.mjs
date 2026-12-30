@@ -1,5 +1,5 @@
 // generate-sitemap.mjs — régénère sitemap.xml avec les pages statiques du
-// site PLUS toutes les annonces actives et tous les professionnels non
+// site PLUS toutes les annonces actives (hors démo) et tous les professionnels non
 // suspendus, en interrogeant directement l'API REST publique de Supabase
 // (même URL/clé anonyme que le site, déjà publiques dans sa-config.js).
 //
@@ -11,35 +11,8 @@
 // SA.proSlug dans sa-shared.js : si l'un des deux change, reporter le
 // changement ici aussi pour que les URLs du sitemap restent valides.
 
-import { readFileSync, writeFileSync } from "fs";
-
-const CONFIG_TEXT = readFileSync(new URL("../sa-config.js", import.meta.url), "utf8");
-const SUPABASE_URL = CONFIG_TEXT.match(/url:\s*"([^"]+)"/)?.[1];
-const ANON_KEY = CONFIG_TEXT.match(/anonKey:\s*"([^"]+)"/)?.[1];
-if (!SUPABASE_URL || !ANON_KEY) {
-  console.error("Impossible de lire url/anonKey depuis sa-config.js");
-  process.exit(1);
-}
-
-const SITE = "https://sansagents.fr";
-
-function slugPart(s) {
-  return String(s || "")
-    .normalize("NFD")
-    .replace(/[̀-ͯ]/g, "")
-    .replace(/[^a-z0-9]/gi, "-")
-    .toLowerCase();
-}
-
-function listingSlug(l) {
-  const parts = [];
-  if (l.transaction) parts.push(l.transaction === "vente" ? "vente" : "location");
-  if (l.type) parts.push(slugPart(String(l.type).replace(/\s*\/.*/, "")));
-  if (l.ville) parts.push(slugPart(l.ville));
-  if (l.postal) parts.push(l.postal);
-  parts.push(String(l.id).substring(0, 8));
-  return parts.join("-");
-}
+import { writeFileSync } from "fs";
+import { SITE, fetchTable, listingSlug, slugPart } from "./listings-api.mjs";
 
 function proSlug(p) {
   const parts = [];
@@ -48,17 +21,6 @@ function proSlug(p) {
   if (p.city) parts.push(slugPart(p.city));
   parts.push(String(p.id).length > 8 ? String(p.id).substring(0, 8) : String(p.id));
   return parts.join("-");
-}
-
-async function fetchTable(table, params) {
-  const url = `${SUPABASE_URL}/rest/v1/${table}?${params}`;
-  const res = await fetch(url, {
-    headers: { apikey: ANON_KEY, Authorization: `Bearer ${ANON_KEY}` }
-  });
-  if (!res.ok) {
-    throw new Error(`Requête ${table} échouée : ${res.status} ${await res.text()}`);
-  }
-  return res.json();
 }
 
 function isoDate(v) {
@@ -100,15 +62,12 @@ async function main() {
     lines.push(urlEntry(`${SITE}${path}`, today, freq, prio));
   }
 
-  let listings = [];
-  try {
-    listings = await fetchTable(
-      "listings",
-      "select=id,type,transaction,ville,postal,created_at&status=eq.active"
-    );
-  } catch (err) {
-    console.error("Annonces ignorées :", err.message);
-  }
+  // Si la base ne répond pas, on échoue sans toucher au sitemap : mieux vaut
+  // garder celui de la veille que d'en publier un sans aucune annonce.
+  const listings = await fetchTable(
+    "listings",
+    "select=id,type,transaction,ville,postal,created_at&status=eq.active&is_demo=is.false"
+  );
   for (const l of listings) {
     lines.push(urlEntry(`${SITE}/annonce/${listingSlug(l)}`, isoDate(l.created_at), "weekly", "0.6"));
   }

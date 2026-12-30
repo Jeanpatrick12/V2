@@ -145,8 +145,37 @@
     el.querySelector(".sa-cb-accept").addEventListener("click", function() { resolve(true); });
   }
 
-  /* ── Normalisation des données venant de la DB ──────────────────── */
-  function _normListing(row) {
+  /* ── Normalisation des données venant de la DB ────────────────────
+     Tout ce qui vient d'un autre utilisateur est neutralisé ici, une fois
+     pour toutes : quelqu'un peut écrire ce qu'il veut dans la base sans
+     passer par nos formulaires, et plusieurs pages construisent leur HTML
+     par concaténation. */
+  function _clean(v) {
+    if (typeof v === "string") return v.replace(/</g, "‹").replace(/>/g, "›").replace(/"/g, "”");
+    if (Array.isArray(v)) return v.map(_clean);
+    if (v && typeof v === "object") {
+      const out = {};
+      Object.keys(v).forEach((k) => { out[_clean(k)] = _clean(v[k]); });
+      return out;
+    }
+    return v;
+  }
+  function _cleanId(v) { return String(v == null ? "" : v).replace(/[^\w./-]/g, ""); }
+  function _cleanUrl(u) {
+    u = String(u || "");
+    if (!/^(https:\/\/|data:image\/(png|jpe?g|webp|gif);base64,)/i.test(u)) return "";
+    return u.replace(/["<>\\\s]/g, encodeURIComponent).replace(/'/g, "%27").replace(/\(/g, "%28").replace(/\)/g, "%29");
+  }
+  function _cleanPhotos(list) {
+    return (Array.isArray(list) ? list : []).map((p) => {
+      if (p && typeof p === "object") { const u = _cleanUrl(p.url); return u ? Object.assign(_clean(p), { url: u }) : null; }
+      return _cleanUrl(p) || null;
+    }).filter(Boolean);
+  }
+  // Position volontairement arrondie (~1 km) : l'adresse exacte reste privée.
+  function _approx(v) { return v == null || v === "" ? null : Math.round(parseFloat(v) * 100) / 100; }
+  function _normListing(raw) {
+    const row = _clean(raw);
     return {
       id:                row.id,
       owner_id:          row.owner_id,
@@ -154,10 +183,10 @@
       transaction:       row.transaction,
       title:             row.title || "",
       ville:             row.ville || "",
-      postal:            row.postal || "",
+      postal:            String(row.postal || "").replace(/[^0-9A-Za-z]/g, ""),
       adresse:           row.adresse || "",
-      lat:               row.lat != null ? parseFloat(row.lat) : null,
-      lng:               row.lng != null ? parseFloat(row.lng) : null,
+      lat:               _approx(row.lat),
+      lng:               _approx(row.lng),
       price:             parseFloat(row.price),
       charges:           parseFloat(row.charges || 0),
       surface:           parseFloat(row.surface),
@@ -181,8 +210,8 @@
       eauChaude:         row.eau_chaude,
       configMaison:      row.config_maison,
       img:               row.img || "p0",
-      photos:            Array.isArray(row.photos) ? row.photos : [],
-      plans:             Array.isArray(row.plans) ? row.plans : [],
+      photos:            _cleanPhotos(raw.photos),
+      plans:             _cleanPhotos(raw.plans),
       equipements:       Array.isArray(row.equipements) ? row.equipements : [],
       desc:              row.description || "",
       contactPrenom:     row.contact_prenom || "",
@@ -197,7 +226,8 @@
       isUserListing:     true
     };
   }
-  function _normPro(row) {
+  function _normPro(raw) {
+    const row = _clean(raw);
     return {
       id:        row.id,
       owner_id:  row.owner_id,
@@ -215,9 +245,9 @@
       services:  Array.isArray(row.services) ? row.services : [],
       rating:    parseFloat(row.rating || 0),
       reviews:   parseInt(row.reviews || 0, 10),
-      color:     row.color || "#E84533",
-      icon:      row.icon || "ti-briefcase",
-      logo:      row.logo,
+      color:     /^#[0-9a-f]{3,8}$/i.test(row.color || "") ? row.color : "#E84533",
+      icon:      /^ti-[a-z0-9-]+$/.test(row.icon || "") ? row.icon : "ti-briefcase",
+      logo:      _cleanUrl(raw.logo) || null,
       verified:  !!row.verified,
       suspended: !!row.suspended,
       suspendedReason: row.suspended_reason || "",
@@ -226,10 +256,11 @@
       isUserPro: true
     };
   }
-  function _normConvo(row) {
+  function _normConvo(raw) {
+    const row = _clean(raw);
     return {
       id:                 row.id,
-      listingId:          row.listing_id,
+      listingId:          _cleanId(row.listing_id),
       listingTitle:       row.listing_title || "Annonce",
       contactName:        row.contact_name || "L'annonceur",
       contactShared:      !!row.contact_shared,
@@ -257,7 +288,7 @@
       id:        row.id,
       from:      row.from_role,
       senderId:  row.sender_id || null,
-      text:      row.text,
+      text:      _clean(row.text),
       createdAt: row.created_at ? new Date(row.created_at).getTime() : Date.now()
     };
   }
@@ -282,7 +313,7 @@
      lecture au déposant et à l'admin — jamais d'URL publique. */
   async function _uploadClaimFile(file, label) {
     if (!_sb || !_cache.user) return null;
-    const ext = (file.name && file.name.includes(".")) ? file.name.split(".").pop() : "jpg";
+    const ext = (file.name && file.name.includes(".")) ? file.name.split(".").pop().replace(/[^a-z0-9]/gi, "").slice(0, 5) || "jpg" : "jpg";
     const path = _cache.user.id + "/" + Date.now() + "-" + label + "." + ext;
     const { error } = await _sb.storage.from("commission-proofs").upload(path, file, { contentType: file.type });
     if (error) throw error;
@@ -362,7 +393,7 @@
 
   /* ── Chargement des données utilisateur (après login) ──────────── */
   async function _loadUserData(userId) {
-    const [favRes, convoRes, soldRes, docsRes, searchesRes, boostRes] = await Promise.all([
+    const [favRes, convoRes, soldRes, docsRes, searchesRes, boostRes, privRes] = await Promise.all([
       _sb.from("favorites").select("item_id,item_type").eq("user_id", userId),
       _sb.from("conversations")
         .select("id,listing_id,listing_title,contact_name,contact_shared,buyer_confirmed_sale,buyer_confirmed_at,buyer_id,seller_id,last_message_at,last_read_at,created_at,messages(id,from_role,sender_id,text,created_at)")
@@ -373,8 +404,12 @@
         .eq("owner_id", userId),
       _sb.from("user_documents").select("doc_type,doc_data,updated_at").eq("user_id", userId).order("updated_at", { ascending: false }),
       _sb.from("saved_searches").select("id,label,criteria,email_alerts,created_at").eq("user_id", userId).order("created_at", { ascending: false }),
-      _sb.from("boost_requests").select("id,listing_id,duration_days,amount_eur,status,created_at").eq("owner_id", userId).order("created_at", { ascending: false })
+      _sb.from("boost_requests").select("id,listing_id,duration_days,amount_eur,status,created_at").eq("owner_id", userId).order("created_at", { ascending: false }),
+      // Adresse exacte et coordonnées de mes propres annonces (table privée).
+      _sb.from("listing_private").select("listing_id,adresse,contact_nom,contact_email,contact_tel")
     ]);
+    const privById = {};
+    (privRes.data || []).forEach((p) => { privById[p.listing_id] = p; });
     _cache.favorites     = (favRes.data || []).map(f => f.item_id);
     _cache.favoritesData = (favRes.data || []);
     _cache.searches       = (searchesRes.data || []).map(_normSearch);
@@ -387,7 +422,7 @@
       const { data: buyerProfiles } = await _sb.from("profiles_public").select("id,prenom,nom").in("id", buyerIds);
       if (buyerProfiles) {
         const pm = {};
-        buyerProfiles.forEach(p => { pm[p.id] = p; });
+        buyerProfiles.forEach(p => { pm[p.id] = _clean(p); });
         _cache.conversations.forEach(c => {
           if (c.seller_id === userId && c.buyer_id && pm[c.buyer_id]) {
             const p = pm[c.buyer_id];
@@ -396,7 +431,15 @@
         });
       }
     }
-    const ownerListings  = (soldRes.data || []).map(_normListing);
+    const ownerListings  = (soldRes.data || []).map((row) => {
+      const priv = privById[row.id] || {};
+      return _normListing(Object.assign({}, row, {
+        adresse:       row.adresse || priv.adresse,
+        contact_nom:   row.contact_nom || priv.contact_nom,
+        contact_email: row.contact_email || priv.contact_email,
+        contact_tel:   row.contact_tel || priv.contact_tel
+      }));
+    });
     const existingIds = new Set(_cache.dbListings.map(l => l.id));
     ownerListings.forEach(l => { if (!existingIds.has(l.id)) _cache.dbListings.push(l); });
     // Sync documents: Supabase is authoritative. Merge only THIS user's unsynced local cache.
@@ -435,7 +478,7 @@
     const [sessionRes, listingsRes, prosRes] = await Promise.all([
       _sb.auth.getSession(),
       _sb.from("listings")
-        .select("id,owner_id,type,transaction,title,ville,postal,adresse,lat,lng,price,charges,surface,pieces,chambres,sdb,dpe,ges,facture_energie,meuble,etage,annee_construction,etat_general,terrain,niveaux_maison,hauteur_plafond,origine_batiment,chauffage_mode,source_energie,chauffage,eau_chaude,config_maison,img,photos,plans,equipements,description,contact_prenom,contact_nom,status,is_demo,featured_until,views_count,created_at")
+        .select("id,owner_id,type,transaction,title,ville,postal,lat,lng,price,charges,surface,pieces,chambres,sdb,dpe,ges,facture_energie,meuble,etage,annee_construction,etat_general,terrain,niveaux_maison,hauteur_plafond,origine_batiment,chauffage_mode,source_energie,chauffage,eau_chaude,config_maison,img,photos,plans,equipements,description,contact_prenom,status,is_demo,featured_until,views_count,created_at")
         .eq("status", "active")
         .order("created_at", { ascending: false }),
       _sb.from("pros")
@@ -550,6 +593,79 @@
   }
   function escapeHtml(str) {
     return String(str == null ? "" : str).replace(/[&<>"']/g, (c) => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+  }
+  // Valeur insérée dans une chaîne '...' d'un attribut onclick="...".
+  function jsArg(v) { return escapeHtml(String(v == null ? "" : v).replace(/[\\']/g, "\\$&").replace(/[\r\n]+/g, " ")); }
+  // Pour un paramètre d'URL placé entre apostrophes : encodeURIComponent les laisse passer.
+  function urlArg(v) { return encodeURIComponent(v == null ? "" : v).replace(/'/g, "%27"); }
+  // Après connexion, on ne renvoie que vers une page de SansAgents.
+  function safeRedirect(target, fallback) {
+    try {
+      const u = new URL(target || "", location.origin + "/");
+      if (target && u.origin === location.origin) return u.pathname + u.search + u.hash;
+    } catch (e) {}
+    return fallback || "/";
+  }
+
+  /* ── Fond de carte (partagé par les 4 pages qui en ont une) ───────
+     Remplace CARTO, qui exige une clé depuis septembre 2026. Même style
+     clair, fourni par Geoapify avec la clé déjà utilisée pour les commerces
+     et écoles. Si ce fond ne répond plus (quota, clé), on bascule tout seul
+     sur le plan officiel de l'IGN, gratuit et sans clé. */
+  function addBaseMap(map) {
+    const ign = () => L.tileLayer("https://data.geopf.fr/wmts?SERVICE=WMTS&REQUEST=GetTile&VERSION=1.0.0&LAYER=GEOGRAPHICALGRIDSYSTEMS.PLANIGNV2&STYLE=normal&FORMAT=image/png&TILEMATRIXSET=PM&TILEMATRIX={z}&TILEROW={y}&TILECOL={x}", {
+      attribution: "&copy; IGN — Géoplateforme", maxZoom: 19, className: "sa-tiles-ign"
+    });
+    if (!document.getElementById("saTilesCss")) {
+      const st = document.createElement("style");
+      st.id = "saTilesCss";
+      st.textContent = ".sa-tiles-ign{filter:grayscale(.85) brightness(1.06) contrast(.92)}";
+      document.head.appendChild(st);
+    }
+    const key = window.SA_CONFIG && SA_CONFIG.geoapifyKey;
+    if (!key) return ign().addTo(map);
+    const base = L.tileLayer("https://maps.geoapify.com/v1/tile/positron/{z}/{x}/{y}{r}.png?apiKey=" + key, {
+      attribution: 'Powered by <a href="https://www.geoapify.com/" target="_blank" rel="noopener">Geoapify</a> | &copy; OpenMapTiles &copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a>',
+      maxZoom: 19
+    });
+    let errors = 0;
+    base.on("tileerror", () => {
+      if (++errors !== 3) return;
+      map.removeLayer(base);
+      ign().addTo(map);
+    });
+    return base.addTo(map);
+  }
+  // Fiche annonce : une zone, jamais un point précis.
+  function addApproxArea(map, l) {
+    return L.circle([l.lat, l.lng], { radius: 900, color: "#E84533", weight: 1.5, fillColor: "#E84533", fillOpacity: 0.12, interactive: false }).addTo(map);
+  }
+  function _loadScript(src, integrity) {
+    return new Promise((resolve, reject) => {
+      const el = document.createElement("script");
+      el.src = src; el.integrity = integrity; el.crossOrigin = "anonymous";
+      el.onload = resolve; el.onerror = reject;
+      document.head.appendChild(el);
+    });
+  }
+  function _loadCss(href, integrity) {
+    const el = document.createElement("link");
+    el.rel = "stylesheet"; el.href = href; el.integrity = integrity; el.crossOrigin = "anonymous";
+    document.head.appendChild(el);
+  }
+  let _leafletPromise = null, _clusterPromise = null;
+  function loadLeaflet(withClusters) {
+    if (!_leafletPromise) {
+      _loadCss("https://unpkg.com/leaflet@1.9.4/dist/leaflet.css", "sha384-sHL9NAb7lN7rfvG5lfHpm643Xkcjzp4jFvuavGOndn6pjVqS6ny56CAt3nsEVT4H");
+      _leafletPromise = _loadScript("https://unpkg.com/leaflet@1.9.4/dist/leaflet.js", "sha384-cxOPjt7s7Iz04uaHJceBmS+qpjv2JkIHNVcuOrM+YHwZOmJGBXI00mdUXEq65HTH");
+    }
+    if (!withClusters) return _leafletPromise;
+    if (!_clusterPromise) {
+      _loadCss("https://unpkg.com/leaflet.markercluster@1.5.3/dist/MarkerCluster.css", "sha384-pmjIAcz2bAn0xukfxADbZIb3t8oRT9Sv0rvO+BR5Csr6Dhqq+nZs59P0pPKQJkEV");
+      _loadCss("https://unpkg.com/leaflet.markercluster@1.5.3/dist/MarkerCluster.Default.css", "sha384-wgw+aLYNQ7dlhK47ZPK7FRACiq7ROZwgFNg0m04avm4CaXS+Z9Y7nMu8yNjBKYC+");
+      _clusterPromise = _leafletPromise.then(() => _loadScript("https://unpkg.com/leaflet.markercluster@1.5.3/dist/leaflet.markercluster.js", "sha384-eXVCORTRlv4FUUgS/xmOyr66XBVraen8ATNLMESp92FKXLAMiKkerixTiBvXriZr"));
+    }
+    return _clusterPromise;
   }
   function titleFor(type, pieces, ville, meuble) {
     let base = TYPE_LABELS[type] || "Bien";
@@ -717,9 +833,10 @@
     };
     const { data: inserted, error } = await _sb.from("listings").insert(row).select().single();
     if (error) throw error;
-    const normalized = _normListing(inserted);
-    normalized.contactEmail = inserted.contact_email || "";
-    normalized.contactTel   = inserted.contact_tel || "";
+    // La base range ces champs dans une table privée et les renvoie vides.
+    const normalized = _normListing(Object.assign({}, inserted, {
+      adresse: row.adresse, contact_nom: row.contact_nom, contact_email: row.contact_email, contact_tel: row.contact_tel
+    }));
     _cache.dbListings.unshift(normalized);
     return normalized;
   }
@@ -755,7 +872,7 @@
       const curPieces = patch.pieces !== undefined ? patch.pieces : (current && current.pieces);
       const curMeuble = patch.meuble !== undefined ? patch.meuble : (current && current.meuble);
       dbPatch.title = titleFor(curType, curPieces, addr.ville, curMeuble);
-      patch = Object.assign({}, patch, { ville: addr.ville, postal: addr.postal, lat: dbPatch.lat, lng: dbPatch.lng, title: dbPatch.title });
+      patch = Object.assign({}, patch, { ville: addr.ville, postal: addr.postal, lat: _approx(dbPatch.lat), lng: _approx(dbPatch.lng), title: dbPatch.title });
     }
     // Photos : upload les nouvelles (base64) et conserver les URLs existantes
     if (patch.photos !== undefined) {
@@ -1157,7 +1274,7 @@
       .eq("type", type).eq("target_id", targetId).eq("status", "approved")
       .order("created_at", { ascending: false });
     if (error) { console.error("getReviews error:", error); return []; }
-    return data || [];
+    return _clean(data || []);
   }
 
   async function getReviewsForListing(listingId) {
@@ -1165,7 +1282,7 @@
       .eq("target_id", listingId).in("type", ["vendeur", "acheteur"]).eq("status", "approved")
       .order("created_at", { ascending: false });
     if (error) { console.error("getReviewsForListing error:", error); return []; }
-    return data || [];
+    return _clean(data || []);
   }
 
   function timeAgo(input) {
@@ -1296,7 +1413,9 @@
   async function getAllCommissionClaimsAdmin() {
     const { data, error } = await _sb.from("commission_claims").select("*").order("created_at", { ascending: false });
     if (error) { console.error("getAllCommissionClaimsAdmin error:", error); return []; }
-    const rows = data || [];
+    const rows = _clean(data || []).map((r) => Object.assign(r, {
+      pro_id: _cleanId(r.pro_id), invoice_path: _cleanId(r.invoice_path), payment_proof_path: _cleanId(r.payment_proof_path)
+    }));
     const claimantIds = [...new Set(rows.map((r) => r.claimant_id))];
     if (claimantIds.length) {
       const { data: profs } = await _sb.from("profiles_public").select("id,prenom,nom").in("id", claimantIds);
@@ -1343,6 +1462,7 @@
     if (error) { console.error("getProCommissionDebtsAdmin error:", error); return []; }
     const byPro = {};
     (data || []).forEach((r) => {
+      r.pro_id = _cleanId(r.pro_id);
       if (!byPro[r.pro_id]) byPro[r.pro_id] = { proId: r.pro_id, owed: 0, claimsCount: 0, earliestDueAt: null };
       const d = byPro[r.pro_id];
       d.owed += Number(r.pro_commission_amount) || 0;
@@ -1378,7 +1498,7 @@
   async function getAllAvisAdmin() {
     const { data, error } = await _sb.from("avis").select("*").order("created_at", { ascending: false });
     if (error) { console.error("getAllAvisAdmin error:", error); return []; }
-    return data || [];
+    return _clean(data || []);
   }
 
   async function updateAvisStatus(id, status) {
@@ -1389,7 +1509,7 @@
   async function getAllSignalementsAdmin() {
     const { data, error } = await _sb.from("signalements").select("*").order("created_at", { ascending: false });
     if (error) { console.error("getAllSignalementsAdmin error:", error); return []; }
-    return data || [];
+    return _clean(data || []);
   }
 
   async function updateSignalementStatus(id, status) {
@@ -1506,7 +1626,7 @@
   async function getListingContact(listingId) {
     if (!_sb || !_cache.user) return null;
     const { data } = await _sb.rpc("get_listing_contact", { p_listing_id: listingId });
-    return data && data[0] ? data[0] : null;
+    return data && data[0] ? _clean(data[0]) : null;
   }
 
   /* ── Toast ──────────────────────────────────────────────────────── */
@@ -1825,7 +1945,7 @@
   /* ── API publique ────────────────────────────────────────────────── */
   window.SA = {
     TYPE_LABELS, TYPE_ICONS, DEMO_LISTINGS, DEMO_PROS, IMG_GRADIENTS,
-    fmtPrice, fmtPriceTransaction, parseAddress, capitalizeVille, piecesFromSelect, dpeLetterFrom, escapeHtml, titleFor, listingSlug, proSlug,
+    fmtPrice, fmtPriceTransaction, parseAddress, capitalizeVille, piecesFromSelect, dpeLetterFrom, escapeHtml, jsArg, urlArg, safeRedirect, addBaseMap, addApproxArea, loadLeaflet, titleFor, listingSlug, proSlug,
     compressImageFile, hasEquip, containsContactInfo,
     geocodeAddress, distanceKm,
     launchFreeUntilDate, launchFreeUntilLabel, isLaunchFree,

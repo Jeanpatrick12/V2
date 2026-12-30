@@ -20,15 +20,29 @@ function starsHtml(note: number): string {
   return STAR_FILLED.repeat(note) + STAR_EMPTY.repeat(5 - note)
 }
 
+// Texte saisi par un utilisateur : jamais injecté tel quel dans le HTML d'un email.
+function esc(v: unknown): string {
+  return String(v ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]!))
+}
+
+// L'adresse de cette fonction est publique : on ne croit jamais le contenu
+// reçu, seulement son identifiant, et on relit la ligne dans la base. Une
+// ligne ancienne est ignorée pour empêcher de renvoyer un email en boucle.
+async function freshRow(supabase: any, table: string, id: unknown, dateColumn = 'created_at') {
+  if (typeof id !== 'string') return null
+  const { data } = await supabase.from(table).select('*').eq('id', id).maybeSingle()
+  if (!data || !data[dateColumn] || Date.now() - new Date(data[dateColumn]).getTime() > 15 * 60000) return null
+  return data
+}
+
 Deno.serve(async (req) => {
   try {
     const payload = await req.json()
-    const avis = payload.record
+    const supabase = createClient(SUPABASE_URL, getServiceKey())
+    const avis = await freshRow(supabase, 'avis', payload.record?.id)
     console.log('notify-avis: avis reçu', JSON.stringify({ id: avis?.id, type: avis?.type, target_id: avis?.target_id }))
 
     if (!avis) return new Response('No record', { status: 400 })
-
-    const supabase = createClient(SUPABASE_URL, getServiceKey())
 
     let recipientEmail: string | null = null
     let subjectLabel = ''
@@ -83,10 +97,10 @@ Deno.serve(async (req) => {
     <div style="color:rgba(255,255,255,0.75);font-size:13px;margin-top:4px">SansAgents · Immobilier sans agence</div>
   </div>
   <div style="padding:26px 24px 22px">
-    <p style="color:#555;font-size:14px;line-height:1.65;margin:0 0 20px">${auteur}${roleLine} vous a laissé un avis concernant <strong style="color:#111">${subjectLabel}</strong>.</p>
+    <p style="color:#555;font-size:14px;line-height:1.65;margin:0 0 20px">${esc(auteur)}${esc(roleLine)} vous a laissé un avis concernant <strong style="color:#111">${esc(subjectLabel)}</strong>.</p>
     <div style="background:#f7f7f7;border-radius:12px;padding:18px 20px;border-left:4px solid #E84533;margin-bottom:24px">
       <p style="color:#f59e0b;font-size:18px;letter-spacing:2px;margin:0 0 10px">${starsHtml(avis.note)}</p>
-      <p style="color:#111;font-size:14px;line-height:1.65;margin:0;white-space:pre-wrap">${avis.commentaire || ''}</p>
+      <p style="color:#111;font-size:14px;line-height:1.65;margin:0;white-space:pre-wrap">${esc(avis.commentaire)}</p>
     </div>
     <p style="color:#999;font-size:12px;line-height:1.6;margin:0 0 20px">Cet avis sera examiné par notre équipe avant d'être publié publiquement.</p>
     <a href="https://sansagents.fr" style="display:block;text-align:center;background:#E84533;color:white;text-decoration:none;padding:14px 20px;border-radius:10px;font-weight:700;font-size:14px">Voir sur SansAgents</a>

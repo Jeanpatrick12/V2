@@ -121,9 +121,9 @@
   <button class="m-tab" onclick="handleAuthClick()"><i class="ti ti-user"></i><span id="botProfileLabel">Connexion</span></button>
 </nav>
 
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.121.0/dist/umd/supabase.js" integrity="sha384-8iyj9fdzaHyaEbnrpV+/XO7DfQDpyCLUCXjvf8ZUSCdo2V6Tl2aFEkgp+PKsaN+p" crossorigin="anonymous"></script>
 <script src="../sa-config.js"></script>
-<script src="../sa-shared.js?v=50"></script>
+<script src="../sa-shared.js?v=51"></script>
 <script>
 var COLORS = ['#E84533','#2563eb','#16a34a','#9333ea','#ea580c','#0891b2'];
 var currentPro = null;
@@ -253,7 +253,7 @@ function renderPro(p) {
       '<textarea id="pcMsg" rows="3" placeholder="Décrivez votre besoin"></textarea>' +
       '<button onclick="sendProContact()" style="width:100%;background:var(--red);color:white;border:none;border-radius:12px;padding:13px;font-size:14px;font-weight:700;font-family:inherit;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:8px"><i class="ti ti-check"></i> Envoyer la demande</button>' +
     '</div>' +
-    '<button onclick="window.top.location=\'/reclamer-commission?pro='+p.id+'&name='+encodeURIComponent(p.name||'')+'\'" style="width:100%;margin-top:8px;background:#fff;color:#c93a2a;border:1.5px solid #f5c1ba;border-radius:12px;padding:12px;font-size:13px;font-weight:700;font-family:inherit;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:7px"><i class="ti ti-receipt"></i> J\'ai déjà signé — réclamer mes 5%</button>' +
+    '<button onclick="window.top.location=\'/reclamer-commission?pro='+p.id+'&name='+SA.urlArg(p.name||'')+'\'" style="width:100%;margin-top:8px;background:#fff;color:#c93a2a;border:1.5px solid #f5c1ba;border-radius:12px;padding:12px;font-size:13px;font-weight:700;font-family:inherit;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:7px"><i class="ti ti-receipt"></i> J\'ai déjà signé — réclamer mes 5%</button>' +
     '<div style="font-size:11px;color:var(--text3);text-align:center;margin-top:8px;line-height:1.5">Les coordonnées des professionnels sont publiques — l\'annuaire est conçu pour être contacté directement.</div>' +
   '</div>';
 
@@ -305,7 +305,7 @@ function renderPro(p) {
 
   // ── Signalement ─────────────────────────────────────────
   html += '<div style="background:white;padding:16px var(--pad);border-bottom:1px solid var(--border)">' +
-    '<button onclick="window.top.location=\'/aide-signaler?type=pro&target=' + p.id + '&name=' + encodeURIComponent(p.name || '') + '\'" style="width:100%;box-sizing:border-box;background:#fff5f4;border:1px solid #ffd8d3;border-radius:10px;padding:11px 12px;font-size:12.5px;font-weight:600;color:var(--red);cursor:pointer;font-family:inherit;display:flex;align-items:center;justify-content:center;text-align:center;gap:6px">' +
+    '<button onclick="window.top.location=\'/aide-signaler?type=pro&target=' + p.id + '&name=' + SA.urlArg(p.name || '') + '\'" style="width:100%;box-sizing:border-box;background:#fff5f4;border:1px solid #ffd8d3;border-radius:10px;padding:11px 12px;font-size:12.5px;font-weight:600;color:var(--red);cursor:pointer;font-family:inherit;display:flex;align-items:center;justify-content:center;text-align:center;gap:6px">' +
       '<i class="ti ti-flag"></i> Profil suspect ou agence déguisée ? Signalez-le' +
     '</button>' +
   '</div>';

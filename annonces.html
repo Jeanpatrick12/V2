@@ -30,9 +30,9 @@ gtag('consent', 'default', {'analytics_storage': (localStorage.getItem('sa_conse
 <title>SansAgents — Toutes les annonces</title>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.19.0/dist/tabler-icons.min.css" media="print" onload="this.media='all'"><noscript><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.19.0/dist/tabler-icons.min.css"></noscript>
 <!-- Leaflet est chargé à la demande (voir loadLeaflet()) uniquement quand la vue carte est ouverte -->
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.121.0/dist/umd/supabase.js" integrity="sha384-8iyj9fdzaHyaEbnrpV+/XO7DfQDpyCLUCXjvf8ZUSCdo2V6Tl2aFEkgp+PKsaN+p" crossorigin="anonymous"></script>
 <script src="sa-config.js"></script>
-<script src="sa-shared.js?v=50"></script>
+<script src="sa-shared.js?v=51"></script>
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
 body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;color:#111;background:#fff;overflow-x:hidden}
@@ -1167,30 +1167,7 @@ function injectItemListSchema(results) {
 }
 
 /* ───────────────── vue carte ───────────────── */
-let leafletLoadPromise = null;
-function loadLeaflet() {
-  if (window.L && window.L.markerClusterGroup) return Promise.resolve();
-  if (leafletLoadPromise) return leafletLoadPromise;
-  leafletLoadPromise = new Promise(function(resolve){
-    ['https://unpkg.com/leaflet@1.9.4/dist/leaflet.css',
-     'https://unpkg.com/leaflet.markercluster@1.5.3/dist/MarkerCluster.css',
-     'https://unpkg.com/leaflet.markercluster@1.5.3/dist/MarkerCluster.Default.css'].forEach(function(href){
-      const l = document.createElement('link');
-      l.rel = 'stylesheet'; l.href = href;
-      document.head.appendChild(l);
-    });
-    const s1 = document.createElement('script');
-    s1.src = 'https://unpkg.com/leaflet@1.9.4/dist/leaflet.js';
-    s1.onload = function(){
-      const s2 = document.createElement('script');
-      s2.src = 'https://unpkg.com/leaflet.markercluster@1.5.3/dist/leaflet.markercluster.js';
-      s2.onload = resolve;
-      document.head.appendChild(s2);
-    };
-    document.head.appendChild(s1);
-  });
-  return leafletLoadPromise;
-}
+function loadLeaflet() { return SA.loadLeaflet(true); }
 let saMap = null;
 let mapMarkersLayer = null;
 let rayonCircle = null;
@@ -1243,10 +1220,7 @@ function initMap() {
   saMap = L.map('saMap', { zoomControl:false, scrollWheelZoom:true }).setView([46.6, 2.4], 6);
   L.control.zoom({ position: 'bottomleft' }).addTo(saMap);
   saMap.attributionControl.setPrefix(false);
-  L.tileLayer('https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png', {
-    attribution: '&copy; OpenStreetMap contributors &copy; CARTO',
-    maxZoom: 19
-  }).addTo(saMap);
+  SA.addBaseMap(saMap);
   mapMarkersLayer = L.markerClusterGroup({
     maxClusterRadius: 55,
     spiderfyOnMaxZoom: true,
