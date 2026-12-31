@@ -752,3 +752,6 @@ DROP POLICY IF EXISTS "commission_proofs_select_admin" ON storage.objects;
 CREATE POLICY "commission_proofs_select_admin" ON storage.objects FOR SELECT
   USING (bucket_id = 'commission-proofs' AND EXISTS (SELECT 1 FROM public.profiles WHERE id = auth.uid() AND role = 'admin'));
 -- ═══════════════════════════════════════════════════════════════════
+
+-- ⚠️ APRÈS CE FICHIER, TOUJOURS EXÉCUTER supabase/migrations/2026-12-30-securite.sql
+-- Il remplace plusieurs règles ci-dessus par des versions plus strictes.
