@@ -171,7 +171,7 @@
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.121.0/dist/umd/supabase.js" integrity="sha384-8iyj9fdzaHyaEbnrpV+/XO7DfQDpyCLUCXjvf8ZUSCdo2V6Tl2aFEkgp+PKsaN+p" crossorigin="anonymous"></script>
 <script src="../sa-config.js"></script>
-<script src="../sa-shared.js?v=58"></script>
+<script src="../sa-shared.js?v=59"></script>
 <script src="../sa-poi.js?v=4"></script>
 <script>
 var listingId = new URLSearchParams(window.location.search).get('id');
@@ -245,6 +245,7 @@ function dpeBadge(val) {
 function render(l) {
   currentListing = l;
   if (!l) {
+    document.querySelector('.m-contact-bar').style.display = 'none';
     document.getElementById('pageContent').innerHTML =
       '<div style="padding:48px var(--pad);text-align:center">' +
         '<i class="ti ti-building-off" style="font-size:40px;color:#ddd;display:block;margin-bottom:12px"></i>' +

@@ -334,6 +334,7 @@ document.addEventListener('DOMContentLoaded',function(){setTimeout(_updateMenuAu
 
 <!-- LISTE -->
 <div id="listingsContainer"></div>
+<div id="inviteM" style="padding:4px var(--pad) 24px"></div>
 
 <!-- CARTE -->
 <div class="m-map-view" id="mapViewContainer">
@@ -521,7 +522,7 @@ document.addEventListener('DOMContentLoaded',function(){setTimeout(_updateMenuAu
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.121.0/dist/umd/supabase.js" integrity="sha384-8iyj9fdzaHyaEbnrpV+/XO7DfQDpyCLUCXjvf8ZUSCdo2V6Tl2aFEkgp+PKsaN+p" crossorigin="anonymous"></script>
 <script src="../sa-config.js"></script>
-<script src="../sa-shared.js?v=58"></script>
+<script src="../sa-shared.js?v=59"></script>
 <script src="../sa-poi.js?v=4"></script>
 <script>
 var filters = { transaction: '', type: '', ville: '', rayon: 0, budgetMin: '', budgetMax: '', piecesMin: '', piecesMax: '', chambresMin: '', chambresMax: '', surfaceMin: '', surfaceMax: '', dpe: [], ges: [], motsCles: '' };
@@ -757,6 +758,7 @@ function setResultsMode(mode) {
   resultsMode = mode;
   var listCont = document.getElementById('listingsContainer');
   var mapC = document.getElementById('mapViewContainer');
+  setTimeout(function(){ document.getElementById('inviteM').style.display = mapC.offsetParent ? 'none' : ''; }, 0);
   var mapBtn = document.getElementById('mapToggleBtn');
   if (mode === 'map') {
     listCont.style.display = 'none';
@@ -1037,6 +1039,7 @@ if (SA.isLaunchFree()) {
 var mPreviewStats = /[?&]demo_stats=1/.test(location.search);
 
 SA.init().then(function(){
+  SA.inviterAPublier(document.getElementById('inviteM'));
   var u = SA.getUser();
   document.getElementById('menuAuthLabel').textContent = u ? (u.email ? u.email.split('@')[0] : 'Mon profil') : 'Se connecter';
   document.getElementById('menuLogout').style.display = u ? '' : 'none';

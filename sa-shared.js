@@ -711,15 +711,25 @@
   }
 
   /* ── Annonces ──────────────────────────────────────────────────── */
-  // Les annonces de démonstration sans photo ne sont plus affichées dans les
-  // listes (rien n'est supprimé). Pour les remontrer : MASQUER_DEMOS = false.
+  // Les annonces de démonstration ne sont plus affichées, ni dans les listes ni
+  // par lien direct ; leur auteur les garde dans "Mes annonces". Rien n'est
+  // supprimé. Pour les remontrer : MASQUER_DEMOS = false.
   const MASQUER_DEMOS = true;
   function getAllListings() {
     const toutes = DEMO_LISTINGS.concat(_cache.dbListings);
-    if (!MASQUER_DEMOS) return toutes;
-    return toutes.filter((l) => !(isDemoListing(l.id) && !(l.photos && l.photos.length)));
+    return MASQUER_DEMOS ? toutes.filter((l) => !isDemoListing(l.id)) : toutes;
   }
-  function getListingById(id) { return DEMO_LISTINGS.concat(_cache.dbListings).find((l) => l.id === id) || null; }
+  function getListingById(id) {
+    return getAllListings().find((l) => l.id === id) || getUserListings().find((l) => l.id === id) || null;
+  }
+  // Invitation à publier, tant qu'il y a peu d'annonces.
+  function inviterAPublier(el) {
+    if (!el || getAllListings().length >= 8) return;
+    el.insertAdjacentHTML("beforeend", '<div class="sa-invite" style="flex:1 1 280px;min-width:0;box-sizing:border-box;display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:8px;background:#f6f7f9;border-radius:16px;padding:26px 28px">' +
+      '<strong style="font-size:21px;line-height:1.3;color:#16181d">Soyez parmi les premiers à publier</strong>' +
+      '<span style="font-size:16px;line-height:1.5;color:#3a3e46">SansAgents démarre. La publication est gratuite' + (isLaunchFree() ? ", sans aucune commission pendant l'offre de lancement" : "") + '.</span>' +
+      '<a href="/deposer" target="_top" style="margin-top:8px;background:#E84533;color:#fff;text-decoration:none;font-size:16px;font-weight:700;padding:13px 20px;border-radius:12px">Déposer mon annonce</a></div>');
+  }
   function isDemoListing(id) {
     if (DEMO_LISTINGS.some((l) => l.id === id)) return true;
     const l = _cache.dbListings.find((x) => x.id === id);
@@ -1955,7 +1965,7 @@
     launchFreeUntilDate, launchFreeUntilLabel, isLaunchFree,
     init,
     // Annonces
-    getAllListings, getListingById, getUserListings, addListing, updateListing,
+    getAllListings, getListingById, inviterAPublier, getUserListings, addListing, updateListing,
     isFeatured, requestBoost, getBoostRequestForListing, getAllBoostRequestsAdmin, confirmBoostRequest, rejectBoostRequest, incrementListingViews,
     // Favoris
     getFavorites, getFavoritesData, isFavorite, toggleFavorite, toggleFavoriteUI,

@@ -288,11 +288,12 @@
 <div style="background:var(--bg);border-top:1px solid var(--border);border-bottom:1px solid var(--border);padding:44px 0 28px">
   <div style="padding:0 var(--pad);margin-bottom:16px">
     <div class="m-section-title" style="margin-bottom:6px">Annonces récentes</div>
-    <div class="m-section-sub" style="margin-bottom:0">Un aperçu des biens disponibles en ce moment, partout en France.</div>
+    <div class="m-section-sub" style="margin-bottom:0">Les derniers biens publiés par leurs propriétaires.</div>
   </div>
   <div class="m-carousel" style="padding:0 var(--pad)" id="listingsCarousel">
     <!-- Rempli par JS -->
   </div>
+  <div id="inviteM" style="padding:16px var(--pad) 0"></div>
   <div style="padding: 16px var(--pad) 0">
     <button class="m-btn m-btn-outline m-btn-full" onclick="window.top.location='/annonces'">
       <i class="ti ti-building-estate"></i> Voir toutes les annonces
@@ -568,7 +569,7 @@
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.121.0/dist/umd/supabase.js" integrity="sha384-8iyj9fdzaHyaEbnrpV+/XO7DfQDpyCLUCXjvf8ZUSCdo2V6Tl2aFEkgp+PKsaN+p" crossorigin="anonymous"></script>
 <script src="../sa-config.js"></script>
-<script src="../sa-shared.js?v=58"></script>
+<script src="../sa-shared.js?v=59"></script>
 <script>
 // ── Navigation menu ──────────────────────────────────────────
 function toggleMenu() {
@@ -831,6 +832,7 @@ var mPreviewStats = /[?&]demo_stats=1/.test(location.search);
 SA.init().then(function() {
   updateAuthUI(SA.getUser());
   renderListings(SA.getAllListings());
+  SA.inviterAPublier(document.getElementById('inviteM'));
   var pros = SA.getAllPros ? SA.getAllPros() : null;
   renderPros(pros && pros.length ? pros : []);
 
