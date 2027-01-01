@@ -1212,8 +1212,18 @@
   // enforce-pro-commissions) restent en base mais disparaissent de
   // l'annuaire public — getAllProsAdmin() ci-dessous les garde visibles
   // pour que l'admin puisse les gérer/réactiver.
-  function getAllPros() { return DEMO_PROS.concat(_cache.dbPros.filter((p) => !p.suspended)); }
-  function getAllProsAdmin() { return DEMO_PROS.concat(_cache.dbPros); }
+  // Professionnels de démonstration (avis fictifs) masqués : voir MASQUER_DEMOS.
+  const _demoPros = MASQUER_DEMOS ? [] : DEMO_PROS;
+  function getAllPros() { return _demoPros.concat(_cache.dbPros.filter((p) => !p.suspended)); }
+  function getAllProsAdmin() { return _demoPros.concat(_cache.dbPros); }
+  // Invitation aux professionnels, tant que l'annuaire est vide.
+  function inviterPros(el) {
+    if (!el) return;
+    el.innerHTML = '<div class="sa-invite-pro" style="box-sizing:border-box;display:flex;flex-direction:column;align-items:flex-start;gap:8px;background:#f6f7f9;border-radius:16px;padding:26px 28px;text-align:left">' +
+      '<strong style="font-size:21px;line-height:1.3;color:#16181d">Notaire, diagnostiqueur, artisan : rejoignez l\'annuaire</strong>' +
+      '<span style="font-size:16px;line-height:1.5;color:#3a3e46">L\'annuaire vient d\'ouvrir et les premiers professionnels sont attendus. L\'inscription est gratuite, et il n\'y a aucune commission sur les contrats de moins de 3 000 €.</span>' +
+      '<a href="/inscription-pro" target="_top" style="margin-top:8px;background:#E84533;color:#fff;text-decoration:none;font-size:16px;font-weight:700;padding:13px 20px;border-radius:12px">Inscrire mon activité</a></div>';
+  }
   function getProById(id) { return getAllPros().find(p => p.id === id) || null; }
   function isDemoPro(id) { return DEMO_PROS.some((p) => p.id === id); }
   function getUserPros() { return _cache.dbPros.filter(p => _cache.user && p.owner_id === _cache.user.id); }
@@ -1958,7 +1968,7 @@
 
   /* ── API publique ────────────────────────────────────────────────── */
   window.SA = {
-    TYPE_LABELS, TYPE_ICONS, DEMO_LISTINGS, DEMO_PROS, IMG_GRADIENTS,
+    TYPE_LABELS, TYPE_ICONS, DEMO_LISTINGS, DEMO_PROS: _demoPros, IMG_GRADIENTS,
     fmtPrice, fmtPriceTransaction, parseAddress, capitalizeVille, piecesFromSelect, dpeLetterFrom, escapeHtml, jsArg, urlArg, safeRedirect, addBaseMap, addApproxArea, loadLeaflet, titleFor, listingSlug, proSlug,
     compressImageFile, hasEquip, containsContactInfo,
     geocodeAddress, distanceKm,
@@ -1979,7 +1989,7 @@
     markConversationRead, deleteConversation, getUnreadMessageCount, isMessageFromOther,
     getListingContact,
     // Pros
-    getAllPros, getAllProsAdmin, getProById, getUserPros, addPro, setProVerified, setProGoogleRating, proGoogleMapsUrl, proWebsiteUrl, submitReview, getReviews, getReviewsForListing, timeAgo, submitReport, isDemoListing, isDemoPro,
+    getAllPros, getAllProsAdmin, inviterPros, getProById, getUserPros, addPro, setProVerified, setProGoogleRating, proGoogleMapsUrl, proWebsiteUrl, submitReview, getReviews, getReviewsForListing, timeAgo, submitReport, isDemoListing, isDemoPro,
     submitProContact, getProContactCountsAdmin,
     computeProCommission, computeCommissionReward, isValidIban, isCommissionExempt, submitCommissionClaim, getAllCommissionClaimsAdmin, getCommissionClaimFileUrl, updateCommissionClaimStatus, confirmProCommissionReceived,
     getProCommissionDebtsAdmin, suspendProAdmin, reactivateProAdmin,

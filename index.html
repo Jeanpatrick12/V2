@@ -36,7 +36,7 @@ gtag('consent', 'default', {'analytics_storage': (localStorage.getItem('sa_conse
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.19.0/dist/tabler-icons.min.css" media="print" onload="this.media='all'"><noscript><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.19.0/dist/tabler-icons.min.css"></noscript>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.121.0/dist/umd/supabase.js" integrity="sha384-8iyj9fdzaHyaEbnrpV+/XO7DfQDpyCLUCXjvf8ZUSCdo2V6Tl2aFEkgp+PKsaN+p" crossorigin="anonymous"></script>
 <script src="sa-config.js"></script>
-<script src="sa-shared.js?v=59"></script>
+<script src="sa-shared.js?v=60"></script>
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
 body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;color:#111;background:#fff}
@@ -879,51 +879,9 @@ td.td-gain-custom{color:#1a8c4e !important;font-weight:700 !important;font-size:
 <div class="sa-section">
   <p class="sa-section-title">Besoin d'un professionnel ?</p>
   <p class="sa-section-sub">Notaires, diagnostiqueurs, artisans… trouvez un professionnel près de chez vous.</p>
-  <div class="sa-pros-grid">
-    <div class="sa-pro-card" onclick="window.location.href='/pro/'+SA.proSlug(SA.getProById('pr1'))">
-      <div class="sa-pro-avatar" style="background:#2563eb"><i class="ti ti-stamp"></i></div>
-      <div class="sa-pro-name">Maître Lefebvre <span class="sa-pro-demo-badge">Démo</span></div>
-      <div class="sa-pro-job">Notaire</div>
-      <div class="sa-pro-rating"><i class="ti ti-star-filled"></i> 4.9 (127 avis)</div>
-      <div class="sa-pro-loc"><i class="ti ti-map-pin"></i> Lyon</div>
-    </div>
-    <div class="sa-pro-card" onclick="window.location.href='/pro/'+SA.proSlug(SA.getProById('pr6'))">
-      <div class="sa-pro-avatar" style="background:#E84533"><i class="ti ti-bulb"></i></div>
-      <div class="sa-pro-name">Karim Benali <span class="sa-pro-demo-badge">Démo</span></div>
-      <div class="sa-pro-job">Électricien</div>
-      <div class="sa-pro-rating"><i class="ti ti-star-filled"></i> 4.8 (84 avis)</div>
-      <div class="sa-pro-loc"><i class="ti ti-map-pin"></i> Bordeaux</div>
-    </div>
-    <div class="sa-pro-card" onclick="window.location.href='/pro/'+SA.proSlug(SA.getProById('pr3'))">
-      <div class="sa-pro-avatar" style="background:#1a8c4e"><i class="ti ti-ruler-2"></i></div>
-      <div class="sa-pro-name">Julie Marchand <span class="sa-pro-demo-badge">Démo</span></div>
-      <div class="sa-pro-job">Diagnostiqueur DPE</div>
-      <div class="sa-pro-rating"><i class="ti ti-star-filled"></i> 5.0 (52 avis)</div>
-      <div class="sa-pro-loc"><i class="ti ti-map-pin"></i> Paris</div>
-    </div>
-    <div class="sa-pro-card" onclick="window.location.href='/pro/'+SA.proSlug(SA.getProById('pr7'))">
-      <div class="sa-pro-avatar" style="background:#9333ea"><i class="ti ti-brick"></i></div>
-      <div class="sa-pro-name">Thomas Petit <span class="sa-pro-demo-badge">Démo</span></div>
-      <div class="sa-pro-job">Carreleur</div>
-      <div class="sa-pro-rating"><i class="ti ti-star-filled"></i> 4.7 (63 avis)</div>
-      <div class="sa-pro-loc"><i class="ti ti-map-pin"></i> Lille</div>
-    </div>
-    <div class="sa-pro-card" onclick="window.location.href='/pro/'+SA.proSlug(SA.getProById('pr5'))">
-      <div class="sa-pro-avatar" style="background:#7c3aed"><i class="ti ti-map-2"></i></div>
-      <div class="sa-pro-name">Camille Faure <span class="sa-pro-demo-badge">Démo</span></div>
-      <div class="sa-pro-job">Géomètre</div>
-      <div class="sa-pro-rating"><i class="ti ti-star-filled"></i> 4.8 (45 avis)</div>
-      <div class="sa-pro-loc"><i class="ti ti-map-pin"></i> Toulouse</div>
-    </div>
-    <div class="sa-pro-card" onclick="window.location.href='/pro/'+SA.proSlug(SA.getProById('pr10'))">
-      <div class="sa-pro-avatar" style="background:#0d9488"><i class="ti ti-droplet"></i></div>
-      <div class="sa-pro-name">Antoine Garcia <span class="sa-pro-demo-badge">Démo</span></div>
-      <div class="sa-pro-job">Plombier</div>
-      <div class="sa-pro-rating"><i class="ti ti-star-filled"></i> 4.9 (96 avis)</div>
-      <div class="sa-pro-loc"><i class="ti ti-map-pin"></i> Toulouse</div>
-    </div>
-  </div>
-  <div class="sa-pros-banner">
+  <div class="sa-pros-grid" id="homePros"></div>
+  <div id="invitePros"></div>
+  <div class="sa-pros-banner" id="prosBanner" style="display:none">
     <div class="sa-pros-banner-text">
       <h4>Un grand projet immobilier ou des travaux à prévoir ?</h4>
       <p>Consultez les fiches, comparez les avis et trouvez le bon professionnel selon votre ville et votre besoin.</p>
@@ -1239,6 +1197,21 @@ function renderHomeListings(listings) {
   SA.inviterAPublier(el);
 }
 
+function renderHomePros(pros) {
+  const grid = document.getElementById('homePros');
+  if (!grid) return;
+  if (!pros.length) { grid.style.display = 'none'; SA.inviterPros(document.getElementById('invitePros')); return; }
+  document.getElementById('prosBanner').style.display = '';
+  grid.innerHTML = pros.slice(0, 10).map(p => `
+    <div class="sa-pro-card" onclick="window.location.href='/pro/${SA.proSlug(p)}'">
+      <div class="sa-pro-avatar" style="background:${/^#[0-9a-f]{3,8}$/i.test(p.color || '') ? p.color : '#2563eb'}"><i class="ti ti-briefcase"></i></div>
+      <div class="sa-pro-name">${SA.escapeHtml(p.name || '')}</div>
+      <div class="sa-pro-job">${SA.escapeHtml(p.job || '')}</div>
+      <div class="sa-pro-rating">${p.reviews > 0 ? '<i class="ti ti-star-filled"></i> ' + Number(p.rating).toFixed(1) + ' (' + Number(p.reviews) + ' avis)' : "Pas encore d'avis"}</div>
+      <div class="sa-pro-loc"><i class="ti ti-map-pin"></i> ${SA.escapeHtml(p.city || '')}</div>
+    </div>`).join('');
+}
+
 var SA_RATE = (SA.isLaunchFree()) ? 0 : 0.01;
 
 function applyLaunchMessaging() {
@@ -1281,6 +1254,7 @@ function applyLaunchMessaging() {
 document.addEventListener('DOMContentLoaded', function() {
   SA.init().then(function() {
     renderHomeListings(SA.getAllListings());
+    renderHomePros(SA.getAllPros());
   });
   var previewStats = /[?&]demo_stats=1/.test(location.search);
   SA.init().then(function() {
