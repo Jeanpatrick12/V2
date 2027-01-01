@@ -26,5 +26,8 @@ window.SA_CONFIG = {
   // soit interessant pour les vendeurs/loueurs. Remettre a true pour
   // reactiver le bouton partout (desktop + mobile + section admin) sans
   // aucun autre changement de code.
-  boostsEnabled: false
+  boostsEnabled: false,
+  // Lien de soutien libre au projet (page a-propos). Vide = le bloc reste cache.
+  // Doit commencer par https://
+  soutienUrl: ""
 };

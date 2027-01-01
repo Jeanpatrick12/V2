@@ -43,11 +43,11 @@
   "@context": "https://schema.org",
   "@type": "FAQPage",
   "mainEntity": [
-    { "@type": "Question", "name": "L'acheteur paie-t-il une commission sur SansAgents ?", "acceptedAnswer": { "@type": "Answer", "text": "Non. L'acheteur ne paie jamais de commission ni de frais pour consulter les annonces ou contacter un vendeur sur SansAgents. Seul le vendeur règle 1% du prix, et uniquement si la vente se conclut." } },
-    { "@type": "Question", "name": "Combien coûtent les frais de notaire pour un acheteur ?", "acceptedAnswer": { "@type": "Answer", "text": "Comptez environ 7 à 8% du prix dans l'ancien, et 2 à 3% dans le neuf. Ces frais sont à intégrer dans votre budget dès le départ, en plus du prix d'achat." } },
-    { "@type": "Question", "name": "Quels documents demander avant de faire une offre ?", "acceptedAnswer": { "@type": "Answer", "text": "Le dossier de diagnostics techniques complet (DPE, ERP, électricité, etc.), et pour un bien en copropriété, les PV des dernières assemblées générales et le montant des charges." } },
+    { "@type": "Question", "name": "L'acheteur paie-t-il une commission sur SansAgents ?", "acceptedAnswer": { "@type": "Answer", "text": "Non. L'acheteur ne paie jamais de commission ni de frais pour consulter les annonces ou contacter un vendeur sur SansAgents. Le vendeur ne paie rien non plus pour une annonce publiée avant le 1er juin 2028. Ensuite, il paiera 1 % du prix, seulement si la vente se fait." } },
+    { "@type": "Question", "name": "Combien coûtent les frais de notaire pour un acheteur ?", "acceptedAnswer": { "@type": "Answer", "text": "Comptez environ 8 % du prix dans l'ancien et 2 à 3 % dans le neuf, en plus du prix d'achat. La plus grande partie est une taxe qui dépend du département : beaucoup l'ont augmentée depuis 2025, avec des exceptions possibles pour un premier achat. Le simulateur des notaires donne le montant exact." } },
+    { "@type": "Question", "name": "Quels documents demander avant de faire une offre ?", "acceptedAnswer": { "@type": "Answer", "text": "Le dossier de diagnostics techniques complet (DPE, ERP, électricité, etc.), et pour un bien en copropriété, les PV d'assemblée générale des 3 dernières années, le carnet d'entretien, la fiche synthétique, le plan de travaux s'il existe et le montant des charges." } },
     { "@type": "Question", "name": "Une offre d'achat engage-t-elle l'acheteur ?", "acceptedAnswer": { "@type": "Answer", "text": "Oui, c'est un engagement écrit à un prix donné. Elle doit préciser les conditions suspensives, en particulier l'obtention du financement, pour protéger l'acheteur si le prêt est refusé." } },
-    { "@type": "Question", "name": "Combien de temps a l'acheteur pour se rétracter après le compromis ?", "acceptedAnswer": { "@type": "Answer", "text": "10 jours à compter de la signature du compromis de vente, sans avoir à justifier de motif ni à payer de pénalité. C'est le délai légal de rétractation prévu par la loi SRU." } },
+    { "@type": "Question", "name": "Combien de temps a l'acheteur pour se rétracter après le compromis ?", "acceptedAnswer": { "@type": "Answer", "text": "10 jours, à partir du lendemain du jour où le compromis lui est notifié par lettre recommandée, sans motif ni pénalité. En copropriété, ce délai ne démarre que si tous les documents obligatoires ont été remis." } },
     { "@type": "Question", "name": "Peut-on acheter un bien sans passer par une agence immobilière ?", "acceptedAnswer": { "@type": "Answer", "text": "Oui, rien n'oblige à passer par une agence en France. L'acheteur peut consulter les annonces, visiter, faire une offre et signer directement avec le vendeur — seul un notaire reste obligatoire pour authentifier la vente." } }
   ]
 }
@@ -397,6 +397,10 @@ button{font-family:inherit;cursor:pointer}
   body{background:white;padding:0}
   .v-doc-preview{border:none;padding:20px 0}
 }
+.v-card:not(.done) .v-head-done{background:white;border-color:#cfd2d8;color:#3a3e46}
+.v-card.done .v-head-done{font-size:0}
+.v-card.done .v-head-done i{font-size:13px}
+.v-card.done .v-head-done::after{content:'Fait';font-size:12px}
 </style>
 <link rel="stylesheet" href="sa-mobile.css?v=6">
 <link rel="stylesheet" href="/sa-type.css?v=1">
@@ -434,10 +438,10 @@ button{font-family:inherit;cursor:pointer}
 <div class="v-hero">
   <div class="v-hero-inner">
     <div>
-      <div class="v-hero-badge"><i class="ti ti-shield-check"></i> Guide officiel — 100% gratuit</div>
+      <div class="v-hero-badge"><i class="ti ti-shield-check"></i> Guide gratuit, vérifié sur les sites officiels</div>
       <h1>Achetez votre bien<br><em>en toute sérénité</em>,<br>étape par étape</h1>
       <p class="v-hero-sub">Tout ce qu'il vous faut pour acheter sans agence : définir votre budget, analyser les annonces, visiter efficacement et signer en confiance.</p>
-      <p style="font-size:12px;color:#a9aeb7;margin:-6px 0 18px">Rédigé par l'équipe SansAgents · Mis à jour le 14 août 2026</p>
+      <p style="font-size:12px;color:#a9aeb7;margin:-6px 0 18px">Rédigé par SansAgents · Vérifié et mis à jour le 1er janvier 2027</p>
       <div class="v-hero-cta">
         <button class="v-hero-btn v-hero-btn-primary" onclick="openStep(1);document.getElementById('ts1').scrollIntoView({behavior:'smooth'})"><i class="ti ti-rocket"></i> Commencer le guide</button>
         <button class="v-hero-btn v-hero-btn-secondary" onclick="window.location.href='annonces'"><i class="ti ti-building-estate"></i> Voir les annonces</button>
@@ -501,22 +505,22 @@ button{font-family:inherit;cursor:pointer}
           <div class="v-card-head" onclick="openStep(1)">
             <div class="v-card-icon"><i class="ti ti-calculator"></i></div>
             <div class="v-card-info"><div class="v-card-title">Définir son projet et son budget</div><div class="v-card-sub">Savoir précisément ce que vous cherchez, et ce que vous pouvez vous permettre</div></div>
-            <button class="v-head-done" onclick="event.stopPropagation();markDone(1)" title="Marquer comme terminé"><i class="ti ti-check"></i> Terminée</button>
+            <button class="v-head-done" onclick="event.stopPropagation();markDone(1)" title="Marquer comme terminé"><i class="ti ti-check"></i> C'est fait ?</button>
             <i class="ti ti-chevron-down v-card-chevron"></i>
           </div>
           <div class="v-card-body">
-            <p class="v-card-desc">Avant la première visite, chiffrez votre budget réel en intégrant les frais de notaire (environ 7 à 8% dans l'ancien, 2 à 3% dans le neuf) et simulez votre capacité d'emprunt. Un accord de principe bancaire ou une preuve de financement rend vos offres crédibles dès la première visite — les vendeurs les prennent bien plus au sérieux.</p>
+            <p class="v-card-desc">Avant la première visite, chiffrez votre budget réel en intégrant les frais de notaire (environ 8 % dans l'ancien, 2 à 3 % dans le neuf) et simulez votre capacité d'emprunt. Un accord de principe bancaire ou une preuve de financement rend vos offres crédibles dès la première visite — les vendeurs les prennent bien plus au sérieux.</p>
             <div class="v-checklist">
               <div class="v-check" onclick="toggleCheck(this)"><div class="v-check-box"></div><div style="width:32px;height:32px;border-radius:10px;background:#fff5f4;display:flex;align-items:center;justify-content:center;flex-shrink:0"><i class="ti ti-cash" style="color:#c93a2a;font-size:14px"></i></div><div style="flex:1;min-width:0"><div class="v-check-txt" style="font-weight:700">Apport personnel</div><div style="font-size:12px;color:#5f646d;margin-top:2px">Le montant que vous pouvez mobiliser sans emprunter</div></div></div>
               <div class="v-check" onclick="toggleCheck(this)"><div class="v-check-box"></div><div style="width:32px;height:32px;border-radius:10px;background:#fff5f4;display:flex;align-items:center;justify-content:center;flex-shrink:0"><i class="ti ti-building-bank" style="color:#c93a2a;font-size:14px"></i></div><div style="flex:1;min-width:0"><div class="v-check-txt" style="font-weight:700">Capacité d'emprunt</div><div style="font-size:12px;color:#5f646d;margin-top:2px">Simulée auprès d'une banque ou d'un courtier</div></div></div>
-              <div class="v-check" onclick="toggleCheck(this)"><div class="v-check-box"></div><div style="width:32px;height:32px;border-radius:10px;background:#fff5f4;display:flex;align-items:center;justify-content:center;flex-shrink:0"><i class="ti ti-receipt-tax" style="color:#c93a2a;font-size:14px"></i></div><div style="flex:1;min-width:0"><div class="v-check-txt" style="font-weight:700">Frais de notaire</div><div style="font-size:12px;color:#5f646d;margin-top:2px">7 à 8% dans l'ancien, 2 à 3% dans le neuf — à ajouter au prix</div></div></div>
+              <div class="v-check" onclick="toggleCheck(this)"><div class="v-check-box"></div><div style="width:32px;height:32px;border-radius:10px;background:#fff5f4;display:flex;align-items:center;justify-content:center;flex-shrink:0"><i class="ti ti-receipt-tax" style="color:#c93a2a;font-size:14px"></i></div><div style="flex:1;min-width:0"><div class="v-check-txt" style="font-weight:700">Frais de notaire</div><div style="font-size:12px;color:#5f646d;margin-top:2px">Environ 8 % dans l'ancien, 2 à 3 % dans le neuf, à ajouter au prix</div></div></div>
               <div class="v-check" onclick="toggleCheck(this)"><div class="v-check-box"></div><div style="width:32px;height:32px;border-radius:10px;background:#fff5f4;display:flex;align-items:center;justify-content:center;flex-shrink:0"><i class="ti ti-list-check" style="color:#c93a2a;font-size:14px"></i></div><div style="flex:1;min-width:0"><div class="v-check-txt" style="font-weight:700">Critères indispensables vs. secondaires</div><div style="font-size:12px;color:#5f646d;margin-top:2px">Localisation, surface, étage — hiérarchisez avant de chercher</div></div></div>
               <div class="v-check" onclick="toggleCheck(this)"><div class="v-check-box"></div><div style="width:32px;height:32px;border-radius:10px;background:#fff5f4;display:flex;align-items:center;justify-content:center;flex-shrink:0"><i class="ti ti-shield-lock" style="color:#c93a2a;font-size:14px"></i></div><div style="flex:1;min-width:0"><div class="v-check-txt" style="font-weight:700">Assurance emprunteur</div><div style="font-size:12px;color:#5f646d;margin-top:2px">Comparez les offres — vous n'êtes pas obligé de prendre celle de la banque</div></div></div>
               <div class="v-check" onclick="toggleCheck(this)"><div class="v-check-box"></div><div style="width:32px;height:32px;border-radius:10px;background:#fff5f4;display:flex;align-items:center;justify-content:center;flex-shrink:0"><i class="ti ti-wallet" style="color:#c93a2a;font-size:14px"></i></div><div style="flex:1;min-width:0"><div class="v-check-txt" style="font-weight:700">Reste à vivre mensuel</div><div style="font-size:12px;color:#5f646d;margin-top:2px">Vérifiez que la mensualité laisse un budget confortable au quotidien</div></div></div>
               <div class="v-check" onclick="toggleCheck(this)" style="border-bottom:none"><div class="v-check-box"></div><div style="width:32px;height:32px;border-radius:10px;background:#fff5f4;display:flex;align-items:center;justify-content:center;flex-shrink:0"><i class="ti ti-file-check" style="color:#c93a2a;font-size:14px"></i></div><div style="flex:1;min-width:0"><div class="v-check-txt" style="font-weight:700">Accord de principe bancaire</div><div style="font-size:12px;color:#5f646d;margin-top:2px">Rend vos offres crédibles dès la première visite</div></div></div>
             </div>
             <div class="v-tip v-tip-blue"><i class="ti ti-bulb"></i><span><strong>Astuce :</strong> Un simulateur de frais de notaire (lien ci-dessous) vous donne en 2 minutes le budget total réel à prévoir pour un bien donné.</span></div>
-            <div class="v-tip v-tip-red"><i class="ti ti-alert-triangle"></i><span><strong>Repère bancaire :</strong> les banques appliquent en général un taux d'endettement maximal de 35% de vos revenus (recommandation du HCSF), assurance emprunteur incluse. Intégrez cette limite dès le calcul de votre budget.</span></div>
+            <div class="v-tip v-tip-red"><i class="ti ti-alert-triangle"></i><span><strong>Repère bancaire :</strong> vos mensualités, assurance comprise, ne doivent pas dépasser 35 % de vos revenus, sur 25 ans au maximum (27 ans dans certains cas, comme le neuf). C'est une règle qui s'impose aux banques depuis 2022. Elles peuvent y déroger pour une petite part des dossiers.</span></div>
             <div class="v-tools-panel">
               <div class="v-tools-head"><i class="ti ti-calculator"></i> Outils recommandés pour chiffrer votre budget</div>
               <div class="v-tool-row">
@@ -550,19 +554,19 @@ button{font-family:inherit;cursor:pointer}
           <div class="v-card-head" onclick="openStep(2)">
             <div class="v-card-icon"><i class="ti ti-search"></i></div>
             <div class="v-card-info"><div class="v-card-title">Rechercher et suivre les annonces</div><div class="v-card-sub">Ne manquer aucune opportunité</div></div>
-            <button class="v-head-done" onclick="event.stopPropagation();markDone(2)" title="Marquer comme terminé"><i class="ti ti-check"></i> Terminée</button>
+            <button class="v-head-done" onclick="event.stopPropagation();markDone(2)" title="Marquer comme terminé"><i class="ti ti-check"></i> C'est fait ?</button>
             <i class="ti ti-chevron-down v-card-chevron"></i>
           </div>
           <div class="v-card-body">
-            <p class="v-card-desc">Activez une recherche sauvegardée avec alertes : les biens qui correspondent vraiment à vos critères se vendent vite, et être informé en premier fait souvent la différence. Élargissez le rayon ou assouplissez un critère secondaire si les résultats sont trop rares.</p>
+            <p class="v-card-desc">Activez une recherche sauvegardée avec alertes : vous êtes prévenu quand un bien correspond à vos critères, sans revenir voir le site chaque jour. Élargissez le rayon ou assouplissez un critère secondaire si les résultats sont trop rares.</p>
             <div class="v-checklist">
               <div class="v-check" onclick="toggleCheck(this)"><div class="v-check-box"></div><div style="width:32px;height:32px;border-radius:10px;background:#fff5f4;display:flex;align-items:center;justify-content:center;flex-shrink:0"><i class="ti ti-bell" style="color:#c93a2a;font-size:14px"></i></div><div style="flex:1;min-width:0"><div class="v-check-txt" style="font-weight:700">Recherche sauvegardée avec alertes</div><div style="font-size:12px;color:#5f646d;margin-top:2px">Soyez informé dès qu'une nouvelle annonce correspond</div></div></div>
               <div class="v-check" onclick="toggleCheck(this)"><div class="v-check-box"></div><div style="width:32px;height:32px;border-radius:10px;background:#fff5f4;display:flex;align-items:center;justify-content:center;flex-shrink:0"><i class="ti ti-map-2" style="color:#c93a2a;font-size:14px"></i></div><div style="flex:1;min-width:0"><div class="v-check-txt" style="font-weight:700">Zone de recherche réaliste</div><div style="font-size:12px;color:#5f646d;margin-top:2px">Élargissez le rayon si les résultats sont trop rares</div></div></div>
               <div class="v-check" onclick="toggleCheck(this)"><div class="v-check-box"></div><div style="width:32px;height:32px;border-radius:10px;background:#fff5f4;display:flex;align-items:center;justify-content:center;flex-shrink:0"><i class="ti ti-heart" style="color:#c93a2a;font-size:14px"></i></div><div style="flex:1;min-width:0"><div class="v-check-txt" style="font-weight:700">Favoris organisés</div><div style="font-size:12px;color:#5f646d;margin-top:2px">Enregistrez les biens qui vous intéressent pour comparer facilement</div></div></div>
               <div class="v-check" onclick="toggleCheck(this)"><div class="v-check-box"></div><div style="width:32px;height:32px;border-radius:10px;background:#fff5f4;display:flex;align-items:center;justify-content:center;flex-shrink:0"><i class="ti ti-scale" style="color:#c93a2a;font-size:14px"></i></div><div style="flex:1;min-width:0"><div class="v-check-txt" style="font-weight:700">Comparer plusieurs biens en parallèle</div><div style="font-size:12px;color:#5f646d;margin-top:2px">Ne vous focalisez pas sur une seule annonce dès le départ</div></div></div>
-              <div class="v-check" onclick="toggleCheck(this)" style="border-bottom:none"><div class="v-check-box"></div><div style="width:32px;height:32px;border-radius:10px;background:#fff5f4;display:flex;align-items:center;justify-content:center;flex-shrink:0"><i class="ti ti-clock" style="color:#c93a2a;font-size:14px"></i></div><div style="flex:1;min-width:0"><div class="v-check-txt" style="font-weight:700">Réactivité</div><div style="font-size:12px;color:#5f646d;margin-top:2px">Les biens au juste prix se réservent en quelques jours</div></div></div>
+              <div class="v-check" onclick="toggleCheck(this)" style="border-bottom:none"><div class="v-check-box"></div><div style="width:32px;height:32px;border-radius:10px;background:#fff5f4;display:flex;align-items:center;justify-content:center;flex-shrink:0"><i class="ti ti-clock" style="color:#c93a2a;font-size:14px"></i></div><div style="flex:1;min-width:0"><div class="v-check-txt" style="font-weight:700">Réactivité</div><div style="font-size:12px;color:#5f646d;margin-top:2px">Un bien au juste prix peut partir vite : préparez votre dossier</div></div></div>
             </div>
-            <div class="v-tip v-tip-blue"><i class="ti ti-bulb"></i><span><strong>Astuce :</strong> Activez la recherche sauvegardée depuis la page Annonces — vous recevrez une alerte dès qu'un bien correspondant est publié, avant même qu'il apparaisse en haut des résultats.</span></div>
+            <div class="v-tip v-tip-blue"><i class="ti ti-bulb"></i><span><strong>Astuce :</strong> Activez la recherche sauvegardée depuis la page Annonces — vous recevrez une alerte quand un bien correspondant est publié.</span></div>
             <div class="v-card-actions">
               <button class="v-btn v-btn-primary" onclick="window.location.href='annonces'"><i class="ti ti-building-estate"></i> Voir les annonces</button>
             </div>
@@ -577,7 +581,7 @@ button{font-family:inherit;cursor:pointer}
           <div class="v-card-head" onclick="openStep(3)">
             <div class="v-card-icon"><i class="ti ti-list-search"></i></div>
             <div class="v-card-info"><div class="v-card-title">Analyser une annonce avant de visiter</div><div class="v-card-sub">Éliminer les biens qui ne conviennent pas avant de perdre du temps</div></div>
-            <button class="v-head-done" onclick="event.stopPropagation();markDone(3)" title="Marquer comme terminé"><i class="ti ti-check"></i> Terminée</button>
+            <button class="v-head-done" onclick="event.stopPropagation();markDone(3)" title="Marquer comme terminé"><i class="ti ti-check"></i> C'est fait ?</button>
             <i class="ti ti-chevron-down v-card-chevron"></i>
           </div>
           <div class="v-card-body">
@@ -596,7 +600,7 @@ button{font-family:inherit;cursor:pointer}
               <div class="v-tool-row">
                 <div class="v-tool-info">
                   <div class="v-tool-name">DVF Étalab <span class="v-badge-official">OFFICIEL</span></div>
-                  <div class="v-tool-desc">Toutes les transactions immobilières réelles enregistrées en France — données gouvernementales</div>
+                  <div class="v-tool-desc">Les prix de vente réels, adresse par adresse (sauf Alsace, Moselle et Mayotte) — données de l'État</div>
                 </div>
                 <a href="https://app.dvf.etalab.gouv.fr/" target="_blank" class="v-tool-open"><i class="ti ti-external-link"></i> Ouvrir</a>
               </div>
@@ -646,7 +650,7 @@ button{font-family:inherit;cursor:pointer}
           <div class="v-card-head" onclick="openStep(4)">
             <div class="v-card-icon"><i class="ti ti-door-enter"></i></div>
             <div class="v-card-info"><div class="v-card-title">Visiter efficacement</div><div class="v-card-sub">Poser les bonnes questions, repérer ce qui ne se voit pas en photo</div></div>
-            <button class="v-head-done" onclick="event.stopPropagation();markDone(4)" title="Marquer comme terminé"><i class="ti ti-check"></i> Terminée</button>
+            <button class="v-head-done" onclick="event.stopPropagation();markDone(4)" title="Marquer comme terminé"><i class="ti ti-check"></i> C'est fait ?</button>
             <i class="ti ti-chevron-down v-card-chevron"></i>
           </div>
           <div class="v-card-body">
@@ -661,11 +665,11 @@ button{font-family:inherit;cursor:pointer}
               <div class="v-check" onclick="toggleCheck(this)" style="border-bottom:none"><div class="v-check-box"></div><div style="width:32px;height:32px;border-radius:10px;background:#fff5f4;display:flex;align-items:center;justify-content:center;flex-shrink:0"><i class="ti ti-message-circle" style="color:#c93a2a;font-size:14px"></i></div><div style="flex:1;min-width:0"><div class="v-check-txt" style="font-weight:700">Raison de la vente</div><div style="font-size:12px;color:#5f646d;margin-top:2px">Une réponse évasive ou une urgence méritent d'être creusées</div></div></div>
             </div>
             <div class="v-tip v-tip-blue"><i class="ti ti-bulb"></i><span><strong>Astuce :</strong> Une seconde visite, seul ou avec un proche, permet de vérifier à froid ce qui a pu être manqué sous le coup de l'enthousiasme de la première fois.</span></div>
-            <div class="v-tip v-tip-red"><i class="ti ti-alert-triangle"></i><span><strong>Garantie des vices cachés :</strong> après la vente, seuls les défauts invisibles lors de la visite peuvent être invoqués. Inspectez soigneusement chaque pièce — un défaut apparent le jour de la visite ne pourra plus être contesté après la signature.</span></div>
+            <div class="v-tip v-tip-red"><i class="ti ti-alert-triangle"></i><span><strong>Garantie des vices cachés :</strong> après la vente, seuls les défauts graves que vous ne pouviez pas voir peuvent être invoqués, et l'acte d'un vendeur particulier exclut souvent cette garantie, sauf s'il connaissait le défaut. Inspectez chaque pièce et posez vos questions par écrit.</span></div>
             <div class="v-docs-label">Document à utiliser</div>
             <div class="v-doc-inline" onclick="openDocModal('visite')">
               <div class="v-doc-inline-ico" style="background:#fff5f4"><i class="ti ti-door-enter" style="color:#c93a2a"></i></div>
-              <div class="v-doc-inline-info"><div class="v-doc-inline-name">Bon de visite</div><div class="v-doc-inline-desc">Signé avec le vendeur — preuve que vous avez découvert le bien via SansAgents</div></div>
+              <div class="v-doc-inline-info"><div class="v-doc-inline-name">Bon de visite</div><div class="v-doc-inline-desc">Signé avec le vendeur : une trace écrite de votre visite</div></div>
               <i class="ti ti-chevron-right v-doc-inline-arrow"></i>
             </div>
             <div class="v-card-actions"></div>
@@ -680,20 +684,20 @@ button{font-family:inherit;cursor:pointer}
           <div class="v-card-head" onclick="openStep(5)">
             <div class="v-card-icon"><i class="ti ti-files"></i></div>
             <div class="v-card-info"><div class="v-card-title">Vérifier les documents avant de faire une offre</div><div class="v-card-sub">S'assurer qu'aucune mauvaise surprise n'attend derrière l'acte</div></div>
-            <button class="v-head-done" onclick="event.stopPropagation();markDone(5)" title="Marquer comme terminé"><i class="ti ti-check"></i> Terminée</button>
+            <button class="v-head-done" onclick="event.stopPropagation();markDone(5)" title="Marquer comme terminé"><i class="ti ti-check"></i> C'est fait ?</button>
             <i class="ti ti-chevron-down v-card-chevron"></i>
           </div>
           <div class="v-card-body">
             <p class="v-card-desc">Demandez le dossier de diagnostics techniques complet, et pour un bien en copropriété, les PV des dernières assemblées générales et le montant des charges. Ce contrôle en amont évite les surprises que le notaire découvrirait bien plus tard dans le processus.</p>
             <div class="v-checklist">
               <div class="v-check" onclick="toggleCheck(this)"><div class="v-check-box"></div><div style="width:32px;height:32px;border-radius:10px;background:#fff5f4;display:flex;align-items:center;justify-content:center;flex-shrink:0"><i class="ti ti-leaf" style="color:#c93a2a;font-size:14px"></i></div><div style="flex:1;min-width:0"><div class="v-check-txt" style="font-weight:700">Dossier de diagnostics techniques (DDT)</div><div style="font-size:12px;color:#5f646d;margin-top:2px">DPE, ERP, électricité, gaz, plomb, amiante selon le bien</div></div></div>
-              <div class="v-check" onclick="toggleCheck(this)"><div class="v-check-box"></div><div style="width:32px;height:32px;border-radius:10px;background:#fff5f4;display:flex;align-items:center;justify-content:center;flex-shrink:0"><i class="ti ti-file-text" style="color:#c93a2a;font-size:14px"></i></div><div style="flex:1;min-width:0"><div class="v-check-txt" style="font-weight:700">PV des 3 dernières assemblées générales</div><div style="font-size:12px;color:#5f646d;margin-top:2px">En copropriété uniquement — révèle les travaux votés ou à venir</div></div></div>
+              <div class="v-check" onclick="toggleCheck(this)"><div class="v-check-box"></div><div style="width:32px;height:32px;border-radius:10px;background:#fff5f4;display:flex;align-items:center;justify-content:center;flex-shrink:0"><i class="ti ti-file-text" style="color:#c93a2a;font-size:14px"></i></div><div style="flex:1;min-width:0"><div class="v-check-txt" style="font-weight:700">PV d'assemblée générale des 3 dernières années</div><div style="font-size:12px;color:#5f646d;margin-top:2px">En copropriété, avec le carnet d'entretien, la fiche synthétique et le plan de travaux s'il existe : ils montrent les travaux votés ou à venir</div></div></div>
               <div class="v-check" onclick="toggleCheck(this)"><div class="v-check-box"></div><div style="width:32px;height:32px;border-radius:10px;background:#fff5f4;display:flex;align-items:center;justify-content:center;flex-shrink:0"><i class="ti ti-receipt" style="color:#c93a2a;font-size:14px"></i></div><div style="flex:1;min-width:0"><div class="v-check-txt" style="font-weight:700">Montant des charges de copropriété</div><div style="font-size:12px;color:#5f646d;margin-top:2px">À intégrer dans votre budget mensuel réel</div></div></div>
               <div class="v-check" onclick="toggleCheck(this)"><div class="v-check-box"></div><div style="width:32px;height:32px;border-radius:10px;background:#fff5f4;display:flex;align-items:center;justify-content:center;flex-shrink:0"><i class="ti ti-ruler" style="color:#c93a2a;font-size:14px"></i></div><div style="flex:1;min-width:0"><div class="v-check-txt" style="font-weight:700">Mesurage loi Carrez</div><div style="font-size:12px;color:#5f646d;margin-top:2px">En copropriété — vérifie la surface privative officielle</div></div></div>
               <div class="v-check" onclick="toggleCheck(this)"><div class="v-check-box"></div><div style="width:32px;height:32px;border-radius:10px;background:#fff5f4;display:flex;align-items:center;justify-content:center;flex-shrink:0"><i class="ti ti-alert-circle" style="color:#c93a2a;font-size:14px"></i></div><div style="flex:1;min-width:0"><div class="v-check-txt" style="font-weight:700">Historique des sinistres</div><div style="font-size:12px;color:#5f646d;margin-top:2px">Demandez si des sinistres (dégât des eaux, incendie) ont affecté le bien</div></div></div>
               <div class="v-check" onclick="toggleCheck(this)" style="border-bottom:none"><div class="v-check-box"></div><div style="width:32px;height:32px;border-radius:10px;background:#fff5f4;display:flex;align-items:center;justify-content:center;flex-shrink:0"><i class="ti ti-tool" style="color:#c93a2a;font-size:14px"></i></div><div style="flex:1;min-width:0"><div class="v-check-txt" style="font-weight:700">Factures de travaux et garanties</div><div style="font-size:12px;color:#5f646d;margin-top:2px">Conservez les preuves d'une éventuelle garantie décennale encore en cours</div></div></div>
             </div>
-            <div class="v-tip v-tip-blue"><i class="ti ti-info-circle"></i><span><strong>Bon à savoir :</strong> le vendeur a l'obligation de vous remettre l'intégralité du DDT avant la signature du compromis. Le demander dès cette étape ne coûte rien et évite tout retard côté notaire.</span></div>
+            <div class="v-tip v-tip-blue"><i class="ti ti-info-circle"></i><span><strong>Bon à savoir :</strong> l'état des risques (et l'audit énergétique d'une maison classée E, F ou G) doit vous être remis dès la première visite. Le reste du dossier doit l'être au plus tard avec le compromis. Demandez tout dès maintenant.</span></div>
             <div class="v-tip v-tip-blue"><i class="ti ti-shield-check"></i><span><strong>Garantie décennale :</strong> les travaux de construction ou de gros œuvre réalisés il y a moins de 10 ans peuvent encore être couverts. Demandez les factures et les attestations d'assurance correspondantes.</span></div>
             <div class="v-tools-panel">
               <div class="v-tools-head"><i class="ti ti-file-check"></i> Outils recommandés pour vérifier le bien</div>
@@ -724,7 +728,7 @@ button{font-family:inherit;cursor:pointer}
           <div class="v-card-head" onclick="openStep(6)">
             <div class="v-card-icon"><i class="ti ti-file-euro"></i></div>
             <div class="v-card-info"><div class="v-card-title">Faire une offre d'achat</div><div class="v-card-sub">Un engagement écrit, réfléchi et protégé</div></div>
-            <button class="v-head-done" onclick="event.stopPropagation();markDone(6)" title="Marquer comme terminé"><i class="ti ti-check"></i> Terminée</button>
+            <button class="v-head-done" onclick="event.stopPropagation();markDone(6)" title="Marquer comme terminé"><i class="ti ti-check"></i> C'est fait ?</button>
             <i class="ti ti-chevron-down v-card-chevron"></i>
           </div>
           <div class="v-card-body">
@@ -736,7 +740,7 @@ button{font-family:inherit;cursor:pointer}
               <div class="v-check" onclick="toggleCheck(this)"><div class="v-check-box"></div><div style="width:32px;height:32px;border-radius:10px;background:#fff5f4;display:flex;align-items:center;justify-content:center;flex-shrink:0"><i class="ti ti-file-description" style="color:#c93a2a;font-size:14px"></i></div><div style="flex:1;min-width:0"><div class="v-check-txt" style="font-weight:700">Clauses suspensives complémentaires</div><div style="font-size:12px;color:#5f646d;margin-top:2px">Vente d'un bien existant, obtention d'un permis… si applicable à votre situation</div></div></div>
               <div class="v-check" onclick="toggleCheck(this)" style="border-bottom:none"><div class="v-check-box"></div><div style="width:32px;height:32px;border-radius:10px;background:#fff5f4;display:flex;align-items:center;justify-content:center;flex-shrink:0"><i class="ti ti-mail" style="color:#c93a2a;font-size:14px"></i></div><div style="flex:1;min-width:0"><div class="v-check-txt" style="font-weight:700">Remise par écrit</div><div style="font-size:12px;color:#5f646d;margin-top:2px">Toujours formaliser, jamais un simple accord oral</div></div></div>
             </div>
-            <div class="v-tip v-tip-red"><i class="ti ti-alert-triangle"></i><span>Une offre au prix demandé engage le vendeur à l'accepter. En dessous, il reste libre de refuser, contre-proposer ou attendre une meilleure offre.</span></div>
+            <div class="v-tip v-tip-red"><i class="ti ti-alert-triangle"></i><span>Une offre au prix demandé ne vous garantit pas toujours le bien : cela dépend de l'annonce et des conditions de votre offre. En dessous du prix, le vendeur reste libre de refuser, de contre-proposer ou d'attendre. Ne versez jamais d'argent avec une offre.</span></div>
             <div class="v-docs-label">Documents disponibles</div>
             <div class="v-doc-inline" onclick="openDocModal('offre')">
               <div class="v-doc-inline-ico" style="background:#eaf1ff"><i class="ti ti-file-euro" style="color:#1d4ed8"></i></div>
@@ -769,20 +773,20 @@ button{font-family:inherit;cursor:pointer}
           <div class="v-card-head" onclick="openStep(7)">
             <div class="v-card-icon"><i class="ti ti-certificate"></i></div>
             <div class="v-card-info"><div class="v-card-title">Signer chez le notaire</div><div class="v-card-sub">Les deux étapes qui scellent la vente</div></div>
-            <button class="v-head-done" onclick="event.stopPropagation();markDone(7)" title="Marquer l'achat comme conclu"><i class="ti ti-trophy"></i> Achat conclu !</button>
+            <button class="v-head-done" onclick="event.stopPropagation();markDone(7)" title="Marquer l'achat comme conclu"><i class="ti ti-trophy"></i> Achat conclu ?</button>
             <i class="ti ti-chevron-down v-card-chevron"></i>
           </div>
           <div class="v-card-body">
             <p class="v-card-desc">Le compromis de vente engage les deux parties et ouvre un délai légal de rétractation de 10 jours pour l'acheteur. L'acte authentique, signé 3 à 4 mois plus tard une fois les conditions suspensives levées, transfère définitivement la propriété.</p>
             <div class="v-checklist">
-              <div class="v-check" onclick="toggleCheck(this)"><div class="v-check-box"></div><div style="width:32px;height:32px;border-radius:10px;background:#fff5f4;display:flex;align-items:center;justify-content:center;flex-shrink:0"><i class="ti ti-file-check" style="color:#c93a2a;font-size:14px"></i></div><div style="flex:1;min-width:0"><div class="v-check-txt" style="font-weight:700">Compromis de vente</div><div style="font-size:12px;color:#5f646d;margin-top:2px">Premier engagement réciproque, signé devant notaire</div></div></div>
+              <div class="v-check" onclick="toggleCheck(this)"><div class="v-check-box"></div><div style="width:32px;height:32px;border-radius:10px;background:#fff5f4;display:flex;align-items:center;justify-content:center;flex-shrink:0"><i class="ti ti-file-check" style="color:#c93a2a;font-size:14px"></i></div><div style="flex:1;min-width:0"><div class="v-check-txt" style="font-weight:700">Compromis de vente</div><div style="font-size:12px;color:#5f646d;margin-top:2px">Vendeur et acheteur s'engagent. Signature chez un notaire (conseillé) ou entre vous</div></div></div>
               <div class="v-check" onclick="toggleCheck(this)"><div class="v-check-box"></div><div style="width:32px;height:32px;border-radius:10px;background:#fff5f4;display:flex;align-items:center;justify-content:center;flex-shrink:0"><i class="ti ti-clock" style="color:#c93a2a;font-size:14px"></i></div><div style="flex:1;min-width:0"><div class="v-check-txt" style="font-weight:700">Délai de rétractation</div><div style="font-size:12px;color:#5f646d;margin-top:2px">10 jours, sans motif ni pénalité — prévus par la loi SRU</div></div></div>
               <div class="v-check" onclick="toggleCheck(this)"><div class="v-check-box"></div><div style="width:32px;height:32px;border-radius:10px;background:#fff5f4;display:flex;align-items:center;justify-content:center;flex-shrink:0"><i class="ti ti-building-bank" style="color:#c93a2a;font-size:14px"></i></div><div style="flex:1;min-width:0"><div class="v-check-txt" style="font-weight:700">Obtention du financement</div><div style="font-size:12px;color:#5f646d;margin-top:2px">La principale condition suspensive à lever</div></div></div>
               <div class="v-check" onclick="toggleCheck(this)"><div class="v-check-box"></div><div style="width:32px;height:32px;border-radius:10px;background:#fff5f4;display:flex;align-items:center;justify-content:center;flex-shrink:0"><i class="ti ti-files" style="color:#c93a2a;font-size:14px"></i></div><div style="flex:1;min-width:0"><div class="v-check-txt" style="font-weight:700">Documents au notaire</div><div style="font-size:12px;color:#5f646d;margin-top:2px">Fournissez tout ce qui est demandé, dans les délais</div></div></div>
-              <div class="v-check" onclick="toggleCheck(this)"><div class="v-check-box"></div><div style="width:32px;height:32px;border-radius:10px;background:#fff5f4;display:flex;align-items:center;justify-content:center;flex-shrink:0"><i class="ti ti-umbrella" style="color:#c93a2a;font-size:14px"></i></div><div style="flex:1;min-width:0"><div class="v-check-txt" style="font-weight:700">Assurance habitation</div><div style="font-size:12px;color:#5f646d;margin-top:2px">Souscrivez avant la signature — obligatoire dès la remise des clés en copropriété</div></div></div>
+              <div class="v-check" onclick="toggleCheck(this)"><div class="v-check-box"></div><div style="width:32px;height:32px;border-radius:10px;background:#fff5f4;display:flex;align-items:center;justify-content:center;flex-shrink:0"><i class="ti ti-umbrella" style="color:#c93a2a;font-size:14px"></i></div><div style="flex:1;min-width:0"><div class="v-check-txt" style="font-weight:700">Assurance habitation</div><div style="font-size:12px;color:#5f646d;margin-top:2px">À souscrire pour le jour de la signature (obligatoire au moins pour les dégâts causés aux autres en copropriété)</div></div></div>
               <div class="v-check" onclick="toggleCheck(this)" style="border-bottom:none"><div class="v-check-box"></div><div style="width:32px;height:32px;border-radius:10px;background:#fff5f4;display:flex;align-items:center;justify-content:center;flex-shrink:0"><i class="ti ti-key" style="color:#c93a2a;font-size:14px"></i></div><div style="flex:1;min-width:0"><div class="v-check-txt" style="font-weight:700">Acte authentique et remise des clés</div><div style="font-size:12px;color:#5f646d;margin-top:2px">Transfert officiel de propriété — vous êtes chez vous !</div></div></div>
             </div>
-            <div class="v-tip v-tip-blue"><i class="ti ti-info-circle"></i><span><strong>Délai SRU :</strong> vous disposez de 10 jours après la signature du compromis pour vous rétracter sans motif ni pénalité. Passé ce délai, la vente est ferme pour les deux parties.</span></div>
+            <div class="v-tip v-tip-blue"><i class="ti ti-info-circle"></i><span><strong>Délai de rétractation :</strong> vous avez 10 jours pour changer d'avis, sans motif ni pénalité, à partir du lendemain du jour où le compromis vous est notifié (lettre recommandée). Ensuite, vous ne pouvez renoncer sans frais que si une condition prévue n'est pas remplie, par exemple un prêt refusé. Le dépôt de garantie, 5 à 10 % du prix en général, se verse au notaire, jamais au vendeur.</span></div>
             <div class="v-tools-panel">
               <div class="v-tools-head"><i class="ti ti-certificate"></i> Ressource officielle pour la signature</div>
               <div class="v-tool-row">
@@ -880,11 +884,11 @@ button{font-family:inherit;cursor:pointer}
   <div id="guideFaqList">
     <div class="v-faq-item">
       <div class="v-faq-q" onclick="toggleFaq(this)"><span>L'acheteur paie-t-il une commission sur SansAgents ?</span><i class="ti ti-chevron-down"></i></div>
-      <div class="v-faq-a"><p id="gaFaqComm">Non. L'acheteur ne paie jamais de commission ni de frais pour consulter les annonces ou contacter un vendeur sur SansAgents. Seul le vendeur règle 1% du prix, et uniquement si la vente se conclut.</p></div>
+      <div class="v-faq-a"><p id="gaFaqComm">Non. L'acheteur ne paie jamais de commission ni de frais pour consulter les annonces ou contacter un vendeur sur SansAgents. Le vendeur ne paie rien non plus pour une annonce publiée avant le 1er juin 2028. Ensuite, il paiera 1 % du prix, seulement si la vente se fait.</p></div>
     </div>
     <div class="v-faq-item">
       <div class="v-faq-q" onclick="toggleFaq(this)"><span>Combien coûtent les frais de notaire pour un acheteur ?</span><i class="ti ti-chevron-down"></i></div>
-      <div class="v-faq-a"><p>Comptez environ 7 à 8% du prix dans l'ancien, et 2 à 3% dans le neuf. Ces frais sont à intégrer dans votre budget dès le départ, en plus du prix d'achat.</p></div>
+      <div class="v-faq-a"><p>Comptez environ 8 % du prix dans l'ancien et 2 à 3 % dans le neuf, en plus du prix d'achat. La plus grande partie est une taxe qui dépend du département : beaucoup l'ont augmentée depuis 2025, avec des exceptions possibles pour un premier achat. Le simulateur des notaires donne le montant exact.</p></div>
     </div>
     <div class="v-faq-item">
       <div class="v-faq-q" onclick="toggleFaq(this)"><span>Quels documents demander avant de faire une offre ?</span><i class="ti ti-chevron-down"></i></div>
@@ -896,7 +900,7 @@ button{font-family:inherit;cursor:pointer}
     </div>
     <div class="v-faq-item">
       <div class="v-faq-q" onclick="toggleFaq(this)"><span>Combien de temps a l'acheteur pour se rétracter après le compromis ?</span><i class="ti ti-chevron-down"></i></div>
-      <div class="v-faq-a"><p>10 jours à compter de la signature du compromis de vente, sans avoir à justifier de motif ni à payer de pénalité. C'est le délai légal de rétractation prévu par la loi SRU.</p></div>
+      <div class="v-faq-a"><p>10 jours, à partir du lendemain du jour où le compromis lui est notifié par lettre recommandée, sans motif ni pénalité. En copropriété, ce délai ne démarre que si tous les documents obligatoires ont été remis.</p></div>
     </div>
     <div class="v-faq-item">
       <div class="v-faq-q" onclick="toggleFaq(this)"><span>Peut-on acheter un bien sans passer par une agence immobilière ?</span><i class="ti ti-chevron-down"></i></div>
@@ -905,11 +909,18 @@ button{font-family:inherit;cursor:pointer}
   </div>
 </div>
 
+<!-- SOURCES -->
+<div id="guideSources" style="max-width:780px;margin:0 auto 48px;padding:22px 24px;background:#f6f7f9;border:1px solid #e6e7ea;border-radius:16px">
+  <h2 style="font-size:17px;margin-bottom:8px;line-height:1.35;color:#16181d">Sources vérifiées le 1er janvier 2027</h2>
+  <p style="font-size:14px;color:#3a3e46;line-height:1.6;margin-bottom:12px">Nous avons comparé les règles de ce guide aux pages ci-dessous. Les lois changent : pour votre cas précis, demandez à un notaire ou à l'ADIL de votre département (conseil gratuit).</p>
+  <ul style="font-size:14px;line-height:1.5;padding-left:18px;margin:0"><li style="margin-bottom:6px"><a href="https://www.service-public.gouv.fr/particuliers/vosdroits/F2965" target="_blank" rel="noopener" style="color:#c93a2a;font-weight:600">Compromis et promesse de vente</a></li><li style="margin-bottom:6px"><a href="https://www.service-public.gouv.fr/particuliers/vosdroits/F12239" target="_blank" rel="noopener" style="color:#c93a2a;font-weight:600">État des risques</a></li><li style="margin-bottom:6px"><a href="https://www.service-public.gouv.fr/particuliers/vosdroits/F10798" target="_blank" rel="noopener" style="color:#c93a2a;font-weight:600">Diagnostics à recevoir du vendeur</a></li><li style="margin-bottom:6px"><a href="https://www.service-public.gouv.fr/particuliers/vosdroits/F2604" target="_blank" rel="noopener" style="color:#c93a2a;font-weight:600">Documents à recevoir en copropriété</a></li><li style="margin-bottom:6px"><a href="https://www.service-public.gouv.fr/particuliers/vosdroits/F37110" target="_blank" rel="noopener" style="color:#c93a2a;font-weight:600">Audit énergétique</a></li><li style="margin-bottom:6px"><a href="https://www.service-public.gouv.fr/particuliers/vosdroits/F1673" target="_blank" rel="noopener" style="color:#c93a2a;font-weight:600">Refus du prêt : que devient la vente ?</a></li><li style="margin-bottom:6px"><a href="https://www.legifiscal.fr/reperes-fiscaux/droits-mutation-titre-onereux-dmto-taux.html" target="_blank" rel="noopener" style="color:#c93a2a;font-weight:600">Taxe de vente par département (Légifiscal)</a></li><li style="margin-bottom:6px"><a href="https://acpr.banque-france.fr/system/files/2026-07/202607_AS183_Financement_habitat_2025.pdf" target="_blank" rel="noopener" style="color:#c93a2a;font-weight:600">Règle des 35&nbsp;% : Banque de France (PDF)</a></li></ul>
+</div>
+
 <!-- CTA BOTTOM -->
 <div class="v-cta-section">
   <div class="v-cta-inner">
     <h2>Prêt à trouver votre bien ?</h2>
-    <p>Guide en tête, budget défini — parcourez les annonces publiées directement par des propriétaires, sans commission d'agence.</p>
+    <p>Guide en tête, budget défini — parcourez les annonces publiées directement par des propriétaires.</p>
     <button class="v-hero-btn v-hero-btn-primary" style="font-size:14px;padding:14px 28px" onclick="window.location.href='annonces'"><i class="ti ti-building-estate"></i> Voir les annonces</button>
   </div>
 </div>
@@ -1243,7 +1254,7 @@ function updateDoc(type){
         docKV([['Montant proposé',mt+' €',true],['Prix nets vendeur','(frais de notaire non inclus)'],['Validité de l\'offre','Jusqu\'au '+val],['Date de l\'offre',dt]])
       )+
       docSection('Conditions suspensives','ti-shield-check',
-        docLegal('La présente offre est soumise aux conditions suspensives suivantes :<br><br>• <strong>Obtention d\'un financement</strong> : l\'acquéreur dispose d\'un délai légal pour obtenir un prêt immobilier aux conditions du marché.<br>• <strong>Absence de servitude cachée</strong> : le bien est vendu libre de toute charge non mentionnée.<br>• <strong>Signature d\'un compromis</strong> : cette offre ne constitue pas un engagement définitif ; elle ne sera ferme qu\'après signature d\'un compromis ou d\'une promesse synallagmatique de vente devant notaire.')
+        docLegal('La présente offre est soumise aux conditions suspensives suivantes :<br><br>• <strong>Obtention d\'un financement</strong> : l\'acquéreur dispose d\'un délai légal pour obtenir un prêt immobilier aux conditions du marché.<br>• <strong>Absence de servitude cachée</strong> : le bien est vendu libre de toute charge non mentionnée.<br>• <strong>Signature d\'un compromis</strong> : cette offre ne constitue pas un engagement définitif ; elle ne sera ferme qu\'après signature d\'un compromis ou d\'une promesse de vente.')
       )+
       docSigs([
         {label:'Signature de l\'acquéreur',name:ach,fields:['Lieu']},
@@ -1266,7 +1277,7 @@ function updateDoc(type){
         docKV([['Montant accepté',px+' €',true],['Date d\'acceptation',dt],['Engagement','Accord de principe — sous réserve notaire']])
       )+
       docSection('Déclaration du vendeur','ti-file-text',
-        docLegal('Je soussigné(e) <strong>'+vdr+'</strong> déclare accepter l\'offre d\'achat présentée par <strong>'+ach+'</strong> pour le montant de <strong>'+px+' €</strong> nets vendeur, en date du <strong>'+dt+'</strong>.<br><br>Cette acceptation est donnée sous réserve de la signature d\'un compromis de vente chez le notaire et de la levée de l\'ensemble des conditions suspensives légales. Elle ne constitue pas un acte juridiquement contraignant mais formalise notre accord amiable de principe.')
+        docLegal('Je soussigné(e) <strong>'+vdr+'</strong> déclare accepter l\'offre d\'achat présentée par <strong>'+ach+'</strong> pour le montant de <strong>'+px+' €</strong> nets vendeur, en date du <strong>'+dt+'</strong>.<br><br>Cette acceptation est donnée sous réserve de la signature d\'un compromis de vente chez le notaire et de la levée de l\'ensemble des conditions suspensives légales. Les parties conviennent que la vente ne sera formée qu\'à la signature de ce compromis.')
       )+
       docSigs([
         {label:'Signature du vendeur',name:vdr,fields:['Lieu']},
@@ -1340,7 +1351,7 @@ function updateDoc(type){
       docSection('Attestation','ti-file-check',
         docLegal('Je soussigné(e) <strong>'+vdr+'</strong> atteste avoir remis ce jour, le <strong>'+dt+'</strong>, à <strong>'+ach+'</strong>, la totalité des <strong>'+nb+' clé(s)</strong> du bien immobilier référencé ci-dessus.<br><br>Cette remise intervient concomitamment à la signature de l\'acte authentique de vente et au paiement intégral du prix convenu. <strong>'+ach+'</strong> déclare prendre possession du bien en parfaite connaissance de son état, tel qu\'il a été constaté lors de la dernière visite préalable à la signature.')
       )+
-      '<div style="background:#eaf7ef;border:1.5px solid #bfe5cd;border-radius:10px;padding:12px 14px;margin-bottom:16px;font-size:13px;color:#166534;display:flex;align-items:flex-start;gap:8px"><i class="ti ti-circle-check" style="font-size:15px;flex-shrink:0;margin-top:1px"></i><span><strong>Transfert de propriété effectif.</strong> À partir de la signature de ce document, l\'acquéreur est propriétaire du bien et en assume toutes les charges, taxes et responsabilités.</span></div>'+
+      '<div style="background:#eaf7ef;border:1.5px solid #bfe5cd;border-radius:10px;padding:12px 14px;margin-bottom:16px;font-size:13px;color:#166534;display:flex;align-items:flex-start;gap:8px"><i class="ti ti-circle-check" style="font-size:15px;flex-shrink:0;margin-top:1px"></i><span><strong>Remise des clés constatée.</strong> L\'acquéreur est propriétaire depuis la signature de l\'acte authentique chez le notaire. Ce document constate la remise des clés.</span></div>'+
       docSigs([
         {label:'Signature du vendeur',name:vdr,fields:['Lieu']},
         {label:'Signature de l\'acquéreur',name:ach,fields:['Lieu']}
@@ -1412,7 +1423,6 @@ function copyDesc(){
 SA.init();
 SA.wireLeadForm(document.getElementById('leadForm'), 'guide-acheteur');
 if (SA.isLaunchFree()) {
-  document.getElementById('gaFaqComm').innerHTML = 'Non. L\'acheteur ne paie jamais de commission ni de frais pour consulter les annonces ou contacter un vendeur sur SansAgents. Pendant l\'offre de lancement (annonce publiée dès maintenant), le vendeur non plus : <strong>aucune commission</strong>. Plus tard, le vendeur règle 1% du prix, uniquement si la vente se conclut.';
 }
 
 function addPrixRow(){

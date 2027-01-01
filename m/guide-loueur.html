@@ -188,6 +188,10 @@ body { background: var(--bg); padding-bottom: calc(var(--bot-h) + 20px); overflo
   .vh-sheet-handle { display: none; }
   body { padding: 0; }
 }
+.vh-card:not(.done) .vh-head-done{background:white;border-color:#cfd2d8;color:#3a3e46}
+.vh-card.done .vh-head-done{font-size:0}
+.vh-card.done .vh-head-done i{font-size:13px}
+.vh-card.done .vh-head-done::after{content:'Fait';font-size:12px}
 </style>
 <link rel="stylesheet" href="/sa-type.css?v=1">
 </head>
@@ -205,7 +209,7 @@ body { background: var(--bg); padding-bottom: calc(var(--bot-h) + 20px); overflo
 
 <!-- HERO -->
 <div class="vh-hero">
-  <div class="vh-badge"><i class="ti ti-shield-check"></i> Guide officiel · Gratuit</div>
+  <div class="vh-badge"><i class="ti ti-shield-check"></i> Guide gratuit · Vérifié le 1er janvier 2027</div>
   <h1>Louez votre bien,<br><em>en toute confiance</em></h1>
   <p>Tout ce qu'il vous faut pour louer sans agence immobilière, sereinement : loyer juste, dossier locataire, bail conforme et gestion au quotidien. 9 étapes guidées et 6 modèles de documents gratuits.</p>
   <div class="vh-stats">
@@ -227,7 +231,7 @@ body { background: var(--bg); padding-bottom: calc(var(--bot-h) + 20px); overflo
     <div class="vh-stat-card">
       <div class="vh-sc-top" style="background:rgba(255,255,255,.15)"></div>
       <div class="vh-sc-val" style="color:rgba(255,255,255,.7)">6</div>
-      <div class="vh-sc-lbl">Documents officiels gratuits</div>
+      <div class="vh-sc-lbl">Modèles de documents gratuits</div>
     </div>
   </div>
 </div>
@@ -273,11 +277,11 @@ body { background: var(--bg); padding-bottom: calc(var(--bot-h) + 20px); overflo
     <div class="vh-card-head" onclick="openStep(1)">
       <div class="vh-card-ico"><i class="ti ti-cash"></i></div>
       <div class="vh-card-info"><div class="vh-card-num">Étape 1</div><div class="vh-card-title">Estimer le loyer</div></div>
-      <button class="vh-head-done" onclick="event.stopPropagation();markDone(1)"><i class="ti ti-check"></i> Terminé</button>
+      <button class="vh-head-done" onclick="event.stopPropagation();markDone(1)"><i class="ti ti-check"></i> C'est fait ?</button>
       <i class="ti ti-chevron-down vh-chevron"></i>
     </div>
     <div class="vh-body">
-      <p class="vh-desc">Un loyer trop élevé rallonge la vacance locative et coûte au final plus cher qu'une petite baisse de prix dès le départ. Comparez les loyers pratiqués dans votre secteur, et vérifiez si votre commune applique l'encadrement des loyers : dans une zone tendue, un loyer de référence s'impose et le dépasser est interdit et sanctionnable.</p>
+      <p class="vh-desc">Un loyer trop élevé rallonge la vacance locative et coûte au final plus cher qu'une petite baisse de prix dès le départ. Comparez les loyers pratiqués dans votre secteur, et vérifiez si votre commune applique l'encadrement des loyers : dans les villes concernées, un plafond s'impose, et le dépasser peut être sanctionné.</p>
       <div class="vh-checks">
         <div class="vh-check" onclick="tc(this)" style="padding:10px 0"><div class="vh-check-box"></div><div style="width:30px;height:30px;border-radius:6px;background:#fff5f4;display:flex;align-items:center;justify-content:center;flex-shrink:0"><i class="ti ti-home-2" style="color:#c93a2a;font-size:14px"></i></div><div style="flex:1;min-width:0"><div class="vh-check-txt" style="font-weight:700;font-size:13px">Loyers comparables du secteur</div><div style="font-size:12px;color:#5f646d;margin-top:1px">Même surface, même standing, même quartier</div></div></div>
         <div class="vh-check" onclick="tc(this)" style="padding:10px 0"><div class="vh-check-box"></div><div style="width:30px;height:30px;border-radius:6px;background:#fff5f4;display:flex;align-items:center;justify-content:center;flex-shrink:0"><i class="ti ti-map-pins" style="color:#c93a2a;font-size:14px"></i></div><div style="flex:1;min-width:0"><div class="vh-check-txt" style="font-weight:700;font-size:13px">Vérification zone tendue</div><div style="font-size:12px;color:#5f646d;margin-top:1px">L'encadrement des loyers peut s'appliquer selon la commune</div></div></div>
@@ -286,8 +290,8 @@ body { background: var(--bg); padding-bottom: calc(var(--bot-h) + 20px); overflo
         <div class="vh-check" onclick="tc(this)" style="padding:10px 0"><div class="vh-check-box"></div><div style="width:30px;height:30px;border-radius:6px;background:#fff5f4;display:flex;align-items:center;justify-content:center;flex-shrink:0"><i class="ti ti-leaf" style="color:#c93a2a;font-size:14px"></i></div><div style="flex:1;min-width:0"><div class="vh-check-txt" style="font-weight:700;font-size:13px">DPE pris en compte</div><div style="font-size:12px;color:#5f646d;margin-top:1px">Un logement classé F ou G ne peut plus voir son loyer augmenté</div></div></div>
         <div class="vh-check" onclick="tc(this)" style="padding:10px 0"><div class="vh-check-box"></div><div style="width:30px;height:30px;border-radius:6px;background:#fff5f4;display:flex;align-items:center;justify-content:center;flex-shrink:0"><i class="ti ti-calculator" style="color:#c93a2a;font-size:14px"></i></div><div style="flex:1;min-width:0"><div class="vh-check-txt" style="font-weight:700;font-size:13px">Simulateur officiel consulté</div><div style="font-size:12px;color:#5f646d;margin-top:1px">Vérifiez le loyer de référence exact avant de publier</div></div></div>
       </div>
-      <div class="vh-tip vh-tip-blue"><i class="ti ti-info-circle"></i><span><strong>Encadrement des loyers :</strong> il s'applique dans certaines zones tendues (Paris, Lille et d'autres agglomérations). Vérifiez la situation de votre commune avant de fixer votre loyer.</span></div>
-      <div class="vh-tip vh-tip-red"><i class="ti ti-alert-triangle"></i><span><strong>Gel des loyers passoires thermiques :</strong> depuis le 24 août 2022, interdiction d'augmenter le loyer d'un logement classé F ou G au DPE. Depuis 2025, les logements classés G sont interdits à la location.</span></div>
+      <div class="vh-tip vh-tip-blue"><i class="ti ti-info-circle"></i><span><strong>Encadrement des loyers :</strong> il s'applique à Paris, Lille, Lyon, Villeurbanne, Bordeaux, Montpellier, et dans des communes de Seine-Saint-Denis, du Pays basque et de l'agglomération de Grenoble. Une loi du 21 novembre 2026 l'a prolongé jusqu'au 24 novembre 2028.</span></div>
+      <div class="vh-tip vh-tip-red"><i class="ti ti-alert-triangle"></i><span><strong>Gel des loyers passoires thermiques :</strong> depuis le 24 août 2022, interdiction d'augmenter le loyer d'un logement classé F ou G au DPE. Un logement classé G ne peut plus être loué avec un bail signé, renouvelé ou reconduit depuis 2025 (F en 2028, E en 2034). Un projet de loi en discussion pourrait changer ces règles : au 1er janvier 2027, il n'est pas voté définitivement.</span></div>
       <div style="margin:14px 14px 6px;font-size:12px;font-weight:700;color:#5f646d;text-transform:uppercase;letter-spacing:.07em">Outils officiels et gratuits</div>
       <div class="vh-actions" style="padding-top:0">
         <button class="vh-btn" style="background:#eaf1ff;color:#1d4ed8;border:1.5px solid #bae6fd" onclick="window.open('https://www.service-public.gouv.fr/simulateur/calcul/encadrementDesLoyers','_blank')"><i class="ti ti-external-link"></i> Vérifier votre zone tendue</button>
@@ -304,20 +308,20 @@ body { background: var(--bg); padding-bottom: calc(var(--bot-h) + 20px); overflo
     <div class="vh-card-head" onclick="openStep(2)">
       <div class="vh-card-ico"><i class="ti ti-files"></i></div>
       <div class="vh-card-info"><div class="vh-card-num">Étape 2</div><div class="vh-card-title">Préparer le logement et les diagnostics</div></div>
-      <button class="vh-head-done" onclick="event.stopPropagation();markDone(2)"><i class="ti ti-check"></i> Terminé</button>
+      <button class="vh-head-done" onclick="event.stopPropagation();markDone(2)"><i class="ti ti-check"></i> C'est fait ?</button>
       <i class="ti ti-chevron-down vh-chevron"></i>
     </div>
     <div class="vh-body">
       <p class="vh-desc">Un logement mis en location doit répondre aux critères légaux de décence et être accompagné d'un dossier de diagnostics techniques. La surface habitable se calcule selon la loi Boutin, différente de la loi Carrez utilisée à la vente.</p>
       <div class="vh-checks">
-        <div class="vh-check" onclick="tc(this)" style="padding:10px 0"><div class="vh-check-box"></div><div style="width:30px;height:30px;border-radius:6px;background:#fff5f4;display:flex;align-items:center;justify-content:center;flex-shrink:0"><i class="ti ti-leaf" style="color:#c93a2a;font-size:14px"></i></div><div style="flex:1;min-width:0"><div class="vh-check-txt" style="font-weight:700;font-size:13px">DPE — Diagnostic de Performance Énergétique</div><div style="font-size:12px;color:#5f646d;margin-top:1px">Obligatoire, affiché dans l'annonce — validité 10 ans</div></div></div>
-        <div class="vh-check" onclick="tc(this)" style="padding:10px 0"><div class="vh-check-box"></div><div style="width:30px;height:30px;border-radius:6px;background:#fff5f4;display:flex;align-items:center;justify-content:center;flex-shrink:0"><i class="ti ti-map-pins" style="color:#c93a2a;font-size:14px"></i></div><div style="flex:1;min-width:0"><div class="vh-check-txt" style="font-weight:700;font-size:13px">ERP — État des Risques et Pollutions</div><div style="font-size:12px;color:#5f646d;margin-top:1px">Validité 6 mois</div></div></div>
+        <div class="vh-check" onclick="tc(this)" style="padding:10px 0"><div class="vh-check-box"></div><div style="width:30px;height:30px;border-radius:6px;background:#fff5f4;display:flex;align-items:center;justify-content:center;flex-shrink:0"><i class="ti ti-leaf" style="color:#c93a2a;font-size:14px"></i></div><div style="flex:1;min-width:0"><div class="vh-check-txt" style="font-weight:700;font-size:13px">DPE — Diagnostic de Performance Énergétique</div><div style="font-size:12px;color:#5f646d;margin-top:1px">Obligatoire, affiché dans l'annonce. Validité 10 ans (les DPE faits avant juillet 2021 ne sont plus valables)</div></div></div>
+        <div class="vh-check" onclick="tc(this)" style="padding:10px 0"><div class="vh-check-box"></div><div style="width:30px;height:30px;border-radius:6px;background:#fff5f4;display:flex;align-items:center;justify-content:center;flex-shrink:0"><i class="ti ti-map-pins" style="color:#c93a2a;font-size:14px"></i></div><div style="flex:1;min-width:0"><div class="vh-check-txt" style="font-weight:700;font-size:13px">ERP — État des risques</div><div style="font-size:12px;color:#5f646d;margin-top:1px">À remettre dès la première visite, daté de moins de 6 mois. Gratuit, à remplir sur Géorisques</div></div></div>
         <div class="vh-check" onclick="tc(this)" style="padding:10px 0"><div class="vh-check-box"></div><div style="width:30px;height:30px;border-radius:6px;background:#fff5f4;display:flex;align-items:center;justify-content:center;flex-shrink:0"><i class="ti ti-bolt" style="color:#c93a2a;font-size:14px"></i></div><div style="flex:1;min-width:0"><div class="vh-check-txt" style="font-weight:700;font-size:13px">Électricité <span style="font-weight:400;color:#5f646d">— si &gt; 15 ans</span></div><div style="font-size:12px;color:#5f646d;margin-top:1px">Conditionnel selon l'ancienneté de l'installation</div></div></div>
         <div class="vh-check" onclick="tc(this)" style="padding:10px 0"><div class="vh-check-box"></div><div style="width:30px;height:30px;border-radius:6px;background:#fff5f4;display:flex;align-items:center;justify-content:center;flex-shrink:0"><i class="ti ti-flame" style="color:#c93a2a;font-size:14px"></i></div><div style="flex:1;min-width:0"><div class="vh-check-txt" style="font-weight:700;font-size:13px">Gaz <span style="font-weight:400;color:#5f646d">— si &gt; 15 ans</span></div><div style="font-size:12px;color:#5f646d;margin-top:1px">Conditionnel selon l'ancienneté de l'installation</div></div></div>
         <div class="vh-check" onclick="tc(this)" style="padding:10px 0"><div class="vh-check-box"></div><div style="width:30px;height:30px;border-radius:6px;background:#fff5f4;display:flex;align-items:center;justify-content:center;flex-shrink:0"><i class="ti ti-droplet" style="color:#c93a2a;font-size:14px"></i></div><div style="flex:1;min-width:0"><div class="vh-check-txt" style="font-weight:700;font-size:13px">Plomb (CREP) <span style="font-weight:400;color:#5f646d">— si avant 1949</span></div><div style="font-size:12px;color:#5f646d;margin-top:1px">Conditionnel selon la date de construction</div></div></div>
         <div class="vh-check" onclick="tc(this)" style="padding:10px 0"><div class="vh-check-box"></div><div style="width:30px;height:30px;border-radius:6px;background:#fff5f4;display:flex;align-items:center;justify-content:center;flex-shrink:0"><i class="ti ti-ruler" style="color:#c93a2a;font-size:14px"></i></div><div style="flex:1;min-width:0"><div class="vh-check-txt" style="font-weight:700;font-size:13px">Surface habitable — loi Boutin</div><div style="font-size:12px;color:#a9aeb7;margin-top:1px">Obligatoire dans le bail, calcul différent de la loi Carrez</div></div></div>
       </div>
-      <div class="vh-tip vh-tip-green"><i class="ti ti-circle-check"></i><span><strong>Pas de panique.</strong> Cochez chaque document au fur et à mesure que vous le rassemblez — rien ne presse avant la première visite. Prévoyez 2 à 3 semaines pour obtenir les diagnostics auprès d'un diagnostiqueur certifié.</span></div>
+      <div class="vh-tip vh-tip-green"><i class="ti ti-circle-check"></i><span><strong>Pas de panique.</strong> Cochez chaque document quand vous l'avez. Il faut le DPE pour l'annonce et l'état des risques pour la première visite. Électricité et gaz : validité 6 ans pour une location. Prévoyez 2 à 3 semaines pour obtenir les diagnostics auprès d'un diagnostiqueur certifié.</span></div>
       <div class="vh-tip vh-tip-red"><i class="ti ti-alert-triangle"></i><span><strong>Décence du logement :</strong> surface minimale, absence de risques pour la santé et sécurité du locataire sont des conditions légales — un logement non-décent expose à des recours du locataire.</span></div>
       <div style="margin:14px 14px 6px;font-size:12px;font-weight:700;color:#5f646d;text-transform:uppercase;letter-spacing:.07em">Références légales officielles</div>
       <div style="margin:0 14px 8px;border:1.5px solid #e6e7ea;border-radius:10px;overflow:hidden;background:#f6f7f9">
@@ -352,7 +356,7 @@ body { background: var(--bg); padding-bottom: calc(var(--bot-h) + 20px); overflo
     <div class="vh-card-head" onclick="openStep(3)">
       <div class="vh-card-ico"><i class="ti ti-pencil"></i></div>
       <div class="vh-card-info"><div class="vh-card-num">Étape 3</div><div class="vh-card-title">Rédiger l'annonce de location</div></div>
-      <button class="vh-head-done" onclick="event.stopPropagation();markDone(3)"><i class="ti ti-check"></i> Terminé</button>
+      <button class="vh-head-done" onclick="event.stopPropagation();markDone(3)"><i class="ti ti-check"></i> C'est fait ?</button>
       <i class="ti ti-chevron-down vh-chevron"></i>
     </div>
     <div class="vh-body">
@@ -375,11 +379,11 @@ body { background: var(--bg); padding-bottom: calc(var(--bot-h) + 20px); overflo
     <div class="vh-card-head" onclick="openStep(4)">
       <div class="vh-card-ico"><i class="ti ti-camera"></i></div>
       <div class="vh-card-info"><div class="vh-card-num">Étape 4</div><div class="vh-card-title">Prendre les photos</div></div>
-      <button class="vh-head-done" onclick="event.stopPropagation();markDone(4)"><i class="ti ti-check"></i> Terminé</button>
+      <button class="vh-head-done" onclick="event.stopPropagation();markDone(4)"><i class="ti ti-check"></i> C'est fait ?</button>
       <i class="ti ti-chevron-down vh-chevron"></i>
     </div>
     <div class="vh-body">
-      <p class="vh-desc">Les photos sont le premier contact des candidats avec votre logement. De bonnes photos peuvent multiplier vos contacts par 3. Un smartphone récent suffit si vous suivez quelques règles simples.</p>
+      <p class="vh-desc">Les photos sont le premier contact des candidats avec votre logement. Des photos nettes et lumineuses donnent envie de venir voir. Un smartphone récent suffit si vous suivez quelques règles simples.</p>
       <div class="vh-checks">
         <div class="vh-check" onclick="tc(this)" style="padding:10px 0"><div class="vh-check-box"></div><div style="width:30px;height:30px;border-radius:6px;background:#fff5f4;display:flex;align-items:center;justify-content:center;flex-shrink:0"><i class="ti ti-sparkles" style="color:#c93a2a;font-size:14px"></i></div><div style="flex:1;min-width:0"><div class="vh-check-txt" style="font-weight:700;font-size:13px">Ranger et désencombrer</div><div style="font-size:12px;color:#5f646d;margin-top:1px">Dépersonnalisez chaque pièce avant de photographier</div></div></div>
         <div class="vh-check" onclick="tc(this)" style="padding:10px 0"><div class="vh-check-box"></div><div style="width:30px;height:30px;border-radius:6px;background:#fff5f4;display:flex;align-items:center;justify-content:center;flex-shrink:0"><i class="ti ti-sun" style="color:#c93a2a;font-size:14px"></i></div><div style="flex:1;min-width:0"><div class="vh-check-txt" style="font-weight:700;font-size:13px">Lumière naturelle</div><div style="font-size:12px;color:#5f646d;margin-top:1px">Photographiez en pleine journée, luminosité maximale</div></div></div>
@@ -398,11 +402,11 @@ body { background: var(--bg); padding-bottom: calc(var(--bot-h) + 20px); overflo
     <div class="vh-card-head" onclick="openStep(5)">
       <div class="vh-card-ico"><i class="ti ti-rocket"></i></div>
       <div class="vh-card-info"><div class="vh-card-num">Étape 5</div><div class="vh-card-title">Publier l'annonce</div></div>
-      <button class="vh-head-done" onclick="event.stopPropagation();markDone(5)"><i class="ti ti-check"></i> Terminé</button>
+      <button class="vh-head-done" onclick="event.stopPropagation();markDone(5)"><i class="ti ti-check"></i> C'est fait ?</button>
       <i class="ti ti-chevron-down vh-chevron"></i>
     </div>
     <div class="vh-body">
-      <p class="vh-desc">Publiez votre annonce gratuitement sur SansAgents en 8 à 12 minutes. Elle sera visible immédiatement par tous les locataires actifs sur la plateforme.</p>
+      <p class="vh-desc">Publiez votre annonce gratuitement sur SansAgents en 8 à 12 minutes. Elle est visible tout de suite, sans compte, par toute personne qui visite le site.</p>
       <div class="vh-checks">
         <div class="vh-check" onclick="tc(this)" style="padding:10px 0"><div class="vh-check-box"></div><div style="width:30px;height:30px;border-radius:6px;background:#fff5f4;display:flex;align-items:center;justify-content:center;flex-shrink:0"><i class="ti ti-user-circle" style="color:#c93a2a;font-size:14px"></i></div><div style="flex:1;min-width:0"><div class="vh-check-txt" style="font-weight:700;font-size:13px">Compte SansAgents</div><div style="font-size:12px;color:#5f646d;margin-top:1px">Créez votre compte ou connectez-vous</div></div></div>
         <div class="vh-check" onclick="tc(this)" style="padding:10px 0"><div class="vh-check-box"></div><div style="width:30px;height:30px;border-radius:6px;background:#fff5f4;display:flex;align-items:center;justify-content:center;flex-shrink:0"><i class="ti ti-forms" style="color:#c93a2a;font-size:14px"></i></div><div style="flex:1;min-width:0"><div class="vh-check-txt" style="font-weight:700;font-size:13px">Formulaire complet</div><div style="font-size:12px;color:#5f646d;margin-top:1px">Type de bien, localisation, caractéristiques, photos et prix</div></div></div>
@@ -421,7 +425,7 @@ body { background: var(--bg); padding-bottom: calc(var(--bot-h) + 20px); overflo
     <div class="vh-card-head" onclick="openStep(6)">
       <div class="vh-card-ico"><i class="ti ti-users"></i></div>
       <div class="vh-card-info"><div class="vh-card-num">Étape 6</div><div class="vh-card-title">Sélectionner le locataire</div></div>
-      <button class="vh-head-done" onclick="event.stopPropagation();markDone(6)"><i class="ti ti-check"></i> Terminé</button>
+      <button class="vh-head-done" onclick="event.stopPropagation();markDone(6)"><i class="ti ti-check"></i> C'est fait ?</button>
       <i class="ti ti-chevron-down vh-chevron"></i>
     </div>
     <div class="vh-body">
@@ -433,14 +437,14 @@ body { background: var(--bg); padding-bottom: calc(var(--bot-h) + 20px); overflo
         <div class="vh-check" onclick="tc(this)" style="padding:10px 0"><div class="vh-check-box"></div><div style="width:30px;height:30px;border-radius:6px;background:#fff5f4;display:flex;align-items:center;justify-content:center;flex-shrink:0"><i class="ti ti-scale-outline" style="color:#c93a2a;font-size:14px"></i></div><div style="flex:1;min-width:0"><div class="vh-check-txt" style="font-weight:700;font-size:13px">Non-discrimination</div><div style="font-size:12px;color:#5f646d;margin-top:1px">Le choix repose uniquement sur la solvabilité du dossier</div></div></div>
         <div class="vh-check" onclick="tc(this)" style="padding:10px 0"><div class="vh-check-box"></div><div style="width:30px;height:30px;border-radius:6px;background:#fff5f4;display:flex;align-items:center;justify-content:center;flex-shrink:0"><i class="ti ti-ban" style="color:#c93a2a;font-size:14px"></i></div><div style="flex:1;min-width:0"><div class="vh-check-txt" style="font-weight:700;font-size:13px">Documents interdits non demandés</div><div style="font-size:12px;color:#5f646d;margin-top:1px">RIB, photo, jugement de divorce, dossier médical, casier judiciaire…</div></div></div>
       </div>
-      <div class="vh-tip vh-tip-red"><i class="ti ti-alert-triangle"></i><span><strong>Attention :</strong> le RIB fait partie des pièces interdites avant la signature du bail — vous ne pouvez le demander qu'une fois le bail signé, pour le prélèvement automatique.</span></div>
-      <div class="vh-tip vh-tip-blue"><i class="ti ti-info-circle"></i><span><strong>Garantie Visale :</strong> ce dispositif gratuit d'Action Logement se porte caution pour les jeunes de moins de 30 ans et les salariés précaires — une alternative simple à un garant personnel.</span></div>
+      <div class="vh-tip vh-tip-red"><i class="ti ti-alert-triangle"></i><span><strong>Attention :</strong> la liste des pièces autorisées est fixée par décret : vous ne pouvez rien demander d'autre, pas même un RIB, ni d'argent pour réserver le logement avant la signature.</span></div>
+      <div class="vh-tip vh-tip-blue"><i class="ti ti-info-circle"></i><span><strong>Garantie Visale :</strong> Action Logement se porte caution gratuitement pour les moins de 30 ans, et pour certains salariés du privé de 30 ans et plus (salaire de 1 710 € net par mois au maximum, par exemple). Le locataire fait la demande avant la signature du bail.</span></div>
       <div style="margin:14px 14px 6px;font-size:12px;font-weight:700;color:#5f646d;text-transform:uppercase;letter-spacing:.07em">Sécuriser vos loyers</div>
       <div style="margin:0 14px 8px;border:1.5px solid #e6e7ea;border-radius:10px;overflow:hidden;background:#f6f7f9">
         <a href="https://www.visale.fr/" target="_blank" style="display:flex;align-items:center;gap:12px;padding:12px 14px;text-decoration:none;color:inherit">
           <div style="flex:1;min-width:0">
             <div style="font-size:13px;font-weight:700;color:#16181d;display:flex;align-items:center;gap:6px;flex-wrap:wrap">Garantie Visale <span style="font-size:10px;font-weight:800;color:#15803d;background:#eaf7ef;border:1px solid #bfe5cd;border-radius:6px;padding:2px 6px;letter-spacing:.05em">OFFICIEL</span></div>
-            <div style="font-size:12px;color:#5f646d;margin-top:2px">Caution gratuite d'Action Logement — jusqu'à 36 mensualités couvertes</div>
+            <div style="font-size:12px;color:#5f646d;margin-top:2px">Caution gratuite d'Action Logement — jusqu'à 36 mois d'impayés couverts</div>
           </div>
           <i class="ti ti-external-link" style="color:#c93a2a;font-size:15px;flex-shrink:0"></i>
         </a>
@@ -454,15 +458,15 @@ body { background: var(--bg); padding-bottom: calc(var(--bot-h) + 20px); overflo
     <div class="vh-card-head" onclick="openStep(7)">
       <div class="vh-card-ico"><i class="ti ti-file-text"></i></div>
       <div class="vh-card-info"><div class="vh-card-num">Étape 7</div><div class="vh-card-title">Rédiger le bail et l'état des lieux d'entrée</div></div>
-      <button class="vh-head-done" onclick="event.stopPropagation();markDone(7)"><i class="ti ti-check"></i> Terminé</button>
+      <button class="vh-head-done" onclick="event.stopPropagation();markDone(7)"><i class="ti ti-check"></i> C'est fait ?</button>
       <i class="ti ti-chevron-down vh-chevron"></i>
     </div>
     <div class="vh-body">
       <p class="vh-desc">Le bail encadre la relation entre les deux parties pendant toute la durée de la location : sa durée minimale et son contenu sont fixés par la loi du 6 juillet 1989. L'état des lieux d'entrée, réalisé de manière contradictoire, sert de référence unique en cas de litige à la sortie.</p>
       <div class="vh-checks">
-        <div class="vh-check" onclick="tc(this)" style="padding:10px 0"><div class="vh-check-box"></div><div style="width:30px;height:30px;border-radius:6px;background:#fff5f4;display:flex;align-items:center;justify-content:center;flex-shrink:0"><i class="ti ti-calendar-time" style="color:#c93a2a;font-size:14px"></i></div><div style="flex:1;min-width:0"><div class="vh-check-txt" style="font-weight:700;font-size:13px">Durée adaptée</div><div style="font-size:12px;color:#5f646d;margin-top:1px">3 ans pour une location vide, 1 an pour une location meublée</div></div></div>
+        <div class="vh-check" onclick="tc(this)" style="padding:10px 0"><div class="vh-check-box"></div><div style="width:30px;height:30px;border-radius:6px;background:#fff5f4;display:flex;align-items:center;justify-content:center;flex-shrink:0"><i class="ti ti-calendar-time" style="color:#c93a2a;font-size:14px"></i></div><div style="flex:1;min-width:0"><div class="vh-check-txt" style="font-weight:700;font-size:13px">Durée adaptée</div><div style="font-size:12px;color:#5f646d;margin-top:1px">3 ans pour une location vide, 1 an pour un meublé (9 mois pour un étudiant)</div></div></div>
         <div class="vh-check" onclick="tc(this)" style="padding:10px 0"><div class="vh-check-box"></div><div style="width:30px;height:30px;border-radius:6px;background:#fff5f4;display:flex;align-items:center;justify-content:center;flex-shrink:0"><i class="ti ti-gavel" style="color:#c93a2a;font-size:14px"></i></div><div style="flex:1;min-width:0"><div class="vh-check-txt" style="font-weight:700;font-size:13px">Clauses obligatoires</div><div style="font-size:12px;color:#5f646d;margin-top:1px">Identité des parties, désignation du logement, loyer, durée, dépôt</div></div></div>
-        <div class="vh-check" onclick="tc(this)" style="padding:10px 0"><div class="vh-check-box"></div><div style="width:30px;height:30px;border-radius:6px;background:#fff5f4;display:flex;align-items:center;justify-content:center;flex-shrink:0"><i class="ti ti-paperclip" style="color:#c93a2a;font-size:14px"></i></div><div style="flex:1;min-width:0"><div class="vh-check-txt" style="font-weight:700;font-size:13px">Annexes obligatoires</div><div style="font-size:12px;color:#5f646d;margin-top:1px">DPE, ERP, notice d'information, état des risques et pollutions</div></div></div>
+        <div class="vh-check" onclick="tc(this)" style="padding:10px 0"><div class="vh-check-box"></div><div style="width:30px;height:30px;border-radius:6px;background:#fff5f4;display:flex;align-items:center;justify-content:center;flex-shrink:0"><i class="ti ti-paperclip" style="color:#c93a2a;font-size:14px"></i></div><div style="flex:1;min-width:0"><div class="vh-check-txt" style="font-weight:700;font-size:13px">Annexes obligatoires</div><div style="font-size:12px;color:#5f646d;margin-top:1px">DPE, état des risques, autres diagnostics selon le bien, notice d'information</div></div></div>
         <div class="vh-check" onclick="tc(this)" style="padding:10px 0"><div class="vh-check-box"></div><div style="width:30px;height:30px;border-radius:6px;background:#fff5f4;display:flex;align-items:center;justify-content:center;flex-shrink:0"><i class="ti ti-clipboard-check" style="color:#c93a2a;font-size:14px"></i></div><div style="flex:1;min-width:0"><div class="vh-check-txt" style="font-weight:700;font-size:13px">État des lieux contradictoire</div><div style="font-size:12px;color:#5f646d;margin-top:1px">Pièce par pièce, signé par le bailleur et le locataire</div></div></div>
         <div class="vh-check" onclick="tc(this)" style="padding:10px 0"><div class="vh-check-box"></div><div style="width:30px;height:30px;border-radius:6px;background:#fff5f4;display:flex;align-items:center;justify-content:center;flex-shrink:0"><i class="ti ti-users" style="color:#c93a2a;font-size:14px"></i></div><div style="flex:1;min-width:0"><div class="vh-check-txt" style="font-weight:700;font-size:13px">Clause de solidarité en colocation</div><div style="font-size:12px;color:#5f646d;margin-top:1px">Chaque colocataire reste responsable de l'ensemble du loyer</div></div></div>
         <div class="vh-check" onclick="tc(this)" style="padding:10px 0"><div class="vh-check-box"></div><div style="width:30px;height:30px;border-radius:6px;background:#fff5f4;display:flex;align-items:center;justify-content:center;flex-shrink:0"><i class="ti ti-list-check" style="color:#c93a2a;font-size:14px"></i></div><div style="flex:1;min-width:0"><div class="vh-check-txt" style="font-weight:700;font-size:13px">Relecture avec le locataire</div><div style="font-size:12px;color:#5f646d;margin-top:1px">Passez en revue chaque clause avant la signature</div></div></div>
@@ -488,7 +492,7 @@ body { background: var(--bg); padding-bottom: calc(var(--bot-h) + 20px); overflo
       <div class="vh-docs-label">Documents à utiliser</div>
       <div class="vh-doc-inline" onclick="openDoc('bail')" style="margin-bottom:8px">
         <div class="vh-doc-inline-ico" style="background:#eaf7ef"><i class="ti ti-file-text" style="color:#15803d;font-size:15px"></i></div>
-        <div style="flex:1"><div style="font-size:13px;font-weight:700;color:#16181d">Contrat de bail</div><div style="font-size:12px;color:#5f646d;margin-top:2px">Modèle conforme, vide ou meublé</div></div>
+        <div style="flex:1"><div style="font-size:13px;font-weight:700;color:#16181d">Contrat de bail</div><div style="font-size:12px;color:#5f646d;margin-top:2px">Trame simple, vide ou meublé, à compléter</div></div>
         <i class="ti ti-chevron-right" style="color:#b9bdc5;font-size:15px;flex-shrink:0"></i>
       </div>
       <div class="vh-doc-inline" onclick="openDoc('etatlieux')">
@@ -507,7 +511,7 @@ body { background: var(--bg); padding-bottom: calc(var(--bot-h) + 20px); overflo
     <div class="vh-card-head" onclick="openStep(8)">
       <div class="vh-card-ico"><i class="ti ti-key"></i></div>
       <div class="vh-card-info"><div class="vh-card-num">Étape 8</div><div class="vh-card-title">Signer et remettre les clés</div></div>
-      <button class="vh-head-done" onclick="event.stopPropagation();markDone(8)"><i class="ti ti-check"></i> Terminé</button>
+      <button class="vh-head-done" onclick="event.stopPropagation();markDone(8)"><i class="ti ti-check"></i> C'est fait ?</button>
       <i class="ti ti-chevron-down vh-chevron"></i>
     </div>
     <div class="vh-body">
@@ -520,7 +524,7 @@ body { background: var(--bg); padding-bottom: calc(var(--bot-h) + 20px); overflo
         <div class="vh-check" onclick="tc(this)" style="padding:10px 0"><div class="vh-check-box"></div><div style="width:30px;height:30px;border-radius:6px;background:#fff5f4;display:flex;align-items:center;justify-content:center;flex-shrink:0"><i class="ti ti-gauge" style="color:#c93a2a;font-size:14px"></i></div><div style="flex:1;min-width:0"><div class="vh-check-txt" style="font-weight:700;font-size:13px">Relevés des compteurs</div><div style="font-size:12px;color:#5f646d;margin-top:1px">Index électricité, gaz et eau notés lors de l'état des lieux</div></div></div>
         <div class="vh-check" onclick="tc(this)" style="padding:10px 0"><div class="vh-check-box"></div><div style="width:30px;height:30px;border-radius:6px;background:#fff5f4;display:flex;align-items:center;justify-content:center;flex-shrink:0"><i class="ti ti-address-book" style="color:#c93a2a;font-size:14px"></i></div><div style="flex:1;min-width:0"><div class="vh-check-txt" style="font-weight:700;font-size:13px">Coordonnées échangées</div><div style="font-size:12px;color:#5f646d;margin-top:1px">Adresse de correspondance du locataire, utile en cas de départ</div></div></div>
       </div>
-      <div class="vh-tip vh-tip-red"><i class="ti ti-alert-triangle"></i><span><strong>Dépôt de garantie :</strong> il doit être restitué au locataire dans un délai d'1 mois après son départ si l'état des lieux de sortie est conforme à l'entrée, ou de 2 mois si des retenues sont justifiées.</span></div>
+      <div class="vh-tip vh-tip-red"><i class="ti ti-alert-triangle"></i><span><strong>Dépôt de garantie :</strong> il doit être restitué au locataire dans un délai d'1 mois après son départ si l'état des lieux de sortie est conforme à l'entrée, ou de 2 mois si des retenues sont justifiées. En cas de retard, vous devez 10 % du loyer hors charges par mois commencé.</span></div>
       <div style="margin:14px 14px 6px;font-size:12px;font-weight:700;color:#5f646d;text-transform:uppercase;letter-spacing:.07em">Référence légale officielle</div>
       <div style="margin:0 14px 8px;border:1.5px solid #e6e7ea;border-radius:10px;overflow:hidden;background:#f6f7f9">
         <a href="https://www.service-public.fr/particuliers/vosdroits/F31269" target="_blank" style="display:flex;align-items:center;gap:12px;padding:12px 14px;text-decoration:none;color:inherit">
@@ -546,7 +550,7 @@ body { background: var(--bg); padding-bottom: calc(var(--bot-h) + 20px); overflo
     <div class="vh-card-head" onclick="openStep(9)">
       <div class="vh-card-ico"><i class="ti ti-repeat"></i></div>
       <div class="vh-card-info"><div class="vh-card-num">Étape 9</div><div class="vh-card-title">Gérer la relation locative</div></div>
-      <button class="vh-head-done" onclick="event.stopPropagation();markDone(9)"><i class="ti ti-trophy"></i> Location en cours !</button>
+      <button class="vh-head-done" onclick="event.stopPropagation();markDone(9)"><i class="ti ti-trophy"></i> Location en cours ?</button>
       <i class="ti ti-chevron-down vh-chevron"></i>
     </div>
     <div class="vh-body">
@@ -555,11 +559,11 @@ body { background: var(--bg); padding-bottom: calc(var(--bot-h) + 20px); overflo
         <div class="vh-check" onclick="tc(this)" style="padding:10px 0"><div class="vh-check-box"></div><div style="width:30px;height:30px;border-radius:6px;background:#fff5f4;display:flex;align-items:center;justify-content:center;flex-shrink:0"><i class="ti ti-receipt" style="color:#c93a2a;font-size:14px"></i></div><div style="flex:1;min-width:0"><div class="vh-check-txt" style="font-weight:700;font-size:13px">Quittance de loyer</div><div style="font-size:12px;color:#5f646d;margin-top:1px">Obligatoire dès que le locataire la demande, chaque mois</div></div></div>
         <div class="vh-check" onclick="tc(this)" style="padding:10px 0"><div class="vh-check-box"></div><div style="width:30px;height:30px;border-radius:6px;background:#fff5f4;display:flex;align-items:center;justify-content:center;flex-shrink:0"><i class="ti ti-chart-line" style="color:#c93a2a;font-size:14px"></i></div><div style="flex:1;min-width:0"><div class="vh-check-txt" style="font-weight:700;font-size:13px">Révision annuelle du loyer</div><div style="font-size:12px;color:#5f646d;margin-top:1px">Indexée sur l'IRL, si le bail le prévoit</div></div></div>
         <div class="vh-check" onclick="tc(this)" style="padding:10px 0"><div class="vh-check-box"></div><div style="width:30px;height:30px;border-radius:6px;background:#fff5f4;display:flex;align-items:center;justify-content:center;flex-shrink:0"><i class="ti ti-calculator" style="color:#c93a2a;font-size:14px"></i></div><div style="flex:1;min-width:0"><div class="vh-check-txt" style="font-weight:700;font-size:13px">Régularisation des charges</div><div style="font-size:12px;color:#5f646d;margin-top:1px">Une fois par an, sur justificatifs</div></div></div>
-        <div class="vh-check" onclick="tc(this)" style="padding:10px 0"><div class="vh-check-box"></div><div style="width:30px;height:30px;border-radius:6px;background:#fff5f4;display:flex;align-items:center;justify-content:center;flex-shrink:0"><i class="ti ti-door-exit" style="color:#c93a2a;font-size:14px"></i></div><div style="flex:1;min-width:0"><div class="vh-check-txt" style="font-weight:700;font-size:13px">Préavis de départ respecté</div><div style="font-size:12px;color:#5f646d;margin-top:1px">1 mois en zone tendue ou meublé, 3 mois sinon</div></div></div>
+        <div class="vh-check" onclick="tc(this)" style="padding:10px 0"><div class="vh-check-box"></div><div style="width:30px;height:30px;border-radius:6px;background:#fff5f4;display:flex;align-items:center;justify-content:center;flex-shrink:0"><i class="ti ti-door-exit" style="color:#c93a2a;font-size:14px"></i></div><div style="flex:1;min-width:0"><div class="vh-check-txt" style="font-weight:700;font-size:13px">Préavis de départ respecté</div><div style="font-size:12px;color:#5f646d;margin-top:1px">Locataire : 1 mois en meublé ou en zone tendue, 3 mois sinon (sauf cas particuliers). Bailleur : 6 mois avant la fin du bail en vide, 3 mois en meublé</div></div></div>
         <div class="vh-check" onclick="tc(this)" style="padding:10px 0"><div class="vh-check-box"></div><div style="width:30px;height:30px;border-radius:6px;background:#fff5f4;display:flex;align-items:center;justify-content:center;flex-shrink:0"><i class="ti ti-cash-banknote" style="color:#c93a2a;font-size:14px"></i></div><div style="flex:1;min-width:0"><div class="vh-check-txt" style="font-weight:700;font-size:13px">Restitution du dépôt de garantie</div><div style="font-size:12px;color:#5f646d;margin-top:1px">1 mois si conforme, 2 mois si des retenues sont justifiées</div></div></div>
         <div class="vh-check" onclick="tc(this)" style="padding:10px 0"><div class="vh-check-box"></div><div style="width:30px;height:30px;border-radius:6px;background:#fff5f4;display:flex;align-items:center;justify-content:center;flex-shrink:0"><i class="ti ti-receipt-tax" style="color:#c93a2a;font-size:14px"></i></div><div style="flex:1;min-width:0"><div class="vh-check-txt" style="font-weight:700;font-size:13px">Revenus locatifs déclarés</div><div style="font-size:12px;color:#5f646d;margin-top:1px">Micro-foncier/réel si nue, micro-BIC/LMNP si meublée</div></div></div>
       </div>
-      <div class="vh-tip vh-tip-blue"><i class="ti ti-info-circle"></i><span><strong>IRL :</strong> publié chaque trimestre par l'INSEE, il plafonne la hausse annuelle du loyer si le bail prévoit une clause de révision — une hausse au-delà de l'IRL n'est pas opposable au locataire.</span></div>
+      <div class="vh-tip vh-tip-blue"><i class="ti ti-info-circle"></i><span><strong>IRL :</strong> publié chaque trimestre par l'INSEE, il plafonne la hausse annuelle du loyer, si le bail prévoit une révision. Pour un logement classé F ou G, aucune hausse n'est possible.</span></div>
       <div class="vh-docs-label">Documents à utiliser</div>
       <div class="vh-doc-inline" onclick="openDoc('quittance')" style="margin-bottom:8px">
         <div class="vh-doc-inline-ico" style="background:#eaf1ff"><i class="ti ti-receipt" style="color:#1d4ed8;font-size:15px"></i></div>
@@ -610,7 +614,7 @@ body { background: var(--bg); padding-bottom: calc(var(--bot-h) + 20px); overflo
   <div class="vh-section-label">6 modèles de documents gratuits</div>
   <div class="vh-doc" onclick="openDoc('bail')">
     <div class="vh-doc-ico" style="background:#eaf7ef"><i class="ti ti-file-text" style="color:#15803d"></i></div>
-    <div class="vh-doc-info"><div class="vh-doc-name">Contrat de bail</div><div class="vh-doc-desc">Vide ou meublé, conforme loi 1989</div></div>
+    <div class="vh-doc-info"><div class="vh-doc-name">Contrat de bail</div><div class="vh-doc-desc">Trame simple à compléter</div></div>
     <i class="ti ti-chevron-right" style="color:var(--text3)"></i>
   </div>
   <div class="vh-doc" onclick="openDoc('etatlieux')">
@@ -638,6 +642,13 @@ body { background: var(--bg); padding-bottom: calc(var(--bot-h) + 20px); overflo
     <div class="vh-doc-info"><div class="vh-doc-name">Lettre de congé</div><div class="vh-doc-desc">Préavis de départ, bailleur ou locataire</div></div>
     <i class="ti ti-chevron-right" style="color:var(--text3)"></i>
   </div>
+</div>
+
+<!-- SOURCES -->
+<div id="guideSources" style="margin:16px;padding:18px;background:#f6f7f9;border:1px solid #e6e7ea;border-radius:16px">
+  <h2 style="font-size:17px;margin-bottom:8px;line-height:1.35;color:#16181d">Sources vérifiées le 1er janvier 2027</h2>
+  <p style="font-size:14px;color:#3a3e46;line-height:1.6;margin-bottom:12px">Nous avons comparé les règles de ce guide aux pages ci-dessous. Les lois changent : pour votre cas précis, demandez à un notaire ou à l'ADIL de votre département (conseil gratuit).</p>
+  <ul style="font-size:14px;line-height:1.5;padding-left:18px;margin:0"><li style="margin-bottom:6px"><a href="https://www.service-public.gouv.fr/particuliers/vosdroits/F33463" target="_blank" rel="noopener" style="color:#c93a2a;font-weight:600">Diagnostics à fournir pour une location</a></li><li style="margin-bottom:6px"><a href="https://www.service-public.gouv.fr/particuliers/vosdroits/F1314" target="_blank" rel="noopener" style="color:#c93a2a;font-weight:600">Encadrement des loyers</a></li><li style="margin-bottom:6px"><a href="https://www.anil.org/documentation-experte/analyses-juridiques-jurisprudence/analyses-juridiques-accueil/analyses-juridiques-2026/loi-pour-retrouver-la-confiance-et-lequilibre-dans-les-rapports-locatifs/" target="_blank" rel="noopener" style="color:#c93a2a;font-weight:600">Loi du 21 novembre 2026 expliquée par l'ANIL</a></li><li style="margin-bottom:6px"><a href="https://www.service-public.gouv.fr/particuliers/vosdroits/F2042" target="_blank" rel="noopener" style="color:#c93a2a;font-weight:600">Logement décent et classe du DPE</a></li><li style="margin-bottom:6px"><a href="https://www.service-public.gouv.fr/particuliers/vosdroits/F33453" target="_blank" rel="noopener" style="color:#c93a2a;font-weight:600">Garantie Visale</a></li><li style="margin-bottom:6px"><a href="https://www.service-public.gouv.fr/particuliers/vosdroits/F1169" target="_blank" rel="noopener" style="color:#c93a2a;font-weight:600">Pièces à demander au locataire</a></li><li style="margin-bottom:6px"><a href="https://www.service-public.gouv.fr/particuliers/vosdroits/F31269" target="_blank" rel="noopener" style="color:#c93a2a;font-weight:600">Dépôt de garantie</a></li><li style="margin-bottom:6px"><a href="https://www.service-public.gouv.fr/particuliers/vosdroits/F1168" target="_blank" rel="noopener" style="color:#c93a2a;font-weight:600">Préavis du locataire</a></li></ul>
 </div>
 
 <!-- CTA -->
@@ -992,11 +1003,11 @@ function buildDoc(type){
     var duree=typ==='Meublé'?'1 an (renouvelable tacitement)':'3 ans (renouvelable tacitement)';
     var depotMax=typ==='Meublé'?'2 mois de loyer hors charges':'1 mois de loyer hors charges';
     document.getElementById('docBail').innerHTML=
-      mDocHead('Contrat de location — logement '+typ.toLowerCase(),refid('BAIL'),'ti-file-text','#16a34a','Bail conforme à la loi du 6 juillet 1989')+
+      mDocHead('Contrat de location — logement '+typ.toLowerCase(),refid('BAIL'),'ti-file-text','#16a34a','Trame à compléter — location soumise à la loi du 6 juillet 1989')+
       mDocAdr(adr)+mDocParts(['Bailleur','Locataire'],[bail,loc])+
       mDocSec('Conditions financières','ti-currency-euro',mDocKV([['Loyer mensuel HC',nm(loyer)+' €',true],['Charges mensuelles',nm(charges)+' €'],['Loyer total CC',total+' €'],['Dépôt de garantie',depot+' €']]))+
       mDocSec('Durée et prise d\'effet','ti-calendar',mDocKV([['Type de location',typ],['Durée du bail',duree],['Entrée dans les lieux',entree],['Date de signature',dt]]))+
-      mDocSec('Clauses essentielles','ti-gavel',mDocLegal('Le présent contrat est conclu conformément à la loi n°89-462 du 6 juillet 1989. Le dépôt de garantie versé par le locataire ne peut excéder <strong>'+depotMax+'</strong>, conformément au plafond légal.<br><br>Le bail est accompagné en annexe du DPE, de l\'ERP et de la notice d\'information relative aux droits et obligations des locataires et bailleurs.<br><br>Le locataire s\'engage à souscrire une assurance habitation couvrant les risques locatifs et à en justifier à première demande.'))+
+      mDocSec('Clauses essentielles','ti-gavel',mDocLegal('Le présent contrat est conclu conformément à la loi n°89-462 du 6 juillet 1989. Le dépôt de garantie versé par le locataire ne peut excéder <strong>'+depotMax+'</strong>, conformément au plafond légal.<br><br>Le bail est accompagné en annexe du DPE, de l\'ERP et de la notice d\'information relative aux droits et obligations des locataires et bailleurs.<br><br>Le locataire s\'engage à souscrire une assurance habitation couvrant les risques locatifs et à en justifier à première demande.<br><br><strong>À compléter avant de signer</strong> (mentions obligatoires du contrat type, décret n° 2015-587 du 29 mai 2015) : adresse des parties, surface habitable, nombre de pièces et équipements du logement, usage d\'habitation, date et mode de paiement du loyer, date de révision et indice IRL de référence, loyer du précédent locataire s\'il est parti depuis moins de 18 mois, loyer de référence si la commune l\'encadre, travaux récents, classe du DPE et dépenses d\'énergie estimées.'))+
       mDocSigs([{l:'Signature du bailleur',n:bail},{l:'Signature du locataire',n:loc}])+
       mDocEnd()+mDocFoot();
   }

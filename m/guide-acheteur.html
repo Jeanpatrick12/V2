@@ -183,6 +183,10 @@ body { background: var(--bg); padding-bottom: calc(var(--bot-h) + 20px); overflo
   .vh-sheet-handle { display: none; }
   body { padding: 0; }
 }
+.vh-card:not(.done) .vh-head-done{background:white;border-color:#cfd2d8;color:#3a3e46}
+.vh-card.done .vh-head-done{font-size:0}
+.vh-card.done .vh-head-done i{font-size:13px}
+.vh-card.done .vh-head-done::after{content:'Fait';font-size:12px}
 </style>
 <link rel="stylesheet" href="/sa-type.css?v=1">
 </head>
@@ -200,7 +204,7 @@ body { background: var(--bg); padding-bottom: calc(var(--bot-h) + 20px); overflo
 
 <!-- HERO -->
 <div class="vh-hero">
-  <div class="vh-badge"><i class="ti ti-shield-check"></i> Guide officiel · Gratuit</div>
+  <div class="vh-badge"><i class="ti ti-shield-check"></i> Guide gratuit · Vérifié le 1er janvier 2027</div>
   <h1>Achetez votre bien,<br><em>en toute sérénité</em></h1>
   <p>Tout ce qu'il vous faut pour acheter sereinement, sans frais d'agence. 7 étapes guidées, des checklists, des conseils et des documents prêts à imprimer.</p>
   <div class="vh-stats">
@@ -222,7 +226,7 @@ body { background: var(--bg); padding-bottom: calc(var(--bot-h) + 20px); overflo
     <div class="vh-stat-card">
       <div class="vh-sc-top" style="background:rgba(255,255,255,.15)"></div>
       <div class="vh-sc-val" style="color:rgba(255,255,255,.7)">4</div>
-      <div class="vh-sc-lbl">Documents officiels gratuits</div>
+      <div class="vh-sc-lbl">Modèles de documents gratuits</div>
     </div>
   </div>
 </div>
@@ -264,22 +268,22 @@ body { background: var(--bg); padding-bottom: calc(var(--bot-h) + 20px); overflo
     <div class="vh-card-head" onclick="openStep(1)">
       <div class="vh-card-ico"><i class="ti ti-calculator"></i></div>
       <div class="vh-card-info"><div class="vh-card-num">Étape 1</div><div class="vh-card-title">Définir son projet et son budget</div></div>
-      <button class="vh-head-done" onclick="event.stopPropagation();markDone(1)"><i class="ti ti-check"></i> Terminé</button>
+      <button class="vh-head-done" onclick="event.stopPropagation();markDone(1)"><i class="ti ti-check"></i> C'est fait ?</button>
       <i class="ti ti-chevron-down vh-chevron"></i>
     </div>
     <div class="vh-body">
-      <p class="vh-desc">Avant la première visite, chiffrez votre budget réel en intégrant les frais de notaire (7 à 8% dans l'ancien, 2 à 3% dans le neuf) et simulez votre capacité d'emprunt. Un accord de principe bancaire rend vos offres crédibles dès la première visite.</p>
+      <p class="vh-desc">Avant la première visite, chiffrez votre budget réel en intégrant les frais de notaire (environ 8 % dans l'ancien, 2 à 3 % dans le neuf) et simulez votre capacité d'emprunt. Un accord de principe bancaire rend vos offres crédibles dès la première visite.</p>
       <div class="vh-checks">
         <div class="vh-check" onclick="tc(this)" style="padding:10px 0"><div class="vh-check-box"></div><div style="width:30px;height:30px;border-radius:6px;background:#fff5f4;display:flex;align-items:center;justify-content:center;flex-shrink:0"><i class="ti ti-cash" style="color:#c93a2a;font-size:14px"></i></div><div style="flex:1;min-width:0"><div class="vh-check-txt" style="font-weight:700;font-size:13px">Apport personnel</div><div style="font-size:12px;color:#5f646d;margin-top:1px">Le montant que vous pouvez mobiliser sans emprunter</div></div></div>
         <div class="vh-check" onclick="tc(this)" style="padding:10px 0"><div class="vh-check-box"></div><div style="width:30px;height:30px;border-radius:6px;background:#fff5f4;display:flex;align-items:center;justify-content:center;flex-shrink:0"><i class="ti ti-building-bank" style="color:#c93a2a;font-size:14px"></i></div><div style="flex:1;min-width:0"><div class="vh-check-txt" style="font-weight:700;font-size:13px">Capacité d'emprunt</div><div style="font-size:12px;color:#5f646d;margin-top:1px">Simulée auprès d'une banque ou d'un courtier</div></div></div>
-        <div class="vh-check" onclick="tc(this)" style="padding:10px 0"><div class="vh-check-box"></div><div style="width:30px;height:30px;border-radius:6px;background:#fff5f4;display:flex;align-items:center;justify-content:center;flex-shrink:0"><i class="ti ti-receipt-tax" style="color:#c93a2a;font-size:14px"></i></div><div style="flex:1;min-width:0"><div class="vh-check-txt" style="font-weight:700;font-size:13px">Frais de notaire</div><div style="font-size:12px;color:#5f646d;margin-top:1px">7 à 8% ancien, 2 à 3% neuf — à ajouter au prix</div></div></div>
+        <div class="vh-check" onclick="tc(this)" style="padding:10px 0"><div class="vh-check-box"></div><div style="width:30px;height:30px;border-radius:6px;background:#fff5f4;display:flex;align-items:center;justify-content:center;flex-shrink:0"><i class="ti ti-receipt-tax" style="color:#c93a2a;font-size:14px"></i></div><div style="flex:1;min-width:0"><div class="vh-check-txt" style="font-weight:700;font-size:13px">Frais de notaire</div><div style="font-size:12px;color:#5f646d;margin-top:1px">Environ 8 % dans l'ancien, 2 à 3 % dans le neuf, à ajouter au prix</div></div></div>
         <div class="vh-check" onclick="tc(this)" style="padding:10px 0"><div class="vh-check-box"></div><div style="width:30px;height:30px;border-radius:6px;background:#fff5f4;display:flex;align-items:center;justify-content:center;flex-shrink:0"><i class="ti ti-list-check" style="color:#c93a2a;font-size:14px"></i></div><div style="flex:1;min-width:0"><div class="vh-check-txt" style="font-weight:700;font-size:13px">Critères indispensables vs. secondaires</div><div style="font-size:12px;color:#5f646d;margin-top:1px">Localisation, surface, étage — hiérarchisez avant de chercher</div></div></div>
         <div class="vh-check" onclick="tc(this)" style="padding:10px 0"><div class="vh-check-box"></div><div style="width:30px;height:30px;border-radius:6px;background:#fff5f4;display:flex;align-items:center;justify-content:center;flex-shrink:0"><i class="ti ti-shield-lock" style="color:#c93a2a;font-size:14px"></i></div><div style="flex:1;min-width:0"><div class="vh-check-txt" style="font-weight:700;font-size:13px">Assurance emprunteur</div><div style="font-size:12px;color:#5f646d;margin-top:1px">Comparez les offres — pas d'obligation de prendre celle de la banque</div></div></div>
         <div class="vh-check" onclick="tc(this)" style="padding:10px 0"><div class="vh-check-box"></div><div style="width:30px;height:30px;border-radius:6px;background:#fff5f4;display:flex;align-items:center;justify-content:center;flex-shrink:0"><i class="ti ti-wallet" style="color:#c93a2a;font-size:14px"></i></div><div style="flex:1;min-width:0"><div class="vh-check-txt" style="font-weight:700;font-size:13px">Reste à vivre mensuel</div><div style="font-size:12px;color:#5f646d;margin-top:1px">Vérifiez que la mensualité laisse un budget confortable</div></div></div>
         <div class="vh-check" onclick="tc(this)" style="padding:10px 0"><div class="vh-check-box"></div><div style="width:30px;height:30px;border-radius:6px;background:#fff5f4;display:flex;align-items:center;justify-content:center;flex-shrink:0"><i class="ti ti-file-check" style="color:#c93a2a;font-size:14px"></i></div><div style="flex:1;min-width:0"><div class="vh-check-txt" style="font-weight:700;font-size:13px">Accord de principe bancaire</div><div style="font-size:12px;color:#5f646d;margin-top:1px">Rend vos offres crédibles dès la première visite</div></div></div>
       </div>
       <div class="vh-tip vh-tip-blue"><i class="ti ti-bulb"></i><span><strong>Astuce :</strong> un simulateur de frais de notaire (lien ci-dessous) vous donne en 2 minutes le budget total réel à prévoir.</span></div>
-      <div class="vh-tip vh-tip-red"><i class="ti ti-alert-triangle"></i><span><strong>Repère bancaire :</strong> taux d'endettement maximal de 35% de vos revenus en général (recommandation du HCSF), assurance emprunteur incluse.</span></div>
+      <div class="vh-tip vh-tip-red"><i class="ti ti-alert-triangle"></i><span><strong>Repère bancaire :</strong> mensualités de 35 % de vos revenus au maximum, assurance comprise, sur 25 ans (27 dans certains cas). Cette règle s'impose aux banques, qui peuvent y déroger pour une petite part des dossiers.</span></div>
       <div style="margin:14px 0 4px;font-size:12px;font-weight:700;color:#5f646d;text-transform:uppercase;letter-spacing:.07em">Outils recommandés</div>
       <div style="border:1.5px solid #e6e7ea;border-radius:10px;overflow:hidden;background:#f6f7f9">
         <a href="https://www.anil.org/outils/outils-de-calcul/capacite-demprunt-des-particuliers/" target="_blank" style="display:flex;align-items:center;gap:12px;padding:12px 14px;border-bottom:1px solid #eeeff1;text-decoration:none;color:inherit">
@@ -308,17 +312,17 @@ body { background: var(--bg); padding-bottom: calc(var(--bot-h) + 20px); overflo
     <div class="vh-card-head" onclick="openStep(2)">
       <div class="vh-card-ico"><i class="ti ti-search"></i></div>
       <div class="vh-card-info"><div class="vh-card-num">Étape 2</div><div class="vh-card-title">Rechercher et suivre les annonces</div></div>
-      <button class="vh-head-done" onclick="event.stopPropagation();markDone(2)"><i class="ti ti-check"></i> Terminé</button>
+      <button class="vh-head-done" onclick="event.stopPropagation();markDone(2)"><i class="ti ti-check"></i> C'est fait ?</button>
       <i class="ti ti-chevron-down vh-chevron"></i>
     </div>
     <div class="vh-body">
-      <p class="vh-desc">Activez une recherche sauvegardée avec alertes : les biens qui correspondent vraiment se vendent vite, être informé en premier fait la différence. Élargissez le rayon si les résultats sont trop rares.</p>
+      <p class="vh-desc">Activez une recherche sauvegardée avec alertes : vous êtes prévenu quand un bien correspond, sans revenir voir le site chaque jour. Élargissez le rayon si les résultats sont trop rares.</p>
       <div class="vh-checks">
         <div class="vh-check" onclick="tc(this)" style="padding:10px 0"><div class="vh-check-box"></div><div style="width:30px;height:30px;border-radius:6px;background:#fff5f4;display:flex;align-items:center;justify-content:center;flex-shrink:0"><i class="ti ti-bell" style="color:#c93a2a;font-size:14px"></i></div><div style="flex:1;min-width:0"><div class="vh-check-txt" style="font-weight:700;font-size:13px">Recherche sauvegardée avec alertes</div><div style="font-size:12px;color:#5f646d;margin-top:1px">Soyez informé dès qu'une nouvelle annonce correspond</div></div></div>
         <div class="vh-check" onclick="tc(this)" style="padding:10px 0"><div class="vh-check-box"></div><div style="width:30px;height:30px;border-radius:6px;background:#fff5f4;display:flex;align-items:center;justify-content:center;flex-shrink:0"><i class="ti ti-map-2" style="color:#c93a2a;font-size:14px"></i></div><div style="flex:1;min-width:0"><div class="vh-check-txt" style="font-weight:700;font-size:13px">Zone de recherche réaliste</div><div style="font-size:12px;color:#5f646d;margin-top:1px">Élargissez le rayon si les résultats sont trop rares</div></div></div>
         <div class="vh-check" onclick="tc(this)" style="padding:10px 0"><div class="vh-check-box"></div><div style="width:30px;height:30px;border-radius:6px;background:#fff5f4;display:flex;align-items:center;justify-content:center;flex-shrink:0"><i class="ti ti-heart" style="color:#c93a2a;font-size:14px"></i></div><div style="flex:1;min-width:0"><div class="vh-check-txt" style="font-weight:700;font-size:13px">Favoris organisés</div><div style="font-size:12px;color:#5f646d;margin-top:1px">Enregistrez les biens qui vous intéressent pour comparer</div></div></div>
         <div class="vh-check" onclick="tc(this)" style="padding:10px 0"><div class="vh-check-box"></div><div style="width:30px;height:30px;border-radius:6px;background:#fff5f4;display:flex;align-items:center;justify-content:center;flex-shrink:0"><i class="ti ti-scale" style="color:#c93a2a;font-size:14px"></i></div><div style="flex:1;min-width:0"><div class="vh-check-txt" style="font-weight:700;font-size:13px">Comparer plusieurs biens en parallèle</div><div style="font-size:12px;color:#5f646d;margin-top:1px">Ne vous focalisez pas sur une seule annonce dès le départ</div></div></div>
-        <div class="vh-check" onclick="tc(this)" style="padding:10px 0"><div class="vh-check-box"></div><div style="width:30px;height:30px;border-radius:6px;background:#fff5f4;display:flex;align-items:center;justify-content:center;flex-shrink:0"><i class="ti ti-clock" style="color:#c93a2a;font-size:14px"></i></div><div style="flex:1;min-width:0"><div class="vh-check-txt" style="font-weight:700;font-size:13px">Réactivité</div><div style="font-size:12px;color:#5f646d;margin-top:1px">Les biens au juste prix se réservent en quelques jours</div></div></div>
+        <div class="vh-check" onclick="tc(this)" style="padding:10px 0"><div class="vh-check-box"></div><div style="width:30px;height:30px;border-radius:6px;background:#fff5f4;display:flex;align-items:center;justify-content:center;flex-shrink:0"><i class="ti ti-clock" style="color:#c93a2a;font-size:14px"></i></div><div style="flex:1;min-width:0"><div class="vh-check-txt" style="font-weight:700;font-size:13px">Réactivité</div><div style="font-size:12px;color:#5f646d;margin-top:1px">Un bien au juste prix peut partir vite : préparez votre dossier</div></div></div>
       </div>
       <div class="vh-tip vh-tip-blue"><i class="ti ti-bulb"></i><span><strong>Astuce :</strong> activez la recherche sauvegardée depuis la page Annonces — vous recevrez une alerte dès qu'un bien correspondant est publié.</span></div>
       <div class="vh-actions">
@@ -332,7 +336,7 @@ body { background: var(--bg); padding-bottom: calc(var(--bot-h) + 20px); overflo
     <div class="vh-card-head" onclick="openStep(3)">
       <div class="vh-card-ico"><i class="ti ti-list-search"></i></div>
       <div class="vh-card-info"><div class="vh-card-num">Étape 3</div><div class="vh-card-title">Analyser une annonce avant de visiter</div></div>
-      <button class="vh-head-done" onclick="event.stopPropagation();markDone(3)"><i class="ti ti-check"></i> Terminé</button>
+      <button class="vh-head-done" onclick="event.stopPropagation();markDone(3)"><i class="ti ti-check"></i> C'est fait ?</button>
       <i class="ti ti-chevron-down vh-chevron"></i>
     </div>
     <div class="vh-body">
@@ -351,7 +355,7 @@ body { background: var(--bg); padding-bottom: calc(var(--bot-h) + 20px); overflo
         <a href="https://app.dvf.etalab.gouv.fr/" target="_blank" style="display:flex;align-items:center;gap:12px;padding:12px 14px;border-bottom:1px solid #eeeff1;text-decoration:none;color:inherit">
           <div style="flex:1;min-width:0">
             <div style="font-size:13px;font-weight:700;color:#16181d;display:flex;align-items:center;gap:6px;flex-wrap:wrap">DVF Étalab <span style="font-size:10px;font-weight:800;color:#15803d;background:#eaf7ef;border:1px solid #bfe5cd;border-radius:6px;padding:2px 6px;letter-spacing:.05em">OFFICIEL</span></div>
-            <div style="font-size:12px;color:#5f646d;margin-top:2px">Toutes les ventes notariées réelles en France — données gouvernementales</div>
+            <div style="font-size:12px;color:#5f646d;margin-top:2px">Les prix de vente réels (sauf Alsace, Moselle et Mayotte) — données de l'État</div>
           </div>
           <i class="ti ti-external-link" style="color:#c93a2a;font-size:15px;flex-shrink:0"></i>
         </a>
@@ -395,7 +399,7 @@ body { background: var(--bg); padding-bottom: calc(var(--bot-h) + 20px); overflo
     <div class="vh-card-head" onclick="openStep(4)">
       <div class="vh-card-ico"><i class="ti ti-door-enter"></i></div>
       <div class="vh-card-info"><div class="vh-card-num">Étape 4</div><div class="vh-card-title">Visiter efficacement</div></div>
-      <button class="vh-head-done" onclick="event.stopPropagation();markDone(4)"><i class="ti ti-check"></i> Terminé</button>
+      <button class="vh-head-done" onclick="event.stopPropagation();markDone(4)"><i class="ti ti-check"></i> C'est fait ?</button>
       <i class="ti ti-chevron-down vh-chevron"></i>
     </div>
     <div class="vh-body">
@@ -410,11 +414,11 @@ body { background: var(--bg); padding-bottom: calc(var(--bot-h) + 20px); overflo
         <div class="vh-check" onclick="tc(this)" style="padding:10px 0"><div class="vh-check-box"></div><div style="width:30px;height:30px;border-radius:6px;background:#fff5f4;display:flex;align-items:center;justify-content:center;flex-shrink:0"><i class="ti ti-message-circle" style="color:#c93a2a;font-size:14px"></i></div><div style="flex:1;min-width:0"><div class="vh-check-txt" style="font-weight:700;font-size:13px">Raison de la vente</div><div style="font-size:12px;color:#5f646d;margin-top:1px">Une réponse évasive ou une urgence méritent d'être creusées</div></div></div>
       </div>
       <div class="vh-tip vh-tip-blue"><i class="ti ti-bulb"></i><span><strong>Astuce :</strong> une seconde visite, seul ou avec un proche, permet de vérifier à froid ce qui a pu être manqué la première fois.</span></div>
-      <div class="vh-tip vh-tip-red"><i class="ti ti-alert-triangle"></i><span><strong>Garantie des vices cachés :</strong> seuls les défauts invisibles lors de la visite peuvent être invoqués après la vente. Inspectez chaque pièce avec soin.</span></div>
+      <div class="vh-tip vh-tip-red"><i class="ti ti-alert-triangle"></i><span><strong>Garantie des vices cachés :</strong> seuls les défauts graves que vous ne pouviez pas voir peuvent être invoqués, et l'acte d'un vendeur particulier exclut souvent cette garantie, sauf s'il connaissait le défaut. Posez vos questions par écrit.</span></div>
       <div style="margin:14px 0 4px;font-size:12px;font-weight:700;color:#5f646d;text-transform:uppercase;letter-spacing:.07em">Document à utiliser</div>
       <div onclick="openDoc('visite')" style="display:flex;align-items:center;gap:12px;padding:12px 14px;background:#f6f7f9;border:1.5px solid #e6e7ea;border-radius:10px;cursor:pointer">
         <div style="width:36px;height:36px;border-radius:10px;background:#fff5f4;display:flex;align-items:center;justify-content:center;flex-shrink:0"><i class="ti ti-door-enter" style="color:#c93a2a;font-size:15px"></i></div>
-        <div style="flex:1"><div style="font-size:13px;font-weight:700;color:#16181d">Bon de visite</div><div style="font-size:12px;color:#5f646d;margin-top:2px">Signé avec le vendeur — preuve via SansAgents</div></div>
+        <div style="flex:1"><div style="font-size:13px;font-weight:700;color:#16181d">Bon de visite</div><div style="font-size:12px;color:#5f646d;margin-top:2px">Signé avec le vendeur : une trace écrite</div></div>
         <i class="ti ti-chevron-right" style="color:#b9bdc5;font-size:15px;flex-shrink:0"></i>
       </div>
       <div class="vh-actions"></div>
@@ -426,20 +430,20 @@ body { background: var(--bg); padding-bottom: calc(var(--bot-h) + 20px); overflo
     <div class="vh-card-head" onclick="openStep(5)">
       <div class="vh-card-ico"><i class="ti ti-files"></i></div>
       <div class="vh-card-info"><div class="vh-card-num">Étape 5</div><div class="vh-card-title">Vérifier les documents avant de faire une offre</div></div>
-      <button class="vh-head-done" onclick="event.stopPropagation();markDone(5)"><i class="ti ti-check"></i> Terminé</button>
+      <button class="vh-head-done" onclick="event.stopPropagation();markDone(5)"><i class="ti ti-check"></i> C'est fait ?</button>
       <i class="ti ti-chevron-down vh-chevron"></i>
     </div>
     <div class="vh-body">
       <p class="vh-desc">Demandez le dossier de diagnostics techniques complet, et pour un bien en copropriété, les PV des dernières AG et le montant des charges. Ce contrôle en amont évite les surprises que le notaire découvrirait bien plus tard.</p>
       <div class="vh-checks">
         <div class="vh-check" onclick="tc(this)" style="padding:10px 0"><div class="vh-check-box"></div><div style="width:30px;height:30px;border-radius:6px;background:#fff5f4;display:flex;align-items:center;justify-content:center;flex-shrink:0"><i class="ti ti-leaf" style="color:#c93a2a;font-size:14px"></i></div><div style="flex:1;min-width:0"><div class="vh-check-txt" style="font-weight:700;font-size:13px">Dossier de diagnostics techniques (DDT)</div><div style="font-size:12px;color:#5f646d;margin-top:1px">DPE, ERP, électricité, gaz, plomb, amiante selon le bien</div></div></div>
-        <div class="vh-check" onclick="tc(this)" style="padding:10px 0"><div class="vh-check-box"></div><div style="width:30px;height:30px;border-radius:6px;background:#fff5f4;display:flex;align-items:center;justify-content:center;flex-shrink:0"><i class="ti ti-file-text" style="color:#c93a2a;font-size:14px"></i></div><div style="flex:1;min-width:0"><div class="vh-check-txt" style="font-weight:700;font-size:13px">PV des 3 dernières AG</div><div style="font-size:12px;color:#5f646d;margin-top:1px">En copropriété — révèle les travaux votés ou à venir</div></div></div>
+        <div class="vh-check" onclick="tc(this)" style="padding:10px 0"><div class="vh-check-box"></div><div style="width:30px;height:30px;border-radius:6px;background:#fff5f4;display:flex;align-items:center;justify-content:center;flex-shrink:0"><i class="ti ti-file-text" style="color:#c93a2a;font-size:14px"></i></div><div style="flex:1;min-width:0"><div class="vh-check-txt" style="font-weight:700;font-size:13px">PV d'assemblée des 3 dernières années</div><div style="font-size:12px;color:#5f646d;margin-top:1px">En copropriété, avec le carnet d'entretien et le plan de travaux s'il existe</div></div></div>
         <div class="vh-check" onclick="tc(this)" style="padding:10px 0"><div class="vh-check-box"></div><div style="width:30px;height:30px;border-radius:6px;background:#fff5f4;display:flex;align-items:center;justify-content:center;flex-shrink:0"><i class="ti ti-receipt" style="color:#c93a2a;font-size:14px"></i></div><div style="flex:1;min-width:0"><div class="vh-check-txt" style="font-weight:700;font-size:13px">Montant des charges de copropriété</div><div style="font-size:12px;color:#5f646d;margin-top:1px">À intégrer dans votre budget mensuel réel</div></div></div>
         <div class="vh-check" onclick="tc(this)" style="padding:10px 0"><div class="vh-check-box"></div><div style="width:30px;height:30px;border-radius:6px;background:#fff5f4;display:flex;align-items:center;justify-content:center;flex-shrink:0"><i class="ti ti-ruler" style="color:#c93a2a;font-size:14px"></i></div><div style="flex:1;min-width:0"><div class="vh-check-txt" style="font-weight:700;font-size:13px">Mesurage loi Carrez</div><div style="font-size:12px;color:#5f646d;margin-top:1px">En copropriété — vérifie la surface privative officielle</div></div></div>
         <div class="vh-check" onclick="tc(this)" style="padding:10px 0"><div class="vh-check-box"></div><div style="width:30px;height:30px;border-radius:6px;background:#fff5f4;display:flex;align-items:center;justify-content:center;flex-shrink:0"><i class="ti ti-alert-circle" style="color:#c93a2a;font-size:14px"></i></div><div style="flex:1;min-width:0"><div class="vh-check-txt" style="font-weight:700;font-size:13px">Historique des sinistres</div><div style="font-size:12px;color:#5f646d;margin-top:1px">Dégât des eaux, incendie... demandez si le bien a été touché</div></div></div>
         <div class="vh-check" onclick="tc(this)" style="padding:10px 0"><div class="vh-check-box"></div><div style="width:30px;height:30px;border-radius:6px;background:#fff5f4;display:flex;align-items:center;justify-content:center;flex-shrink:0"><i class="ti ti-tool" style="color:#c93a2a;font-size:14px"></i></div><div style="flex:1;min-width:0"><div class="vh-check-txt" style="font-weight:700;font-size:13px">Factures de travaux et garanties</div><div style="font-size:12px;color:#5f646d;margin-top:1px">Conservez les preuves d'une éventuelle garantie décennale en cours</div></div></div>
       </div>
-      <div class="vh-tip vh-tip-blue"><i class="ti ti-info-circle"></i><span><strong>Bon à savoir :</strong> le vendeur doit vous remettre le DDT complet avant le compromis. Le demander dès cette étape évite tout retard côté notaire.</span></div>
+      <div class="vh-tip vh-tip-blue"><i class="ti ti-info-circle"></i><span><strong>Bon à savoir :</strong> l'état des risques (et l'audit énergétique d'une maison classée E, F ou G) doit vous être remis dès la première visite, le reste au plus tard avec le compromis. Demandez tout dès maintenant.</span></div>
       <div class="vh-tip vh-tip-blue"><i class="ti ti-shield-check"></i><span><strong>Garantie décennale :</strong> les travaux réalisés il y a moins de 10 ans peuvent encore être couverts. Demandez les factures et attestations d'assurance.</span></div>
       <div style="margin:14px 0 4px;font-size:12px;font-weight:700;color:#5f646d;text-transform:uppercase;letter-spacing:.07em">Outils recommandés</div>
       <div style="border:1.5px solid #e6e7ea;border-radius:10px;overflow:hidden;background:#f6f7f9">
@@ -467,7 +471,7 @@ body { background: var(--bg); padding-bottom: calc(var(--bot-h) + 20px); overflo
     <div class="vh-card-head" onclick="openStep(6)">
       <div class="vh-card-ico"><i class="ti ti-file-euro"></i></div>
       <div class="vh-card-info"><div class="vh-card-num">Étape 6</div><div class="vh-card-title">Faire une offre d'achat</div></div>
-      <button class="vh-head-done" onclick="event.stopPropagation();markDone(6)"><i class="ti ti-check"></i> Terminé</button>
+      <button class="vh-head-done" onclick="event.stopPropagation();markDone(6)"><i class="ti ti-check"></i> C'est fait ?</button>
       <i class="ti ti-chevron-down vh-chevron"></i>
     </div>
     <div class="vh-body">
@@ -479,7 +483,7 @@ body { background: var(--bg); padding-bottom: calc(var(--bot-h) + 20px); overflo
         <div class="vh-check" onclick="tc(this)" style="padding:10px 0"><div class="vh-check-box"></div><div style="width:30px;height:30px;border-radius:6px;background:#fff5f4;display:flex;align-items:center;justify-content:center;flex-shrink:0"><i class="ti ti-file-description" style="color:#c93a2a;font-size:14px"></i></div><div style="flex:1;min-width:0"><div class="vh-check-txt" style="font-weight:700;font-size:13px">Clauses suspensives complémentaires</div><div style="font-size:12px;color:#5f646d;margin-top:1px">Vente d'un bien existant, permis... si applicable</div></div></div>
         <div class="vh-check" onclick="tc(this)" style="padding:10px 0"><div class="vh-check-box"></div><div style="width:30px;height:30px;border-radius:6px;background:#fff5f4;display:flex;align-items:center;justify-content:center;flex-shrink:0"><i class="ti ti-mail" style="color:#c93a2a;font-size:14px"></i></div><div style="flex:1;min-width:0"><div class="vh-check-txt" style="font-weight:700;font-size:13px">Remise par écrit</div><div style="font-size:12px;color:#5f646d;margin-top:1px">Toujours formaliser, jamais un simple accord oral</div></div></div>
       </div>
-      <div class="vh-tip vh-tip-red"><i class="ti ti-alert-triangle"></i><span>Une offre au prix demandé engage le vendeur à l'accepter. En dessous, il reste libre de refuser, contre-proposer ou attendre.</span></div>
+      <div class="vh-tip vh-tip-red"><i class="ti ti-alert-triangle"></i><span>Une offre au prix demandé ne vous garantit pas toujours le bien. En dessous, le vendeur reste libre de refuser ou de contre-proposer. Ne versez jamais d'argent avec une offre.</span></div>
       <div style="margin:14px 0 4px;font-size:12px;font-weight:700;color:#5f646d;text-transform:uppercase;letter-spacing:.07em">Documents disponibles</div>
       <div style="border:1.5px solid #e6e7ea;border-radius:10px;overflow:hidden;background:#f6f7f9">
         <div onclick="openDoc('offre')" style="display:flex;align-items:center;gap:12px;padding:12px 14px;border-bottom:1px solid #eeeff1;cursor:pointer">
@@ -509,20 +513,20 @@ body { background: var(--bg); padding-bottom: calc(var(--bot-h) + 20px); overflo
     <div class="vh-card-head" onclick="openStep(7)">
       <div class="vh-card-ico"><i class="ti ti-certificate"></i></div>
       <div class="vh-card-info"><div class="vh-card-num">Étape 7</div><div class="vh-card-title">Signer chez le notaire</div></div>
-      <button class="vh-head-done" onclick="event.stopPropagation();markDone(7)"><i class="ti ti-trophy"></i> Achat conclu !</button>
+      <button class="vh-head-done" onclick="event.stopPropagation();markDone(7)"><i class="ti ti-trophy"></i> Achat conclu ?</button>
       <i class="ti ti-chevron-down vh-chevron"></i>
     </div>
     <div class="vh-body">
       <p class="vh-desc">Le compromis de vente engage les deux parties et ouvre un délai légal de rétractation de 10 jours pour l'acheteur. L'acte authentique, signé 3 à 4 mois plus tard, transfère définitivement la propriété.</p>
       <div class="vh-checks">
-        <div class="vh-check" onclick="tc(this)" style="padding:10px 0"><div class="vh-check-box"></div><div style="width:30px;height:30px;border-radius:6px;background:#fff5f4;display:flex;align-items:center;justify-content:center;flex-shrink:0"><i class="ti ti-file-check" style="color:#c93a2a;font-size:14px"></i></div><div style="flex:1;min-width:0"><div class="vh-check-txt" style="font-weight:700;font-size:13px">Compromis de vente</div><div style="font-size:12px;color:#5f646d;margin-top:1px">Premier engagement réciproque, signé devant notaire</div></div></div>
+        <div class="vh-check" onclick="tc(this)" style="padding:10px 0"><div class="vh-check-box"></div><div style="width:30px;height:30px;border-radius:6px;background:#fff5f4;display:flex;align-items:center;justify-content:center;flex-shrink:0"><i class="ti ti-file-check" style="color:#c93a2a;font-size:14px"></i></div><div style="flex:1;min-width:0"><div class="vh-check-txt" style="font-weight:700;font-size:13px">Compromis de vente</div><div style="font-size:12px;color:#5f646d;margin-top:1px">Vendeur et acheteur s'engagent. Signature chez un notaire (conseillé) ou entre vous</div></div></div>
         <div class="vh-check" onclick="tc(this)" style="padding:10px 0"><div class="vh-check-box"></div><div style="width:30px;height:30px;border-radius:6px;background:#fff5f4;display:flex;align-items:center;justify-content:center;flex-shrink:0"><i class="ti ti-clock" style="color:#c93a2a;font-size:14px"></i></div><div style="flex:1;min-width:0"><div class="vh-check-txt" style="font-weight:700;font-size:13px">Délai de rétractation</div><div style="font-size:12px;color:#5f646d;margin-top:1px">10 jours, sans motif ni pénalité — loi SRU</div></div></div>
         <div class="vh-check" onclick="tc(this)" style="padding:10px 0"><div class="vh-check-box"></div><div style="width:30px;height:30px;border-radius:6px;background:#fff5f4;display:flex;align-items:center;justify-content:center;flex-shrink:0"><i class="ti ti-building-bank" style="color:#c93a2a;font-size:14px"></i></div><div style="flex:1;min-width:0"><div class="vh-check-txt" style="font-weight:700;font-size:13px">Obtention du financement</div><div style="font-size:12px;color:#5f646d;margin-top:1px">La principale condition suspensive à lever</div></div></div>
         <div class="vh-check" onclick="tc(this)" style="padding:10px 0"><div class="vh-check-box"></div><div style="width:30px;height:30px;border-radius:6px;background:#fff5f4;display:flex;align-items:center;justify-content:center;flex-shrink:0"><i class="ti ti-files" style="color:#c93a2a;font-size:14px"></i></div><div style="flex:1;min-width:0"><div class="vh-check-txt" style="font-weight:700;font-size:13px">Documents au notaire</div><div style="font-size:12px;color:#5f646d;margin-top:1px">Fournissez tout ce qui est demandé, dans les délais</div></div></div>
-        <div class="vh-check" onclick="tc(this)" style="padding:10px 0"><div class="vh-check-box"></div><div style="width:30px;height:30px;border-radius:6px;background:#fff5f4;display:flex;align-items:center;justify-content:center;flex-shrink:0"><i class="ti ti-umbrella" style="color:#c93a2a;font-size:14px"></i></div><div style="flex:1;min-width:0"><div class="vh-check-txt" style="font-weight:700;font-size:13px">Assurance habitation</div><div style="font-size:12px;color:#5f646d;margin-top:1px">Souscrivez avant la signature — obligatoire dès la remise des clés</div></div></div>
+        <div class="vh-check" onclick="tc(this)" style="padding:10px 0"><div class="vh-check-box"></div><div style="width:30px;height:30px;border-radius:6px;background:#fff5f4;display:flex;align-items:center;justify-content:center;flex-shrink:0"><i class="ti ti-umbrella" style="color:#c93a2a;font-size:14px"></i></div><div style="flex:1;min-width:0"><div class="vh-check-txt" style="font-weight:700;font-size:13px">Assurance habitation</div><div style="font-size:12px;color:#5f646d;margin-top:1px">À souscrire pour le jour de la signature (obligatoire en copropriété)</div></div></div>
         <div class="vh-check" onclick="tc(this)" style="padding:10px 0"><div class="vh-check-box"></div><div style="width:30px;height:30px;border-radius:6px;background:#fff5f4;display:flex;align-items:center;justify-content:center;flex-shrink:0"><i class="ti ti-key" style="color:#c93a2a;font-size:14px"></i></div><div style="flex:1;min-width:0"><div class="vh-check-txt" style="font-weight:700;font-size:13px">Acte authentique et remise des clés</div><div style="font-size:12px;color:#5f646d;margin-top:1px">Transfert officiel de propriété — vous êtes chez vous !</div></div></div>
       </div>
-      <div class="vh-tip vh-tip-blue"><i class="ti ti-info-circle"></i><span><strong>Délai SRU :</strong> 10 jours après la signature du compromis pour se rétracter sans motif. Passé ce délai, la vente est ferme.</span></div>
+      <div class="vh-tip vh-tip-blue"><i class="ti ti-info-circle"></i><span><strong>Délai de rétractation :</strong> 10 jours pour changer d'avis, à partir du lendemain du jour où le compromis vous est notifié. Ensuite, vous ne pouvez renoncer sans frais que si une condition prévue n'est pas remplie (prêt refusé, par exemple). Le dépôt de garantie se verse au notaire, jamais au vendeur.</span></div>
       <div style="margin:14px 0 4px;font-size:12px;font-weight:700;color:#5f646d;text-transform:uppercase;letter-spacing:.07em">Ressource officielle</div>
       <div style="border:1.5px solid #e6e7ea;border-radius:10px;overflow:hidden;background:#f6f7f9">
         <a href="https://www.service-public.fr/particuliers/vosdroits/F2965" target="_blank" style="display:flex;align-items:center;gap:12px;padding:12px 14px;text-decoration:none;color:inherit">
@@ -565,6 +569,13 @@ body { background: var(--bg); padding-bottom: calc(var(--bot-h) + 20px); overflo
     <div class="vh-doc-info"><div class="vh-doc-name">Contre-proposition</div><div class="vh-doc-desc">Répondre à une offre trop basse</div></div>
     <i class="ti ti-chevron-right" style="color:var(--text3)"></i>
   </div>
+</div>
+
+<!-- SOURCES -->
+<div id="guideSources" style="margin:16px;padding:18px;background:#f6f7f9;border:1px solid #e6e7ea;border-radius:16px">
+  <h2 style="font-size:17px;margin-bottom:8px;line-height:1.35;color:#16181d">Sources vérifiées le 1er janvier 2027</h2>
+  <p style="font-size:14px;color:#3a3e46;line-height:1.6;margin-bottom:12px">Nous avons comparé les règles de ce guide aux pages ci-dessous. Les lois changent : pour votre cas précis, demandez à un notaire ou à l'ADIL de votre département (conseil gratuit).</p>
+  <ul style="font-size:14px;line-height:1.5;padding-left:18px;margin:0"><li style="margin-bottom:6px"><a href="https://www.service-public.gouv.fr/particuliers/vosdroits/F2965" target="_blank" rel="noopener" style="color:#c93a2a;font-weight:600">Compromis et promesse de vente</a></li><li style="margin-bottom:6px"><a href="https://www.service-public.gouv.fr/particuliers/vosdroits/F12239" target="_blank" rel="noopener" style="color:#c93a2a;font-weight:600">État des risques</a></li><li style="margin-bottom:6px"><a href="https://www.service-public.gouv.fr/particuliers/vosdroits/F10798" target="_blank" rel="noopener" style="color:#c93a2a;font-weight:600">Diagnostics à recevoir du vendeur</a></li><li style="margin-bottom:6px"><a href="https://www.service-public.gouv.fr/particuliers/vosdroits/F2604" target="_blank" rel="noopener" style="color:#c93a2a;font-weight:600">Documents à recevoir en copropriété</a></li><li style="margin-bottom:6px"><a href="https://www.service-public.gouv.fr/particuliers/vosdroits/F37110" target="_blank" rel="noopener" style="color:#c93a2a;font-weight:600">Audit énergétique</a></li><li style="margin-bottom:6px"><a href="https://www.service-public.gouv.fr/particuliers/vosdroits/F1673" target="_blank" rel="noopener" style="color:#c93a2a;font-weight:600">Refus du prêt : que devient la vente ?</a></li><li style="margin-bottom:6px"><a href="https://www.legifiscal.fr/reperes-fiscaux/droits-mutation-titre-onereux-dmto-taux.html" target="_blank" rel="noopener" style="color:#c93a2a;font-weight:600">Taxe de vente par département (Légifiscal)</a></li><li style="margin-bottom:6px"><a href="https://acpr.banque-france.fr/system/files/2026-07/202607_AS183_Financement_habitat_2025.pdf" target="_blank" rel="noopener" style="color:#c93a2a;font-weight:600">Règle des 35&nbsp;% : Banque de France (PDF)</a></li></ul>
 </div>
 
 <!-- CTA -->
@@ -860,8 +871,8 @@ function buildDoc(type){
     document.getElementById('docOffre').innerHTML=
       mDocHead('Offre d\'achat',refid('OA'),'ti-file-euro','#3b82f6','Proposition d\'acquisition entre particuliers')+
       mDocAdr(adr)+mDocParts(['Acquéreur','Vendeur'],[ach,vdr])+
-      mDocSec('Conditions','ti-currency-euro',mDocKV([['Montant proposé',mt+' €',true],['Frais de notaire','À la charge de l\'acquéreur (~7,5%)'],['Validité','Jusqu\'au '+val]]))+
-      mDocSec('Conditions suspensives','ti-shield-check',mDocLegal('Offre conditionnée à l\'obtention d\'un prêt immobilier aux conditions du marché. Ne constitue un engagement ferme qu\'après signature d\'un compromis de vente devant notaire.'))+
+      mDocSec('Conditions','ti-currency-euro',mDocKV([['Montant proposé',mt+' €',true],['Frais de notaire','À la charge de l\'acquéreur, en plus du prix'],['Validité','Jusqu\'au '+val]]))+
+      mDocSec('Conditions suspensives','ti-shield-check',mDocLegal('Offre conditionnée à l\'obtention d\'un prêt immobilier aux conditions du marché. Ne constitue un engagement ferme qu\'après signature d\'un compromis de vente.'))+
       mDocSigs([{l:'Signature de l\'acquéreur',n:ach},{l:'Réponse du vendeur',n:'☐ Acceptée   ☐ Refusée   ☐ Contre-prop.'}])+
       mDocEnd()+mDocFoot();
   }
