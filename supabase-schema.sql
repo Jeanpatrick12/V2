@@ -405,11 +405,11 @@ CREATE POLICY "favorites_insert" ON public.favorites FOR INSERT
   WITH CHECK (auth.uid() IS NOT NULL AND user_id = auth.uid());
 CREATE POLICY "favorites_delete" ON public.favorites FOR DELETE USING (user_id = auth.uid());
 
--- avis : dépôt libre (même sans compte), lecture publique limitée aux avis approuvés
+-- avis : compte obligatoire pour déposer, lecture publique limitée aux avis approuvés
 DROP POLICY IF EXISTS "avis_select" ON public.avis;
 DROP POLICY IF EXISTS "avis_insert" ON public.avis;
 CREATE POLICY "avis_select" ON public.avis FOR SELECT USING (status = 'approved');
-CREATE POLICY "avis_insert" ON public.avis FOR INSERT WITH CHECK (true);
+CREATE POLICY "avis_insert" ON public.avis FOR INSERT TO authenticated WITH CHECK (auth.uid() IS NOT NULL);
 
 -- avis : modération réservée aux comptes profiles.role = 'admin' (page admin.html)
 DROP POLICY IF EXISTS "avis_select_admin" ON public.avis;
