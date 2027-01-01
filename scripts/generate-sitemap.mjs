@@ -40,6 +40,7 @@ const STATIC_PAGES = [
   ["/guide-acheteur", "monthly", "0.7"],
   ["/guide-loueur", "monthly", "0.7"],
   ["/estimer-son-bien", "monthly", "0.7"],
+  ["/dpe-2027", "monthly", "0.9"],
   ["/deposer", "monthly", "0.8"],
   ["/professionnels", "weekly", "0.7"],
   ["/a-propos", "monthly", "0.5"],
