@@ -711,8 +711,15 @@
   }
 
   /* ── Annonces ──────────────────────────────────────────────────── */
-  function getAllListings() { return DEMO_LISTINGS.concat(_cache.dbListings); }
-  function getListingById(id) { return getAllListings().find((l) => l.id === id) || null; }
+  // Les annonces de démonstration sans photo ne sont plus affichées dans les
+  // listes (rien n'est supprimé). Pour les remontrer : MASQUER_DEMOS = false.
+  const MASQUER_DEMOS = true;
+  function getAllListings() {
+    const toutes = DEMO_LISTINGS.concat(_cache.dbListings);
+    if (!MASQUER_DEMOS) return toutes;
+    return toutes.filter((l) => !(isDemoListing(l.id) && !(l.photos && l.photos.length)));
+  }
+  function getListingById(id) { return DEMO_LISTINGS.concat(_cache.dbListings).find((l) => l.id === id) || null; }
   function isDemoListing(id) {
     if (DEMO_LISTINGS.some((l) => l.id === id)) return true;
     const l = _cache.dbListings.find((x) => x.id === id);

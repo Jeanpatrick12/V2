@@ -33,7 +33,7 @@ gtag('consent', 'default', {'analytics_storage': (localStorage.getItem('sa_conse
 <!-- Leaflet est chargé à la demande (voir loadLeaflet()) une fois les données de l'annonce disponibles -->
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.121.0/dist/umd/supabase.js" integrity="sha384-8iyj9fdzaHyaEbnrpV+/XO7DfQDpyCLUCXjvf8ZUSCdo2V6Tl2aFEkgp+PKsaN+p" crossorigin="anonymous"></script>
 <script src="sa-config.js"></script>
-<script src="sa-shared.js?v=57"></script>
+<script src="sa-shared.js?v=58"></script>
 <script src="sa-poi.js?v=4"></script>
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
@@ -1399,7 +1399,7 @@ function miniCardHTML(l){
       <span class="sa-mini-badge ${l.transaction === 'vente' ? 'vente' : 'location'}">${l.transaction === 'vente' ? 'Vente' : 'Location'}</span>
     </div>
     <div class="sa-mini-body">
-      <div class="sa-mini-price">${SA.fmtPriceTransaction(l)} ${l.surface ? `<span class="sa-mini-pricem2">${SA.fmtPrice(Math.round(l.price / l.surface))}/m²</span>` : ''}</div>
+      <div class="sa-mini-price">${SA.fmtPriceTransaction(l)} ${l.surface ? `<span class="sa-mini-pricem2">${SA.fmtPrice(Math.round(l.price / l.surface))}/m²</span>` : ''}${SA.isDemoListing(l.id) ? ' <span class="sa-card-demo-tag">Démo</span>' : ''}</div>
       <div class="sa-mini-meta">${l.surface} m² · ${l.pieces || '—'} pièce${l.pieces > 1 ? 's' : ''}${l.chambres ? ' · ' + l.chambres + ' ch.' : ''}</div>
       <div class="sa-mini-addr"><i class="ti ti-map-pin"></i> ${SA.escapeHtml(l.ville || '')}${l.postal ? ' (' + l.postal + ')' : ''}</div>
     </div>
