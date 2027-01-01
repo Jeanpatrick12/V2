@@ -628,7 +628,7 @@ function render(l) {
 
     // ── Annonces similaires ──
     '<div class="m-section-divider"></div>' +
-    '<div style="padding:28px var(--pad) 12px">' +
+    '<div id="similarTitre" style="padding:28px var(--pad) 12px">' +
       '<h3 style="font-size:15px;font-weight:700;">Annonces similaires</h3>' +
     '</div>' +
     '<div class="m-carousel" style="padding:0 var(--pad)" id="similarCarousel"></div>' +
@@ -803,6 +803,10 @@ function loadAvisSectionListing(listingId) {
   });
 }
 
+// Seulement cette section : el.parentElement est la page entière.
+function masquerSimilaires() {
+  ['similarTitre', 'similarCarousel'].forEach(function(id){ document.getElementById(id).style.display = 'none'; });
+}
 function renderSimilar(l) {
   var el = document.getElementById('similarCarousel');
   if(!el) return;
@@ -831,7 +835,7 @@ function renderSimilar(l) {
     .sort(function(a,b){ return b.s - a.s; })
     .slice(0, 8)
     .map(function(o){ return o.x; });
-  if(!similar.length) { el.parentElement.style.display='none'; return; }
+  if(!similar.length) { masquerSimilaires(); return; }
   var GRAD = {vente:'linear-gradient(135deg,#4f6d9e,#7890b8)',location:'linear-gradient(135deg,#4a7c6b,#6aaa90)'};
   el.innerHTML = similar.map(function(x) {
     var xph = x.photos && x.photos[0];
@@ -852,7 +856,7 @@ function renderSimilar(l) {
       '</div>' +
     '</div>';
   }).join('') + '<div style="width:1px;flex-shrink:0;margin-right:6px"></div>';
-  } catch (e) { el.parentElement.style.display='none'; }
+  } catch (e) { masquerSimilaires(); }
 }
 
 function requestDossierM() {
