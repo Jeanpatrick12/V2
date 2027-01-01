@@ -134,6 +134,10 @@ window.SAPOI = (function () {
       ".sapoi-pres{margin-top:14px;border:1px solid #ececef;border-radius:14px;overflow:hidden}.sapoi-pres:empty{display:none}.sapoi-pres h3{font-size:14px;margin:0;padding:13px 16px;background:#fafafa;border-bottom:1px solid #f0f0f2;color:#111}" +
       ".sapoi-li{display:flex;align-items:center;gap:12px;padding:10px 16px;border-bottom:1px solid #f3f3f5;font-size:13.5px;line-height:1.4;color:#222}.sapoi-li .sapoi{position:static;transform:none;box-shadow:none;flex-shrink:0}.sapoi-li span.t{flex:1;min-width:0}.sapoi-li small{display:block;color:#777;font-size:12px}.sapoi-li em{font-style:normal;color:#444;font-weight:600;white-space:nowrap;font-variant-numeric:tabular-nums}" +
       ".sapoi-pres p{margin:0;padding:10px 16px;font-size:11.5px;line-height:1.5;color:#777}";
+    st.textContent += ".sapoi-titre{display:flex;align-items:center;gap:6px;width:100%;border:none;background:none;padding:0;margin:0 0 6px;font:700 12.5px/1.3 -apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Arial,sans-serif;color:#222;cursor:pointer;text-align:left;min-height:28px;white-space:nowrap}@media(max-width:768px){.leaflet-bottom .sapoi-grand{margin-bottom:42px!important}.sapoi-titre{font-size:12px;gap:4px}}.sapoi-titre i{font-size:15px;color:#E84533}.sapoi-titre i:last-child{margin-left:auto;color:#555;transition:transform .15s}.sapoi-plie .sapoi-titre{margin:0}.sapoi-plie .sapoi-titre i:last-child{transform:rotate(180deg)}.sapoi-plie>:not(.sapoi-titre){display:none!important}" +
+      ".sapoi-oeil{display:none;align-items:center;gap:6px;width:100%;margin-top:8px;padding:7px 9px;border:1px solid #dcdde1;border-radius:8px;background:#fff;color:#333;font-weight:600;font-size:12px;line-height:1.3;text-align:left;font-family:inherit;cursor:pointer}.sapoi-oeil.oui{display:flex}" +
+      ".sapoi-grand{display:flex!important;align-items:center;gap:6px;height:38px;padding:0 13px;border:none;border-radius:10px;background:#fff;color:#222;font:700 12.5px/1 -apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Arial,sans-serif;box-shadow:0 2px 10px rgba(15,20,25,.25);cursor:pointer}.sapoi-grand i{font-size:17px}.sapoi-grand:hover{color:#E84533}" +
+      ".sapoi-plein{position:fixed!important;inset:0!important;width:100%!important;height:100%!important;max-width:none!important;max-height:none!important;min-height:0!important;margin:0!important;border:none!important;border-radius:0!important;z-index:100000!important;background:#eef1f3}.sapoi-plein .leaflet-container{height:100%!important}body.sapoi-fixe{overflow:hidden!important}";
     document.head.appendChild(st);
   }
   function pastille(l) {
@@ -145,11 +149,67 @@ window.SAPOI = (function () {
       (l.lignes.length ? "<div>" + l.lignes.map(function (x) { return '<span class="sapoi-l">' + esc(x) + "</span>"; }).join("") + "</div>" : "") + "</div>";
   }
 
+  // Bouton "Agrandir" : la zone passe par-dessus toute la page. On n'utilise pas
+  // l'API plein écran du navigateur, absente sur iPhone. La zone est déplacée
+  // dans <body> le temps de l'agrandissement pour échapper aux blocs parents.
+  function agrandir(map, zone, position) {
+    const ctl = L.control({ position: position }); let repere = null, molette = false, b;
+    function libelle() {
+      b.innerHTML = repere ? '<i class="ti ti-x"></i> Fermer' : '<i class="ti ti-arrows-maximize"></i> Agrandir';
+      b.setAttribute("aria-label", repere ? "Fermer la grande carte" : "Agrandir la carte");
+    }
+    function basculer() {
+      if (!repere) {
+        molette = map.scrollWheelZoom.enabled();
+        repere = document.createElement("div"); repere.style.height = zone.offsetHeight + "px";
+        zone.parentNode.insertBefore(repere, zone); document.body.appendChild(zone);
+        map.scrollWheelZoom.enable();
+      } else {
+        repere.parentNode.replaceChild(zone, repere); repere = null;
+        if (!molette) map.scrollWheelZoom.disable();
+      }
+      zone.classList.toggle("sapoi-plein", !!repere); document.body.classList.toggle("sapoi-fixe", !!repere);
+      libelle(); map.invalidateSize({ animate: false });
+      if (!repere) zone.scrollIntoView({ block: "nearest" });
+      b.focus({ preventScroll: true });
+    }
+    ctl.onAdd = function () {
+      b = document.createElement("button"); b.type = "button"; b.className = "sapoi-grand leaflet-control"; libelle();
+      L.DomEvent.disableClickPropagation(b); b.addEventListener("click", basculer); return b;
+    };
+    ctl.addTo(map);
+    document.addEventListener("keydown", function (e) { if (e.key === "Escape" && repere) basculer(); });
+  }
+
+  // Titre du panneau : un vrai bouton qui replie ou déplie la liste.
+  function plier(panneau, replie) {
+    const titre = panneau.querySelector("[class*=-title]"); if (!titre) return;
+    const b = document.createElement("button"); b.type = "button"; b.className = "sapoi-titre";
+    b.innerHTML = '<i class="ti ti-map-pins"></i> À proximité <i class="ti ti-chevron-up"></i>';
+    titre.parentNode.replaceChild(b, titre);
+    const poser = function (x) { panneau.classList.toggle("sapoi-plie", x); b.setAttribute("aria-expanded", String(!x)); };
+    b.addEventListener("click", function () { poser(!panneau.classList.contains("sapoi-plie")); });
+    poser(!!replie);
+  }
+
   // Branche les cases à cocher d'une carte. "panneau" reçoit la ligne d'information.
-  function attacher(map, panneau, avantZoom) {
+  function attacher(map, panneau, avantZoom, options) {
     style();
-    const actives = {}; let info = null, minuterie = null;
-    if (panneau) { info = document.createElement("div"); info.className = "sapoi-info"; info.setAttribute("aria-live", "polite"); panneau.appendChild(info); }
+    const actives = {}, opt = options || {}; let info = null, minuterie = null, oeil = null, masque = false;
+    if (panneau) plier(panneau.closest(".sa-map-panel,.m-map-panel") || panneau, opt.replie);
+    agrandir(map, opt.zone || map.getContainer().parentNode, opt.position || "topright");
+    if (panneau) { info = document.createElement("div"); info.className = "sapoi-info"; info.setAttribute("aria-live", "polite"); panneau.appendChild(info);
+      oeil = document.createElement("button"); oeil.type = "button"; oeil.className = "sapoi-oeil"; panneau.appendChild(oeil);
+      oeil.addEventListener("click", function () { masquer(!masque); });
+    }
+    // Cache ou réaffiche les icônes sans perdre les cases cochées.
+    function masquer(x) {
+      masque = x;
+      Object.keys(actives).forEach(function (k) { if (x) map.removeLayer(actives[k].groupe); else actives[k].groupe.addTo(map); });
+      if (!oeil) return;
+      oeil.classList.toggle("oui", Object.keys(actives).length > 0);
+      oeil.innerHTML = x ? '<i class="ti ti-eye"></i> Afficher les icônes' : '<i class="ti ti-eye-off"></i> Masquer les icônes';
+    }
     function dire() {
       if (!info) return;
       info.innerHTML = Object.keys(actives).map(function (k) { return actives[k].texte; }).filter(Boolean).map(esc).join("<br>");
@@ -197,12 +257,13 @@ window.SAPOI = (function () {
     return {
       basculer: function (key, oui) {
         if (!oui) {
-          if (actives[key]) { map.removeLayer(actives[key].groupe); delete actives[key]; dire(); }
+          if (actives[key]) { map.removeLayer(actives[key].groupe); delete actives[key]; dire(); masquer(masque && Object.keys(actives).length > 0); }
           if (key === "ecoles") map.attributionControl.removeAttribution("Éducation nationale");
           return;
         }
         if (actives[key]) return;
         actives[key] = { groupe: L.layerGroup().addTo(map), lieux: [], charges: [], types: [], tour: 0, texte: "Chargement…", complet: true };
+        masquer(false);
         dire();
         if (key === "ecoles") map.attributionControl.addAttribution("Éducation nationale");
         if (map.getZoom() < 14 && avantZoom) { avantZoom(); map.setView(map.getCenter(), 14, { animate: false }); }
