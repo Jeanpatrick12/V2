@@ -183,6 +183,10 @@ body { background: var(--bg); padding-bottom: calc(var(--bot-h) + 20px); overflo
   .vh-sheet-handle { display: none; }
   body { padding: 0; }
 }
+.vh-card:not(.done) .vh-head-done{background:white;border-color:#cfd2d8;color:#3a3e46}
+.vh-card.done .vh-head-done{font-size:0}
+.vh-card.done .vh-head-done i{font-size:13px}
+.vh-card.done .vh-head-done::after{content:'Fait';font-size:12px}
 </style>
 <link rel="stylesheet" href="/sa-type.css?v=1">
 </head>
@@ -200,9 +204,9 @@ body { background: var(--bg); padding-bottom: calc(var(--bot-h) + 20px); overflo
 
 <!-- HERO -->
 <div class="vh-hero">
-  <div class="vh-badge"><i class="ti ti-shield-check"></i> Guide officiel · Gratuit</div>
+  <div class="vh-badge"><i class="ti ti-shield-check"></i> Guide gratuit · Vérifié le 1er janvier 2027</div>
   <h1>Vendez sans agent,<br><em>étape par étape</em></h1>
-  <p>Tout ce qu'il vous faut pour vendre sans agence immobilière, sereinement et sans commission cachée. 9 étapes guidées, des checklists, des conseils et des documents prêts à imprimer.</p>
+  <p>Tout ce qu'il vous faut pour vendre sans agence immobilière. 9 étapes, dans l'ordre, des checklists, des conseils et des documents prêts à imprimer.</p>
   <div class="vh-stats">
     <div class="vh-stat-card">
       <div class="vh-sc-top" style="background:rgba(255,255,255,.25)"></div>
@@ -217,11 +221,11 @@ body { background: var(--bg); padding-bottom: calc(var(--bot-h) + 20px); overflo
     <div class="vh-stat-card">
       <div class="vh-sc-top" style="background:#ff7a68"></div>
       <div class="vh-sc-val" style="color:#ffa08c">10k€</div>
-      <div class="vh-sc-lbl">Économisés en moyenne vs agence</div>
+      <div class="vh-sc-lbl">Économisés sur une vente à 250 000 €, face à une agence à 5 % (après l'offre à 0 %)</div>
     </div>
     <div class="vh-stat-card">
       <div class="vh-sc-top" style="background:rgba(255,255,255,.15)"></div>
-      <div class="vh-sc-val" style="color:rgba(255,255,255,.7)">6</div>
+      <div class="vh-sc-val" style="color:rgba(255,255,255,.7)">7</div>
       <div class="vh-sc-lbl">Modèles de documents inclus</div>
     </div>
   </div>
@@ -268,7 +272,7 @@ body { background: var(--bg); padding-bottom: calc(var(--bot-h) + 20px); overflo
     <div class="vh-card-head" onclick="openStep(1)">
       <div class="vh-card-ico"><i class="ti ti-chart-line"></i></div>
       <div class="vh-card-info"><div class="vh-card-num">Étape 1</div><div class="vh-card-title">Estimer son bien</div></div>
-      <button class="vh-head-done" onclick="event.stopPropagation();markDone(1)"><i class="ti ti-check"></i> Terminé</button>
+      <button class="vh-head-done" onclick="event.stopPropagation();markDone(1)"><i class="ti ti-check"></i> C'est fait ?</button>
       <i class="ti ti-chevron-down vh-chevron"></i>
     </div>
     <div class="vh-body">
@@ -285,7 +289,7 @@ body { background: var(--bg); padding-bottom: calc(var(--bot-h) + 20px); overflo
         <a href="https://app.dvf.etalab.gouv.fr/" target="_blank" style="display:flex;align-items:center;gap:12px;padding:12px 14px;border-bottom:1px solid #eeeff1;text-decoration:none;color:inherit">
           <div style="flex:1;min-width:0">
             <div style="font-size:13px;font-weight:700;color:#16181d;display:flex;align-items:center;gap:6px;flex-wrap:wrap">DVF Étalab <span style="font-size:10px;font-weight:800;color:#15803d;background:#eaf7ef;border:1px solid #bfe5cd;border-radius:6px;padding:2px 6px;letter-spacing:.05em">OFFICIEL</span></div>
-            <div style="font-size:12px;color:#5f646d;margin-top:2px">Toutes les ventes notariées réelles en France — données gouvernementales</div>
+            <div style="font-size:12px;color:#5f646d;margin-top:2px">Les prix de vente réels (sauf Alsace, Moselle et Mayotte) — données de l'État</div>
           </div>
           <i class="ti ti-external-link" style="color:#c93a2a;font-size:15px;flex-shrink:0"></i>
         </a>
@@ -340,13 +344,13 @@ body { background: var(--bg); padding-bottom: calc(var(--bot-h) + 20px); overflo
     <div class="vh-card-head" onclick="openStep(2)">
       <div class="vh-card-ico"><i class="ti ti-files"></i></div>
       <div class="vh-card-info"><div class="vh-card-num">Étape 2</div><div class="vh-card-title">Préparer les documents</div></div>
-      <button class="vh-head-done" onclick="event.stopPropagation();markDone(2)"><i class="ti ti-check"></i> Terminé</button>
+      <button class="vh-head-done" onclick="event.stopPropagation();markDone(2)"><i class="ti ti-check"></i> C'est fait ?</button>
       <i class="ti ti-chevron-down vh-chevron"></i>
     </div>
     <div class="vh-body">
       <p class="vh-desc">Anticipez — certains documents (DDT, titre de propriété) peuvent prendre plusieurs semaines à obtenir. Cochez chaque document au fur et à mesure que vous le rassemblez.</p>
 
-      <div class="vh-tip" style="margin:0 14px 14px;background:#eaf7ef;border-color:#bfe5cd;color:#166534"><i class="ti ti-circle-check" style="color:#15803d"></i><span><strong>Pas de panique.</strong> Vous n'avez pas besoin de tout réunir avant de publier. Il faut le DPE dès l'annonce et, s'il est obligatoire, l'audit énergétique dès la première visite. Le reste n'est exigible qu'à la signature du compromis.</span></div>
+      <div class="vh-tip" style="margin:0 14px 14px;background:#eaf7ef;border-color:#bfe5cd;color:#166534"><i class="ti ti-circle-check" style="color:#15803d"></i><span><strong>Pas de panique.</strong> Vous n'avez pas besoin de tout réunir avant de publier. Il faut le DPE dès l'annonce et, s'il est obligatoire, l'audit énergétique dès la première visite. Remettez l'état des risques dès la première visite aussi. Le reste du dossier doit être prêt au plus tard pour la signature du compromis.</span></div>
 
       <!-- Catégorie 1 -->
       <div style="margin:0 14px 6px;background:#1e293b;border-left:4px solid #E84533;border-radius:10px;padding:9px 13px;display:flex;align-items:center;gap:10px;cursor:pointer" onclick="toggleSec('sec-vh-identite',this)"><i class="ti ti-shield-check" style="color:#ff7a68;font-size:15px;flex-shrink:0"></i><div style="flex:1"><div style="margin-bottom:6px"><span style="background:#D93B29;color:white;font-size:10px;font-weight:800;padding:2px 7px;border-radius:16px;letter-spacing:.06em;text-transform:uppercase">Obligatoires</span></div><div style="font-size:12px;font-weight:700;color:white">Identité et propriété</div></div><i class="ti ti-chevron-right sec-chev" style="color:rgba(255,255,255,.68);font-size:14px;flex-shrink:0;transition:transform .25s;transform:rotate(90deg)"></i></div>
@@ -370,7 +374,7 @@ body { background: var(--bg); padding-bottom: calc(var(--bot-h) + 20px); overflo
         <div class="vh-check" onclick="tc(this)" style="padding:9px 0">
           <div class="vh-check-box"></div>
           <div style="width:30px;height:30px;border-radius:6px;background:#fff5f4;display:flex;align-items:center;justify-content:center;flex-shrink:0"><i class="ti ti-leaf" style="color:#c93a2a;font-size:14px"></i></div>
-          <div style="flex:1;min-width:0"><div class="vh-check-txt" style="font-weight:700;font-size:13px">DPE <span style="font-weight:400;color:#5f646d;font-size:12px">— Diagnostic de Performance Énergétique</span></div><div style="font-size:12px;color:#5f646d;margin-top:1px">Validité 10 ans — inclut les étiquettes énergie et climat</div></div>
+          <div style="flex:1;min-width:0"><div class="vh-check-txt" style="font-weight:700;font-size:13px">DPE <span style="font-weight:400;color:#5f646d;font-size:12px">— Diagnostic de Performance Énergétique</span></div><div style="font-size:12px;color:#5f646d;margin-top:1px">Validité 10 ans (les DPE faits avant juillet 2021 ne sont plus valables) — étiquettes énergie et climat</div></div>
         </div>
         <div class="vh-check" onclick="tc(this)" style="padding:9px 0">
           <div class="vh-check-box"></div>
@@ -380,7 +384,7 @@ body { background: var(--bg); padding-bottom: calc(var(--bot-h) + 20px); overflo
         <div class="vh-check" onclick="tc(this)" style="padding:9px 0">
           <div class="vh-check-box"></div>
           <div style="width:30px;height:30px;border-radius:6px;background:#fff5f4;display:flex;align-items:center;justify-content:center;flex-shrink:0"><i class="ti ti-map-pins" style="color:#c93a2a;font-size:14px"></i></div>
-          <div style="flex:1;min-width:0"><div class="vh-check-txt" style="font-weight:700;font-size:13px">ERP <span style="font-weight:400;color:#5f646d;font-size:12px">— État des Risques et Pollutions</span></div><div style="font-size:12px;color:#5f646d;margin-top:1px">À refaire à chaque vente · validité 6 mois — <a href="https://www.service-public.fr/particuliers/vosdroits/F10798" target="_blank" onclick="event.stopPropagation()" style="color:#c93a2a;font-weight:600">service-public.fr</a></div></div>
+          <div style="flex:1;min-width:0"><div class="vh-check-txt" style="font-weight:700;font-size:13px">ERP <span style="font-weight:400;color:#5f646d;font-size:12px">— État des risques</span></div><div style="font-size:12px;color:#5f646d;margin-top:1px">À remettre dès la première visite, daté de moins de 6 mois. Vous pouvez le remplir vous-même sur Géorisques — <a href="https://www.service-public.fr/particuliers/vosdroits/F10798" target="_blank" onclick="event.stopPropagation()" style="color:#c93a2a;font-weight:600">service-public.fr</a></div></div>
         </div>
         <div class="vh-check" onclick="tc(this)" style="padding:9px 0">
           <div class="vh-check-box"></div>
@@ -400,12 +404,12 @@ body { background: var(--bg); padding-bottom: calc(var(--bot-h) + 20px); overflo
         <div class="vh-check" onclick="tc(this)" style="padding:9px 0">
           <div class="vh-check-box"></div>
           <div style="width:30px;height:30px;border-radius:6px;background:#fff5f4;display:flex;align-items:center;justify-content:center;flex-shrink:0"><i class="ti ti-microscope" style="color:#c93a2a;font-size:14px"></i></div>
-          <div style="flex:1;min-width:0"><div class="vh-check-txt" style="font-weight:700;font-size:13px">Amiante <span style="font-weight:400;font-size:12px;color:#5f646d">— si construction avant 1997</span></div><div style="font-size:12px;color:#5f646d;margin-top:1px">Conditionnel</div></div>
+          <div style="flex:1;min-width:0"><div class="vh-check-txt" style="font-weight:700;font-size:13px">Amiante <span style="font-weight:400;font-size:12px;color:#5f646d">— si permis de construire avant le 1er juillet 1997</span></div><div style="font-size:12px;color:#5f646d;margin-top:1px">Conditionnel</div></div>
         </div>
         <div class="vh-check" onclick="tc(this)" style="padding:9px 0">
           <div class="vh-check-box"></div>
           <div style="width:30px;height:30px;border-radius:6px;background:#fff5f4;display:flex;align-items:center;justify-content:center;flex-shrink:0"><i class="ti ti-ripple" style="color:#c93a2a;font-size:14px"></i></div>
-          <div style="flex:1;min-width:0"><div class="vh-check-txt" style="font-weight:700;font-size:13px">Assainissement <span style="font-weight:400;font-size:12px;color:#5f646d">— si fosse septique</span></div><div style="font-size:12px;color:#5f646d;margin-top:1px">Conditionnel</div></div>
+          <div style="flex:1;min-width:0"><div class="vh-check-txt" style="font-weight:700;font-size:13px">Assainissement <span style="font-weight:400;font-size:12px;color:#5f646d">— si fosse septique, ou si votre commune l'impose</span></div><div style="font-size:12px;color:#5f646d;margin-top:1px">Conditionnel</div></div>
         </div>
         <div class="vh-check" onclick="tc(this)" style="padding:9px 0">
           <div class="vh-check-box"></div>
@@ -449,12 +453,12 @@ body { background: var(--bg); padding-bottom: calc(var(--bot-h) + 20px); overflo
           <div class="vh-check" onclick="tc(this)" style="border-color:#e6e7ea;border-bottom:none;padding:10px 13px">
             <div class="vh-check-box"></div>
             <div style="width:28px;height:28px;border-radius:6px;background:#eaf1ff;display:flex;align-items:center;justify-content:center;flex-shrink:0"><i class="ti ti-file-text" style="color:#1d4ed8;font-size:13px"></i></div>
-            <div style="flex:1;min-width:0"><div class="vh-check-txt" style="font-size:13px;font-weight:700">Règlement de copropriété</div><div style="font-size:12px;color:#5f646d;margin-top:1px">+ PV des 3 dernières AG + relevé de charges annuel</div></div>
+            <div style="flex:1;min-width:0"><div class="vh-check-txt" style="font-size:13px;font-weight:700">Règlement de copropriété</div><div style="font-size:12px;color:#5f646d;margin-top:1px">+ PV d'assemblée générale des 3 dernières années, carnet d'entretien, fiche synthétique, montant des charges, plan pluriannuel de travaux s'il existe. Demandez-les au syndic : le délai de rétractation de l'acheteur ne démarre qu'une fois ces documents remis</div></div>
           </div>
         </div>
       </div>
 
-      <div class="vh-tip vh-tip-red" style="margin:0 14px 14px"><i class="ti ti-alert-triangle"></i><span><strong>Attention :</strong> Sans DDT complet, la vente peut être annulée ou vous exposer à des recours de l'acheteur.</span></div>
+      <div class="vh-tip vh-tip-red" style="margin:0 14px 14px"><i class="ti ti-alert-triangle"></i><span><strong>Attention :</strong> S'il manque un diagnostic, vous restez responsable des défauts qu'il aurait dû signaler. Et sans état des risques, le délai de rétractation de l'acheteur ne démarre pas.</span></div>
     </div>
   </div>
 
@@ -463,7 +467,7 @@ body { background: var(--bg); padding-bottom: calc(var(--bot-h) + 20px); overflo
     <div class="vh-card-head" onclick="openStep(3)">
       <div class="vh-card-ico"><i class="ti ti-pencil"></i></div>
       <div class="vh-card-info"><div class="vh-card-num">Étape 3</div><div class="vh-card-title">Rédiger l'annonce</div></div>
-      <button class="vh-head-done" onclick="event.stopPropagation();markDone(3)"><i class="ti ti-check"></i> Terminé</button>
+      <button class="vh-head-done" onclick="event.stopPropagation();markDone(3)"><i class="ti ti-check"></i> C'est fait ?</button>
       <i class="ti ti-chevron-down vh-chevron"></i>
     </div>
     <div class="vh-body">
@@ -488,11 +492,11 @@ body { background: var(--bg); padding-bottom: calc(var(--bot-h) + 20px); overflo
     <div class="vh-card-head" onclick="openStep(4)">
       <div class="vh-card-ico"><i class="ti ti-camera"></i></div>
       <div class="vh-card-info"><div class="vh-card-num">Étape 4</div><div class="vh-card-title">Prendre les photos</div></div>
-      <button class="vh-head-done" onclick="event.stopPropagation();markDone(4)"><i class="ti ti-check"></i> Terminé</button>
+      <button class="vh-head-done" onclick="event.stopPropagation();markDone(4)"><i class="ti ti-check"></i> C'est fait ?</button>
       <i class="ti ti-chevron-down vh-chevron"></i>
     </div>
     <div class="vh-body">
-      <p class="vh-desc">De bonnes photos multiplient vos contacts par 3. Un smartphone récent suffit si vous suivez ces règles.</p>
+      <p class="vh-desc">Des photos nettes et lumineuses donnent envie de venir voir. Un smartphone récent suffit si vous suivez ces règles.</p>
       <div class="vh-checks">
         <div class="vh-check" onclick="tc(this)" style="padding:10px 0"><div class="vh-check-box"></div><div style="width:30px;height:30px;border-radius:6px;background:#fff5f4;display:flex;align-items:center;justify-content:center;flex-shrink:0"><i class="ti ti-sparkles" style="color:#c93a2a;font-size:14px"></i></div><div style="flex:1;min-width:0"><div class="vh-check-txt" style="font-weight:700;font-size:13px">Ranger et désencombrer</div><div style="font-size:12px;color:#5f646d;margin-top:1px">Dépersonnalisez chaque pièce avant de photographier</div></div></div>
         <div class="vh-check" onclick="tc(this)" style="padding:10px 0"><div class="vh-check-box"></div><div style="width:30px;height:30px;border-radius:6px;background:#fff5f4;display:flex;align-items:center;justify-content:center;flex-shrink:0"><i class="ti ti-sun" style="color:#c93a2a;font-size:14px"></i></div><div style="flex:1;min-width:0"><div class="vh-check-txt" style="font-weight:700;font-size:13px">Lumière naturelle</div><div style="font-size:12px;color:#5f646d;margin-top:1px">Photographiez en pleine journée, quand la luminosité est maximale</div></div></div>
@@ -512,11 +516,11 @@ body { background: var(--bg); padding-bottom: calc(var(--bot-h) + 20px); overflo
     <div class="vh-card-head" onclick="openStep(5)">
       <div class="vh-card-ico"><i class="ti ti-rocket"></i></div>
       <div class="vh-card-info"><div class="vh-card-num">Étape 5</div><div class="vh-card-title">Publier l'annonce</div></div>
-      <button class="vh-head-done" onclick="event.stopPropagation();markDone(5)"><i class="ti ti-check"></i> Terminé</button>
+      <button class="vh-head-done" onclick="event.stopPropagation();markDone(5)"><i class="ti ti-check"></i> C'est fait ?</button>
       <i class="ti ti-chevron-down vh-chevron"></i>
     </div>
     <div class="vh-body">
-      <p class="vh-desc">Publiez gratuitement sur SansAgents. Votre annonce est visible immédiatement par tous les acheteurs actifs.</p>
+      <p class="vh-desc">Publiez gratuitement sur SansAgents. Votre annonce est visible tout de suite par tous les visiteurs du site.</p>
       <div class="vh-checks">
         <div class="vh-check" onclick="tc(this)" style="padding:10px 0"><div class="vh-check-box"></div><div style="width:30px;height:30px;border-radius:6px;background:#fff5f4;display:flex;align-items:center;justify-content:center;flex-shrink:0"><i class="ti ti-user-circle" style="color:#c93a2a;font-size:14px"></i></div><div style="flex:1;min-width:0"><div class="vh-check-txt" style="font-weight:700;font-size:13px">Compte SansAgents</div><div style="font-size:12px;color:#5f646d;margin-top:1px">Créez votre compte ou connectez-vous</div></div></div>
         <div class="vh-check" onclick="tc(this)" style="padding:10px 0"><div class="vh-check-box"></div><div style="width:30px;height:30px;border-radius:6px;background:#fff5f4;display:flex;align-items:center;justify-content:center;flex-shrink:0"><i class="ti ti-forms" style="color:#c93a2a;font-size:14px"></i></div><div style="flex:1;min-width:0"><div class="vh-check-txt" style="font-weight:700;font-size:13px">Formulaire complet</div><div style="font-size:12px;color:#5f646d;margin-top:1px">Type de bien, localisation, caractéristiques, photos et prix</div></div></div>
@@ -535,11 +539,11 @@ body { background: var(--bg); padding-bottom: calc(var(--bot-h) + 20px); overflo
     <div class="vh-card-head" onclick="openStep(6)">
       <div class="vh-card-ico"><i class="ti ti-door-enter"></i></div>
       <div class="vh-card-info"><div class="vh-card-num">Étape 6</div><div class="vh-card-title">Gérer les visites</div></div>
-      <button class="vh-head-done" onclick="event.stopPropagation();markDone(6)"><i class="ti ti-check"></i> Terminé</button>
+      <button class="vh-head-done" onclick="event.stopPropagation();markDone(6)"><i class="ti ti-check"></i> C'est fait ?</button>
       <i class="ti ti-chevron-down vh-chevron"></i>
     </div>
     <div class="vh-body">
-      <p class="vh-desc">La visite est un moment décisif. Faites signer un bon de visite à chaque visiteur — c'est votre protection légale essentielle.</p>
+      <p class="vh-desc">La visite est un moment décisif. Gardez une trace de chaque visite avec un bon de visite signé.</p>
       <div class="vh-checks">
         <div class="vh-check" onclick="tc(this)" style="padding:10px 0"><div class="vh-check-box"></div><div style="width:30px;height:30px;border-radius:6px;background:#fff5f4;display:flex;align-items:center;justify-content:center;flex-shrink:0"><i class="ti ti-home" style="color:#c93a2a;font-size:14px"></i></div><div style="flex:1;min-width:0"><div class="vh-check-txt" style="font-weight:700;font-size:13px">Préparer le bien</div><div style="font-size:12px;color:#5f646d;margin-top:1px">Propre, rangé et bien éclairé avant chaque visite</div></div></div>
         <div class="vh-check" onclick="tc(this)" style="padding:10px 0"><div class="vh-check-box"></div><div style="width:30px;height:30px;border-radius:6px;background:#fff5f4;display:flex;align-items:center;justify-content:center;flex-shrink:0"><i class="ti ti-folder" style="color:#c93a2a;font-size:14px"></i></div><div style="flex:1;min-width:0"><div class="vh-check-txt" style="font-weight:700;font-size:13px">Dossier de diagnostics</div><div style="font-size:12px;color:#5f646d;margin-top:1px">Gardez le DDT à portée de main pendant la visite</div></div></div>
@@ -548,11 +552,11 @@ body { background: var(--bg); padding-bottom: calc(var(--bot-h) + 20px); overflo
         <div class="vh-check" onclick="tc(this)" style="padding:10px 0"><div class="vh-check-box"></div><div style="width:30px;height:30px;border-radius:6px;background:#fff5f4;display:flex;align-items:center;justify-content:center;flex-shrink:0"><i class="ti ti-lock" style="color:#c93a2a;font-size:14px"></i></div><div style="flex:1;min-width:0"><div class="vh-check-txt" style="font-weight:700;font-size:13px">Rester discret</div><div style="font-size:12px;color:#5f646d;margin-top:1px">Ne révélez ni votre prix plancher, ni votre urgence à vendre</div></div></div>
         <div class="vh-check" onclick="tc(this)" style="padding:10px 0"><div class="vh-check-box"></div><div style="width:30px;height:30px;border-radius:6px;background:#fff5f4;display:flex;align-items:center;justify-content:center;flex-shrink:0"><i class="ti ti-notes" style="color:#c93a2a;font-size:14px"></i></div><div style="flex:1;min-width:0"><div class="vh-check-txt" style="font-weight:700;font-size:13px">Noter les retours</div><div style="font-size:12px;color:#5f646d;margin-top:1px">Ajustez l'annonce si plusieurs visiteurs relèvent le même point</div></div></div>
       </div>
-      <div class="vh-tip vh-tip-red"><i class="ti ti-shield-check"></i><span><strong>Important :</strong> Le bon de visite prouve que l'acheteur vous a trouvé via SansAgents et protège contre toute réclamation d'agent immobilier.</span></div>
+      <div class="vh-tip vh-tip-red"><i class="ti ti-shield-check"></i><span><strong>Important :</strong> Il n'est pas obligatoire, mais il garde une trace de qui a visité. Si vous avez signé un mandat avec une agence, relisez-le : un mandat exclusif peut vous interdire de vendre seul.</span></div>
       <div style="margin:14px 0 4px;font-size:12px;font-weight:700;color:#5f646d;text-transform:uppercase;letter-spacing:.07em">Document à utiliser</div>
       <div onclick="openDoc('visite')" style="display:flex;align-items:center;gap:12px;padding:12px 14px;background:#f6f7f9;border:1.5px solid #e6e7ea;border-radius:10px;cursor:pointer">
         <div style="width:36px;height:36px;border-radius:10px;background:#fff5f4;display:flex;align-items:center;justify-content:center;flex-shrink:0"><i class="ti ti-door-enter" style="color:#c93a2a;font-size:15px"></i></div>
-        <div style="flex:1"><div style="font-size:13px;font-weight:700;color:#16181d">Bon de visite</div><div style="font-size:12px;color:#5f646d;margin-top:2px">À faire signer à chaque visiteur — votre protection légale</div></div>
+        <div style="flex:1"><div style="font-size:13px;font-weight:700;color:#16181d">Bon de visite</div><div style="font-size:12px;color:#5f646d;margin-top:2px">Une trace écrite : qui est venu, et quand</div></div>
         <i class="ti ti-chevron-right" style="color:#b9bdc5;font-size:15px;flex-shrink:0"></i>
       </div>
       <div class="vh-actions"></div>
@@ -564,7 +568,7 @@ body { background: var(--bg); padding-bottom: calc(var(--bot-h) + 20px); overflo
     <div class="vh-card-head" onclick="openStep(7)">
       <div class="vh-card-ico"><i class="ti ti-file-euro"></i></div>
       <div class="vh-card-info"><div class="vh-card-num">Étape 7</div><div class="vh-card-title">Recevoir une offre</div></div>
-      <button class="vh-head-done" onclick="event.stopPropagation();markDone(7)"><i class="ti ti-check"></i> Terminé</button>
+      <button class="vh-head-done" onclick="event.stopPropagation();markDone(7)"><i class="ti ti-check"></i> C'est fait ?</button>
       <i class="ti ti-chevron-down vh-chevron"></i>
     </div>
     <div class="vh-body">
@@ -576,7 +580,7 @@ body { background: var(--bg); padding-bottom: calc(var(--bot-h) + 20px); overflo
         <div class="vh-check" onclick="tc(this)" style="padding:10px 0"><div class="vh-check-box"></div><div style="width:30px;height:30px;border-radius:6px;background:#fff5f4;display:flex;align-items:center;justify-content:center;flex-shrink:0"><i class="ti ti-alert-circle" style="color:#c93a2a;font-size:14px"></i></div><div style="flex:1;min-width:0"><div class="vh-check-txt" style="font-weight:700;font-size:13px">Une offre à la fois</div><div style="font-size:12px;color:#5f646d;margin-top:1px">N'acceptez pas plusieurs offres en même temps</div></div></div>
         <div class="vh-check" onclick="tc(this)" style="padding:10px 0"><div class="vh-check-box"></div><div style="width:30px;height:30px;border-radius:6px;background:#fff5f4;display:flex;align-items:center;justify-content:center;flex-shrink:0"><i class="ti ti-mail" style="color:#c93a2a;font-size:14px"></i></div><div style="flex:1;min-width:0"><div class="vh-check-txt" style="font-weight:700;font-size:13px">Répondre par écrit</div><div style="font-size:12px;color:#5f646d;margin-top:1px">Dans les délais indiqués, même pour un refus</div></div></div>
       </div>
-      <div class="vh-tip vh-tip-red"><i class="ti ti-alert-triangle"></i><span>Une offre au prix de l'annonce vous engage moralement. Répondez rapidement par écrit.</span></div>
+      <div class="vh-tip vh-tip-red"><i class="ti ti-alert-triangle"></i><span>Une offre au prix de l'annonce peut vous engager. Répondez vite et par écrit, et demandez conseil à un notaire avant de la refuser.</span></div>
       <div style="margin:14px 0 4px;font-size:12px;font-weight:700;color:#5f646d;text-transform:uppercase;letter-spacing:.07em">Documents disponibles</div>
       <div style="border:1.5px solid #e6e7ea;border-radius:10px;overflow:hidden;background:#f6f7f9">
         <div onclick="openDoc('offre')" style="display:flex;align-items:center;gap:12px;padding:12px 14px;border-bottom:1px solid #eeeff1;cursor:pointer">
@@ -604,7 +608,7 @@ body { background: var(--bg); padding-bottom: calc(var(--bot-h) + 20px); overflo
     <div class="vh-card-head" onclick="openStep(8)">
       <div class="vh-card-ico"><i class="ti ti-scale"></i></div>
       <div class="vh-card-info"><div class="vh-card-num">Étape 8</div><div class="vh-card-title">Négocier</div></div>
-      <button class="vh-head-done" onclick="event.stopPropagation();markDone(8)"><i class="ti ti-check"></i> Terminé</button>
+      <button class="vh-head-done" onclick="event.stopPropagation();markDone(8)"><i class="ti ti-check"></i> C'est fait ?</button>
       <i class="ti ti-chevron-down vh-chevron"></i>
     </div>
     <div class="vh-body">
@@ -620,7 +624,7 @@ body { background: var(--bg); padding-bottom: calc(var(--bot-h) + 20px); overflo
       <div style="margin:14px 0 4px;font-size:12px;font-weight:700;color:#5f646d;text-transform:uppercase;letter-spacing:.07em">Document à utiliser</div>
       <div onclick="openDoc('acceptation')" style="display:flex;align-items:center;gap:12px;padding:12px 14px;background:#f6f7f9;border:1.5px solid #e6e7ea;border-radius:10px;cursor:pointer">
         <div style="width:36px;height:36px;border-radius:10px;background:#eaf7ef;display:flex;align-items:center;justify-content:center;flex-shrink:0"><i class="ti ti-circle-check" style="color:#15803d;font-size:15px"></i></div>
-        <div style="flex:1"><div style="font-size:13px;font-weight:700;color:#16181d">Lettre d'acceptation d'offre</div><div style="font-size:12px;color:#5f646d;margin-top:2px">Confirmez votre accord par écrit — engage les deux parties</div></div>
+        <div style="flex:1"><div style="font-size:13px;font-weight:700;color:#16181d">Lettre d'acceptation d'offre</div><div style="font-size:12px;color:#5f646d;margin-top:2px">Confirmez par écrit votre accord sur le prix, avant le compromis</div></div>
         <i class="ti ti-chevron-right" style="color:#b9bdc5;font-size:15px;flex-shrink:0"></i>
       </div>
       <div class="vh-actions"></div>
@@ -632,21 +636,21 @@ body { background: var(--bg); padding-bottom: calc(var(--bot-h) + 20px); overflo
     <div class="vh-card-head" onclick="openStep(9)">
       <div class="vh-card-ico"><i class="ti ti-certificate"></i></div>
       <div class="vh-card-info"><div class="vh-card-num">Étape 9</div><div class="vh-card-title">Signer chez le notaire</div></div>
-      <button class="vh-head-done" onclick="event.stopPropagation();markDone(9)"><i class="ti ti-trophy"></i> Conclue !</button>
+      <button class="vh-head-done" onclick="event.stopPropagation();markDone(9)"><i class="ti ti-trophy"></i> Conclue ?</button>
       <i class="ti ti-chevron-down vh-chevron"></i>
     </div>
     <div class="vh-body">
       <p class="vh-desc">Deux étapes : le compromis de vente, puis l'acte authentique 3 à 4 mois plus tard. C'est le transfert officiel de propriété.</p>
       <div class="vh-checks">
         <div class="vh-check" onclick="tc(this)" style="padding:10px 0"><div class="vh-check-box"></div><div style="width:30px;height:30px;border-radius:6px;background:#fff5f4;display:flex;align-items:center;justify-content:center;flex-shrink:0"><i class="ti ti-building-bank" style="color:#c93a2a;font-size:14px"></i></div><div style="flex:1;min-width:0"><div class="vh-check-txt" style="font-weight:700;font-size:13px">Choisir un notaire</div><div style="font-size:12px;color:#5f646d;margin-top:1px">Le vôtre, celui de l'acheteur, ou les deux</div></div></div>
-        <div class="vh-check" onclick="tc(this)" style="padding:10px 0"><div class="vh-check-box"></div><div style="width:30px;height:30px;border-radius:6px;background:#fff5f4;display:flex;align-items:center;justify-content:center;flex-shrink:0"><i class="ti ti-file-check" style="color:#c93a2a;font-size:14px"></i></div><div style="flex:1;min-width:0"><div class="vh-check-txt" style="font-weight:700;font-size:13px">Compromis de vente</div><div style="font-size:12px;color:#5f646d;margin-top:1px">Premier engagement réciproque, signé devant notaire</div></div></div>
+        <div class="vh-check" onclick="tc(this)" style="padding:10px 0"><div class="vh-check-box"></div><div style="width:30px;height:30px;border-radius:6px;background:#fff5f4;display:flex;align-items:center;justify-content:center;flex-shrink:0"><i class="ti ti-file-check" style="color:#c93a2a;font-size:14px"></i></div><div style="flex:1;min-width:0"><div class="vh-check-txt" style="font-weight:700;font-size:13px">Compromis de vente</div><div style="font-size:12px;color:#5f646d;margin-top:1px">Vendeur et acheteur s'engagent. Signature chez un notaire (conseillé) ou entre vous</div></div></div>
         <div class="vh-check" onclick="tc(this)" style="padding:10px 0"><div class="vh-check-box"></div><div style="width:30px;height:30px;border-radius:6px;background:#fff5f4;display:flex;align-items:center;justify-content:center;flex-shrink:0"><i class="ti ti-clock" style="color:#c93a2a;font-size:14px"></i></div><div style="flex:1;min-width:0"><div class="vh-check-txt" style="font-weight:700;font-size:13px">Délai de rétractation</div><div style="font-size:12px;color:#5f646d;margin-top:1px">10 jours pour l'acheteur, prévus par la loi SRU</div></div></div>
         <div class="vh-check" onclick="tc(this)" style="padding:10px 0"><div class="vh-check-box"></div><div style="width:30px;height:30px;border-radius:6px;background:#fff5f4;display:flex;align-items:center;justify-content:center;flex-shrink:0"><i class="ti ti-hourglass" style="color:#c93a2a;font-size:14px"></i></div><div style="flex:1;min-width:0"><div class="vh-check-txt" style="font-weight:700;font-size:13px">Conditions suspensives levées</div><div style="font-size:12px;color:#5f646d;margin-top:1px">Notamment l'obtention du prêt par l'acheteur</div></div></div>
         <div class="vh-check" onclick="tc(this)" style="padding:10px 0"><div class="vh-check-box"></div><div style="width:30px;height:30px;border-radius:6px;background:#fff5f4;display:flex;align-items:center;justify-content:center;flex-shrink:0"><i class="ti ti-files" style="color:#c93a2a;font-size:14px"></i></div><div style="flex:1;min-width:0"><div class="vh-check-txt" style="font-weight:700;font-size:13px">Documents au notaire</div><div style="font-size:12px;color:#5f646d;margin-top:1px">Fournissez tout ce qui est demandé, dans les délais</div></div></div>
         <div class="vh-check" onclick="tc(this)" style="padding:10px 0"><div class="vh-check-box"></div><div style="width:30px;height:30px;border-radius:6px;background:#fff5f4;display:flex;align-items:center;justify-content:center;flex-shrink:0"><i class="ti ti-certificate" style="color:#c93a2a;font-size:14px"></i></div><div style="flex:1;min-width:0"><div class="vh-check-txt" style="font-weight:700;font-size:13px">Acte authentique</div><div style="font-size:12px;color:#5f646d;margin-top:1px">Transfert officiel de propriété</div></div></div>
         <div class="vh-check" onclick="tc(this)" style="padding:10px 0"><div class="vh-check-box"></div><div style="width:30px;height:30px;border-radius:6px;background:#fff5f4;display:flex;align-items:center;justify-content:center;flex-shrink:0"><i class="ti ti-key" style="color:#c93a2a;font-size:14px"></i></div><div style="flex:1;min-width:0"><div class="vh-check-txt" style="font-weight:700;font-size:13px">Remise des clés</div><div style="font-size:12px;color:#5f646d;margin-top:1px">La dernière étape avant de tourner la page !</div></div></div>
       </div>
-      <div class="vh-tip vh-tip-blue"><i class="ti ti-info-circle"></i><span><strong>Délai SRU :</strong> L'acheteur a 10 jours pour se rétracter après le compromis. Après ce délai, la vente est ferme.</span></div>
+      <div class="vh-tip vh-tip-blue"><i class="ti ti-info-circle"></i><span><strong>Délai de rétractation :</strong> L'acheteur a 10 jours pour changer d'avis, à partir du lendemain du jour où le compromis lui est notifié. Le vendeur est engagé dès sa signature. Ensuite, la vente ne tombe que si une condition prévue n'est pas remplie, par exemple un prêt refusé.</span></div>
       <div style="margin:14px 0 4px;font-size:12px;font-weight:700;color:#5f646d;text-transform:uppercase;letter-spacing:.07em">Document à utiliser</div>
       <div onclick="openDoc('cles')" style="display:flex;align-items:center;gap:12px;padding:12px 14px;background:#f6f7f9;border:1.5px solid #e6e7ea;border-radius:10px;cursor:pointer;margin-bottom:8px">
         <div style="width:36px;height:36px;border-radius:10px;background:#fbf3da;display:flex;align-items:center;justify-content:center;flex-shrink:0"><i class="ti ti-key" style="color:#8a5a00;font-size:15px"></i></div>
@@ -702,10 +706,17 @@ body { background: var(--bg); padding-bottom: calc(var(--bot-h) + 20px); overflo
   </div>
 </div>
 
+<!-- SOURCES -->
+<div id="guideSources" style="margin:16px;padding:18px;background:#f6f7f9;border:1px solid #e6e7ea;border-radius:16px">
+  <h2 style="font-size:17px;margin-bottom:8px;line-height:1.35;color:#16181d">Sources vérifiées le 1er janvier 2027</h2>
+  <p style="font-size:14px;color:#3a3e46;line-height:1.6;margin-bottom:12px">Nous avons comparé les règles de ce guide aux pages ci-dessous. Les lois changent : pour votre cas précis, demandez à un notaire ou à l'ADIL de votre département (conseil gratuit).</p>
+  <ul style="font-size:14px;line-height:1.5;padding-left:18px;margin:0"><li style="margin-bottom:6px"><a href="https://www.service-public.gouv.fr/particuliers/vosdroits/F10798" target="_blank" rel="noopener" style="color:#c93a2a;font-weight:600">Diagnostics à fournir pour une vente</a></li><li style="margin-bottom:6px"><a href="https://www.service-public.gouv.fr/particuliers/vosdroits/F12239" target="_blank" rel="noopener" style="color:#c93a2a;font-weight:600">État des risques</a></li><li style="margin-bottom:6px"><a href="https://www.service-public.gouv.fr/particuliers/vosdroits/F16096" target="_blank" rel="noopener" style="color:#c93a2a;font-weight:600">DPE</a></li><li style="margin-bottom:6px"><a href="https://www.service-public.gouv.fr/particuliers/vosdroits/F37110" target="_blank" rel="noopener" style="color:#c93a2a;font-weight:600">Audit énergétique</a></li><li style="margin-bottom:6px"><a href="https://www.service-public.gouv.fr/particuliers/vosdroits/F2965" target="_blank" rel="noopener" style="color:#c93a2a;font-weight:600">Compromis et promesse de vente</a></li><li style="margin-bottom:6px"><a href="https://www.service-public.gouv.fr/particuliers/vosdroits/F2604" target="_blank" rel="noopener" style="color:#c93a2a;font-weight:600">Vendre un logement en copropriété</a></li></ul>
+</div>
+
 <!-- CTA -->
 <div class="vh-cta">
   <h3>Prêt à vendre ?</h3>
-  <p>Déposez votre annonce gratuitement et touchez des milliers d'acheteurs.</p>
+  <p>Déposez votre annonce gratuitement et recevez les messages des acheteurs directement.</p>
   <button onclick="window.top.location='/deposer-gate?type=vente'" style="background:var(--red);color:white;border:none;border-radius:10px;padding:13px 20px;font-size:14px;font-weight:700;cursor:pointer;font-family:inherit;display:inline-flex;align-items:center;gap:8px"><i class="ti ti-rocket"></i> Déposer mon annonce</button>
 </div>
 
@@ -1110,10 +1121,10 @@ function buildDoc(type){
   if(type==='visite'){
     var adr=document.getElementById('bvAdresse').value||'__________',vdr=document.getElementById('bvVendeur').value||'__________',vis=document.getElementById('bvVisiteur').value||'__________',dt=fd(document.getElementById('bvDate').value),px=nm(document.getElementById('bvPrix').value);
     document.getElementById('docVisite').innerHTML=
-      mDocHead('Bon de visite',refid('BV'),'ti-door-enter','#ff7a68','Protection contre toute réclamation d\'agence')+
+      mDocHead('Bon de visite',refid('BV'),'ti-door-enter','#ff7a68','Trace écrite de la visite')+
       mDocAdr(adr)+mDocParts(['Vendeur','Visiteur'],[vdr,vis])+
       mDocSec('Détails de la visite','ti-calendar-event',mDocKV([['Date de visite',dt],['Prix affiché',px+' €',true]]))+
-      mDocSec('Déclaration','ti-file-text',mDocLegal('Je soussigné(e) <strong>'+vis+'</strong> déclare avoir visité ce bien le <strong>'+dt+'</strong>, présenté par <strong>'+vdr+'</strong>, et l\'avoir découvert <strong>exclusivement via SansAgents.fr</strong>. Aucune commission d\'agence ne pourra être réclamée par un tiers dans le cadre d\'une éventuelle transaction.'))+
+      mDocSec('Déclaration','ti-file-text',mDocLegal('Je soussigné(e) <strong>'+vis+'</strong> déclare avoir visité ce bien le <strong>'+dt+'</strong>, présenté par <strong>'+vdr+'</strong>, et l\'avoir découvert <strong>exclusivement via SansAgents.fr</strong>. Je déclare ne pas avoir déjà visité ce bien par l\'intermédiaire d\'une agence.'))+
       mDocSigs([{l:'Signature du visiteur',n:vis},{l:'Signature du vendeur',n:vdr}])+
       mDocEnd()+mDocFoot();
   }
@@ -1122,8 +1133,8 @@ function buildDoc(type){
     document.getElementById('docOffre').innerHTML=
       mDocHead('Offre d\'achat',refid('OA'),'ti-file-euro','#3b82f6','Proposition d\'acquisition entre particuliers')+
       mDocAdr(adr)+mDocParts(['Acquéreur','Vendeur'],[ach,vdr])+
-      mDocSec('Conditions','ti-currency-euro',mDocKV([['Montant proposé',mt+' €',true],['Frais de notaire','À la charge de l\'acquéreur (~7,5%)'],['Validité','Jusqu\'au '+val]]))+
-      mDocSec('Conditions suspensives','ti-shield-check',mDocLegal('Offre conditionnée à l\'obtention d\'un prêt immobilier aux conditions du marché. Ne constitue un engagement ferme qu\'après signature d\'un compromis de vente devant notaire.'))+
+      mDocSec('Conditions','ti-currency-euro',mDocKV([['Montant proposé',mt+' €',true],['Frais de notaire','À la charge de l\'acquéreur, en plus du prix'],['Validité','Jusqu\'au '+val]]))+
+      mDocSec('Conditions suspensives','ti-shield-check',mDocLegal('Offre conditionnée à l\'obtention d\'un prêt immobilier aux conditions du marché. Ne constitue un engagement ferme qu\'après signature d\'un compromis de vente.'))+
       mDocSigs([{l:'Signature de l\'acquéreur',n:ach},{l:'Réponse du vendeur',n:'☐ Acceptée   ☐ Refusée   ☐ Contre-prop.'}])+
       mDocEnd()+mDocFoot();
   }
@@ -1164,7 +1175,7 @@ function buildDoc(type){
       mDocAdr(adr)+mDocParts(['Vendeur','Acquéreur'],[vdr,ach])+
       mDocSec('Détails','ti-receipt',mDocKV([['Prix de vente définitif',px+' €',true],['Date de remise',dt],['Nombre de clés',nb+' clé'+(parseInt(nb)>1?'s':'')]]))+
       mDocSec('Attestation','ti-file-check',mDocLegal('Je soussigné(e) <strong>'+vdr+'</strong> atteste avoir remis le <strong>'+dt+'</strong> à <strong>'+ach+'</strong> la totalité des <strong>'+nb+' clé(s)</strong> du bien ci-dessus, suite à la signature de l\'acte authentique de vente et au paiement intégral du prix convenu. L\'acquéreur déclare prendre possession du bien en parfaite connaissance de son état.'))+
-      '<div style="background:#eaf7ef;border:1.5px solid #bfe5cd;border-radius:10px;padding:10px 12px;margin-bottom:14px;font-size:12px;color:#166534;display:flex;align-items:flex-start;gap:7px"><i class="ti ti-circle-check" style="font-size:15px;flex-shrink:0;margin-top:1px"></i><span><strong>Transfert effectif.</strong> À partir de ce document, l\'acquéreur est propriétaire et assume toutes les charges.</span></div>'+
+      '<div style="background:#eaf7ef;border:1.5px solid #bfe5cd;border-radius:10px;padding:10px 12px;margin-bottom:14px;font-size:12px;color:#166534;display:flex;align-items:flex-start;gap:7px"><i class="ti ti-circle-check" style="font-size:15px;flex-shrink:0;margin-top:1px"></i><span><strong>Remise des clés constatée.</strong> L\'acquéreur est propriétaire depuis la signature de l\'acte authentique chez le notaire. Ce document constate la remise des clés.</span></div>'+
       mDocSigs([{l:'Signature du vendeur',n:vdr},{l:'Signature de l\'acquéreur',n:ach}])+
       mDocEnd()+mDocFoot();
   }
@@ -1247,8 +1258,8 @@ SA.init().then(function(){
 SA.wireLeadForm(document.getElementById('leadForm'), 'guide-vendeur-mobile');
 if (SA.isLaunchFree()) {
   document.getElementById('mvCommVal').innerHTML = '<span style="color:#4ade80">0%</span>';
-  document.getElementById('mvCommLbl').textContent = 'Offre de lancement, garanti dès maintenant';
-  document.getElementById('mvTipText').innerHTML = 'Publication 100% gratuite. Offre de lancement : <strong>aucune commission</strong> pour toute annonce publiée dès maintenant — 1% ensuite, uniquement en cas de vente conclue, jamais sur une location.';
+  document.getElementById('mvCommLbl').textContent = 'Commission, annonce publiée avant le 1er juin 2028';
+  document.getElementById('mvTipText').innerHTML = 'Publication 100% gratuite. Offre de lancement : <strong>aucune commission</strong> pour toute annonce publiée avant le 1er juin 2028 — 1% ensuite, uniquement en cas de vente conclue, jamais sur une location.';
 }
 
 // Ouverture automatique d'un document depuis /documents ("Générer" -> /guide?doc=TYPE
