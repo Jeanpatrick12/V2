@@ -171,7 +171,7 @@
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.121.0/dist/umd/supabase.js" integrity="sha384-8iyj9fdzaHyaEbnrpV+/XO7DfQDpyCLUCXjvf8ZUSCdo2V6Tl2aFEkgp+PKsaN+p" crossorigin="anonymous"></script>
 <script src="../sa-config.js"></script>
-<script src="../sa-shared.js?v=57"></script>
+<script src="../sa-shared.js?v=58"></script>
 <script src="../sa-poi.js?v=4"></script>
 <script>
 var listingId = new URLSearchParams(window.location.search).get('id');
@@ -842,7 +842,7 @@ function renderSimilar(l) {
     return '<div class="m-similar-card m-carousel-item" onclick="SA.openListing(\'' + x.id + '\',\'' + SA.listingSlug(x) + '\')">' +
       '<div class="m-similar-img" style="' + imgStyle + '"></div>' +
       '<div class="m-similar-body">' +
-        '<div class="m-similar-price">' + xprice + '</div>' +
+        '<div class="m-similar-price">' + xprice + (SA.isDemoListing(x.id) ? ' <span class="m-demo-tag">Démo</span>' : '') + '</div>' +
         '<div class="m-similar-title">' + (x.titre || ((x.type||'Bien') + ' — ' + (x.ville||''))) + '</div>' +
         '<div class="m-similar-meta">' +
           (x.surface ? '<span>' + x.surface + ' m²</span>' : '') +
