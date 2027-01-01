@@ -8,7 +8,9 @@
    • Tout strictement dans @media sauf overflow-x sur html/body
    ═══════════════════════════════════════════════════════════════ */
 
-html, body { overflow-x: hidden; }
+/* clip et non hidden : hidden ferait du body un conteneur de défilement et
+   empêcherait les éléments "sticky" (menu, carte contact) de suivre la page. */
+html, body { overflow-x: hidden; overflow-x: clip; }
 
 /* ─── BOTTOM NAV ─────────────────────────────────────────────── */
 .sa-bottom-nav {

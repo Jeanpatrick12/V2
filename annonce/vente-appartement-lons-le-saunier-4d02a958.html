@@ -33,8 +33,8 @@ gtag('consent', 'default', {'analytics_storage': (localStorage.getItem('sa_conse
 <!-- Leaflet est chargé à la demande (voir loadLeaflet()) une fois les données de l'annonce disponibles -->
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.121.0/dist/umd/supabase.js" integrity="sha384-8iyj9fdzaHyaEbnrpV+/XO7DfQDpyCLUCXjvf8ZUSCdo2V6Tl2aFEkgp+PKsaN+p" crossorigin="anonymous"></script>
 <script src="sa-config.js"></script>
-<script src="sa-shared.js?v=56"></script>
-<script src="sa-poi.js?v=3"></script>
+<script src="sa-shared.js?v=57"></script>
+<script src="sa-poi.js?v=4"></script>
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
 body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;color:#111;background:#fff}
@@ -331,8 +331,80 @@ body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Ar
   .sa-similar-grid{grid-template-columns:1fr 1fr}
 }
 @media(max-width:560px){ .sa-similar-grid{grid-template-columns:1fr} }
+
+/* ═══ MISE EN PAGE ET ÉCHELLE DE TEXTE ═══
+   Texte courant 16-17 px, secondaire 14-15 px, rien sous 13 px. Gris assez
+   foncés pour être lus (contraste AA). Rouge réservé aux actions. */
+.sa-detail-price{font-size:36px;font-weight:800;letter-spacing:-1px}
+.sa-detail-pricem2{font-size:15px;color:#5f646d;background:#f1f2f4}
+.sa-detail-title{font-size:19px;color:#3a3e46;margin-top:6px}
+.sa-detail-negociable{font-size:14px;color:#3a3e46;background:#f1f2f4}
+.sa-stats-bar{display:grid;grid-template-columns:repeat(auto-fit,minmax(118px,1fr));gap:0;margin-top:1.6rem;padding:0;border:1px solid #e6e7ea;border-radius:16px;overflow:hidden}
+.sa-stat{padding:16px 18px;gap:3px;box-shadow:-1px 0 0 #e6e7ea,0 -1px 0 #e6e7ea}
+.sa-stat .v{font-size:19px;gap:8px;white-space:nowrap}.sa-stat .v i{font-size:20px;color:#5f646d}
+.sa-stat .l{font-size:14px;color:#5f646d}
+.sa-section{margin-top:2.8rem}
+.sa-section-title{font-size:23px;font-weight:700;letter-spacing:-.4px;color:#16181d;margin-bottom:16px}
+.sa-detail-desc{font-size:17px;line-height:1.65;color:#2b2e35;max-width:70ch}
+.sa-detail-desc.replie{max-height:340px;overflow:hidden;-webkit-mask-image:linear-gradient(#000 70%,transparent);mask-image:linear-gradient(#000 70%,transparent)}
+.sa-lire{margin-top:10px;background:none;border:none;padding:8px 0;font:700 16px/1 var(--font);color:#16181d;text-decoration:underline;text-underline-offset:4px;cursor:pointer}
+.sa-lire:hover{color:#E84533}
+.sa-fact-row{font-size:16px;padding:12px 0;gap:13px;color:#2b2e35;border-bottom-color:#eeeff1}
+.sa-fact-row i{font-size:20px;width:22px;color:#5f646d}
+.sa-feat-more{font-size:15px;color:#16181d;border-color:#16181d;padding:12px 20px;margin-top:20px}
+.sa-feat-more:hover{background:#16181d;color:#fff}
+.sa-plan-cta{background:#f6f7f9;border:none;border-radius:16px;padding:1.2rem 1.4rem}
+.sa-plan-cta-text{font-size:15px;color:#3a3e46}.sa-plan-cta-text strong{font-size:16px}.sa-plan-cta-text i{color:#16181d}
+.sa-plan-cta button{font-size:15px;padding:12px 18px}
+.sa-energy-title{font-size:15px;color:#3a3e46}.sa-energy-tag{font-size:13.5px}.sa-energy-detail{font-size:15px;color:#3a3e46}.sa-energy-extra{font-size:15px;color:#3a3e46}
+.sa-energy-bar .seg{height:12px}.sa-energy-bar .seg.current{flex-basis:42px;height:42px;font-size:19px}.sa-energy-bar{height:44px}
+.sa-price-reminder{font-size:16px;color:#3a3e46}.sa-price-reminder i{display:none}.sa-price-reminder strong{color:#16181d}
+.sa-price-breakdown{background:#fff;border:1px solid #e6e7ea;border-radius:16px;padding:.7rem 1.4rem 1.1rem}
+.sa-price-row{font-size:16px;padding:12px 0;color:#2b2e35;border-bottom-color:#eeeff1}.sa-price-row .lbl i{color:#5f646d;font-size:18px}
+.sa-price-row.total{font-size:18px}.sa-price-note{font-size:14px;color:#5f646d}
+.sa-offer-box{border:none;background:#f6f7f9;border-radius:16px}.sa-offer-tag{background:none;color:#16181d;padding:0;font-size:16px;font-weight:700;letter-spacing:0}
+.sa-offer-input-row input{font-size:16px;border-color:#cfd2d8}.sa-offer-diff{font-size:15px}.sa-offer-input-row .unit{font-size:16px;color:#3a3e46}
+.sa-loc-sub{font-size:16px;color:#3a3e46;margin:-8px 0 16px}
+.sa-links{border:1px solid #e6e7ea;border-radius:16px;overflow:hidden}
+.sa-links a{display:flex;align-items:center;gap:14px;padding:13px 18px;text-decoration:none;color:#16181d;border-bottom:1px solid #eeeff1}
+.sa-links a:last-child{border-bottom:none}.sa-links a:hover{background:#f6f7f9}
+.sa-links i{font-size:20px;color:#5f646d;flex-shrink:0}.sa-links span{flex:1;font-size:14.5px;color:#5f646d;line-height:1.4}.sa-links strong{display:block;font-size:16px;color:#16181d}
+.sa-risque-summary{font-size:16px;color:#2b2e35}.sa-risque-note{font-size:14px;color:#5f646d}.sa-risque-link{font-size:15px;background:#f6f7f9;border:none;color:#16181d}.sa-risque-link:hover{background:#eceef1}
+#avisList>p{font-size:16px!important;color:#3a3e46!important}
+.sa-avis-btns{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-top:14px;font-size:16px;color:#3a3e46}.sa-avis-btns span{flex:1 1 200px}
+.sa-avis-btns button{background:#fff;color:#16181d;border:1.5px solid #cfd2d8;border-radius:11px;padding:11px 16px;font:600 15px/1.2 var(--font);cursor:pointer}.sa-avis-btns button:hover{border-color:#16181d}
+.sa-mini-photo{height:190px}.sa-mini-body{padding:14px 16px 16px}.sa-mini-price{font-size:19px}.sa-mini-pricem2{font-size:14px;color:#5f646d}.sa-mini-meta{font-size:15px;color:#3a3e46}.sa-mini-addr{font-size:14px;color:#5f646d}.sa-mini-badge{font-size:12.5px}
+.sa-back-link{font-size:15px;color:#3a3e46}
+.sa-gallery-badge,.sa-gallery-chip{font-size:13px}
+/* contact */
+#contactCol{align-self:stretch}
+.sa-contact-card{border-color:#e6e7ea;box-shadow:0 6px 24px rgba(22,24,29,.07);padding:1.5rem;max-height:calc(100vh - 108px);overflow-y:auto;scrollbar-width:thin}
+.sa-contact-prix{display:none}.sa-contact-prix.vu{display:block}
+.sa-contact-prix{margin-bottom:1rem;padding-bottom:1rem;border-bottom:1px solid #eeeff1}.sa-contact-prix strong{display:block;font-size:25px;font-weight:800;letter-spacing:-.5px;color:#16181d}.sa-contact-prix span{font-size:15px;color:#5f646d}
+.sa-contact-name{font-size:17px}.sa-contact-sub{font-size:14.5px;color:#5f646d}.sa-trust-badge{font-size:13px;color:#3a3e46;background:#f1f2f4}.sa-trust-badge i{font-size:14px}
+.sa-contact-form{display:flex;flex-direction:column;gap:10px}
+.sa-contact-form textarea{font-size:16px;height:96px;border-color:#cfd2d8}
+.sa-contact-send,.sa-contact-login button{font-size:16px;font-weight:700;padding:14px;border-radius:12px;margin:0}
+.sa-dossier-btn{order:3;margin:0;font-size:15.5px;padding:12px;border-radius:12px;background:#fff;color:#16181d;border-color:#cfd2d8}.sa-dossier-btn:hover{background:#16181d;border-color:#16181d}
+.sa-contact-login p{font-size:15.5px;color:#3a3e46}
+.sa-fav-row{font-size:15.5px;padding:12px;border-radius:12px;color:#16181d;border-color:#cfd2d8}
+.sa-contact-coords-row{font-size:16px}.sa-contact-coords-title{font-size:14px;text-transform:none;letter-spacing:0}
+.sa-trust-row{font-size:14px;color:#3a3e46}
+.sa-signaler{display:flex;align-items:center;gap:7px;margin-top:10px;font-size:14px;color:#5f646d;text-decoration:none}.sa-signaler:hover{color:#E84533;text-decoration:underline}
+/* carte */
+.sa-detail-map-wrap{height:600px;margin:0;border-color:#e6e7ea}
+.sa-loc-duo .sapoi-pres{margin:0;height:600px;box-sizing:border-box}
+.sa-loc-duo{display:grid;grid-template-columns:minmax(0,1fr) 430px;gap:20px}
+.sa-detail-poi-panel{max-width:185px;padding:13px 15px}.sa-detail-poi-check{font-size:14.5px;padding:5px 0;gap:9px}.sa-detail-poi-check input{width:16px;height:16px}.sa-detail-poi-dot{width:20px;height:20px}.sa-detail-poi-dot i{font-size:12px}
+.sa-maps-btn{left:14px;transform:none;background:#fff;color:#16181d;font-size:14px}.sa-maps-btn:hover{background:#16181d;color:#fff}
+.sa-duo{display:grid;grid-template-columns:1fr 1fr;gap:0 56px}.sa-duo>div{min-width:0}
+.sa-similar-grid{grid-template-columns:repeat(4,1fr);gap:20px}
+@media(max-width:1180px){.sa-loc-duo{grid-template-columns:1fr}.sa-loc-duo .sapoi-pres{height:auto}.sa-detail-map-wrap{height:480px}}
+@media(max-width:980px){.sa-duo{grid-template-columns:1fr}.sa-similar-grid{grid-template-columns:1fr 1fr}.sa-contact-card{max-height:none;margin-top:2rem}}
+@media(max-width:560px){.sa-similar-grid{grid-template-columns:1fr}}
 </style>
-<link rel="stylesheet" href="sa-mobile.css?v=4">
+<link rel="stylesheet" href="sa-mobile.css?v=5">
+<link rel="stylesheet" href="/sa-type.css?v=1">
 </head>
 <body>
 
@@ -604,14 +676,15 @@ function render() {
 
         <!-- Description -->
         <div class="sa-section">
-          <div class="sa-section-title"><i class="ti ti-align-left"></i> Description</div>
-          <div class="sa-detail-desc">${SA.escapeHtml(l.desc || "Aucune description fournie pour cette annonce.")}</div>
+          <div class="sa-section-title">Description</div>
+          <div class="sa-detail-desc" id="descTexte">${SA.escapeHtml(l.desc || "Aucune description fournie pour cette annonce.")}</div>
+          <button type="button" class="sa-lire" id="descPlus" hidden onclick="lireSuite()">Lire la suite</button>
         </div>
 
         <!-- Plans du bien -->
         ${Array.isArray(l.plans) && l.plans.length ? `
         <div class="sa-section">
-          <div class="sa-section-title"><i class="ti ti-layout-2"></i> Plans du bien</div>
+          <div class="sa-section-title">Plans du bien</div>
           <div class="sa-plans-grid">${l.plans.map(p => `<div class="sa-plan-thumb" onclick="window.open('${(p.url||p).replace(/'/g,"\\'")}','_blank')"><img src="${p.url || p}" alt="Plan du bien"></div>`).join('')}</div>
         </div>` : `
         <!-- Demander le plan -->
@@ -626,7 +699,7 @@ function render() {
         <!-- Caractéristiques -->
         ${allFacts.length ? `
         <div class="sa-section">
-          <div class="sa-section-title"><i class="ti ti-list-details"></i> Caractéristiques</div>
+          <div class="sa-section-title">Caractéristiques</div>
           <div class="sa-fact-grid">${previewFacts.map(factRowHTML).join('')}</div>
           ${hasMoreFacts ? `<button class="sa-feat-more" onclick="openFeatModal()"><i class="ti ti-plus"></i> Voir les ${allFacts.length} caractéristiques</button>` : ''}
         </div>` : ''}
@@ -634,7 +707,7 @@ function render() {
         <!-- Performance énergétique -->
         ${l.dpe ? `
         <div class="sa-section">
-          <div class="sa-section-title"><i class="ti ti-bolt"></i> Performance énergétique</div>
+          <div class="sa-section-title">Performance énergétique</div>
           <div class="sa-energy-cols">
             <div>
               <div class="sa-energy-title">Diagnostic de performance énergétique (DPE)</div>
@@ -668,7 +741,7 @@ function render() {
           if (!charges2) return '';
           return `
         <div class="sa-section">
-          <div class="sa-section-title"><i class="ti ti-receipt"></i> Charges, fiscalité &amp; conditions</div>
+          <div class="sa-section-title">Charges, fiscalité &amp; conditions</div>
           <div class="sa-fact-grid">${charges2}</div>
           ${l.zoneTendue === 'oui' ? `<div style="display:flex;gap:7px;align-items:flex-start;font-size:11.5px;color:#a8392b;background:rgba(232,69,51,0.07);border:1px solid rgba(232,69,51,0.18);border-radius:9px;padding:9px 11px;margin-top:14px;line-height:1.5"><i class="ti ti-info-circle" style="flex-shrink:0;margin-top:1px"></i> Logement situé en zone tendue : le loyer est soumis à l'encadrement des loyers en vigueur dans la commune.</div>` : ''}
         </div>`;
@@ -676,17 +749,19 @@ function render() {
 
         <!-- Détails du prix -->
         <div class="sa-section">
-          <div class="sa-section-title"><i class="ti ti-receipt"></i> Détails du prix</div>
+          <div class="sa-section-title">Détails du prix</div>
           <div class="sa-price-reminder">
             <i class="ti ti-info-circle"></i>
             <span>${l.transaction === 'vente'
-              ? `Sur SansAgents, <strong>seul le vendeur règle 1 % de commission</strong>, calculée sur le prix de vente final — l'acheteur ne paie aucun frais d'agence. Si le bien se vend en dessous du prix affiché, la commission baisse avec lui : c'est toujours 1 % du montant réellement conclu, négocié ou non.`
+              ? SA.isLaunchFree(l.publishedAt || l.createdAt)
+                ? `<strong>Aucune commission sur cette annonce</strong>, ni pour l'acheteur ni pour le vendeur : elle profite de l'offre de lancement.`
+                : `Sur SansAgents, <strong>seul le vendeur règle 1 % de commission</strong>, calculée sur le prix de vente final — l'acheteur ne paie aucun frais d'agence. Si le bien se vend en dessous du prix affiché, la commission baisse avec lui : c'est toujours 1 % du montant réellement conclu, négocié ou non.`
               : `Sur SansAgents, la mise en relation est <strong>entièrement gratuite</strong>, pour le locataire comme pour le propriétaire.`}</span>
           </div>
           <div class="sa-price-breakdown" id="priceBreakdown"></div>
           ${l.transaction === 'vente' ? `
           <div class="sa-offer-box">
-            <div class="sa-offer-tag"><i class="ti ti-pencil" style="font-size:12px"></i> SIMULER UNE OFFRE</div>
+            <div class="sa-offer-tag">Simuler une offre</div>
             <div class="sa-offer-input-row">
               <input type="number" min="0" id="offerInput" placeholder="Entrez un montant…" oninput="updateOfferSim()">
               <span class="unit">€</span>
@@ -698,53 +773,19 @@ function render() {
         <!-- Prix dans le secteur -->
         <div class="sa-section" id="regionSection"></div>
 
-        <!-- Comparer avec le marché -->
-        <div class="sa-section">
-          <div class="sa-section-title"><i class="ti ti-external-link"></i> Comparer avec le marché</div>
-          <div class="sa-market-grid">
-            <div class="sa-market-card">
-              <div class="sa-market-card-head"><span class="sa-market-name"><i class="ti ti-building-bank" style="color:#E84533"></i> DVF Étalab</span><span class="sa-market-official">OFFICIEL</span></div>
-              <div class="sa-market-desc">Consultez toutes les transactions immobilières réellement enregistrées en France — la base de données publique de l'État.</div>
-              <a class="sa-market-link" href="https://app.dvf.etalab.gouv.fr/" target="_blank" rel="noopener">Ouvrir <i class="ti ti-arrow-up-right"></i></a>
-            </div>
-            <div class="sa-market-card">
-              <div class="sa-market-card-head"><span class="sa-market-name"><i class="ti ti-gavel" style="color:#E84533"></i> Notaires de France</span><span class="sa-market-official">OFFICIEL</span></div>
-              <div class="sa-market-desc">Prix moyen au m² par ville et type de bien, calculé à partir des actes de vente et mis à jour chaque trimestre.</div>
-              <a class="sa-market-link" href="https://www.immobilier.notaires.fr/fr/prix-immobilier" target="_blank" rel="noopener">Ouvrir <i class="ti ti-arrow-up-right"></i></a>
-            </div>
-            <div class="sa-market-card">
-              <div class="sa-market-name"><i class="ti ti-map-pin" style="color:#E84533"></i> Pappers Immobilier</div>
-              <div class="sa-market-desc">Des prix immobiliers très précis selon la localisation, à consulter sur une carte.</div>
-              <a class="sa-market-link" href="https://immobilier.pappers.fr/" target="_blank" rel="noopener">Ouvrir <i class="ti ti-arrow-up-right"></i></a>
-            </div>
-            <div class="sa-market-card">
-              <div class="sa-market-name"><i class="ti ti-chart-line" style="color:#E84533"></i> Castorus</div>
-              <div class="sa-market-desc">Suivez l'historique des prix des annonces en ligne dans une ville, un quartier ou un type de bien donné.</div>
-              <a class="sa-market-link" href="https://www.castorus.com/" target="_blank" rel="noopener">Ouvrir <i class="ti ti-arrow-up-right"></i></a>
-            </div>
-            <div class="sa-market-card">
-              <div class="sa-market-name"><i class="ti ti-home-search" style="color:#E84533"></i> MeilleursAgents</div>
-              <div class="sa-market-desc">Estimation automatique à partir d'une adresse, avec l'évolution du marché local sur les 5 dernières années.</div>
-              <a class="sa-market-link" href="https://www.meilleursagents.com/prix-immobilier/" target="_blank" rel="noopener">Ouvrir <i class="ti ti-arrow-up-right"></i></a>
-            </div>
-            <div class="sa-market-card">
-              <div class="sa-market-name"><i class="ti ti-users" style="color:#E84533"></i> PAP Estimation</div>
-              <div class="sa-market-desc">Un estimateur pensé pour les particuliers, basé sur la comparaison avec des annonces similaires actuellement en ligne.</div>
-              <a class="sa-market-link" href="https://www.pap.fr/" target="_blank" rel="noopener">Ouvrir <i class="ti ti-arrow-up-right"></i></a>
-            </div>
-          </div>
-        </div>
+      </div>
 
+      <!-- Colonne contact -->
+      <div id="contactCol"></div>
+    </div>
+
+    <!-- Sous les colonnes : toute la largeur -->
         <!-- Localisation -->
         <div class="sa-section">
-          <div class="sa-section-title"><i class="ti ti-map-pin"></i> Localisation</div>
-          <div class="sa-loc-card">
-            <div class="sa-loc-card-icon"><i class="ti ti-map-pin"></i></div>
-            <div class="sa-loc-card-text">
-              <strong>${SA.escapeHtml(l.ville)}</strong>${l.postal ? ' (' + l.postal + ')' : ''}<br><span style="font-size:12px;color:#888">Zone approximative. L'adresse exacte est communiquée par le propriétaire.</span>
-            </div>
-          </div>
+          <div class="sa-section-title">Le quartier et les trajets</div>
+          <p class="sa-loc-sub"><strong>${SA.escapeHtml(l.ville)}</strong>${l.postal ? ' (' + l.postal + ')' : ''}. Zone approximative : l'adresse exacte est communiquée par le propriétaire.</p>
           ${l.lat && l.lng ? `
+          <div class="sa-loc-duo">
           <div class="sa-detail-map-wrap">
             <div class="sa-detail-poi-panel">
               <div class="sa-detail-poi-title">À proximité</div>
@@ -756,9 +797,10 @@ function render() {
               <label class="sa-detail-poi-check"><input type="checkbox" onchange="togglePoiLayerDetail('sante',this.checked)"><span class="sa-detail-poi-dot" style="background:#e0245e"><i class="ti ti-first-aid-kit"></i></span> Santé</label>
             </div>
             <div id="detailMap"></div>
-            <button class="sa-maps-btn" onclick="openInMaps()"><i class="ti ti-external-link"></i> Ouvrir dans Google Maps</button>
+            <button class="sa-maps-btn" onclick="openInMaps()"><i class="ti ti-external-link"></i> Google Maps</button>
           </div>
-          <div class="sapoi-pres" id="proximite"></div>` : `
+          <div class="sapoi-pres" id="proximite"></div>
+          </div>` : `
           <div class="sa-quartier-visual" onclick="openInMaps()" title="Ouvrir dans Google Maps">
             <svg class="sa-quartier-svg" viewBox="0 0 600 190" preserveAspectRatio="xMidYMid slice">
               <rect width="600" height="190" fill="#f3efe9"/>
@@ -781,36 +823,46 @@ function render() {
           </div>`}
         </div>
 
+    <div class="sa-duo">
+      <div>
+        <!-- Comparer avec le marché -->
+        <div class="sa-section">
+          <div class="sa-section-title">Vérifier le prix</div>
+          <div class="sa-links">
+            <a href="https://app.dvf.etalab.gouv.fr/" target="_blank" rel="noopener"><i class="ti ti-building-bank"></i><span><strong>DVF Étalab</strong>Prix réels des ventes, base officielle de l’État</span><i class="ti ti-arrow-up-right"></i></a>
+            <a href="https://www.immobilier.notaires.fr/fr/prix-immobilier" target="_blank" rel="noopener"><i class="ti ti-gavel"></i><span><strong>Notaires de France</strong>Prix au m² par ville, d’après les actes de vente</span><i class="ti ti-arrow-up-right"></i></a>
+            <a href="https://immobilier.pappers.fr/" target="_blank" rel="noopener"><i class="ti ti-map-pin"></i><span><strong>Pappers Immobilier</strong>Prix et ventes sur une carte</span><i class="ti ti-arrow-up-right"></i></a>
+            <a href="https://www.castorus.com/" target="_blank" rel="noopener"><i class="ti ti-chart-line"></i><span><strong>Castorus</strong>Historique des prix des annonces</span><i class="ti ti-arrow-up-right"></i></a>
+            <a href="https://www.meilleursagents.com/prix-immobilier/" target="_blank" rel="noopener"><i class="ti ti-home-search"></i><span><strong>MeilleursAgents</strong>Estimation automatique par adresse</span><i class="ti ti-arrow-up-right"></i></a>
+            <a href="https://www.pap.fr/" target="_blank" rel="noopener"><i class="ti ti-users"></i><span><strong>PAP Estimation</strong>Comparaison avec des annonces similaires</span><i class="ti ti-arrow-up-right"></i></a>
+          </div>
+        </div>
+
+      </div>
+      <div>
         <!-- Risques naturels et technologiques -->
         <div class="sa-section" id="risquesSection" style="display:none">
-          <div class="sa-section-title"><i class="ti ti-alert-triangle"></i> Risques naturels et technologiques</div>
+          <div class="sa-section-title">Risques naturels et technologiques</div>
           <div id="risquesContent"></div>
         </div>
 
         <!-- Avis -->
         <div class="sa-section">
-          <div style="font-size:15px;font-weight:700;color:#111;margin-bottom:4px">Vous avez visité ce bien ?</div>
-          <div style="font-size:13px;color:#888;margin-bottom:14px">Partagez votre expérience avec le vendeur ou bailleur.</div>
-          <div style="display:flex;gap:10px">
-            <button onclick="window.location.href='avis?type=vendeur&id=${l.id}'" style="flex:1;background:#E84533;color:white;border:none;border-radius:11px;padding:12px;font-size:13.5px;font-weight:700;cursor:pointer;font-family:inherit;display:flex;align-items:center;justify-content:center;gap:7px"><i class="ti ti-star"></i> Avis vendeur</button>
-            <button onclick="window.location.href='avis?type=acheteur&id=${l.id}'" style="flex:1;background:white;color:#111;border:1.5px solid #e0e0e0;border-radius:11px;padding:12px;font-size:13.5px;font-weight:700;cursor:pointer;font-family:inherit;display:flex;align-items:center;justify-content:center;gap:7px"><i class="ti ti-star"></i> Avis acheteur</button>
+          <div class="sa-section-title">Avis de visiteurs</div>
+          <div id="avisSummary"></div>
+          <div id="avisList"></div>
+          <div class="sa-avis-btns">
+            <span>Vous avez visité ce bien ?</span>
+            <button onclick="window.location.href='avis?type=vendeur&id=${l.id}'">Noter le vendeur</button>
+            <button onclick="window.location.href='avis?type=acheteur&id=${l.id}'">Noter l'acheteur</button>
           </div>
         </div>
 
-        <!-- Avis de la communauté -->
-        <div class="sa-section">
-          <div class="sa-section-title"><i class="ti ti-messages"></i> Avis sur cette annonce</div>
-          <div id="avisSummary"></div>
-          <div id="avisList"></div>
-        </div>
-
+      </div>
+    </div>
         <!-- Annonces similaires -->
         <div class="sa-section" id="similarSection"></div>
-      </div>
-
-      <!-- Colonne contact -->
-      <div id="contactCol"></div>
-    </div>`;
+`;
 
   renderContact(l);
   renderSimilar(l);
@@ -822,9 +874,35 @@ function render() {
   injectBreadcrumbs(l);
   loadRisques(l);
   initGallerySwipe();
+  replierDescription();
+  rappelerPrix();
   window.__currentListing = l;
   window.__allFacts = allFacts;
   window.__generalFactsCount = generalFacts.length;
+}
+
+/* ───────── prix rappelé dans la carte contact une fois l'en-tête passé ───────── */
+function rappelerPrix() {
+  const tete = document.querySelector('.sa-detail-pricerow');
+  if (!tete || !('IntersectionObserver' in window)) return;
+  new IntersectionObserver(function (e) {
+    window.__prixPasse = !e[0].isIntersecting && e[0].boundingClientRect.top < 100;
+    const p = document.querySelector('.sa-contact-prix');
+    if (p) p.classList.toggle('vu', window.__prixPasse);
+  }, { rootMargin: '-70px 0px 0px 0px' }).observe(tete);
+}
+
+/* ───────── description longue : repliée ───────── */
+function replierDescription() {
+  const d = document.getElementById('descTexte');
+  if (d.scrollHeight < 420) return;
+  d.classList.add('replie');
+  document.getElementById('descPlus').hidden = false;
+}
+function lireSuite() {
+  const ferme = document.getElementById('descTexte').classList.toggle('replie');
+  document.getElementById('descPlus').textContent = ferme ? 'Lire la suite' : 'Réduire';
+  if (ferme) document.getElementById('descTexte').scrollIntoView({ block: 'center' });
 }
 
 /* ───────── glisser pour changer de photo (souris + tactile) ───────── */
@@ -1004,8 +1082,9 @@ function initDetailMap(l) {
   map.attributionControl.setPrefix(false);
   SA.addBaseMap(map);
   SA.addApproxArea(map, l);
-  poiCouches = SAPOI.attacher(map, document.querySelector('.sa-detail-poi-panel'), null, { zoomPlein: 1 });
-  SAPOI.proximite(document.getElementById('proximite'), +l.lat, +l.lng);  setTimeout(function(){ map.invalidateSize(); }, 60);
+  poiCouches = SAPOI.attacher(map, document.querySelector('.sa-detail-poi-panel'), null, { zoomPlein: 1, elargir: true });
+  SAPOI.proximite(document.getElementById('proximite'), +l.lat, +l.lng, map);
+   setTimeout(function(){ map.invalidateSize(); }, 60);
 }
 
 function togglePoiLayerDetail(key, checked) { if (poiCouches) poiCouches.basculer(key, checked); }
@@ -1128,12 +1207,12 @@ function renderPriceBreakdown(l){
   const box = document.getElementById('priceBreakdown');
   if (l.transaction === 'vente') {
     const notaire = Math.round(l.price * 0.075);
-    const total = l.price + notaire + (l.chargesCopro || 0);
+    const total = l.price + notaire;
     box.innerHTML = `
       <div class="sa-price-row"><span class="lbl"><i class="ti ti-home"></i> Prix du bien</span><span>${SA.fmtPrice(l.price)}</span></div>
       <div class="sa-price-row"><span class="lbl"><i class="ti ti-file-text"></i> Frais de notaire estimés (~7,5 %)</span><span>${SA.fmtPrice(notaire)}</span></div>
-      <div class="sa-price-row sa-commission-row"><span class="lbl"><i class="ti ti-receipt-2"></i> Commission SansAgents (1 %, à la charge du vendeur)</span><span>${SA.fmtPrice(Math.round(l.price * 0.01))}</span></div>
-      ${l.chargesCopro ? `<div class="sa-price-row"><span class="lbl"><i class="ti ti-building-community"></i> Charges de copropriété</span><span>${SA.fmtPrice(l.chargesCopro)} / an</span></div>` : ''}
+      <div class="sa-price-row sa-commission-row"><span class="lbl"><i class="ti ti-receipt-2"></i> Commission SansAgents${SA.isLaunchFree(l.publishedAt || l.createdAt) ? '' : ' (1 %, à la charge du vendeur)'}</span><span>${SA.isLaunchFree(l.publishedAt || l.createdAt) ? '0 €' : SA.fmtPrice(Math.round(l.price * 0.01))}</span></div>
+      ${l.chargesCopro ? `<div class="sa-price-row"><span class="lbl"><i class="ti ti-building-community"></i> Charges de copropriété</span><span>${SA.fmtPrice(l.chargesCopro)} / mois</span></div>` : ''}
       <div class="sa-price-row total"><span class="lbl">Montant total estimé du projet</span><span>${SA.fmtPrice(total)}</span></div>
       <div class="sa-price-note">Estimation indicative des frais de notaire pour un bien existant, donnée à titre informatif et non contractuel.</div>`;
   } else {
@@ -1150,7 +1229,7 @@ function updateOfferSim(){
   const result = document.getElementById('offerResult');
   if (!val || val <= 0) { result.classList.remove('show'); result.innerHTML = ''; return; }
   const notaire = Math.round(val * 0.075);
-  const total = val + notaire + (l.chargesCopro || 0);
+  const total = val + notaire, gratuit = SA.isLaunchFree(l.publishedAt || l.createdAt);
   const diff = l.price - val;
   const diffPct = l.price ? Math.abs(diff / l.price * 100).toFixed(1) : 0;
   let diffHTML = '';
@@ -1158,7 +1237,7 @@ function updateOfferSim(){
   else if (diff < 0) diffHTML = `<div class="sa-offer-diff up"><i class="ti ti-arrow-up"></i> ${SA.fmtPrice(-diff)} de plus que le prix demandé (+${diffPct} %)</div>`;
   result.innerHTML = `
     <div class="sa-price-row"><span class="lbl"><i class="ti ti-file-text"></i> Frais de notaire estimés</span><span>${SA.fmtPrice(notaire)}</span></div>
-    <div class="sa-price-row sa-commission-row"><span class="lbl"><i class="ti ti-receipt-2"></i> Commission vendeur (1 %) sur cette offre</span><span>${SA.fmtPrice(Math.round(val * 0.01))}</span></div>
+    <div class="sa-price-row sa-commission-row"><span class="lbl"><i class="ti ti-receipt-2"></i> ${gratuit ? 'Commission SansAgents' : 'Commission vendeur (1 %) sur cette offre'}</span><span>${gratuit ? '0 €' : SA.fmtPrice(Math.round(val * 0.01))}</span></div>
     <div class="sa-price-row total"><span class="lbl">Montant total avec votre offre</span><span>${SA.fmtPrice(total)}</span></div>
     ${diffHTML}`;
   result.classList.add('show');
@@ -1188,8 +1267,7 @@ function renderContact(l) {
       <div class="sa-contact-login">
         <p>Connectez-vous pour envoyer un message à l'annonceur et accéder à ses coordonnées une fois le contact établi.</p>
         <button onclick="window.location.href='connexion?redirect=' + encodeURIComponent('annonce?id=${l.id}')">Se connecter</button>
-      </div>
-      <a href="aide-signaler?type=annonce&target=${l.id}" target="_blank" style="margin-top:10px;width:100%;box-sizing:border-box;display:flex;align-items:center;justify-content:center;text-align:center;gap:6px;background:#fff5f4;border:1px solid #ffd8d3;border-radius:9px;padding:9px 12px;font-size:12px;font-weight:600;color:#E84533;text-decoration:none"><i class="ti ti-flag"></i> Cette annonce semble venir d'une agence ? Signalez-la</a>`;
+      </div>`;
   } else {
     body = `
       <div class="sa-contact-form">
@@ -1197,7 +1275,6 @@ function renderContact(l) {
         <textarea id="msgInput">Bonjour, votre bien m'intéresse, serait-il possible d'organiser une visite ?</textarea>
         <button class="sa-contact-send" onclick="sendContactMessage('${l.id}')"><i class="ti ti-send"></i> Envoyer un message</button>
       </div>
-      <a href="aide-signaler?type=annonce&target=${l.id}" target="_blank" style="margin-top:10px;width:100%;box-sizing:border-box;display:flex;align-items:center;justify-content:center;text-align:center;gap:6px;background:#fff5f4;border:1px solid #ffd8d3;border-radius:9px;padding:9px 12px;font-size:12px;font-weight:600;color:#E84533;text-decoration:none"><i class="ti ti-flag"></i> Cette annonce semble venir d'une agence ? Signalez-la</a>
       <div style="margin-top:10px;width:100%;box-sizing:border-box;background:#f7f7f7;border-radius:9px;padding:10px 12px;text-align:center">
         <div style="font-size:11px;color:#888;line-height:1.5"><i class="ti ti-files" style="color:#aaa"></i> Préparez votre visite ou votre offre avec nos</div>
         <a href="acheteur" target="_blank" style="display:block;margin-top:2px;font-size:11px;font-weight:700;color:#E84533;text-decoration:underline">documents acheteur gratuits</a>
@@ -1217,6 +1294,7 @@ function renderContact(l) {
 
   col.innerHTML = `
     <div class="sa-contact-card">
+      <div class="sa-contact-prix${window.__prixPasse ? ' vu' : ''}"><strong>${SA.fmtPriceTransaction(l)}</strong><span>${[l.surface ? l.surface + ' m²' : '', l.pieces ? l.pieces + ' pièces' : '', SA.escapeHtml(l.ville || '')].filter(Boolean).join(' · ')}</span></div>
       <div class="sa-contact-top">
         <div class="sa-contact-avatar">${SA.escapeHtml(contactName.charAt(0).toUpperCase())}</div>
         <div>
@@ -1227,6 +1305,7 @@ function renderContact(l) {
       </div>
       ${body}
       <div class="sa-trust-row"><i class="ti ti-shield-check"></i> Échange direct et gratuit avec le propriétaire, sans intermédiaire.</div>
+      <a class="sa-signaler" href="aide-signaler?type=annonce&target=${l.id}" target="_blank"><i class="ti ti-flag"></i> Signaler une annonce d'agence</a>
     </div>`;
 
   loadSellerTrust(l);
@@ -1300,11 +1379,11 @@ function renderSimilar(l) {
     const similar = pool
       .map(x => ({ x, s: similarScore(l, x) }))
       .sort((a, b) => b.s - a.s)
-      .slice(0, 3)
+      .slice(0, 4)
       .map(o => o.x);
     if (!similar.length) { section.innerHTML = ''; return; }
     section.innerHTML = `
-      <div class="sa-section-title"><i class="ti ti-apps"></i> Annonces similaires</div>
+      <div class="sa-section-title">Annonces similaires</div>
       <div class="sa-similar-grid">${similar.map(s => miniCardHTML(s)).join('')}</div>`;
   } catch (e) { section.innerHTML = ''; }
 }
@@ -1344,7 +1423,7 @@ function renderRegion(l) {
   let pct = ((thisM2 - min) / span) * 100;
   pct = Math.max(4, Math.min(96, pct));
   section.innerHTML = `
-    <div class="sa-section-title"><i class="ti ti-chart-bar"></i> Prix dans le secteur</div>
+    <div class="sa-section-title">Prix dans le secteur</div>
     <div class="sa-region-bar-wrap">
       <div class="sa-region-bar">
         <div class="sa-region-marker" style="left:${pct}%">
