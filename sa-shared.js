@@ -1880,6 +1880,7 @@
         '<button class="sa-mobile-menu-item" onclick="window.top.location.href=\'annonces\'"><i class="ti ti-building-estate"></i> Annonces</button>' +
         '<button class="sa-mobile-menu-item" onclick="window.top.location.href=\'guides\'"><i class="ti ti-book-2"></i> Guides</button>' +
         '<button class="sa-mobile-menu-item" onclick="window.top.location.href=\'estimer-son-bien\'"><i class="ti ti-calculator"></i> Estimer son bien</button>' +
+        '<button class="sa-mobile-menu-item" onclick="window.top.location.href=\'dpe-2027\'"><i class="ti ti-leaf"></i> Vérifier son DPE 2027</button>' +
         '<button class="sa-mobile-menu-item" onclick="window.top.location.href=\'professionnels\'"><i class="ti ti-briefcase"></i> Professionnels</button>' +
         '<button class="sa-mobile-menu-item" onclick="window.top.location.href=\'a-propos\'"><i class="ti ti-info-circle"></i> À propos</button>' +
         '<div class="sa-mobile-menu-divider"></div>' +

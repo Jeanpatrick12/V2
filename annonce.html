@@ -33,7 +33,8 @@ gtag('consent', 'default', {'analytics_storage': (localStorage.getItem('sa_conse
 <!-- Leaflet est chargé à la demande (voir loadLeaflet()) une fois les données de l'annonce disponibles -->
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.121.0/dist/umd/supabase.js" integrity="sha384-8iyj9fdzaHyaEbnrpV+/XO7DfQDpyCLUCXjvf8ZUSCdo2V6Tl2aFEkgp+PKsaN+p" crossorigin="anonymous"></script>
 <script src="sa-config.js"></script>
-<script src="sa-shared.js?v=51"></script>
+<script src="sa-shared.js?v=52"></script>
+<script src="sa-poi.js?v=1"></script>
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
 body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;color:#111;background:#fff}
@@ -243,7 +244,7 @@ body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Ar
 .sa-quartier-pin span{font-size:12.5px;font-weight:700;color:#333;background:white;padding:5px 12px;border-radius:999px;box-shadow:0 2px 8px rgba(0,0,0,0.1)}
 .sa-maps-btn{position:absolute;bottom:14px;left:50%;transform:translateX(-50%);background:#111;color:#fff;border:none;padding:9px 16px;border-radius:9px;font-size:12.5px;font-weight:700;cursor:pointer;display:flex;align-items:center;gap:6px;white-space:nowrap;font-family:inherit;box-shadow:0 4px 10px rgba(0,0,0,0.18);z-index:500}
 .sa-maps-btn:hover{background:#E84533}
-.sa-detail-map-wrap{margin-top:14px;border-radius:16px;overflow:hidden;position:relative;height:340px;border:1px solid #efe6e3}
+.sa-detail-map-wrap{isolation:isolate;margin-top:14px;border-radius:16px;overflow:hidden;position:relative;height:340px;border:1px solid #efe6e3}
 #detailMap{width:100%;height:100%;background:#eef1f3;font-family:inherit}
 .sa-map-pin{width:16px;height:16px;border-radius:50%;background:#E84533;border:2.5px solid #fff;box-sizing:border-box;box-shadow:0 2px 8px rgba(15,20,25,0.35)}
 .sa-detail-poi-panel{position:absolute;top:12px;left:12px;z-index:500;background:white;border-radius:12px;box-shadow:0 8px 22px rgba(15,20,25,0.16);padding:10px 12px;max-width:150px}
@@ -252,7 +253,6 @@ body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Ar
 .sa-detail-poi-check input{accent-color:#E84533;width:13px;height:13px;cursor:pointer;flex-shrink:0}
 .sa-detail-poi-dot{width:15px;height:15px;border-radius:5px;display:flex;align-items:center;justify-content:center;flex-shrink:0}
 .sa-detail-poi-dot i{color:#fff;font-size:8px}
-.sa-poi-dot{width:24px;height:24px;border-radius:50%;display:flex;align-items:center;justify-content:center;color:#fff;font-size:11px;border:2px solid #fff;box-shadow:0 2px 6px rgba(0,0,0,0.25);transform:translate(-50%,-50%)}
 .sa-similar-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
 .sa-mini-card{border:1px solid #e8e8e8;border-radius:14px;overflow:hidden;cursor:pointer;transition:all .15s;background:white}
 .sa-mini-card:hover{border-color:#E84533;box-shadow:0 8px 24px rgba(232,69,51,0.1);transform:translateY(-2px)}
@@ -729,7 +729,8 @@ function render() {
             </div>
             <div id="detailMap"></div>
             <button class="sa-maps-btn" onclick="openInMaps()"><i class="ti ti-external-link"></i> Ouvrir dans Google Maps</button>
-          </div>` : `
+          </div>
+          <div class="sapoi-pres" id="proximite"></div>` : `
           <div class="sa-quartier-visual" onclick="openInMaps()" title="Ouvrir dans Google Maps">
             <svg class="sa-quartier-svg" viewBox="0 0 600 190" preserveAspectRatio="xMidYMid slice">
               <rect width="600" height="190" fill="#f3efe9"/>
@@ -966,15 +967,7 @@ function georisquesReportUrl(l, row) {
 
 function loadLeaflet() { return SA.loadLeaflet(); }
 let detailMap = null;
-const poiLayersDetail = { ecoles:null, universites:null, commerces:null, parcs:null, transports:null, sante:null };
-const poiConfigDetail = {
-  ecoles:      { color:'#1e6abf', icon:'ti-school',        label:'école',        category:'education.school' },
-  universites: { color:'#7c3aed', icon:'ti-building-bank', label:'université',   category:'education.university' },
-  commerces:   { color:'#0a9e4f', icon:'ti-shopping-cart', label:'commerce',     category:'commercial' },
-  parcs:       { color:'#2b9e6f', icon:'ti-trees',         label:'parc',         category:'leisure.park' },
-  transports:  { color:'#e8ab00', icon:'ti-train',         label:'transport',    category:'public_transport' },
-  sante:       { color:'#e0245e', icon:'ti-first-aid-kit', label:'établissement de santé', category:'healthcare' }
-};
+let poiCouches = null;
 
 function initDetailMap(l) {
   if (!l.lat || !l.lng || !document.getElementById('detailMap')) return;
@@ -984,53 +977,11 @@ function initDetailMap(l) {
   map.attributionControl.setPrefix(false);
   SA.addBaseMap(map);
   SA.addApproxArea(map, l);
-  map.on('moveend', function(){
-    Object.keys(poiLayersDetail).forEach(function(k){ if (poiLayersDetail[k]) fetchPOIDetail(k); });
-  });
-  setTimeout(function(){ map.invalidateSize(); }, 60);
+  poiCouches = SAPOI.attacher(map, document.querySelector('.sa-detail-poi-panel'));
+  SAPOI.proximite(document.getElementById('proximite'), +l.lat, +l.lng);  setTimeout(function(){ map.invalidateSize(); }, 60);
 }
 
-function togglePoiLayerDetail(key, checked) {
-  if (!detailMap) return;
-  if (!checked) {
-    if (poiLayersDetail[key]) { detailMap.removeLayer(poiLayersDetail[key]); poiLayersDetail[key] = null; }
-    return;
-  }
-  poiLayersDetail[key] = L.layerGroup().addTo(detailMap);
-  fetchPOIDetail(key);
-}
-
-function fetchPOIDetail(key) {
-  if (!detailMap || !poiLayersDetail[key]) return;
-  const cfg = poiConfigDetail[key];
-  const b = detailMap.getBounds();
-  const rect = b.getWest() + ',' + b.getSouth() + ',' + b.getEast() + ',' + b.getNorth();
-  const url = 'https://api.geoapify.com/v2/places?categories=' + encodeURIComponent(cfg.category) +
-    '&filter=rect:' + rect + '&limit=60&apiKey=' + SA_CONFIG.geoapifyKey;
-  const ctrl = new AbortController();
-  const timer = setTimeout(function(){ ctrl.abort(); }, 15000);
-  fetch(url, { signal: ctrl.signal })
-    .then(function(r){ clearTimeout(timer); if (!r.ok) throw new Error('bad-status'); return r.json(); })
-    .then(function(data){
-      if (!poiLayersDetail[key]) return;
-      poiLayersDetail[key].clearLayers();
-      (data.features || []).forEach(function(f){
-        const coords = f.geometry && f.geometry.coordinates;
-        if (!coords) return;
-        const lng = coords[0], lat = coords[1];
-        if (!lat || !lng) return;
-        const name = (f.properties && f.properties.name) || (cfg.label.charAt(0).toUpperCase() + cfg.label.slice(1));
-        const icon = L.divIcon({
-          className: '',
-          html: '<div class="sa-poi-dot" style="background:' + cfg.color + '"><i class="ti ' + cfg.icon + '"></i></div>',
-          iconSize: [24, 24],
-          iconAnchor: [12, 12]
-        });
-        L.marker([lat, lng], { icon: icon }).bindTooltip(SA.escapeHtml(name), { direction: 'top', offset: [0, -14] }).addTo(poiLayersDetail[key]);
-      });
-    })
-    .catch(function(){ clearTimeout(timer); });
-}
+function togglePoiLayerDetail(key, checked) { if (poiCouches) poiCouches.basculer(key, checked); }
 
 function loadAvisSectionListing(listingId) {
   SA.getReviewsForListing(listingId).then(function(reviews) {
