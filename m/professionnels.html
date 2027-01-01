@@ -119,6 +119,19 @@ document.addEventListener('DOMContentLoaded',function(){setTimeout(_updateMenuAu
   </button>
 </div>
 
+<!-- BANNIÈRE CASHBACK AVANT LA LISTE -->
+<div style="margin:12px var(--pad);background:linear-gradient(135deg,#0c1622,#1c2e44);border-radius:14px;padding:16px">
+  <div style="display:flex;align-items:center;gap:12px">
+    <div style="width:44px;height:44px;border-radius:12px;background:rgba(232,69,51,0.2);border:1px solid rgba(232,69,51,0.35);display:flex;align-items:center;justify-content:center;flex-shrink:0">
+      <i class="ti ti-coin" style="color:#ff7a68;font-size:22px"></i>
+    </div>
+    <div>
+      <div style="font-size:15px;font-weight:800;color:white;margin-bottom:2px">Jusqu'à 750 € pour vous</div>
+      <div style="font-size:11.5px;color:rgba(255,255,255,0.6);line-height:1.4">Signez dès 3 000 € avec un professionnel de l'annuaire et déclarez votre contrat : la moitié de notre commission vous revient.</div>
+    </div>
+  </div>
+</div>
+
 <!-- RESULTS BAR -->
 <div style="padding:8px var(--pad);display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--border);background:white">
   <span style="font-size:13px;color:var(--text2)"><strong id="proCount">0</strong> professionnel<span id="proPlural"></span></span>
@@ -167,7 +180,7 @@ document.addEventListener('DOMContentLoaded',function(){setTimeout(_updateMenuAu
       </div>
       <div style="padding-top:4px">
         <div style="font-size:13.5px;font-weight:700;color:var(--text);margin-bottom:4px">À partir de 3 000 € : 3%, maximum 1 500 €</div>
-        <div style="font-size:12.5px;color:var(--text2);line-height:1.55">La commission est de <strong>3%</strong> du contrat signé, sans jamais dépasser <strong>1 500 €</strong>. Elle est entièrement à la charge du professionnel, <strong>jamais du particulier</strong>.</div>
+        <div style="font-size:12.5px;color:var(--text2);line-height:1.55">La commission est de <strong>3%</strong> du contrat signé, sans jamais dépasser <strong>1 500 €</strong>. Elle est entièrement à la charge du professionnel, <strong>jamais du particulier</strong>. Nous en reversons la moitié au client qui déclare son contrat.</div>
       </div>
     </div>
     <div style="display:flex;gap:14px">
@@ -277,7 +290,7 @@ document.addEventListener('DOMContentLoaded',function(){setTimeout(_updateMenuAu
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.121.0/dist/umd/supabase.js" integrity="sha384-8iyj9fdzaHyaEbnrpV+/XO7DfQDpyCLUCXjvf8ZUSCdo2V6Tl2aFEkgp+PKsaN+p" crossorigin="anonymous"></script>
 <script src="../sa-config.js"></script>
-<script src="../sa-shared.js?v=54"></script>
+<script src="../sa-shared.js?v=55"></script>
 <script>
 var filters = { cat: '', ville: '', note: 0 };
 var allPros = [];

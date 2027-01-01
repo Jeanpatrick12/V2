@@ -271,6 +271,7 @@ button{font-family:inherit;cursor:pointer}
 .d-hero p{font-size:16px;line-height:1.6;color:#c9d3de;max-width:600px;margin:0 auto}
 .d-card{background:#fff;border:1px solid #e9e9ec;border-radius:20px;box-shadow:0 14px 40px rgba(15,25,35,.1);padding:26px 28px}
 .d-tool{margin-top:-62px}
+.d-intro{font-size:14px;line-height:1.6;color:#444;margin:0 0 18px}
 .d-tabs{display:flex;gap:6px;background:#f3f4f6;border-radius:12px;padding:5px;margin-bottom:20px}
 .d-tab{flex:1;border:none;background:none;font:600 13.5px inherit;font-family:inherit;color:#555;padding:11px 8px;border-radius:9px;cursor:pointer}
 .d-tab[aria-selected=true]{background:#fff;color:#111;box-shadow:0 1px 4px rgba(0,0,0,.12)}
@@ -350,19 +351,21 @@ button{font-family:inherit;cursor:pointer}
 
 <main class="d-wrap">
 <section class="d-card d-tool" aria-label="Calculateur">
+  <p class="d-intro"><strong>Comment ça marche ?</strong> Les DPE faits depuis juillet 2021 sont enregistrés dans une base publique de l'État. L'adresse ou le numéro nous servent à y retrouver le vôtre. Nous refaisons ensuite le calcul avec la règle de 2027.</p>
   <div class="d-tabs" role="tablist">
-    <button class="d-tab" role="tab" aria-selected="true" data-tab="num">Numéro de DPE</button>
-    <button class="d-tab" role="tab" aria-selected="false" data-tab="adr">Adresse</button>
+    <button class="d-tab" role="tab" aria-selected="true" data-tab="adr">Par adresse</button>
+    <button class="d-tab" role="tab" aria-selected="false" data-tab="num">Par numéro de DPE</button>
     <button class="d-tab" role="tab" aria-selected="false" data-tab="man">À la main</button>
   </div>
-  <form id="f-num">
+  <form id="f-num" hidden>
     <label class="d-label" for="num">Numéro à 13 caractères, en haut à droite du rapport</label>
     <div class="d-row"><input class="d-input" id="num" placeholder="Ex. 2349E0122045A" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="20"><button class="d-btn">Vérifier</button></div>
+    <p class="d-help">Le plus précis, surtout en immeuble : ce numéro correspond à un seul logement.</p>
   </form>
-  <form id="f-adr" hidden>
+  <form id="f-adr">
     <label class="d-label" for="adr">Adresse du logement, avec la ville</label>
     <div class="d-row"><input class="d-input" id="adr" placeholder="Ex. 12 rue Bressigny 49100 Angers" autocomplete="street-address" maxlength="120"><button class="d-btn">Chercher</button></div>
-    <p class="d-help">La recherche se fait dans la base publique de l'Ademe. SansAgents n'enregistre pas l'adresse.</p>
+    <p class="d-help">Le plus simple si vous n'avez pas le document. Nous affichons les DPE trouvés à cette adresse, vous choisissez le vôtre grâce à la surface et à la date. SansAgents n'enregistre pas l'adresse.</p>
   </form>
   <form id="f-man" hidden>
     <div class="d-grid">
@@ -412,7 +415,7 @@ button{font-family:inherit;cursor:pointer}
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.121.0/dist/umd/supabase.js" integrity="sha384-8iyj9fdzaHyaEbnrpV+/XO7DfQDpyCLUCXjvf8ZUSCdo2V6Tl2aFEkgp+PKsaN+p" crossorigin="anonymous"></script>
 <script src="sa-config.js"></script>
-<script src="sa-shared.js?v=54"></script>
+<script src="sa-shared.js?v=55"></script>
 <script src="sa-dpe.js?v=1"></script>
 <script>
 SA.init().then(function() { SA.mountNavAuth(); });
@@ -531,7 +534,7 @@ SA.init().then(function() { SA.mountNavAuth(); });
     out.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
   }
   const q = new URLSearchParams(location.search).get('numero');
-  if (q) { $('num').value = q.slice(0, 20); $('f-num').requestSubmit(); }
+  if (q) { document.querySelector('[data-tab=num]').click(); $('num').value = q.slice(0, 20); $('f-num').requestSubmit(); }
 })();
 </script>
 </body>

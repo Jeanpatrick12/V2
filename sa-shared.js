@@ -1336,12 +1336,14 @@
 
   /* ── Contrats signés avec un professionnel ─────────────────────────
      Le professionnel paie 3% du contrat signé, rien en dessous de 3 000 €,
-     1 500 € au maximum. Le particulier peut signaler le contrat ; il ne paie
-     rien et ne reçoit rien (le reversement de 5%/8% a été supprimé le
-     2027-01-01). Mêmes règles dans guard_commission_claims côté base. */
+     1 500 € au maximum. La moitié revient au particulier qui déclare son
+     contrat : c'est ce qui permet de savoir qu'un contrat a été signé. Elle
+     n'est versée qu'une fois la commission reçue du professionnel. Mêmes
+     règles dans guard_commission_claims côté base. */
   const COMMISSION_PRO_RATE     = 0.03;
   const COMMISSION_PRO_MAX      = 1500;
   const COMMISSION_MIN_CONTRACT = 3000;
+  const COMMISSION_CLIENT_SHARE = 0.5;
   // Délai laissé au professionnel pour régler sa commission après
   // vérification du signalement (voir enforce-pro-commissions).
   const COMMISSION_PRO_PAYMENT_GRACE_DAYS = 15;
@@ -1350,6 +1352,29 @@
     const amount = Number(contractAmount) || 0;
     if (amount < COMMISSION_MIN_CONTRACT) return 0;
     return Math.min(COMMISSION_PRO_MAX, Math.round(amount * COMMISSION_PRO_RATE * 100) / 100);
+  }
+
+  function computeCommissionReward(contractAmount) {
+    return Math.round(computeProCommission(contractAmount) * COMMISSION_CLIENT_SHARE * 100) / 100;
+  }
+
+  // Validation IBAN par la cle MOD-97 standard (norme ISO 7064) — repere une
+  // faute de frappe (chiffre manquant, inverse...) avant meme d'enregistrer
+  // la reclamation, plutot que de decouvrir l'erreur au moment du virement.
+  // Le calcul se fait par blocs pour rester dans les entiers surs de JS,
+  // un IBAN complet convertit en chiffres depassant largement 2^53.
+  function isValidIban(iban) {
+    if (!iban) return false;
+    const s = String(iban).replace(/\s+/g, "").toUpperCase();
+    if (!/^[A-Z]{2}[0-9]{2}[A-Z0-9]{11,30}$/.test(s)) return false;
+    const rearranged = s.slice(4) + s.slice(0, 4);
+    const numeric = rearranged.replace(/[A-Z]/g, (c) => (c.charCodeAt(0) - 55).toString());
+    let remainder = numeric;
+    while (remainder.length > 9) {
+      const block = remainder.slice(0, 9);
+      remainder = (parseInt(block, 10) % 97).toString() + remainder.slice(block.length);
+    }
+    return parseInt(remainder, 10) % 97 === 1;
   }
 
   // Notaires et diagnostiqueurs ne peuvent pas rémunérer un intermédiaire
@@ -1364,6 +1389,7 @@
     const amount = Number(payload.contractAmount);
     if (!amount || amount < COMMISSION_MIN_CONTRACT) throw new Error("montant-invalide");
     if (!payload.invoiceFile) throw new Error("fichiers-manquants");
+    if (!payload.ibanHolder || !isValidIban(payload.iban)) throw new Error("iban-invalide");
 
     const invoicePath = await _uploadClaimFile(payload.invoiceFile, "facture");
 
@@ -1371,9 +1397,11 @@
       pro_id: String(payload.proId || ""),
       claimant_id: _cache.user.id,
       contract_amount: amount,
-      reward_amount: 0,
+      reward_amount: computeCommissionReward(amount),
       pro_commission_amount: computeProCommission(amount),
-      invoice_path: invoicePath
+      invoice_path: invoicePath,
+      iban: payload.iban.replace(/\s+/g, "").toUpperCase(),
+      iban_holder_name: payload.ibanHolder.trim()
     };
     const { error } = await _sb.from("commission_claims").insert(row);
     if (error) throw error;
@@ -1936,7 +1964,7 @@
     // Pros
     getAllPros, getAllProsAdmin, getProById, getUserPros, addPro, setProVerified, setProGoogleRating, proGoogleMapsUrl, proWebsiteUrl, submitReview, getReviews, getReviewsForListing, timeAgo, submitReport, isDemoListing, isDemoPro,
     submitProContact, getProContactCountsAdmin,
-    computeProCommission, isCommissionExempt, submitCommissionClaim, getAllCommissionClaimsAdmin, getCommissionClaimFileUrl, updateCommissionClaimStatus, confirmProCommissionReceived,
+    computeProCommission, computeCommissionReward, isValidIban, isCommissionExempt, submitCommissionClaim, getAllCommissionClaimsAdmin, getCommissionClaimFileUrl, updateCommissionClaimStatus, confirmProCommissionReceived,
     getProCommissionDebtsAdmin, suspendProAdmin, reactivateProAdmin,
     COMMISSION_MIN_CONTRACT,
     getAllAvisAdmin, updateAvisStatus, getAllSignalementsAdmin, updateSignalementStatus,
