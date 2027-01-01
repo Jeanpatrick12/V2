@@ -13,13 +13,13 @@ window.SAPOI = (function () {
       { id: "train", nom: "Gare", pl: "gares", couleur: "#1f2937", icone: "ti-train", cat: "public_transport.train" },
       { id: "metro", nom: "Métro", pl: "stations de métro", couleur: "#0b5cad", lettre: "M", cat: "public_transport.subway,public_transport.light_rail" },
       { id: "tram", nom: "Tram", pl: "arrêts de tram", couleur: "#7c3aed", lettre: "T", cat: "public_transport.tram" },
-      { id: "bus", nom: "Bus", pl: "arrêts de bus", couleur: "#c27803", icone: "ti-bus", cat: "public_transport.bus", petit: true, maxKm2: 14 }
+      { id: "bus", nom: "Bus", pl: "arrêts de bus", couleur: "#c27803", icone: "ti-bus", cat: "public_transport.bus", petit: true, maxKm2: 22 }
     ],
     commerces: [
       { id: "super", nom: "Supermarché", pl: "supermarchés", couleur: "#15803d", icone: "ti-shopping-cart", cat: "commercial.supermarket" },
       { id: "marche", nom: "Marché", pl: "marchés", couleur: "#0f766e", icone: "ti-basket", cat: "commercial.marketplace" },
-      { id: "boulangerie", nom: "Boulangerie", pl: "boulangeries", couleur: "#b45309", icone: "ti-bread", cat: "commercial.food_and_drink.bakery", petit: true, maxKm2: 14 },
-      { id: "epicerie", nom: "Épicerie", pl: "épiceries", couleur: "#4d7c0f", icone: "ti-building-store", cat: "commercial.convenience", petit: true, maxKm2: 14 }
+      { id: "boulangerie", nom: "Boulangerie", pl: "boulangeries", couleur: "#b45309", icone: "ti-bread", cat: "commercial.food_and_drink.bakery", petit: true, maxKm2: 22 },
+      { id: "epicerie", nom: "Épicerie", pl: "épiceries", couleur: "#4d7c0f", icone: "ti-building-store", cat: "commercial.convenience", petit: true, maxKm2: 22 }
     ],
     sante: [
       { id: "hopital", nom: "Hôpital ou clinique", pl: "hôpitaux et cliniques", couleur: "#be123c", icone: "ti-building-hospital", cat: "healthcare.hospital" },
@@ -152,24 +152,25 @@ window.SAPOI = (function () {
   // Bouton "Agrandir" : la zone passe par-dessus toute la page. On n'utilise pas
   // l'API plein écran du navigateur, absente sur iPhone. La zone est déplacée
   // dans <body> le temps de l'agrandissement pour échapper aux blocs parents.
-  function agrandir(map, zone, position) {
-    const ctl = L.control({ position: position }); let repere = null, molette = false, b;
+  function agrandir(map, zone, position, zoomPlein) {
+    const ctl = L.control({ position: position }); let repere = null, zoomAvant = 0, cran = 0, b;
     function libelle() {
       b.innerHTML = repere ? '<i class="ti ti-x"></i> Fermer' : '<i class="ti ti-arrows-maximize"></i> Agrandir';
       b.setAttribute("aria-label", repere ? "Fermer la grande carte" : "Agrandir la carte");
     }
     function basculer() {
       if (!repere) {
-        molette = map.scrollWheelZoom.enabled();
         repere = document.createElement("div"); repere.style.height = zone.offsetHeight + "px";
         zone.parentNode.insertBefore(repere, zone); document.body.appendChild(zone);
-        map.scrollWheelZoom.enable();
       } else {
         repere.parentNode.replaceChild(zone, repere); repere = null;
-        if (!molette) map.scrollWheelZoom.disable();
       }
       zone.classList.toggle("sapoi-plein", !!repere); document.body.classList.toggle("sapoi-fixe", !!repere);
       libelle(); map.invalidateSize({ animate: false });
+      // Grand écran : on se rapproche d'un cran pour lire les rues, puis on
+      // revient au cadrage de départ si la personne n'a pas zoomé entre-temps.
+      if (repere) { zoomAvant = map.getZoom(); if (zoomPlein) { cran = zoomPlein + (innerWidth > 2100 ? 1 : 0); map.setZoom(zoomAvant + cran, { animate: false }); } }
+      else if (zoomPlein && map.getZoom() === zoomAvant + cran) map.setZoom(zoomAvant, { animate: false });
       if (!repere) zone.scrollIntoView({ block: "nearest" });
       b.focus({ preventScroll: true });
     }
@@ -179,6 +180,19 @@ window.SAPOI = (function () {
     };
     ctl.addTo(map);
     document.addEventListener("keydown", function (e) { if (e.key === "Escape" && repere) basculer(); });
+  }
+
+  // Zoom à la molette, sans bloquer la page : il ne s'active que lorsque la
+  // souris bouge sur la carte. Faire défiler la page par-dessus la carte ne
+  // déclenche donc rien.
+  function molette(map) {
+    const el = map.getContainer(); let x = null, y = null;
+    map.scrollWheelZoom.disable();
+    el.addEventListener("mousemove", function (e) {
+      if (x !== null && (Math.abs(e.screenX - x) + Math.abs(e.screenY - y)) > 2) map.scrollWheelZoom.enable();
+      x = e.screenX; y = e.screenY;
+    });
+    el.addEventListener("mouseleave", function () { x = y = null; map.scrollWheelZoom.disable(); });
   }
 
   // Titre du panneau : un vrai bouton qui replie ou déplie la liste.
@@ -197,7 +211,8 @@ window.SAPOI = (function () {
     style();
     const actives = {}, opt = options || {}; let info = null, minuterie = null, oeil = null, masque = false;
     if (panneau) plier(panneau.closest(".sa-map-panel,.m-map-panel") || panneau, opt.replie);
-    agrandir(map, opt.zone || map.getContainer().parentNode, opt.position || "topright");
+    agrandir(map, opt.zone || map.getContainer().parentNode, opt.position || "topright", opt.zoomPlein || 0);
+    molette(map);
     if (panneau) { info = document.createElement("div"); info.className = "sapoi-info"; info.setAttribute("aria-live", "polite"); panneau.appendChild(info);
       oeil = document.createElement("button"); oeil.type = "button"; oeil.className = "sapoi-oeil"; panneau.appendChild(oeil);
       oeil.addEventListener("click", function () { masquer(!masque); });

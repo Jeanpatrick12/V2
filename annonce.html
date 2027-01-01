@@ -33,8 +33,8 @@ gtag('consent', 'default', {'analytics_storage': (localStorage.getItem('sa_conse
 <!-- Leaflet est chargé à la demande (voir loadLeaflet()) une fois les données de l'annonce disponibles -->
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.121.0/dist/umd/supabase.js" integrity="sha384-8iyj9fdzaHyaEbnrpV+/XO7DfQDpyCLUCXjvf8ZUSCdo2V6Tl2aFEkgp+PKsaN+p" crossorigin="anonymous"></script>
 <script src="sa-config.js"></script>
-<script src="sa-shared.js?v=55"></script>
-<script src="sa-poi.js?v=2"></script>
+<script src="sa-shared.js?v=56"></script>
+<script src="sa-poi.js?v=3"></script>
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
 body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;color:#111;background:#fff}
@@ -973,11 +973,10 @@ function initDetailMap(l) {
   if (!l.lat || !l.lng || !document.getElementById('detailMap')) return;
   const map = L.map('detailMap', { zoomControl: false, scrollWheelZoom: false, dragging: true }).setView([l.lat, l.lng], 14);
   detailMap = map;
-  L.control.zoom({ position: 'topright' }).addTo(map);
   map.attributionControl.setPrefix(false);
   SA.addBaseMap(map);
   SA.addApproxArea(map, l);
-  poiCouches = SAPOI.attacher(map, document.querySelector('.sa-detail-poi-panel'));
+  poiCouches = SAPOI.attacher(map, document.querySelector('.sa-detail-poi-panel'), null, { zoomPlein: 1 });
   SAPOI.proximite(document.getElementById('proximite'), +l.lat, +l.lng);  setTimeout(function(){ map.invalidateSize(); }, 60);
 }
 

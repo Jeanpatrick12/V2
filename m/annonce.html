@@ -170,8 +170,8 @@
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.121.0/dist/umd/supabase.js" integrity="sha384-8iyj9fdzaHyaEbnrpV+/XO7DfQDpyCLUCXjvf8ZUSCdo2V6Tl2aFEkgp+PKsaN+p" crossorigin="anonymous"></script>
 <script src="../sa-config.js"></script>
-<script src="../sa-shared.js?v=55"></script>
-<script src="../sa-poi.js?v=2"></script>
+<script src="../sa-shared.js?v=56"></script>
+<script src="../sa-poi.js?v=3"></script>
 <script>
 var listingId = new URLSearchParams(window.location.search).get('id');
 var photos = [];
@@ -754,7 +754,7 @@ function initDetailMapM(l) {
   map.attributionControl.setPrefix(false);
   SA.addBaseMap(map);
   SA.addApproxArea(map, l);
-  poiCouches = SAPOI.attacher(map, document.querySelector('.m-detail-poi-panel'), null, { replie: true });
+  poiCouches = SAPOI.attacher(map, document.querySelector('.m-detail-poi-panel'), null, { replie: true, zoomPlein: 1 });
   SAPOI.proximite(document.getElementById('proximite'), +l.lat, +l.lng);  setTimeout(function(){ map.invalidateSize(); }, 60);
 }
 

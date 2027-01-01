@@ -619,14 +619,14 @@
     if (!document.getElementById("saTilesCss")) {
       const st = document.createElement("style");
       st.id = "saTilesCss";
-      st.textContent = ".sa-tiles-ign{filter:grayscale(.85) brightness(1.06) contrast(.92)}";
+      st.textContent = ".sa-tiles-ign{filter:grayscale(.85) brightness(1.06) contrast(.92)}.sa-tiles{filter:saturate(.55) brightness(1.03)}";
       document.head.appendChild(st);
     }
     const key = window.SA_CONFIG && SA_CONFIG.geoapifyKey;
     if (!key) return ign().addTo(map);
-    const base = L.tileLayer("https://maps.geoapify.com/v1/tile/positron/{z}/{x}/{y}{r}.png?apiKey=" + key, {
+    const base = L.tileLayer("https://maps.geoapify.com/v1/tile/klokantech-basic/{z}/{x}/{y}{r}.png?apiKey=" + key, {
       attribution: 'Powered by <a href="https://www.geoapify.com/" target="_blank" rel="noopener">Geoapify</a> | &copy; OpenMapTiles &copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a>',
-      maxZoom: 19
+      maxZoom: 19, className: "sa-tiles"
     });
     let errors = 0;
     base.on("tileerror", () => {
@@ -638,7 +638,7 @@
   }
   // Fiche annonce : une zone, jamais un point précis.
   function addApproxArea(map, l) {
-    return L.circle([l.lat, l.lng], { radius: 900, color: "#E84533", weight: 1.5, fillColor: "#E84533", fillOpacity: 0.12, interactive: false }).addTo(map);
+    return L.circle([l.lat, l.lng], { radius: 900, color: "#E84533", weight: 1.5, fillColor: "#E84533", fillOpacity: 0.07, interactive: false }).addTo(map);
   }
   function _loadScript(src, integrity) {
     return new Promise((resolve, reject) => {

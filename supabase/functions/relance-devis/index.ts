@@ -34,24 +34,25 @@ function esc(v: unknown): string {
 
 function emailHtml(pros: { id: string; name: string }[]): string {
   const un = pros.length === 1
-  const p = 'color:#555;font-size:15px;line-height:1.65;margin:0 0 18px'
-  const boutons = pros.map((x) => `<a href="https://sansagents.fr/reclamer-commission?pro=${encodeURIComponent(x.id)}&amp;name=${encodeURIComponent(x.name).replace(/'/g, '%27')}" style="display:block;background:#E84533;color:#ffffff;text-decoration:none;font-size:15px;font-weight:700;text-align:center;padding:14px 18px;border-radius:10px;margin:0 0 10px">${un ? "J'ai signé : récupérer ma part" : `J'ai signé avec ${esc(x.name)}`}</a>`).join('')
-  return `<div style="background:#f0f0f0;padding:28px 12px;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif">
-<div style="max-width:540px;margin:0 auto;background:#ffffff;border-radius:16px;overflow:hidden">
-  <div style="background:#E84533;padding:24px 28px">
-    <div style="color:#ffffff;font-size:20px;font-weight:700">Avez-vous signé votre devis ?</div>
-  </div>
-  <div style="padding:26px 28px 22px">
-    <p style="${p}">Bonjour,</p>
-    <p style="${p}">Il y a un mois, vous avez demandé un devis ${un ? `à <strong style="color:#111">${esc(pros[0].name)}</strong>` : 'à plusieurs professionnels'} sur SansAgents.</p>
-    <p style="${p}">Si vous avez signé un contrat de <strong style="color:#111">3 000 € ou plus</strong>, une partie de notre commission est pour vous : <strong style="color:#111">150 € pour un contrat de 10 000 €, jusqu'à 750 €</strong>. Il suffit d'envoyer le devis signé.</p>
-    ${boutons}
-    <p style="color:#777;font-size:13px;line-height:1.6;margin:18px 0 0">Le virement part dès que le professionnel a réglé sa commission. Vous n'avez pas signé ? Vous n'avez rien à faire.</p>
-  </div>
-  <div style="border-top:1px solid #efefef;padding:16px 28px;background:#fafafa">
-    <p style="color:#777;font-size:12px;line-height:1.5;margin:0">Vous recevez cet email car cette adresse a servi à demander un devis sur <a href="https://sansagents.fr" style="color:#777">sansagents.fr</a>. Nous n'enverrons pas d'autre rappel pour cette demande.</p>
-  </div>
+  const nom = (x: { name: string }) => `<strong style="color:#111111">${esc(x.name)}</strong>`
+  const p = 'color:#333333;font-size:16px;line-height:1.6;margin:0 0 18px'
+  const lien = (x: { id: string; name: string }) => `https://sansagents.fr/reclamer-commission?pro=${encodeURIComponent(x.id)}&amp;name=${encodeURIComponent(x.name).replace(/'/g, '%27')}`
+  const boutons = pros.map((x) => `<a href="${lien(x)}" style="display:block;background:#E84533;color:#ffffff;text-decoration:none;font-size:16px;font-weight:700;text-align:center;padding:15px 18px;border-radius:10px;margin:0 0 10px">${un ? 'Oui, j\'ai signé' : `J'ai signé avec ${esc(x.name)}`}</a>`).join('')
+  const ligne = (contrat: string, part: string, fin = false) => `<tr><td style="padding:11px 0;${fin ? '' : 'border-bottom:1px solid #ececec;'}color:#333333;font-size:15px">${contrat}</td><td align="right" style="padding:11px 0;${fin ? '' : 'border-bottom:1px solid #ececec;'}color:#111111;font-size:16px;font-weight:700;white-space:nowrap">${part}</td></tr>`
+  return `<div style="display:none;max-height:0;overflow:hidden">Dès 3 000&nbsp;€ de travaux, nous vous reversons la moitié de notre commission.</div>
+<div style="background:#f4f4f5;padding:28px 12px;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Arial,sans-serif">
+<div style="max-width:540px;margin:0 auto;background:#ffffff;border-radius:14px;padding:30px 28px 26px">
+  <p style="margin:0 0 26px;font-size:18px;font-weight:800;color:#111111">Sans<span style="color:#E84533">Agents</span></p>
+  <p style="${p}">Bonjour,</p>
+  <p style="${p}">Il y a un mois, vous avez demandé un devis ${un ? `à ${nom(pros[0])}` : 'à plusieurs professionnels'} sur SansAgents. Avez-vous signé ?</p>
+  <p style="${p}">Si oui, une somme vous revient. Le professionnel nous verse une commission sur votre contrat, et nous vous en reversons <strong style="color:#111111">la moitié</strong>, par virement :</p>
+  <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="margin:0 0 24px">${ligne('Contrat de 5 000&nbsp;€', '75&nbsp;€ pour vous')}${ligne('Contrat de 10 000&nbsp;€', '150&nbsp;€ pour vous')}${ligne('Contrat de 50 000&nbsp;€ ou plus', '750&nbsp;€ pour vous', true)}</table>
+  ${boutons}
+  <p style="color:#555555;font-size:14px;line-height:1.6;margin:16px 0 0">Gardez votre devis signé et votre IBAN sous la main : il faut environ deux minutes. Le virement part dès que le professionnel a réglé sa commission. Contrat minimum : 3 000&nbsp;€.</p>
+  <p style="color:#333333;font-size:16px;line-height:1.6;margin:24px 0 0"><strong style="color:#111111">Pas encore signé ?</strong> Gardez cet email, le lien reste valable. Une question ? Répondez simplement à ce message.</p>
+  <p style="color:#333333;font-size:16px;line-height:1.6;margin:18px 0 0">L'équipe SansAgents</p>
 </div>
+<p style="max-width:540px;margin:16px auto 0;color:#6b6b6b;font-size:12px;line-height:1.5;text-align:center">Vous recevez cet email car cette adresse a servi à demander un devis sur <a href="https://sansagents.fr" style="color:#6b6b6b">sansagents.fr</a>. Nous n'enverrons pas d'autre rappel pour cette demande.</p>
 </div>`
 }
 
@@ -113,7 +114,9 @@ Deno.serve(async (_req) => {
           sender: { name: 'SansAgents', email: 'notifications@sansagents.fr' },
           to: [{ email }],
           replyTo: { email: 'contact@sansagents.fr' },
-          subject: 'Avez-vous signé votre devis ?',
+          subject: entry.pros.size === 1
+            ? `Avez-vous signé avec ${[...entry.pros.values()][0].name} ?`.slice(0, 120)
+            : 'Avez-vous signé un de vos devis ?',
           htmlContent: emailHtml([...entry.pros.values()].slice(0, 5))
         })
       })
