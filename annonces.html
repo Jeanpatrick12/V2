@@ -32,7 +32,7 @@ gtag('consent', 'default', {'analytics_storage': (localStorage.getItem('sa_conse
 <!-- Leaflet est chargé à la demande (voir loadLeaflet()) uniquement quand la vue carte est ouverte -->
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.121.0/dist/umd/supabase.js" integrity="sha384-8iyj9fdzaHyaEbnrpV+/XO7DfQDpyCLUCXjvf8ZUSCdo2V6Tl2aFEkgp+PKsaN+p" crossorigin="anonymous"></script>
 <script src="sa-config.js"></script>
-<script src="sa-shared.js?v=58"></script>
+<script src="sa-shared.js?v=59"></script>
 <script src="sa-poi.js?v=4"></script>
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
@@ -738,6 +738,7 @@ body.sa-map-active .sa-an-body{padding-bottom:0}
     </div>
   </div>
   <div class="sa-listings view-list" id="listingsGrid"></div>
+  <div id="invite" style="margin-top:20px"></div>
   <div id="scrollSentinel" style="height:1px"></div>
   <div class="sa-no-results" id="noResults" style="display:none">
     <i class="ti ti-mood-empty"></i>
@@ -1184,6 +1185,7 @@ function setResultsMode(mode) {
   const grid = document.getElementById('listingsGrid');
   const noRes = document.getElementById('noResults');
   const mapC = document.getElementById('mapViewContainer');
+  setTimeout(function(){ document.getElementById('invite').style.display = mapC.offsetParent ? 'none' : ''; }, 0);
   const viewToggle = document.getElementById('viewToggle');
   const mapBtn = document.getElementById('mapToggleBtn');
   if (mode === 'map') {
@@ -1624,6 +1626,7 @@ SA.init().then(function() {
   onVilleInput();
   if (window.innerWidth <= 768) setView('list');
   applyFilters();
+  SA.inviterAPublier(document.getElementById('invite'));
 
   var previewStats = /[?&]demo_stats=1/.test(location.search);
   (previewStats ? Promise.resolve({ sold: 47, rented: 132 }) : SA.getPublicStats()).then(function(stats) {
