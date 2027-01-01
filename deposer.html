@@ -42,18 +42,18 @@ gtag('consent', 'default', {'analytics_storage': (localStorage.getItem('sa_conse
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.19.0/dist/tabler-icons.min.css" media="print" onload="this.media='all'"><noscript><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.19.0/dist/tabler-icons.min.css"></noscript>
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.121.0/dist/umd/supabase.js" integrity="sha384-8iyj9fdzaHyaEbnrpV+/XO7DfQDpyCLUCXjvf8ZUSCdo2V6Tl2aFEkgp+PKsaN+p" crossorigin="anonymous"></script>
 <script src="sa-config.js"></script>
-<script src="sa-shared.js?v=61"></script>
+<script src="sa-shared.js?v=62"></script>
   <style>
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
     :root {
-      --red: #E84533;
+      --red: #D93B29;
       --red-dark: #c93a2a;
       --red-light: #fff5f4;
       --red-border: rgba(232,69,51,0.3);
       --bg: #ffffff;
       --bg-secondary: #f7f7f7;
-      --border: #e5e5e5;
+      --border: #e6e7ea;
       --border-light: #efefef;
       --text: #111111;
       --text-secondary: #555555;
@@ -74,10 +74,10 @@ gtag('consent', 'default', {'analytics_storage': (localStorage.getItem('sa_conse
     /* ── Layout ── */
     .sa-auth-gate{position:fixed;inset:0;background:#fff;z-index:9999;display:flex;align-items:center;justify-content:center;padding:20px}
     .sa-auth-gate-card{max-width:380px;text-align:center}
-    .sa-auth-gate-card i{font-size:31px;color:#E84533;margin-bottom:14px;display:block}
-    .sa-auth-gate-card h2{font-size:17.5px;font-weight:700;color:#111;margin-bottom:10px;letter-spacing:-0.3px}
-    .sa-auth-gate-card p{font-size:13.5px;color:#777;line-height:1.6;margin-bottom:20px}
-    .sa-auth-gate-card button{background:#E84533;color:#fff;border:none;padding:13px 24px;border-radius:10px;font-size:14px;font-weight:700;cursor:pointer;font-family:inherit}
+    .sa-auth-gate-card i{font-size:34px;color:#c93a2a;margin-bottom:14px;display:block}
+    .sa-auth-gate-card h2{font-size:17px;font-weight:700;color:#16181d;margin-bottom:10px;letter-spacing:-0.3px}
+    .sa-auth-gate-card p{font-size:13px;color:#5f646d;line-height:1.6;margin-bottom:20px}
+    .sa-auth-gate-card button{background:#D93B29;color:#fff;border:none;padding:13px 24px;border-radius:10px;font-size:14px;font-weight:700;cursor:pointer;font-family:inherit}
     .sa-auth-gate-card button:hover{background:#c93a2a}
     .page-wrap {
       max-width: 760px;
@@ -96,7 +96,7 @@ gtag('consent', 'default', {'analytics_storage': (localStorage.getItem('sa_conse
     }
     .sa-logo {
       background: var(--red);
-      border-radius: 8px;
+      border-radius: 10px;
       width: 36px;
       height: 36px;
       display: flex;
@@ -106,7 +106,7 @@ gtag('consent', 'default', {'analytics_storage': (localStorage.getItem('sa_conse
     }
     .sa-logo i { color: white; font-size: 16px; }
     .sa-brand { font-size: 17px; font-weight: 700; color: var(--text); letter-spacing: -0.3px; }
-    .sa-brand span { color: var(--red); }
+    .sa-brand span { color:var(--red-dark,#c93a2a); }
 
     /* ── Progress bar ── */
     .progress-bar {
@@ -154,21 +154,21 @@ gtag('consent', 'default', {'analytics_storage': (localStorage.getItem('sa_conse
     .prog-dot.clickable { cursor: pointer; }
     .prog-dot.clickable:hover { box-shadow: 0 0 0 3px var(--red-light); }
     .prog-label {
-      font-size: 9.5px;
+      font-size: 10px;
       color: var(--text-tertiary);
       text-align: center;
       line-height: 1.3;
       letter-spacing: 0.02em;
     }
-    .prog-label.active { color: var(--red); font-weight: 600; }
+    .prog-label.active { color:var(--red-dark,#c93a2a); font-weight: 600; }
 
     /* ── Step panels ── */
     .step-panel { display: none; }
     .step-panel.active { display: block; }
-    .step-title { font-size: 18.5px; font-weight: 600; color: var(--text); margin-bottom: 4px; letter-spacing: -0.3px; }
+    .step-title { font-size: 20px; font-weight: 600; color: var(--text); margin-bottom: 4px; letter-spacing: -0.3px; }
     .step-sub { font-size: 14px; color: var(--text-secondary); margin-bottom: 26px; line-height: 1.5; }
     .step-title-sm { font-size: 16px; letter-spacing: -0.2px; }
-    .step-sub-sm { font-size: 13.5px; margin-bottom: 20px; }
+    .step-sub-sm { font-size: 13px; margin-bottom: 20px; }
 
     /* ── Fields ── */
     .field-group { margin-bottom: 17px; }
@@ -181,8 +181,8 @@ gtag('consent', 'default', {'analytics_storage': (localStorage.getItem('sa_conse
       align-items: center;
       gap: 5px;
     }
-    .field-label-feat { font-size: 13.5px; font-weight: 600; }
-    .req { color: var(--red); }
+    .field-label-feat { font-size: 13px; font-weight: 600; }
+    .req { color:var(--red-dark,#c93a2a); }
     .field-hint { font-size: 12px; color: var(--text-tertiary); margin-bottom: 6px; line-height: 1.5; }
 
     /* ── Échelle DPE / GES ── */
@@ -192,7 +192,7 @@ gtag('consent', 'default', {'analytics_storage': (localStorage.getItem('sa_conse
       flex: 1;
       text-align: center;
       padding: 9px 0;
-      border-radius: 7px;
+      border-radius: 6px;
       color: #fff;
       font-weight: 700;
       font-size: 14px;
@@ -204,7 +204,7 @@ gtag('consent', 'default', {'analytics_storage': (localStorage.getItem('sa_conse
     }
     .energy-letter:hover { opacity: .75; }
     .energy-letter.active { opacity: 1; transform: scale(1); border-color: #111; box-shadow: 0 2px 8px rgba(0,0,0,.18); }
-    .energy-caption { display: flex; justify-content: space-between; font-size: 11px; color: var(--text-tertiary); margin-top: 6px; }
+    .energy-caption { display: flex; justify-content: space-between; font-size: 12px; color: var(--text-tertiary); margin-top: 6px; }
 
     input[type=text],
     input[type=number],
@@ -250,8 +250,8 @@ gtag('consent', 'default', {'analytics_storage': (localStorage.getItem('sa_conse
     }
     .type-card:hover { border-color: var(--red); background: var(--red-light); }
     .type-card.selected { border-color: var(--red); background: var(--red-light); }
-    .type-card i { font-size: 22px; color: var(--text-tertiary); }
-    .type-card.selected i { color: var(--red); }
+    .type-card i { font-size: 24px; color: var(--text-tertiary); }
+    .type-card.selected i { color:var(--red-dark,#c93a2a); }
     .type-card span { font-size: 14px; font-weight: 500; color: var(--text); }
 
     /* ── Contact options (toggle buttons) ── */
@@ -273,8 +273,8 @@ gtag('consent', 'default', {'analytics_storage': (localStorage.getItem('sa_conse
     }
     .contact-opt:hover { border-color: var(--red); }
     .contact-opt.selected { border-color: var(--red); background: var(--red-light); }
-    .contact-opt i { font-size: 15.5px; color: var(--text-tertiary); }
-    .contact-opt.selected i { color: var(--red); }
+    .contact-opt i { font-size: 15px; color: var(--text-tertiary); }
+    .contact-opt.selected i { color:var(--red-dark,#c93a2a); }
     .contact-opt span { font-size: 14px; color: var(--text); }
 
     /* ── Tip / info boxes ── */
@@ -289,7 +289,7 @@ gtag('consent', 'default', {'analytics_storage': (localStorage.getItem('sa_conse
       line-height: 1.6;
     }
     .tip-box strong { color: var(--text); font-weight: 500; }
-    .tip-box a { color: var(--red); }
+    .tip-box a { color:var(--red-dark,#c93a2a); }
 
     .info-banner {
       background: var(--bg-secondary);
@@ -304,7 +304,7 @@ gtag('consent', 'default', {'analytics_storage': (localStorage.getItem('sa_conse
       gap: 8px;
       align-items: flex-start;
     }
-    .info-banner i { color: var(--red); font-size: 14px; flex-shrink: 0; margin-top: 1px; }
+    .info-banner i { color:var(--red-dark,#c93a2a); font-size: 14px; flex-shrink: 0; margin-top: 1px; }
 
     .alert-banner {
       background: var(--red-light);
@@ -319,9 +319,9 @@ gtag('consent', 'default', {'analytics_storage': (localStorage.getItem('sa_conse
       gap: 8px;
       align-items: flex-start;
     }
-    .alert-banner i { color: var(--red); font-size: 15px; flex-shrink: 0; margin-top: 2px; }
+    .alert-banner i { color:var(--red-dark,#c93a2a); font-size: 15px; flex-shrink: 0; margin-top: 2px; }
     .alert-banner p { margin: 0; }
-    .alert-banner strong { color: var(--red); white-space: nowrap; }
+    .alert-banner strong { color:var(--red-dark,#c93a2a); white-space: nowrap; }
 
     /* ── Équipements ── */
     .equip-section { margin-bottom: 21.5px; }
@@ -338,7 +338,7 @@ gtag('consent', 'default', {'analytics_storage': (localStorage.getItem('sa_conse
       align-items: center;
       gap: 6px;
     }
-    .equip-section-title i { color: var(--red); font-size: 13px; }
+    .equip-section-title i { color:var(--red-dark,#c93a2a); font-size: 13px; }
     div.equip-section-title { margin-top: 22px; }
     .equip-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 2px; }
     .checkbox-row {
@@ -369,9 +369,9 @@ gtag('consent', 'default', {'analytics_storage': (localStorage.getItem('sa_conse
     .photo-zone p { font-size: 14px; color: var(--text-secondary); margin-bottom: 4px; font-weight: 500; }
     .photo-zone small { font-size: 12px; color: var(--text-tertiary); }
     .photo-zone.plans-zone { padding: 22px 17px; }
-    .photo-zone.plans-zone i { font-size: 22px; margin-bottom: 7px; }
-    .media-count-status { font-size: 12.5px; font-weight: 600; margin-top: 9px; display: flex; align-items: center; gap: 6px; }
-    .media-count-status.ok { color: #1a8c4e; }
+    .photo-zone.plans-zone i { font-size: 24px; margin-bottom: 7px; }
+    .media-count-status { font-size: 13px; font-weight: 600; margin-top: 9px; display: flex; align-items: center; gap: 6px; }
+    .media-count-status.ok { color: #15803d; }
     .media-count-status.pending { color: var(--text-tertiary); }
     .photo-preview-list {
       display: flex;
@@ -407,7 +407,7 @@ gtag('consent', 'default', {'analytics_storage': (localStorage.getItem('sa_conse
     }
     .photo-preview-item.file-only i { font-size: 17px; color: var(--text-tertiary); margin-bottom: 2px; }
     .photo-preview-item.file-only span {
-      font-size: 9.5px;
+      font-size: 10px;
       color: var(--text-secondary);
       line-height: 1.2;
       word-break: break-all;
@@ -420,7 +420,7 @@ gtag('consent', 'default', {'analytics_storage': (localStorage.getItem('sa_conse
     }
     .photo-preview-item.dragging { opacity: .4; border: 1.5px dashed var(--red); }
     .photo-preview-item.drag-over { border: 2px solid var(--red); box-shadow: 0 0 0 2px rgba(232,69,51,.2); }
-    .photo-preview-item.first-badge::after { content: 'Principale'; position: absolute; bottom: 2px; left: 2px; background: rgba(0,0,0,.6); color: #fff; font-size: 8px; font-weight: 700; padding: 1px 4px; border-radius: 3px; pointer-events: none; }
+    .photo-preview-item.first-badge::after { content: 'Principale'; position: absolute; bottom: 2px; left: 2px; background: rgba(0,0,0,.6); color: #fff; font-size: 10px; font-weight: 700; padding: 1px 4px; border-radius: 3px; pointer-events: none; }
     .photo-preview-remove {
       position: absolute;
       top: 2px;
@@ -433,7 +433,7 @@ gtag('consent', 'default', {'analytics_storage': (localStorage.getItem('sa_conse
       display: flex;
       align-items: center;
       justify-content: center;
-      font-size: 11px;
+      font-size: 12px;
       cursor: pointer;
       border: none;
       padding: 0;
@@ -446,7 +446,7 @@ gtag('consent', 'default', {'analytics_storage': (localStorage.getItem('sa_conse
       color: white;
       border-radius: 3px;
       padding: 1px 4px;
-      font-size: 9.5px;
+      font-size: 10px;
     }
     .photo-tips { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 17px; }
     .photo-tip {
@@ -460,7 +460,7 @@ gtag('consent', 'default', {'analytics_storage': (localStorage.getItem('sa_conse
       align-items: flex-start;
       line-height: 1.5;
     }
-    .photo-tip i { font-size: 14px; color: var(--red); margin-top: 1px; flex-shrink: 0; }
+    .photo-tip i { font-size: 14px; color:var(--red-dark,#c93a2a); margin-top: 1px; flex-shrink: 0; }
 
     /* ── Prix section ── */
     .price-section {
@@ -480,7 +480,7 @@ gtag('consent', 'default', {'analytics_storage': (localStorage.getItem('sa_conse
       gap: 8px;
       border-bottom: 1px solid var(--border);
     }
-    .price-section-header i { color: var(--red); font-size: 15px; }
+    .price-section-header i { color:var(--red-dark,#c93a2a); font-size: 15px; }
     .price-tool {
       display: flex;
       align-items: center;
@@ -494,7 +494,7 @@ gtag('consent', 'default', {'analytics_storage': (localStorage.getItem('sa_conse
     .price-tool-desc { font-size: 12px; color: var(--text-secondary); margin-top: 2px; }
     .price-tool-link {
       font-size: 13px;
-      color: var(--red);
+      color:var(--red-dark,#c93a2a);
       font-weight: 500;
       text-decoration: none;
       display: flex;
@@ -513,8 +513,8 @@ gtag('consent', 'default', {'analytics_storage': (localStorage.getItem('sa_conse
       text-align: center;
     }
     .stat-label { font-size: 12px; color: var(--text-tertiary); margin-bottom: 5px; }
-    .stat-val { font-size: 18.5px; font-weight: 600; color: var(--text); }
-    .stat-val.accent { color: var(--red); }
+    .stat-val { font-size: 20px; font-weight: 600; color: var(--text); }
+    .stat-val.accent { color:var(--red-dark,#c93a2a); }
 
     /* ── Charges cards ── */
     .charges-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 11px; margin-bottom: 17px; }
@@ -530,7 +530,7 @@ gtag('consent', 'default', {'analytics_storage': (localStorage.getItem('sa_conse
     .charge-card.selected { border-color: var(--red); background: var(--red-light); }
     .charge-card-top { display: flex; align-items: center; gap: 8px; margin-bottom: 6px; }
     .charge-card-top i { font-size: 15px; color: var(--text-tertiary); }
-    .charge-card.selected .charge-card-top i { color: var(--red); }
+    .charge-card.selected .charge-card-top i { color:var(--red-dark,#c93a2a); }
     .charge-card-name { font-size: 14px; font-weight: 500; color: var(--text); }
     .charge-card-desc { font-size: 13px; color: var(--text-secondary); line-height: 1.5; }
 
@@ -552,7 +552,7 @@ gtag('consent', 'default', {'analytics_storage': (localStorage.getItem('sa_conse
       padding: 15px;
     }
     .zt-banner-body p { font-size: 14px; color: var(--text); line-height: 1.6; }
-    .zt-banner-body strong { color: var(--red); }
+    .zt-banner-body strong { color:var(--red-dark,#c93a2a); }
     .zt-info-banner { border-radius: var(--radius-lg); overflow: hidden; margin-top: 11px; }
     .zt-info-header {
       background: var(--text-secondary);
@@ -572,11 +572,11 @@ gtag('consent', 'default', {'analytics_storage': (localStorage.getItem('sa_conse
       color: var(--text-secondary);
       line-height: 1.6;
     }
-    .zt-info-body a { color: var(--red); font-weight: 500; }
+    .zt-info-body a { color:var(--red-dark,#c93a2a); font-weight: 500; }
 
     /* ── Documents ── */
     .doc-section-label {
-      font-size: 11px;
+      font-size: 12px;
       font-weight: 600;
       text-transform: uppercase;
       letter-spacing: 0.06em;
@@ -584,7 +584,7 @@ gtag('consent', 'default', {'analytics_storage': (localStorage.getItem('sa_conse
       padding-bottom: 5px;
       border-bottom: 1px solid var(--border-light);
     }
-    .doc-section-label.required { color: var(--red); }
+    .doc-section-label.required { color:var(--red-dark,#c93a2a); }
     .doc-section-label.optional { color: var(--text-tertiary); }
     .doc-list { display: flex; flex-direction: column; gap: 8px; margin-bottom: 4px; }
     .doc-item {
@@ -597,34 +597,34 @@ gtag('consent', 'default', {'analytics_storage': (localStorage.getItem('sa_conse
       padding: 12px 14px;
     }
     .doc-item-left { display: flex; align-items: flex-start; gap: 11px; flex: 1; }
-    .doc-item-left i { font-size: 15.5px; color: var(--text-tertiary); margin-top: 1px; flex-shrink: 0; }
+    .doc-item-left i { font-size: 15px; color: var(--text-tertiary); margin-top: 1px; flex-shrink: 0; }
     .doc-item-name { font-size: 14px; color: var(--text); font-weight: 500; }
     .doc-item-note { font-size: 12px; color: var(--text-tertiary); margin-top: 2px; line-height: 1.5; }
     .badge-required {
-      font-size: 11px;
+      font-size: 12px;
       background: var(--red-light);
-      color: var(--red);
-      border-radius: 4px;
+      color:var(--red-dark,#c93a2a);
+      border-radius: 6px;
       padding: 2px 7px;
       font-weight: 600;
       white-space: nowrap;
       flex-shrink: 0;
     }
     .badge-optional {
-      font-size: 11px;
+      font-size: 12px;
       background: var(--bg-secondary);
       color: var(--text-secondary);
-      border-radius: 4px;
+      border-radius: 6px;
       padding: 2px 7px;
       border: 1px solid var(--border);
       white-space: nowrap;
       flex-shrink: 0;
     }
     .badge-info {
-      font-size: 11px;
+      font-size: 12px;
       background: #eef2ff;
       color: #4466cc;
-      border-radius: 4px;
+      border-radius: 6px;
       padding: 2px 7px;
       font-weight: 600;
       white-space: nowrap;
@@ -660,9 +660,9 @@ gtag('consent', 'default', {'analytics_storage': (localStorage.getItem('sa_conse
       gap: 11px;
       margin-bottom: 17px;
     }
-    .fee-banner > i { font-size: 18.5px; color: var(--red); flex-shrink: 0; margin-top: 1px; }
+    .fee-banner > i { font-size: 20px; color:var(--red-dark,#c93a2a); flex-shrink: 0; margin-top: 1px; }
     .fee-banner p { font-size: 14px; color: var(--text); line-height: 1.6; }
-    .fee-banner strong { color: var(--red); }
+    .fee-banner strong { color:var(--red-dark,#c93a2a); }
 
     .cgu-row {
       display: flex;
@@ -674,7 +674,7 @@ gtag('consent', 'default', {'analytics_storage': (localStorage.getItem('sa_conse
       margin-bottom: 17px;
     }
     .cgu-row input { margin-top: 3px; width: auto; accent-color: var(--red); }
-    .cgu-row a { color: var(--red); }
+    .cgu-row a { color:var(--red-dark,#c93a2a); }
 
     /* ── Navigation buttons ── */
     .nav-row {
@@ -734,7 +734,7 @@ gtag('consent', 'default', {'analytics_storage': (localStorage.getItem('sa_conse
       justify-content: center;
       margin: 0 auto 21.5px;
     }
-    .success-icon i { font-size: 27px; color: white; }
+    .success-icon i { font-size: 28px; color: white; }
     .success-title { font-size: 20px; font-weight: 600; color: var(--text); margin-bottom: 8px; letter-spacing: -0.3px; }
     .success-sub { font-size: 14px; color: var(--text-secondary); line-height: 1.7; margin-bottom: 26px; }
     .next-steps {
@@ -754,7 +754,7 @@ gtag('consent', 'default', {'analytics_storage': (localStorage.getItem('sa_conse
       line-height: 1.5;
     }
     .next-step:last-child { border-bottom: none; }
-    .next-step i { font-size: 15px; color: var(--red); margin-top: 1px; flex-shrink: 0; }
+    .next-step i { font-size: 15px; color:var(--red-dark,#c93a2a); margin-top: 1px; flex-shrink: 0; }
     .success-actions { display: flex; gap: 10px; margin-top: 22px; }
     .success-actions .btn-prev, .success-actions .btn-next { flex: 1; justify-content: center; }
 
@@ -767,7 +767,7 @@ gtag('consent', 'default', {'analytics_storage': (localStorage.getItem('sa_conse
       margin-bottom: 21.5px;
     }
     .estimate-guide-title {
-      font-size: 16.5px;
+      font-size: 17px;
       font-weight: 700;
       color: var(--text);
       margin-bottom: 8px;
@@ -776,7 +776,7 @@ gtag('consent', 'default', {'analytics_storage': (localStorage.getItem('sa_conse
       gap: 8px;
       letter-spacing: -0.3px;
     }
-    .estimate-guide-title i { color: var(--red); font-size: 18.5px; }
+    .estimate-guide-title i { color:var(--red-dark,#c93a2a); font-size: 20px; }
     .estimate-guide p { font-size: 14px; color: var(--text-secondary); line-height: 1.65; }
     .price-section-header-featured {
       background: var(--bg-secondary);
@@ -790,7 +790,7 @@ gtag('consent', 'default', {'analytics_storage': (localStorage.getItem('sa_conse
       border-bottom: 1px solid var(--border);
       letter-spacing: -0.2px;
     }
-    .price-section-header-featured i { color: var(--red); font-size: 16.5px; }
+    .price-section-header-featured i { color:var(--red-dark,#c93a2a); font-size: 17px; }
 
     /* ── Utility ── */
     .hidden { display: none !important; }
@@ -799,63 +799,63 @@ gtag('consent', 'default', {'analytics_storage': (localStorage.getItem('sa_conse
     /* ── Doc tool buttons ── */
     .d-doc-btn{display:flex;align-items:center;gap:10px;padding:12px 13px;background:white;border:1.5px solid var(--border);border-radius:10px;cursor:pointer;font-family:var(--font);text-align:left;transition:border-color .15s}
     .d-doc-btn:hover{border-color:var(--red)}
-    .d-doc-ico{width:32px;height:32px;border-radius:8px;display:flex;align-items:center;justify-content:center;flex-shrink:0;font-size:14px}
+    .d-doc-ico{width:32px;height:32px;border-radius:10px;display:flex;align-items:center;justify-content:center;flex-shrink:0;font-size:14px}
     .d-doc-name{font-size:13px;font-weight:600;color:var(--text)}
-    .d-doc-sub{font-size:11px;color:var(--text-tertiary);margin-top:1px}
+    .d-doc-sub{font-size:12px;color:var(--text-tertiary);margin-top:1px}
 
     /* ── Document modals ── */
     .v-overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,.6);z-index:9000;overflow-y:auto;padding:20px 16px}
-    .v-modal{background:white;border-radius:18px;max-width:700px;margin:0 auto;overflow:hidden;box-shadow:0 24px 60px rgba(0,0,0,.2)}
-    .v-modal-head{display:flex;align-items:center;gap:14px;padding:18px 20px;border-bottom:1px solid #f0f0f0}
+    .v-modal{background:white;border-radius:16px;max-width:700px;margin:0 auto;overflow:hidden;box-shadow:0 24px 60px rgba(0,0,0,.2)}
+    .v-modal-head{display:flex;align-items:center;gap:14px;padding:18px 20px;border-bottom:1px solid #eeeff1}
     .v-modal-icon{width:40px;height:40px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:16px;flex-shrink:0}
-    .v-modal-title{font-size:15px;font-weight:700;color:#111;letter-spacing:-.3px}
-    .v-modal-sub{font-size:12.5px;color:#888;margin-top:1px}
-    .v-modal-close{background:none;border:none;font-size:17.5px;cursor:pointer;color:#999;padding:4px;line-height:1;margin-left:auto;flex-shrink:0}
+    .v-modal-title{font-size:15px;font-weight:700;color:#16181d;letter-spacing:-.3px}
+    .v-modal-sub{font-size:13px;color:#5f646d;margin-top:1px}
+    .v-modal-close{background:none;border:none;font-size:17px;cursor:pointer;color:#5f646d;padding:4px;line-height:1;margin-left:auto;flex-shrink:0}
     .v-modal-body{padding:20px;max-height:80vh;overflow-y:auto}
     .v-modal-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:14px}
     .v-modal-grid .full{grid-column:1/-1}
     .v-field{display:flex;flex-direction:column;gap:4px}
-    .v-label{font-size:12px;font-weight:600;color:#555;letter-spacing:.01em}
-    .v-input{padding:9px 11px;border:1.5px solid #e5e5e5;border-radius:8px;font-size:13.5px;font-family:var(--font);color:#111;outline:none;width:100%}
+    .v-label{font-size:12px;font-weight:600;color:#3a3e46;letter-spacing:.01em}
+    .v-input{padding:9px 11px;border:1.5px solid #e6e7ea;border-radius:10px;font-size:13px;font-family:var(--font);color:#16181d;outline:none;width:100%}
     .v-input:focus{border-color:var(--red)}
 
     /* ── Document preview ── */
-    .v-doc-preview{background:#f9fafb;border-radius:12px;overflow:hidden;margin-top:14px;border:1px solid #e2e8f0}
+    .v-doc-preview{background:#f6f7f9;border-radius:10px;overflow:hidden;margin-top:14px;border:1px solid #e6e7ea}
     .doc-header{background:linear-gradient(135deg,#0f172a 0%,#1e293b 100%)}
     .doc-header-top{display:flex;justify-content:space-between;align-items:center;padding:10px 16px 8px;border-bottom:1px solid rgba(255,255,255,.07)}
-    .doc-logo{display:flex;align-items:center;gap:7px;font-size:11.5px;font-weight:700;color:rgba(255,255,255,.45);letter-spacing:.05em}
-    .doc-logo-badge{background:#E84533;color:white;font-size:9px;font-weight:800;padding:2px 5px;border-radius:4px;letter-spacing:.05em}
-    .doc-meta{font-size:10.5px;color:rgba(255,255,255,.3);text-align:right;line-height:1.5}
+    .doc-logo{display:flex;align-items:center;gap:7px;font-size:12px;font-weight:700;color:rgba(255,255,255,.68);letter-spacing:.05em}
+    .doc-logo-badge{background:#E84533;color:white;font-size:10px;font-weight:800;padding:2px 5px;border-radius:6px;letter-spacing:.05em}
+    .doc-meta{font-size:12px;color:rgba(255,255,255,.68);text-align:right;line-height:1.5}
     .doc-title-band{display:flex;align-items:center;gap:12px;padding:14px 16px}
     .doc-title-ico{width:36px;height:36px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:16px;flex-shrink:0}
-    .doc-title{font-size:15.5px;font-weight:800;color:white;letter-spacing:-.3px}
-    .doc-subtitle{font-size:11.5px;color:rgba(255,255,255,.45);margin-top:2px}
+    .doc-title{font-size:15px;font-weight:800;color:white;letter-spacing:-.3px}
+    .doc-subtitle{font-size:12px;color:rgba(255,255,255,.68);margin-top:2px}
     .doc-body{background:white;padding:16px}
     .doc-parties{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:14px}
-    .doc-party{background:#f8fafc;border:1px solid #e2e8f0;border-radius:9px;padding:10px 12px}
-    .doc-party-label{font-size:10px;font-weight:700;color:#94a3b8;text-transform:uppercase;letter-spacing:.07em;margin-bottom:3px}
-    .doc-party-name{font-size:13.5px;font-weight:700;color:#111}
-    .doc-address{display:flex;align-items:flex-start;gap:9px;padding:10px 12px;background:#f8fafc;border:1px solid #e2e8f0;border-radius:9px;margin-bottom:14px}
-    .doc-address-ico{color:#E84533;font-size:14px;flex-shrink:0;margin-top:1px}
-    .doc-address-label{font-size:10px;font-weight:700;color:#94a3b8;text-transform:uppercase;letter-spacing:.07em;margin-bottom:2px}
-    .doc-address-val{font-size:13px;font-weight:600;color:#111}
-    .doc-section{background:#f8fafc;border:1px solid #e2e8f0;border-radius:9px;padding:12px 14px;margin-bottom:12px}
-    .doc-section-title{font-size:10px;font-weight:700;color:#94a3b8;text-transform:uppercase;letter-spacing:.07em;display:flex;align-items:center;gap:6px;margin-bottom:9px}
-    .doc-kv{display:flex;justify-content:space-between;align-items:center;padding:5px 0;border-bottom:1px solid #f0f2f5;font-size:13px}
+    .doc-party{background:#f6f7f9;border:1px solid #e6e7ea;border-radius:10px;padding:10px 12px}
+    .doc-party-label{font-size:11px;font-weight:700;color:#5f646d;text-transform:uppercase;letter-spacing:.07em;margin-bottom:3px}
+    .doc-party-name{font-size:13px;font-weight:700;color:#16181d}
+    .doc-address{display:flex;align-items:flex-start;gap:9px;padding:10px 12px;background:#f6f7f9;border:1px solid #e6e7ea;border-radius:10px;margin-bottom:14px}
+    .doc-address-ico{color:#c93a2a;font-size:14px;flex-shrink:0;margin-top:1px}
+    .doc-address-label{font-size:11px;font-weight:700;color:#5f646d;text-transform:uppercase;letter-spacing:.07em;margin-bottom:2px}
+    .doc-address-val{font-size:13px;font-weight:600;color:#16181d}
+    .doc-section{background:#f6f7f9;border:1px solid #e6e7ea;border-radius:10px;padding:12px 14px;margin-bottom:12px}
+    .doc-section-title{font-size:11px;font-weight:700;color:#5f646d;text-transform:uppercase;letter-spacing:.07em;display:flex;align-items:center;gap:6px;margin-bottom:9px}
+    .doc-kv{display:flex;justify-content:space-between;align-items:center;padding:5px 0;border-bottom:1px solid #eeeff1;font-size:13px}
     .doc-kv:last-child{border-bottom:none}
-    .doc-kv-k{color:#64748b}
-    .doc-kv-v{font-weight:500;color:#111}
-    .doc-kv-v.big{font-weight:800;color:#E84533;font-size:14px}
-    .doc-legal{font-size:12.5px;line-height:1.8;color:#334155;background:#fafafa;border:1px solid #e2e8f0;border-radius:8px;padding:12px 14px}
+    .doc-kv-k{color:#5f646d}
+    .doc-kv-v{font-weight:500;color:#16181d}
+    .doc-kv-v.big{font-weight:800;color:#c93a2a;font-size:14px}
+    .doc-legal{font-size:13px;line-height:1.8;color:#3a3e46;background:#f6f7f9;border:1px solid #e6e7ea;border-radius:10px;padding:12px 14px}
     .doc-sigs{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:4px}
-    .doc-sig-box{border:1px solid #e2e8f0;border-radius:10px;overflow:hidden}
-    .doc-sig-header{background:#1e293b;padding:8px 12px;font-size:10px;font-weight:700;color:rgba(255,255,255,.6);letter-spacing:.06em;text-transform:uppercase}
+    .doc-sig-box{border:1px solid #e6e7ea;border-radius:10px;overflow:hidden}
+    .doc-sig-header{background:#1e293b;padding:8px 12px;font-size:11px;font-weight:700;color:rgba(255,255,255,.6);letter-spacing:.06em;text-transform:uppercase}
     .doc-sig-body{padding:12px}
-    .doc-sig-name{font-size:12px;color:#64748b;margin-bottom:6px}
+    .doc-sig-name{font-size:12px;color:#5f646d;margin-bottom:6px}
     .doc-sig-space{min-height:46px;border-bottom:1.5px dashed #cbd5e1;margin-bottom:6px}
     .doc-sig-fields{display:flex;flex-direction:column;gap:3px}
-    .doc-sig-field{font-size:11px;color:#94a3b8}
-    .doc-footer{margin-top:14px;padding-top:10px;border-top:1px solid #f0f2f5;display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:6px;font-size:10.5px;color:#aaa}
+    .doc-sig-field{font-size:12px;color:#5f646d}
+    .doc-footer{margin-top:14px;padding-top:10px;border-top:1px solid #eeeff1;display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:6px;font-size:12px;color:#5f646d}
     .doc-footer-dot{width:3px;height:3px;border-radius:50%;background:#ddd;display:inline-block}
     @media(max-width:480px){.doc-parties,.doc-sigs{grid-template-columns:1fr}}
 
@@ -873,33 +873,33 @@ gtag('consent', 'default', {'analytics_storage': (localStorage.getItem('sa_conse
     ═══════════════════════════════════════════ */
 
     /* Nav */
-    .sa-nav-wrapper{background:white;border-bottom:1px solid #efefef;position:sticky;top:0;z-index:300}
+    .sa-nav-wrapper{background:white;border-bottom:1px solid #eeeff1;position:sticky;top:0;z-index:300}
     .sa-nav{max-width:1560px;margin:0 auto;padding:0 40px;display:flex;align-items:center;height:64px;gap:0}
     .sa-nav-left{display:flex;align-items:center;gap:10px;flex-shrink:0;cursor:pointer}
-    .sa-logo{width:32px;height:32px;background:#E84533;border-radius:8px;display:flex;align-items:center;justify-content:center}
+    .sa-logo{width:32px;height:32px;background:#E84533;border-radius:10px;display:flex;align-items:center;justify-content:center}
     .sa-logo i{color:white;font-size:15px}
-    .sa-brand{font-size:17px;font-weight:700;color:#111;letter-spacing:-.3px}
+    .sa-brand{font-size:17px;font-weight:700;color:#16181d;letter-spacing:-.3px}
     .sa-brand span{color:#E84533}
     .sa-nav-links{display:flex;align-items:center;gap:4px;margin-left:auto}
-    .sa-nav-link{font-size:13.5px;color:#555;padding:8px 14px;border-radius:8px;cursor:pointer;border:none;background:none;font-family:inherit;transition:all .15s}
-    .sa-nav-link:hover{background:#f7f7f7;color:#111}
-    .sa-nav-link.active{color:#E84533;background:#fff0ee;font-weight:600}
+    .sa-nav-link{font-size:13px;color:#3a3e46;padding:8px 14px;border-radius:10px;cursor:pointer;border:none;background:none;font-family:inherit;transition:all .15s}
+    .sa-nav-link:hover{background:#f6f7f9;color:#16181d}
+    .sa-nav-link.active{color:#c93a2a;background:#fff0ee;font-weight:600}
     .sa-nav-actions{display:flex;align-items:center;gap:8px;margin-left:16px}
-    .sa-nav-cta{font-size:13.5px;color:white;background:#E84533;padding:9px 18px;border-radius:8px;cursor:pointer;font-weight:600;border:none;font-family:inherit;display:flex;align-items:center;gap:6px;transition:background .15s}
+    .sa-nav-cta{font-size:13px;color:white;background:#D93B29;padding:9px 18px;border-radius:10px;cursor:pointer;font-weight:600;border:none;font-family:inherit;display:flex;align-items:center;gap:6px;transition:background .15s}
     .sa-nav-cta:hover{background:#c93a2a}
     .sa-nav-divider{width:1px;height:32px;background:#e5e5e5;margin:0 4px}
-    .sa-nav-icon-btn{display:flex;flex-direction:column;align-items:center;gap:2px;background:none;border:none;cursor:pointer;padding:5px 9px;border-radius:8px;color:#444;font-family:inherit;transition:all .15s}
-    .sa-nav-icon-btn:hover{background:#f5f5f5;color:#111}
+    .sa-nav-icon-btn{display:flex;flex-direction:column;align-items:center;gap:2px;background:none;border:none;cursor:pointer;padding:5px 9px;border-radius:10px;color:#3a3e46;font-family:inherit;transition:all .15s}
+    .sa-nav-icon-btn:hover{background:#f6f7f9;color:#16181d}
     .sa-nav-icon-btn i{font-size:17px}
-    .sa-nav-icon-label{font-size:10.5px;font-weight:500;white-space:nowrap}
+    .sa-nav-icon-label{font-size:12px;font-weight:500;white-space:nowrap}
     .sa-nav-account-wrap{position:relative}
-    .sa-nav-avatar{width:19px;height:19px;border-radius:50%;background:#E84533;color:white;font-size:10.5px;font-weight:700;display:flex;align-items:center;justify-content:center;margin:0 auto}
-    .sa-nav-icon-wrap{position:relative;display:inline-flex}.sa-nav-badge{position:absolute;top:-9px;right:-10px;background:#E84533;color:white;font-size:9px;font-weight:700;min-width:16px;height:16px;border-radius:8px;display:none;align-items:center;justify-content:center;box-sizing:border-box;padding:1px 4px 2px}
-    .sa-account-dropdown{display:none;position:absolute;top:calc(100% + 8px);right:0;background:white;border:1px solid #e8e8e8;border-radius:12px;box-shadow:0 12px 32px rgba(0,0,0,0.12);min-width:220px;padding:8px;z-index:400}
+    .sa-nav-avatar{width:19px;height:19px;border-radius:50%;background:#D93B29;color:white;font-size:12px;font-weight:700;display:flex;align-items:center;justify-content:center;margin:0 auto}
+    .sa-nav-icon-wrap{position:relative;display:inline-flex}.sa-nav-badge{position:absolute;top:-9px;right:-10px;background:#D93B29;color:white;font-size:10px;font-weight:700;min-width:16px;height:16px;border-radius:10px;display:none;align-items:center;justify-content:center;box-sizing:border-box;padding:1px 4px 2px}
+    .sa-account-dropdown{display:none;position:absolute;top:calc(100% + 8px);right:0;background:white;border:1px solid #e6e7ea;border-radius:10px;box-shadow:0 12px 32px rgba(0,0,0,0.12);min-width:220px;padding:8px;z-index:400}
     .sa-account-dropdown.show{display:block}
-    .sa-account-dropdown-email{font-size:12px;color:#888;padding:8px 10px;display:flex;align-items:center;gap:7px;border-bottom:1px solid #f0f0f0;margin-bottom:4px;word-break:break-all}
-    .sa-account-dropdown-email i{color:#E84533;flex-shrink:0}
-    .sa-account-dropdown-logout{width:100%;text-align:left;background:none;border:none;font-family:inherit;font-size:13px;color:#c0392b;padding:9px 10px;border-radius:8px;cursor:pointer;display:flex;align-items:center;gap:8px}
+    .sa-account-dropdown-email{font-size:12px;color:#5f646d;padding:8px 10px;display:flex;align-items:center;gap:7px;border-bottom:1px solid #eeeff1;margin-bottom:4px;word-break:break-all}
+    .sa-account-dropdown-email i{color:#c93a2a;flex-shrink:0}
+    .sa-account-dropdown-logout{width:100%;text-align:left;background:none;border:none;font-family:inherit;font-size:13px;color:#b42318;padding:9px 10px;border-radius:10px;cursor:pointer;display:flex;align-items:center;gap:8px}
     .sa-account-dropdown-logout:hover{background:#fff0ee}
 
     /* Hero */
@@ -919,37 +919,37 @@ gtag('consent', 'default', {'analytics_storage': (localStorage.getItem('sa_conse
     /* Nav minimale pendant le tunnel "guide first" (avant le formulaire) :
        logo + bouton annuler seulement, comme deposer-gate.html - pas toute
        la nav du site, qui n'a pas sa place sur un écran de pré-formulaire. */
-    .d-gfb-nav{display:none;align-items:center;justify-content:space-between;position:fixed;top:0;left:0;right:0;padding:16px 28px;z-index:10;background:#0c1622}
+    .d-gfb-nav{display:none;align-items:center;justify-content:space-between;position:fixed;top:0;left:0;right:0;padding:16px max(24px,calc(50vw - 740px));z-index:10;background:#0c1622}
     body.gfb-open .d-gfb-nav{display:flex}
     .d-gfb-nav-logo{display:flex;align-items:center;gap:9px;cursor:pointer;text-decoration:none}
-    .d-gfb-nav-logo-icon{width:32px;height:32px;background:#E84533;border-radius:9px;display:flex;align-items:center;justify-content:center}
+    .d-gfb-nav-logo-icon{width:32px;height:32px;background:#E84533;border-radius:10px;display:flex;align-items:center;justify-content:center}
     .d-gfb-nav-logo-icon i{color:white;font-size:14px}
-    .d-gfb-nav-brand{font-size:15.5px;font-weight:700;color:white}
+    .d-gfb-nav-brand{font-size:15px;font-weight:700;color:white}
     .d-gfb-nav-brand span{color:#E84533}
-    .d-gfb-nav-cancel{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.12);border-radius:9px;padding:8px 14px;font-size:13px;font-weight:600;color:rgba(255,255,255,.5);display:flex;align-items:center;gap:6px;cursor:pointer;font-family:inherit;transition:all .2s}
+    .d-gfb-nav-cancel{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.12);border-radius:10px;padding:8px 14px;font-size:13px;font-weight:600;color:rgba(255,255,255,.68);display:flex;align-items:center;gap:6px;cursor:pointer;font-family:inherit;transition:all .2s}
     .d-gfb-nav-cancel:hover{background:rgba(255,255,255,.12);color:rgba(255,255,255,.75)}
-    .d-gfb-ico{width:64px;height:64px;border-radius:50%;background:rgba(232,69,51,.12);border:2px solid rgba(232,69,51,.3);display:flex;align-items:center;justify-content:center;font-size:22px;color:#E84533;margin:0 auto 20px}
+    .d-gfb-ico{width:64px;height:64px;border-radius:50%;background:rgba(232,69,51,.12);border:2px solid rgba(232,69,51,.3);display:flex;align-items:center;justify-content:center;font-size:24px;color:#c93a2a;margin:0 auto 20px}
     .d-gfb-ico.green{background:rgba(74,222,128,.1);border-color:rgba(74,222,128,.35);color:#4ade80}
-    .d-gfb-title{font-size:23.5px;font-weight:800;color:white;letter-spacing:-.5px;margin-bottom:12px;line-height:1.25}
-    .d-gfb-sub{font-size:14px;color:rgba(255,255,255,.55);line-height:1.75;margin-bottom:26px;max-width:500px;margin-left:auto;margin-right:auto}
+    .d-gfb-title{font-size:24px;font-weight:800;color:white;letter-spacing:-.5px;margin-bottom:12px;line-height:1.25}
+    .d-gfb-sub{font-size:14px;color:rgba(255,255,255,.68);line-height:1.75;margin-bottom:26px;max-width:500px;margin-left:auto;margin-right:auto}
     .d-gfb-sub strong{color:rgba(255,255,255,.85);font-weight:600}
     .d-gfb-checks{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:30px;text-align:left;max-width:480px;margin-left:auto;margin-right:auto}
     .d-gfb-check{font-size:13px;color:rgba(255,255,255,.7);display:flex;align-items:flex-start;gap:8px;padding:11px 13px;background:rgba(255,255,255,.04);border-radius:10px;border:1px solid rgba(255,255,255,.07);line-height:1.45}
     .d-gfb-check i{color:#4ade80;flex-shrink:0;margin-top:2px;font-size:13px}
-    .d-gfb-link{display:inline-flex;align-items:center;gap:8px;padding:14px 32px;background:#E84533;color:white;border-radius:12px;font-size:14px;font-weight:700;text-decoration:none;transition:background .15s,transform .15s;box-shadow:0 8px 28px rgba(232,69,51,.35);margin-bottom:16px}
+    .d-gfb-link{display:inline-flex;align-items:center;gap:8px;padding:14px 32px;background:#D93B29;color:white;border-radius:10px;font-size:14px;font-weight:700;text-decoration:none;transition:background .15s,transform .15s;box-shadow:0 8px 28px rgba(232,69,51,.35);margin-bottom:16px}
     .d-gfb-link:hover{background:#c73525;transform:translateY(-1px)}
-    .d-gfb-skip{display:block;width:100%;background:none;border:none;color:rgba(255,255,255,.5);font-size:13px;cursor:pointer;font-family:inherit;padding:12px;transition:color .2s;text-decoration:underline;text-underline-offset:3px}
+    .d-gfb-skip{display:block;width:100%;background:none;border:none;color:rgba(255,255,255,.68);font-size:13px;cursor:pointer;font-family:inherit;padding:12px;transition:color .2s;text-decoration:underline;text-underline-offset:3px}
     .d-gfb-skip:hover{color:rgba(255,255,255,.85)}
     .d-gfb-screen{display:none}.d-gfb-screen.visible{display:block}
-    .d-gfb-tip{display:flex;align-items:flex-start;gap:12px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1);border-radius:12px;padding:16px;margin-bottom:12px;text-align:left}
+    .d-gfb-tip{display:flex;align-items:flex-start;gap:12px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1);border-radius:10px;padding:16px;margin-bottom:12px;text-align:left}
     .d-gfb-tip-ico{width:36px;height:36px;border-radius:10px;background:rgba(232,69,51,.15);display:flex;align-items:center;justify-content:center;font-size:15px;color:#ff7a68;flex-shrink:0}
     .d-gfb-tip-ico.slate{background:rgba(255,255,255,.08);color:rgba(255,255,255,.6)}
     .d-gfb-tip-ico.green{background:rgba(74,222,128,.15);color:#4ade80}
     .d-gfb-tip-text{font-size:13px;color:rgba(255,255,255,.65);line-height:1.6}
     .d-gfb-tip-text strong{color:white}
-    .d-gfb-btn-confirm{display:inline-flex;align-items:center;gap:8px;padding:14px 36px;background:#E84533;color:white;border:none;border-radius:12px;font-size:14px;font-weight:700;cursor:pointer;font-family:inherit;box-shadow:0 8px 28px rgba(232,69,51,.35);transition:all .15s;margin-bottom:12px}
+    .d-gfb-btn-confirm{display:inline-flex;align-items:center;gap:8px;padding:14px 36px;background:#D93B29;color:white;border:none;border-radius:10px;font-size:14px;font-weight:700;cursor:pointer;font-family:inherit;box-shadow:0 8px 28px rgba(232,69,51,.35);transition:all .15s;margin-bottom:12px}
     .d-gfb-btn-confirm:hover{background:#c73525;transform:translateY(-1px)}
-    @media(max-width:600px){.d-gfb-title{font-size:19px}.d-gfb-checks{grid-template-columns:1fr}
+    @media(max-width:600px){.d-gfb-title{font-size:20px}.d-gfb-checks{grid-template-columns:1fr}
       .d-gfb{padding:70px 16px calc(40px + env(safe-area-inset-bottom))}
     }
     .d-stat{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.08);border-radius:16px;padding:22px 20px;position:relative;overflow:hidden;transition:transform .2s,border-color .2s}
@@ -957,116 +957,116 @@ gtag('consent', 'default', {'analytics_storage': (localStorage.getItem('sa_conse
     .d-stat::before{content:'';position:absolute;top:0;left:0;right:0;height:3px}
     .d-stat::after{content:'';position:absolute;top:-40px;left:-20px;width:120px;height:120px;border-radius:50%;opacity:.14;pointer-events:none;filter:blur(24px)}
     .d-stat:nth-child(1)::before,.d-stat:nth-child(1)::after{background:rgba(255,255,255,.3)}
-    .d-stat:nth-child(2)::before,.d-stat:nth-child(2)::after{background:#E84533}
+    .d-stat:nth-child(2)::before,.d-stat:nth-child(2)::after{background:#D93B29}
     .d-stat:nth-child(3)::before,.d-stat:nth-child(3)::after{background:#ff7a68}
     .d-stat:nth-child(4)::before,.d-stat:nth-child(4)::after{background:rgba(255,255,255,.15)}
     .d-stat:nth-child(1) .d-stat-val{color:rgba(255,255,255,.92)}
     .d-stat:nth-child(2) .d-stat-val{color:#ff7a68}
     .d-stat:nth-child(3) .d-stat-val{color:#ffa08c}
     .d-stat:nth-child(4) .d-stat-val{color:rgba(255,255,255,.7)}
-    .d-stat-val{font-size:25px;font-weight:900;letter-spacing:-.5px}
-    .d-stat-lbl{font-size:11.5px;color:rgba(255,255,255,.55);margin-top:5px;line-height:1.4}
+    .d-stat-val{font-size:24px;font-weight:900;letter-spacing:-.5px}
+    .d-stat-lbl{font-size:12px;color:rgba(255,255,255,.68);margin-top:5px;line-height:1.4}
 
     /* Sticky progress bar */
-    .d-pbar{background:white;border-bottom:1px solid #ebebeb;position:sticky;top:64px;z-index:200}
-    .d-pbar-inner{max-width:1240px;margin:0 auto;padding:0 40px;display:flex;align-items:stretch;height:52px;gap:0;overflow-x:auto;scrollbar-width:none}
+    .d-pbar{background:white;border-bottom:1px solid #e6e7ea;position:sticky;top:64px;z-index:200}
+    .d-pbar-inner{max-width:1560px;margin:0 auto;padding:0 40px;display:flex;align-items:stretch;height:52px;gap:0;overflow-x:auto;scrollbar-width:none}
     .d-pbar-inner::-webkit-scrollbar{display:none}
     .d-ps{display:flex;align-items:center;gap:8px;padding:0 16px;cursor:pointer;border-bottom:2px solid transparent;white-space:nowrap;flex-shrink:0;transition:all .2s}
-    .d-ps:hover{background:#fafafa}
+    .d-ps:hover{background:#f6f7f9}
     .d-ps.active{border-bottom-color:#ff7a68}
-    .d-ps-num{width:22px;height:22px;border-radius:50%;border:1.5px solid #ddd;display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:800;color:#aaa;flex-shrink:0;transition:all .2s}
-    .d-ps.active .d-ps-num{background:#E84533;border-color:#E84533;color:white}
-    .d-ps.done .d-ps-num{background:#ecfdf5;border-color:#6ee7b7;color:#1a8c4e}
-    .d-ps-lbl{font-size:12.5px;color:#888;font-weight:600;transition:color .2s}
-    .d-ps.active .d-ps-lbl{color:#ff7a68}
-    .d-ps.done .d-ps-lbl{color:#1a8c4e}
-    .d-ps-sep{color:#ddd;font-size:15px;flex-shrink:0;margin:0 2px}
+    .d-ps-num{width:22px;height:22px;border-radius:50%;border:1.5px solid #e6e7ea;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:800;color:#5f646d;flex-shrink:0;transition:all .2s}
+    .d-ps.active .d-ps-num{background:#D93B29;border-color:#E84533;color:white}
+    .d-ps.done .d-ps-num{background:#eaf7ef;border-color:#bfe5cd;color:#15803d}
+    .d-ps-lbl{font-size:13px;color:#5f646d;font-weight:600;transition:color .2s}
+    .d-ps.active .d-ps-lbl{color:#c93a2a}
+    .d-ps.done .d-ps-lbl{color:#15803d}
+    .d-ps-sep{align-self:center;color:#b9bdc5;font-size:15px;flex-shrink:0;margin:0 2px}
 
     /* Layout */
-    .d-outer-wrap{background:#f7f8fa}
-    .d-layout{max-width:1240px;margin:0 auto;padding:40px 40px 80px;display:grid;grid-template-columns:1fr 340px;gap:32px;align-items:start}
+    .d-outer-wrap{background:#f6f7f9}
+    .d-layout{max-width:1560px;margin:0 auto;padding:40px 40px 80px;display:grid;grid-template-columns:1fr 340px;gap:32px;align-items:start}
 
     /* Step panels — premium card */
-    .step-panel.active{background:white;border-radius:18px;border:1.5px solid #E84533;box-shadow:0 4px 24px rgba(232,69,51,.07);padding:32px;animation:fadeInCard .25s ease}
+    .step-panel.active{background:white;border-radius:16px;border:1.5px solid #E84533;box-shadow:0 4px 24px rgba(232,69,51,.07);padding:32px;animation:fadeInCard .25s ease}
     @keyframes fadeInCard{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:translateY(0)}}
-    .step-title{font-size:19px;font-weight:800;color:#0f172a;letter-spacing:-.5px;margin-bottom:6px}
-    .step-sub{font-size:14px;color:#64748b;line-height:1.7;margin-bottom:24px}
-    .step-title-sm{font-size:17.5px}
+    .step-title{font-size:20px;font-weight:800;color:#16181d;letter-spacing:-.5px;margin-bottom:6px}
+    .step-sub{font-size:14px;color:#5f646d;line-height:1.7;margin-bottom:24px}
+    .step-title-sm{font-size:17px}
     .step-sub-sm{margin-bottom:20px}
 
     /* Step badge (injected via JS) */
-    .d-step-badge{display:inline-flex;align-items:center;gap:6px;background:#fff5f4;border:1px solid #ffd5d0;border-radius:999px;padding:4px 12px;font-size:11px;font-weight:700;color:#E84533;letter-spacing:.04em;margin-bottom:14px}
+    .d-step-badge{display:inline-flex;align-items:center;gap:6px;background:#fff5f4;border:1px solid #ffd5d0;border-radius:999px;padding:4px 12px;font-size:12px;font-weight:700;color:#c93a2a;letter-spacing:.04em;margin-bottom:14px}
 
     /* Nav row — premium */
-    .nav-row{display:flex;justify-content:space-between;align-items:center;gap:12px;padding-top:20px;border-top:1px solid #f0f0f2;margin-top:24px}
-    .btn-prev{display:inline-flex;align-items:center;gap:7px;padding:11px 18px;border-radius:10px;font-size:13.5px;font-weight:600;border:1.5px solid #e5e5e5;background:white;color:#555;cursor:pointer;font-family:inherit;transition:all .15s}
-    .btn-prev:hover{background:#f7f7f7;border-color:#ccc}
-    .btn-next{display:inline-flex;align-items:center;gap:7px;padding:11px 22px;border-radius:10px;font-size:13.5px;font-weight:700;border:none;background:#E84533;color:white;cursor:pointer;font-family:inherit;transition:all .15s}
+    .nav-row{display:flex;justify-content:space-between;align-items:center;gap:12px;padding-top:20px;border-top:1px solid #eeeff1;margin-top:24px}
+    .btn-prev{display:inline-flex;align-items:center;gap:7px;padding:11px 18px;border-radius:10px;font-size:13px;font-weight:600;border:1.5px solid #e6e7ea;background:white;color:#3a3e46;cursor:pointer;font-family:inherit;transition:all .15s}
+    .btn-prev:hover{background:#f6f7f9;border-color:#ccc}
+    .btn-next{display:inline-flex;align-items:center;gap:7px;padding:11px 22px;border-radius:10px;font-size:13px;font-weight:700;border:none;background:#D93B29;color:white;cursor:pointer;font-family:inherit;transition:all .15s}
     .btn-next:hover:not(:disabled){background:#c93a2a;transform:translateY(-1px)}
     .btn-next:disabled{opacity:.4;cursor:not-allowed}
 
     /* Sidebar */
     .d-sidebar{display:flex;flex-direction:column;gap:20px;position:sticky;top:130px}
-    .d-widget{background:white;border-radius:16px;border:1.5px solid #ebebeb;overflow:hidden}
+    .d-widget{background:white;border-radius:16px;border:1.5px solid #e6e7ea;overflow:hidden}
     .d-widget-head{background:linear-gradient(135deg,#0c1622,#1c2e44);padding:18px 20px;display:flex;align-items:center;gap:10px}
-    .d-widget-head i{font-size:17.5px;color:#E84533}
+    .d-widget-head i{font-size:17px;color:#c93a2a}
     .d-widget-head h3{font-size:14px;font-weight:800;color:white}
-    .d-widget-head p{font-size:11.5px;color:rgba(255,255,255,.45);margin-top:2px}
+    .d-widget-head p{font-size:12px;color:rgba(255,255,255,.68);margin-top:2px}
     .d-widget-body{padding:12px}
-    .d-doc-card-sb{display:flex;align-items:center;gap:12px;padding:10px 12px;border-radius:10px;border:1.5px solid #ebebeb;margin-bottom:6px;cursor:pointer;transition:all .15s}
+    .d-doc-card-sb{display:flex;align-items:center;gap:12px;padding:10px 12px;border-radius:10px;border:1.5px solid #e6e7ea;margin-bottom:6px;cursor:pointer;transition:all .15s}
     .d-doc-card-sb:last-child{margin-bottom:0}
     .d-doc-card-sb:hover{border-color:#E84533;background:#fff5f4}
-    .d-doc-ico-sb{width:34px;height:34px;border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:14px;flex-shrink:0}
-    .d-doc-name-sb{font-size:12.5px;font-weight:700;color:#111}
-    .d-doc-desc-sb{font-size:11px;color:#888;margin-top:1px}
+    .d-doc-ico-sb{width:34px;height:34px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:14px;flex-shrink:0}
+    .d-doc-name-sb{font-size:13px;font-weight:700;color:#16181d}
+    .d-doc-desc-sb{font-size:12px;color:#5f646d;margin-top:1px}
     .d-pw-steps{padding:14px;display:flex;flex-direction:column;gap:3px}
-    .d-pw-step{display:flex;align-items:center;gap:10px;padding:7px 10px;border-radius:9px;cursor:pointer;transition:background .15s}
-    .d-pw-step:hover{background:#f7f8fa}
+    .d-pw-step{display:flex;align-items:center;gap:10px;padding:7px 10px;border-radius:10px;cursor:pointer;transition:background .15s}
+    .d-pw-step:hover{background:#f6f7f9}
     .d-pw-step.active{background:#fff5f4}
-    .d-pw-num{width:22px;height:22px;border-radius:50%;border:1.5px solid #ddd;display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:800;color:#aaa;flex-shrink:0}
-    .d-pw-step.active .d-pw-num{background:#E84533;border-color:#E84533;color:white}
-    .d-pw-step.done .d-pw-num{background:#ecfdf5;border-color:#6ee7b7;color:#1a8c4e;font-size:12px}
-    .d-pw-lbl{font-size:12.5px;color:#777;font-weight:500}
-    .d-pw-step.active .d-pw-lbl{color:#ff7a68;font-weight:700}
-    .d-pw-step.done .d-pw-lbl{color:#1a8c4e}
-    .d-pw-bar{height:4px;background:#f0f0f0;border-radius:2px;margin:0 14px 14px}
+    .d-pw-num{width:22px;height:22px;border-radius:50%;border:1.5px solid #e6e7ea;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:800;color:#5f646d;flex-shrink:0}
+    .d-pw-step.active .d-pw-num{background:#D93B29;border-color:#E84533;color:white}
+    .d-pw-step.done .d-pw-num{background:#eaf7ef;border-color:#bfe5cd;color:#15803d;font-size:12px}
+    .d-pw-lbl{font-size:13px;color:#5f646d;font-weight:500}
+    .d-pw-step.active .d-pw-lbl{color:#c93a2a;font-weight:700}
+    .d-pw-step.done .d-pw-lbl{color:#15803d}
+    .d-pw-bar{height:4px;background:#eeeff1;border-radius:2px;margin:0 14px 14px}
     .d-pw-fill{height:100%;background:linear-gradient(to right,#E84533,#ff6b5b);border-radius:2px;transition:width .4s ease}
 
     /* Guide sidebar panel */
     .d-guide-header{background:linear-gradient(135deg,#0c1622,#1a2e44);padding:18px 20px;display:flex;align-items:center;gap:12px}
-    .d-guide-header-ico{width:42px;height:42px;border-radius:12px;display:flex;align-items:center;justify-content:center;flex-shrink:0;font-size:17.5px}
+    .d-guide-header-ico{width:42px;height:42px;border-radius:10px;display:flex;align-items:center;justify-content:center;flex-shrink:0;font-size:17px}
     .d-guide-title{font-size:14px;font-weight:800;color:white;letter-spacing:-.2px}
-    .d-guide-sub{font-size:11px;color:rgba(255,255,255,.45);margin-top:2px}
+    .d-guide-sub{font-size:12px;color:rgba(255,255,255,.68);margin-top:2px}
     .d-guide-body{background:white;padding:16px}
-    .d-guide-stat{display:flex;justify-content:space-between;align-items:center;padding:8px 0;border-bottom:1px solid #f3f3f3;font-size:12.5px;color:#555}
+    .d-guide-stat{display:flex;justify-content:space-between;align-items:center;padding:8px 0;border-bottom:1px solid #f3f3f3;font-size:13px;color:#3a3e46}
     .d-guide-stat:last-child{border-bottom:none}
-    .d-guide-stat-val{font-weight:700;color:#111}
-    .d-guide-stat-val.green{color:#16a34a}
-    .d-guide-stat-val.red{color:#E84533}
-    .d-guide-check-item{display:flex;align-items:flex-start;gap:9px;padding:6px 0;font-size:12.5px;color:#444;border-bottom:1px solid #f8f9fa}
+    .d-guide-stat-val{font-weight:700;color:#16181d}
+    .d-guide-stat-val.green{color:#15803d}
+    .d-guide-stat-val.red{color:#c93a2a}
+    .d-guide-check-item{display:flex;align-items:flex-start;gap:9px;padding:6px 0;font-size:13px;color:#3a3e46;border-bottom:1px solid #f8f9fa}
     .d-guide-check-item:last-child{border-bottom:none}
-    .d-guide-check-ico{width:20px;height:20px;border-radius:50%;background:#f0fdf4;display:flex;align-items:center;justify-content:center;flex-shrink:0;margin-top:1px}
-    .d-guide-check-ico.blue{background:#eff6ff}
-    .d-guide-tool{display:flex;align-items:center;gap:10px;padding:10px 12px;border:1.5px solid #ebebeb;border-radius:10px;margin-bottom:8px;cursor:pointer;transition:border-color .2s;text-decoration:none}
+    .d-guide-check-ico{width:20px;height:20px;border-radius:50%;background:#eaf7ef;display:flex;align-items:center;justify-content:center;flex-shrink:0;margin-top:1px}
+    .d-guide-check-ico.blue{background:#eaf1ff}
+    .d-guide-tool{display:flex;align-items:center;gap:10px;padding:10px 12px;border:1.5px solid #e6e7ea;border-radius:10px;margin-bottom:8px;cursor:pointer;transition:border-color .2s;text-decoration:none}
     .d-guide-tool:hover{border-color:#E84533}
-    .d-guide-tool-ico{width:32px;height:32px;border-radius:8px;background:#f8f9fb;display:flex;align-items:center;justify-content:center;font-size:15px;flex-shrink:0}
-    .d-guide-tool-name{font-size:12.5px;font-weight:700;color:#111}
-    .d-guide-tool-desc{font-size:11px;color:#aaa;margin-top:1px}
-    .d-guide-doc-btn{display:flex;align-items:center;gap:10px;padding:10px 12px;border:1.5px solid #ebebeb;border-radius:10px;margin-bottom:7px;cursor:pointer;transition:all .2s;background:white}
+    .d-guide-tool-ico{width:32px;height:32px;border-radius:10px;background:#f6f7f9;display:flex;align-items:center;justify-content:center;font-size:15px;flex-shrink:0}
+    .d-guide-tool-name{font-size:13px;font-weight:700;color:#16181d}
+    .d-guide-tool-desc{font-size:12px;color:#5f646d;margin-top:1px}
+    .d-guide-doc-btn{display:flex;align-items:center;gap:10px;padding:10px 12px;border:1.5px solid #e6e7ea;border-radius:10px;margin-bottom:7px;cursor:pointer;transition:all .2s;background:white}
     .d-guide-doc-btn:hover{border-color:#E84533;background:#fff8f7}
-    .d-guide-doc-ico{width:32px;height:32px;border-radius:9px;display:flex;align-items:center;justify-content:center;font-size:14px;flex-shrink:0}
-    .d-guide-doc-name{font-size:12.5px;font-weight:700;color:#111}
-    .d-guide-doc-desc{font-size:11px;color:#aaa;margin-top:1px}
+    .d-guide-doc-ico{width:32px;height:32px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:14px;flex-shrink:0}
+    .d-guide-doc-name{font-size:13px;font-weight:700;color:#16181d}
+    .d-guide-doc-desc{font-size:12px;color:#5f646d;margin-top:1px}
     .d-guide-savings{background:linear-gradient(135deg,#0c1622,#1a2e44);border-radius:10px;padding:14px;margin-top:10px}
-    .d-guide-savings-val{font-size:22px;font-weight:800;color:#ff7a68;letter-spacing:-.5px}
-    .d-guide-tip-box{background:#f8f9fb;border-left:3px solid #E84533;border-radius:0 8px 8px 0;padding:10px 12px;font-size:12px;color:#555;line-height:1.6;margin-top:10px}
+    .d-guide-savings-val{font-size:24px;font-weight:800;color:#ff7a68;letter-spacing:-.5px}
+    .d-guide-tip-box{background:#f6f7f9;border-left:3px solid #E84533;border-radius:0 10px 10px 0;padding:10px 12px;font-size:12px;color:#3a3e46;line-height:1.6;margin-top:10px}
 
     /* Context tip inside step */
     .d-tip{display:flex;align-items:flex-start;gap:10px;padding:12px 16px;border-radius:10px;margin:16px 0;font-size:13px;line-height:1.6}
-    .d-tip-blue{background:#f0f7ff;color:#1e3a8a}.d-tip-blue i{color:#3b82f6;font-size:14px;margin-top:1px;flex-shrink:0}
-    .d-tip-red{background:#fff5f4;color:#991b1b}.d-tip-red i{color:#E84533;font-size:14px;margin-top:1px;flex-shrink:0}
-    .d-tip-green{background:#f0fdf4;color:#14532d}.d-tip-green i{color:#16a34a;font-size:14px;margin-top:1px;flex-shrink:0}
-    .d-tip-amber{background:#fffbeb;color:#92400e}.d-tip-amber i{color:#d97706;font-size:14px;margin-top:1px;flex-shrink:0}
+    .d-tip-blue{background:#eaf1ff;color:#1e3a8a}.d-tip-blue i{color:#1d4ed8;font-size:14px;margin-top:1px;flex-shrink:0}
+    .d-tip-red{background:#fff5f4;color:#991b1b}.d-tip-red i{color:#c93a2a;font-size:14px;margin-top:1px;flex-shrink:0}
+    .d-tip-green{background:#eaf7ef;color:#14532d}.d-tip-green i{color:#15803d;font-size:14px;margin-top:1px;flex-shrink:0}
+    .d-tip-amber{background:#fffbeb;color:#92400e}.d-tip-amber i{color:#8a5a00;font-size:14px;margin-top:1px;flex-shrink:0}
 
     /* Success wrapper */
     .d-success-wrap{max-width:680px;margin:0 auto;padding:60px 40px}
@@ -1082,7 +1082,7 @@ gtag('consent', 'default', {'analytics_storage': (localStorage.getItem('sa_conse
       .d-success-wrap{padding:40px 20px}
     }
   </style>
-<link rel="stylesheet" href="sa-mobile.css?v=5">
+<link rel="stylesheet" href="sa-mobile.css?v=6">
 <link rel="stylesheet" href="/sa-type.css?v=1">
 </head>
 <body>
@@ -1331,13 +1331,13 @@ function gfbPrevScreen(){
           <div class="field-hint">Consommation en énergie primaire — obligatoire légalement.</div>
           <div class="energy-scale" id="dpeScale">
             <div class="energy-row">
-              <div class="energy-letter" style="background:#0a9e4f" onclick="selectDpe('A',this)">A</div>
+              <div class="energy-letter" style="background:#15803d" onclick="selectDpe('A',this)">A</div>
               <div class="energy-letter" style="background:#4cb85c" onclick="selectDpe('B',this)">B</div>
               <div class="energy-letter" style="background:#a3c93a" onclick="selectDpe('C',this)">C</div>
               <div class="energy-letter" style="background:#f0c419" onclick="selectDpe('D',this)">D</div>
               <div class="energy-letter" style="background:#f0941f" onclick="selectDpe('E',this)">E</div>
               <div class="energy-letter" style="background:#e8602c" onclick="selectDpe('F',this)">F</div>
-              <div class="energy-letter" style="background:#E84533" onclick="selectDpe('G',this)">G</div>
+              <div class="energy-letter" style="background:#D93B29" onclick="selectDpe('G',this)">G</div>
             </div>
             <div class="energy-caption"><span>Logement économe</span><span>Logement énergivore</span></div>
           </div>
@@ -1347,13 +1347,13 @@ function gfbPrevScreen(){
           <div class="field-hint">Gaz à effet de serre — obligatoire légalement.</div>
           <div class="energy-scale" id="gesScale">
             <div class="energy-row">
-              <div class="energy-letter" style="background:#0a9e4f" onclick="selectGes('A',this)">A</div>
+              <div class="energy-letter" style="background:#15803d" onclick="selectGes('A',this)">A</div>
               <div class="energy-letter" style="background:#4cb85c" onclick="selectGes('B',this)">B</div>
               <div class="energy-letter" style="background:#a3c93a" onclick="selectGes('C',this)">C</div>
               <div class="energy-letter" style="background:#f0c419" onclick="selectGes('D',this)">D</div>
               <div class="energy-letter" style="background:#f0941f" onclick="selectGes('E',this)">E</div>
               <div class="energy-letter" style="background:#e8602c" onclick="selectGes('F',this)">F</div>
-              <div class="energy-letter" style="background:#E84533" onclick="selectGes('G',this)">G</div>
+              <div class="energy-letter" style="background:#D93B29" onclick="selectGes('G',this)">G</div>
             </div>
             <div class="energy-caption"><span>Émissions faibles</span><span>Émissions élevées</span></div>
           </div>
@@ -1438,8 +1438,8 @@ function gfbPrevScreen(){
         <div class="field-label">Description de l'annonce <span class="req">*</span></div>
         <div class="field-hint">Mettez en avant les points forts, l'environnement, les transports, le voisinage.</div>
         <textarea placeholder="Décrivez votre bien…" id="description" oninput="checkStep2()" style="min-height:130px"></textarea>
-        <button onclick="generateListingDesc()" style="margin-top:8px;display:inline-flex;align-items:center;gap:7px;padding:9px 16px;background:#0f172a;color:white;border:none;border-radius:9px;font-size:13px;font-weight:600;cursor:pointer;font-family:inherit"><i class="ti ti-layout-list"></i> Obtenir un plan de rédaction</button>
-        <div id="descGenNote" style="display:none;margin-top:8px;font-size:12px;color:#555;background:#f0f7ff;padding:10px 12px;border-radius:7px;border-left:3px solid #3b82f6;line-height:1.6">Plan généré à partir de vos informations — complétez les sections entre crochets avec vos propres mots pour personnaliser votre annonce.</div>
+        <button onclick="generateListingDesc()" style="margin-top:8px;display:inline-flex;align-items:center;gap:7px;padding:9px 16px;background:#0f172a;color:white;border:none;border-radius:10px;font-size:13px;font-weight:600;cursor:pointer;font-family:inherit"><i class="ti ti-layout-list"></i> Obtenir un plan de rédaction</button>
+        <div id="descGenNote" style="display:none;margin-top:8px;font-size:12px;color:#3a3e46;background:#eaf1ff;padding:10px 12px;border-radius:6px;border-left:3px solid #3b82f6;line-height:1.6">Plan généré à partir de vos informations — complétez les sections entre crochets avec vos propres mots pour personnaliser votre annonce.</div>
       </div>
 
       <div class="d-tip d-tip-amber"><i class="ti ti-info-circle"></i><span><strong>Surface Carrez vs. surface réelle.</strong> Pour un appartement, indiquez la surface loi Carrez (mesure officielle excluant les surfaces < 1,80 m sous plafond). Pour une maison, la surface habitable au sens du DPE.</span></div>
@@ -1462,10 +1462,10 @@ function gfbPrevScreen(){
         <small>JPG, PNG ou vidéo · Max 20 Mo par fichier · 3 photos ou vidéos minimum, 20 acceptées</small>
       </div>
       <input type="file" id="photoFileInput" accept="image/*,video/*" multiple style="display:none" onchange="handlePhotoUpload(this)">
-      <div id="photoUploadNote" style="display:none;font-size:12px;color:#999;margin-top:10px"><i class="ti ti-loader-2"></i> Compression des photos en cours…</div>
+      <div id="photoUploadNote" style="display:none;font-size:12px;color:#5f646d;margin-top:10px"><i class="ti ti-loader-2"></i> Compression des photos en cours…</div>
       <div id="photoPreviewList" class="photo-preview-list"></div>
       <div id="mediaCountStatus" class="media-count-status"></div>
-      <p style="font-size:11.5px;color:#bbb;margin-top:10px"><i class="ti ti-info-circle"></i> Les photos sont conservées avec votre annonce. Les vidéos sont pour l'instant un aperçu local uniquement (non enregistrées) — cette fonctionnalité arrive bientôt.</p>
+      <p style="font-size:12px;color:#5f646d;margin-top:10px"><i class="ti ti-info-circle"></i> Les photos sont conservées avec votre annonce. Les vidéos sont pour l'instant un aperçu local uniquement (non enregistrées) — cette fonctionnalité arrive bientôt.</p>
       <div class="photo-tips">
         <div class="photo-tip"><i class="ti ti-sun"></i> Faites entrer un maximum de lumière naturelle avant de photographier.</div>
         <div class="photo-tip"><i class="ti ti-arrows-maximize"></i> Reculez au maximum pour donner une impression d'espace.</div>
@@ -1506,8 +1506,8 @@ function gfbPrevScreen(){
       <div class="price-section">
         <div class="price-section-header-featured"><i class="ti ti-chart-line"></i> Outils recommandés pour estimer votre prix au m²</div>
         <div>
-          <div class="price-tool"><div class="price-tool-left"><div class="price-tool-name">DVF Étalab <span style="font-size:11px;background:#eef2ff;color:#4466cc;border-radius:4px;padding:1px 6px;font-weight:600;margin-left:4px">OFFICIEL</span></div><div class="price-tool-desc">Toutes les transactions immobilières réelles enregistrées — données gouvernementales</div></div><a class="price-tool-link" href="https://app.dvf.etalab.gouv.fr/" target="_blank"><i class="ti ti-external-link"></i> Ouvrir</a></div>
-          <div class="price-tool"><div class="price-tool-left"><div class="price-tool-name">Notaires de France <span style="font-size:11px;background:#eef2ff;color:#4466cc;border-radius:4px;padding:1px 6px;font-weight:600;margin-left:4px">OFFICIEL</span></div><div class="price-tool-desc">Prix moyen au m² par ville et type de bien — mis à jour trimestriellement</div></div><a class="price-tool-link" href="https://www.immobilier.notaires.fr/fr/prix-immobilier" target="_blank"><i class="ti ti-external-link"></i> Ouvrir</a></div>
+          <div class="price-tool"><div class="price-tool-left"><div class="price-tool-name">DVF Étalab <span style="font-size:12px;background:#eef2ff;color:#4466cc;border-radius:6px;padding:1px 6px;font-weight:600;margin-left:4px">OFFICIEL</span></div><div class="price-tool-desc">Toutes les transactions immobilières réelles enregistrées — données gouvernementales</div></div><a class="price-tool-link" href="https://app.dvf.etalab.gouv.fr/" target="_blank"><i class="ti ti-external-link"></i> Ouvrir</a></div>
+          <div class="price-tool"><div class="price-tool-left"><div class="price-tool-name">Notaires de France <span style="font-size:12px;background:#eef2ff;color:#4466cc;border-radius:6px;padding:1px 6px;font-weight:600;margin-left:4px">OFFICIEL</span></div><div class="price-tool-desc">Prix moyen au m² par ville et type de bien — mis à jour trimestriellement</div></div><a class="price-tool-link" href="https://www.immobilier.notaires.fr/fr/prix-immobilier" target="_blank"><i class="ti ti-external-link"></i> Ouvrir</a></div>
           <div class="price-tool"><div class="price-tool-left"><div class="price-tool-name">Pappers Immobilier</div><div class="price-tool-desc">Prix immobiliers très précis selon la localisation, à consulter sur une carte</div></div><a class="price-tool-link" href="https://immobilier.pappers.fr/" target="_blank"><i class="ti ti-external-link"></i> Ouvrir</a></div>
           <div class="price-tool"><div class="price-tool-left"><div class="price-tool-name">Castorus</div><div class="price-tool-desc">Suivi de l'historique des prix d'annonces dans votre ville, par quartier et type de bien</div></div><a class="price-tool-link" href="https://www.castorus.com/" target="_blank"><i class="ti ti-external-link"></i> Ouvrir</a></div>
           <div class="price-tool"><div class="price-tool-left"><div class="price-tool-name">MeilleursAgents</div><div class="price-tool-desc">Estimation automatique par adresse + évolution du marché local sur 5 ans</div></div><a class="price-tool-link" href="https://www.meilleursagents.com/prix-immobilier/" target="_blank"><i class="ti ti-external-link"></i> Ouvrir</a></div>
@@ -1571,7 +1571,7 @@ function gfbPrevScreen(){
       </div>
       <div class="field-group">
         <div class="field-label">Votre logement est-il en zone tendue ?</div>
-        <div class="field-hint">En zone tendue, le loyer est encadré par la loi — le dépasser vous expose à des sanctions. Si vous ne savez pas, vérifiez sur <a href="https://www.service-public.gouv.fr/simulateur/calcul/encadrementDesLoyers" target="_blank" style="color:var(--red)">service-public.gouv.fr</a>.</div>
+        <div class="field-hint">En zone tendue, le loyer est encadré par la loi — le dépasser vous expose à des sanctions. Si vous ne savez pas, vérifiez sur <a href="https://www.service-public.gouv.fr/simulateur/calcul/encadrementDesLoyers" target="_blank" style="color:var(--red-dark,#c93a2a)">service-public.gouv.fr</a>.</div>
         <div class="contact-options">
           <div class="contact-opt" id="zoneOui" onclick="selectZone('oui')"><i class="ti ti-map-pin"></i><span>Oui</span></div>
           <div class="contact-opt selected" id="zoneNon" onclick="selectZone('non')"><i class="ti ti-map-off"></i><span>Non</span></div>
@@ -1603,21 +1603,21 @@ function gfbPrevScreen(){
       <div class="d-tip d-tip-blue"><i class="ti ti-info-circle"></i><span><strong>Pas de panique.</strong> Vous n'avez pas besoin de tout rassembler avant de publier votre annonce. Il faut le DPE dès l'annonce et, s'il est obligatoire, l'audit énergétique dès la première visite. Le reste n'est exigible qu'à la signature du compromis.</span></div>
       <div id="docsOutput"></div>
 
-      <div style="margin-top:24px;background:#f8f9fb;border:1.5px solid #ebebeb;border-radius:14px;overflow:hidden">
+      <div style="margin-top:24px;background:#f6f7f9;border:1.5px solid #e6e7ea;border-radius:16px;overflow:hidden">
         <div style="background:linear-gradient(135deg,#0c1622,#1a2e44);padding:14px 18px;display:flex;align-items:center;gap:10px">
           <i class="ti ti-users" style="color:#60a5fa;font-size:16px"></i>
           <div>
             <div style="font-size:13px;font-weight:700;color:white">Documents disponibles pour vos acheteurs</div>
-            <div style="font-size:11px;color:rgba(255,255,255,.45);margin-top:1px">Documents pratiques pour accompagner vos échanges, accessibles via le guide SansAgents</div>
+            <div style="font-size:12px;color:rgba(255,255,255,.68);margin-top:1px">Documents pratiques pour accompagner vos échanges, accessibles via le guide SansAgents</div>
           </div>
         </div>
         <div style="padding:14px 16px;display:grid;grid-template-columns:1fr 1fr;gap:8px">
-          <div onclick="openDocModal('offre')" style="display:flex;align-items:center;gap:9px;padding:10px 12px;background:white;border:1.5px solid #ebebeb;border-radius:10px;cursor:pointer" onmouseover="this.style.borderColor='#3b82f6'" onmouseout="this.style.borderColor='#ebebeb'"><div style="width:30px;height:30px;border-radius:8px;background:#eff6ff;display:flex;align-items:center;justify-content:center;flex-shrink:0"><i class="ti ti-file-euro" style="color:#3b82f6;font-size:14px"></i></div><div><div style="font-size:12.5px;font-weight:700;color:#111">Offre d'achat</div><div style="font-size:10.5px;color:#aaa">Proposition formelle</div></div></div>
-          <div onclick="openDocModal('contre')" style="display:flex;align-items:center;gap:9px;padding:10px 12px;background:white;border:1.5px solid #ebebeb;border-radius:10px;cursor:pointer" onmouseover="this.style.borderColor='#d97706'" onmouseout="this.style.borderColor='#ebebeb'"><div style="width:30px;height:30px;border-radius:8px;background:#fff7ed;display:flex;align-items:center;justify-content:center;flex-shrink:0"><i class="ti ti-arrows-exchange" style="color:#d97706;font-size:14px"></i></div><div><div style="font-size:12.5px;font-weight:700;color:#111">Contre-proposition</div><div style="font-size:10.5px;color:#aaa">Répondre à une offre</div></div></div>
-          <div onclick="openDocModal('acceptation')" style="display:flex;align-items:center;gap:9px;padding:10px 12px;background:white;border:1.5px solid #ebebeb;border-radius:10px;cursor:pointer" onmouseover="this.style.borderColor='#16a34a'" onmouseout="this.style.borderColor='#ebebeb'"><div style="width:30px;height:30px;border-radius:8px;background:#f0fdf4;display:flex;align-items:center;justify-content:center;flex-shrink:0"><i class="ti ti-circle-check" style="color:#16a34a;font-size:14px"></i></div><div><div style="font-size:12.5px;font-weight:700;color:#111">Acceptation</div><div style="font-size:10.5px;color:#aaa">Accord de principe</div></div></div>
-          <div onclick="openDocModal('visite')" style="display:flex;align-items:center;gap:9px;padding:10px 12px;background:white;border:1.5px solid #ebebeb;border-radius:10px;cursor:pointer" onmouseover="this.style.borderColor='#E84533'" onmouseout="this.style.borderColor='#ebebeb'"><div style="width:30px;height:30px;border-radius:8px;background:#fff5f4;display:flex;align-items:center;justify-content:center;flex-shrink:0"><i class="ti ti-door-enter" style="color:#E84533;font-size:14px"></i></div><div><div style="font-size:12.5px;font-weight:700;color:#111">Bon de visite</div><div style="font-size:10.5px;color:#aaa">Protection anti-agence</div></div></div>
+          <div onclick="openDocModal('offre')" style="display:flex;align-items:center;gap:9px;padding:10px 12px;background:white;border:1.5px solid #e6e7ea;border-radius:10px;cursor:pointer" onmouseover="this.style.borderColor='#3b82f6'" onmouseout="this.style.borderColor='#ebebeb'"><div style="width:30px;height:30px;border-radius:10px;background:#eaf1ff;display:flex;align-items:center;justify-content:center;flex-shrink:0"><i class="ti ti-file-euro" style="color:#1d4ed8;font-size:14px"></i></div><div><div style="font-size:13px;font-weight:700;color:#16181d">Offre d'achat</div><div style="font-size:12px;color:#5f646d">Proposition formelle</div></div></div>
+          <div onclick="openDocModal('contre')" style="display:flex;align-items:center;gap:9px;padding:10px 12px;background:white;border:1.5px solid #e6e7ea;border-radius:10px;cursor:pointer" onmouseover="this.style.borderColor='#d97706'" onmouseout="this.style.borderColor='#ebebeb'"><div style="width:30px;height:30px;border-radius:10px;background:#fbf3da;display:flex;align-items:center;justify-content:center;flex-shrink:0"><i class="ti ti-arrows-exchange" style="color:#8a5a00;font-size:14px"></i></div><div><div style="font-size:13px;font-weight:700;color:#16181d">Contre-proposition</div><div style="font-size:12px;color:#5f646d">Répondre à une offre</div></div></div>
+          <div onclick="openDocModal('acceptation')" style="display:flex;align-items:center;gap:9px;padding:10px 12px;background:white;border:1.5px solid #e6e7ea;border-radius:10px;cursor:pointer" onmouseover="this.style.borderColor='#16a34a'" onmouseout="this.style.borderColor='#ebebeb'"><div style="width:30px;height:30px;border-radius:10px;background:#eaf7ef;display:flex;align-items:center;justify-content:center;flex-shrink:0"><i class="ti ti-circle-check" style="color:#15803d;font-size:14px"></i></div><div><div style="font-size:13px;font-weight:700;color:#16181d">Acceptation</div><div style="font-size:12px;color:#5f646d">Accord de principe</div></div></div>
+          <div onclick="openDocModal('visite')" style="display:flex;align-items:center;gap:9px;padding:10px 12px;background:white;border:1.5px solid #e6e7ea;border-radius:10px;cursor:pointer" onmouseover="this.style.borderColor='#E84533'" onmouseout="this.style.borderColor='#ebebeb'"><div style="width:30px;height:30px;border-radius:10px;background:#fff5f4;display:flex;align-items:center;justify-content:center;flex-shrink:0"><i class="ti ti-door-enter" style="color:#c93a2a;font-size:14px"></i></div><div><div style="font-size:13px;font-weight:700;color:#16181d">Bon de visite</div><div style="font-size:12px;color:#5f646d">Protection anti-agence</div></div></div>
         </div>
-        <div style="padding:8px 16px 14px;font-size:11.5px;color:#aaa;display:flex;align-items:center;gap:5px"><i class="ti ti-lock" style="color:#E84533;font-size:12px"></i> Vos acheteurs peuvent aussi accéder à des modèles gratuits sur <a href="acheteur" target="_blank" style="color:#E84533;font-weight:700">sansagents.fr/acheteur</a></div>
+        <div style="padding:8px 16px 14px;font-size:12px;color:#5f646d;display:flex;align-items:center;gap:5px"><i class="ti ti-lock" style="color:#c93a2a;font-size:12px"></i> Vos acheteurs peuvent aussi accéder à des modèles gratuits sur <a href="acheteur" target="_blank" style="color:#c93a2a;font-weight:700">sansagents.fr/acheteur</a></div>
       </div>
 
       <div class="nav-row">
@@ -1672,23 +1672,23 @@ function gfbPrevScreen(){
       </div>
 
       <!-- Outils de vente — intégrés depuis le guide -->
-      <div style="border:1px solid #e5e5e5;border-radius:15px;overflow:hidden;margin-bottom:20px" id="outilsVenteSection">
+      <div style="border:1px solid #e6e7ea;border-radius:16px;overflow:hidden;margin-bottom:20px" id="outilsVenteSection">
         <div style="background:#0f172a;padding:14px 16px;display:flex;align-items:center;gap:10px">
-          <i class="ti ti-tools" style="color:#94a3b8;font-size:16px"></i>
+          <i class="ti ti-tools" style="color:#5f646d;font-size:16px"></i>
           <div>
             <div style="font-size:14px;font-weight:700;color:white;letter-spacing:-.2px">Vos outils pour gérer la vente</div>
-            <div style="font-size:12px;color:#64748b;margin-top:1px">Modèles pratiques à utiliser lors des visites, offres et signatures — générés instantanément</div>
+            <div style="font-size:12px;color:#a9aeb7;margin-top:1px">Modèles pratiques à utiliser lors des visites, offres et signatures — générés instantanément</div>
           </div>
         </div>
-        <div style="background:#f8fafc;padding:12px;display:grid;grid-template-columns:1fr 1fr;gap:8px">
-          <button onclick="openDocModal('visite')" class="d-doc-btn"><div class="d-doc-ico" style="background:#fff5f4"><i class="ti ti-door-enter" style="color:#E84533"></i></div><div><div class="d-doc-name">Bon de visite</div><div class="d-doc-sub">Faire signer chaque visiteur</div></div></button>
-          <button onclick="openDocModal('offre')" class="d-doc-btn"><div class="d-doc-ico" style="background:#eff6ff"><i class="ti ti-file-euro" style="color:#3b82f6"></i></div><div><div class="d-doc-name">Offre d'achat</div><div class="d-doc-sub">Proposition de l'acheteur</div></div></button>
-          <button onclick="openDocModal('acceptation')" class="d-doc-btn"><div class="d-doc-ico" style="background:#f0fdf4"><i class="ti ti-circle-check" style="color:#16a34a"></i></div><div><div class="d-doc-name">Acceptation d'offre</div><div class="d-doc-sub">Accord de principe</div></div></button>
-          <button onclick="openDocModal('contre')" class="d-doc-btn"><div class="d-doc-ico" style="background:#fff7ed"><i class="ti ti-arrows-exchange" style="color:#d97706"></i></div><div><div class="d-doc-name">Contre-proposition</div><div class="d-doc-sub">Répondre à une offre basse</div></div></button>
-          <button onclick="openDocModal('refus')" class="d-doc-btn"><div class="d-doc-ico" style="background:#fef2f2"><i class="ti ti-x" style="color:#dc2626"></i></div><div><div class="d-doc-name">Refus d'offre</div><div class="d-doc-sub">Décliner par écrit</div></div></button>
-          <button onclick="openDocModal('cles')" class="d-doc-btn"><div class="d-doc-ico" style="background:#fefce8"><i class="ti ti-key" style="color:#ca8a04"></i></div><div><div class="d-doc-name">Remise des clés</div><div class="d-doc-sub">PV de transfert de propriété</div></div></button>
+        <div style="background:#f6f7f9;padding:12px;display:grid;grid-template-columns:1fr 1fr;gap:8px">
+          <button onclick="openDocModal('visite')" class="d-doc-btn"><div class="d-doc-ico" style="background:#fff5f4"><i class="ti ti-door-enter" style="color:#c93a2a"></i></div><div><div class="d-doc-name">Bon de visite</div><div class="d-doc-sub">Faire signer chaque visiteur</div></div></button>
+          <button onclick="openDocModal('offre')" class="d-doc-btn"><div class="d-doc-ico" style="background:#eaf1ff"><i class="ti ti-file-euro" style="color:#1d4ed8"></i></div><div><div class="d-doc-name">Offre d'achat</div><div class="d-doc-sub">Proposition de l'acheteur</div></div></button>
+          <button onclick="openDocModal('acceptation')" class="d-doc-btn"><div class="d-doc-ico" style="background:#eaf7ef"><i class="ti ti-circle-check" style="color:#15803d"></i></div><div><div class="d-doc-name">Acceptation d'offre</div><div class="d-doc-sub">Accord de principe</div></div></button>
+          <button onclick="openDocModal('contre')" class="d-doc-btn"><div class="d-doc-ico" style="background:#fbf3da"><i class="ti ti-arrows-exchange" style="color:#8a5a00"></i></div><div><div class="d-doc-name">Contre-proposition</div><div class="d-doc-sub">Répondre à une offre basse</div></div></button>
+          <button onclick="openDocModal('refus')" class="d-doc-btn"><div class="d-doc-ico" style="background:#fef2f2"><i class="ti ti-x" style="color:#b42318"></i></div><div><div class="d-doc-name">Refus d'offre</div><div class="d-doc-sub">Décliner par écrit</div></div></button>
+          <button onclick="openDocModal('cles')" class="d-doc-btn"><div class="d-doc-ico" style="background:#fbf3da"><i class="ti ti-key" style="color:#8a5a00"></i></div><div><div class="d-doc-name">Remise des clés</div><div class="d-doc-sub">PV de transfert de propriété</div></div></button>
         </div>
-        <div style="background:#f8fafc;border-top:1px solid #e5e5e5;padding:10px 14px;font-size:12px;color:#888;display:flex;align-items:center;gap:6px"><i class="ti ti-lock" style="color:#E84533;font-size:13px"></i> Modèles entre particuliers · Aucun intermédiaire · Gratuits et modifiables</div>
+        <div style="background:#f6f7f9;border-top:1px solid #e6e7ea;padding:10px 14px;font-size:12px;color:#5f646d;display:flex;align-items:center;gap:6px"><i class="ti ti-lock" style="color:#c93a2a;font-size:13px"></i> Modèles entre particuliers · Aucun intermédiaire · Gratuits et modifiables</div>
       </div>
 
       <div class="cgu-row">
@@ -1707,14 +1707,14 @@ function gfbPrevScreen(){
     <aside class="d-sidebar" id="dSidebar">
 
       <!-- GUIDE PANEL — changes per step -->
-      <div id="dGuidePanel" style="border-radius:14px;overflow:hidden;border:1.5px solid #ebebeb">
+      <div id="dGuidePanel" style="border-radius:16px;overflow:hidden;border:1.5px solid #e6e7ea">
         <!-- Filled by updateGuideSidebar() on page load -->
       </div>
 
       <!-- COMPACT PROGRESS -->
       <div class="d-widget">
         <div style="padding:12px 16px 8px;border-bottom:1px solid #f3f3f3">
-          <div style="font-size:10px;font-weight:700;color:#aaa;text-transform:uppercase;letter-spacing:.07em;margin-bottom:8px">Progression</div>
+          <div style="font-size:11px;font-weight:700;color:#5f646d;text-transform:uppercase;letter-spacing:.07em;margin-bottom:8px">Progression</div>
           <div class="d-pw-bar"><div class="d-pw-fill" id="dPwFill" style="width:14%"></div></div>
         </div>
         <div class="d-pw-steps">
@@ -1734,7 +1734,7 @@ function gfbPrevScreen(){
 </div><!-- /d-outer-wrap / formLayout -->
 
 <!-- ═══ SUCCESS ═══ -->
-<div id="successWrap" style="display:none;background:#f7f8fa">
+<div id="successWrap" style="display:none;background:#f6f7f9">
   <div class="d-success-wrap">
     <div class="success-screen" id="successScreen">
       <div class="success-icon"><i class="ti ti-check"></i></div>
@@ -2004,7 +2004,7 @@ function gfbPrevScreen(){
           const cap = document.createElement('span');
           cap.className = 'photo-preview-video-badge';
           cap.title = 'Au-delà de ' + MAX_STORED_PHOTOS + ' photos, seules les ' + MAX_STORED_PHOTOS + ' premières sont conservées.';
-          cap.innerHTML = '<i class="ti ti-alert-triangle" style="font-size:11px"></i>';
+          cap.innerHTML = '<i class="ti ti-alert-triangle" style="font-size:12px"></i>';
           item.appendChild(cap);
         }
       } else if (isVideo) {
@@ -2014,7 +2014,7 @@ function gfbPrevScreen(){
         item.appendChild(video);
         const badge = document.createElement('span');
         badge.className = 'photo-preview-video-badge';
-        badge.innerHTML = '<i class="ti ti-video" style="font-size:11px"></i>';
+        badge.innerHTML = '<i class="ti ti-video" style="font-size:12px"></i>';
         item.appendChild(badge);
         videoCount++;
         checkStep3();
@@ -2029,7 +2029,7 @@ function gfbPrevScreen(){
 
       const removeBtn = document.createElement('button');
       removeBtn.className = 'photo-preview-remove';
-      removeBtn.innerHTML = '<i class="ti ti-x" style="font-size:11px"></i>';
+      removeBtn.innerHTML = '<i class="ti ti-x" style="font-size:12px"></i>';
       removeBtn.onclick = (e) => {
         e.stopPropagation();
         uploadedPhotos = uploadedPhotos.filter(p => p.key !== key);
@@ -2080,7 +2080,7 @@ function gfbPrevScreen(){
 
       const removeBtn = document.createElement('button');
       removeBtn.className = 'photo-preview-remove';
-      removeBtn.innerHTML = '<i class="ti ti-x" style="font-size:11px"></i>';
+      removeBtn.innerHTML = '<i class="ti ti-x" style="font-size:12px"></i>';
       removeBtn.onclick = (e) => {
         e.stopPropagation();
         uploadedPlans = uploadedPlans.filter(p => p.key !== key);
@@ -2262,9 +2262,9 @@ function gfbPrevScreen(){
         }
       },
       2:{ico:'ti-chart-bar',icoBg:'rgba(59,130,246,.15)',color:'#3b82f6',title:'Ce qui fait vendre plus vite',sub:'Les données que regardent les acheteurs en premier',
-        body:function(){return '<div style="font-size:10.5px;font-weight:700;color:#aaa;text-transform:uppercase;letter-spacing:.06em;margin-bottom:10px">Impact du DPE sur le prix de vente</div>'
+        body:function(){return '<div style="font-size:12px;font-weight:700;color:#5f646d;text-transform:uppercase;letter-spacing:.06em;margin-bottom:10px">Impact du DPE sur le prix de vente</div>'
           +'<div class="d-guide-stat"><span>🟢 DPE A – B</span><span class="d-guide-stat-val green">+5 à +15%</span></div>'
-          +'<div class="d-guide-stat"><span>🟡 DPE C – D</span><span class="d-guide-stat-val" style="color:#777">Référence marché</span></div>'
+          +'<div class="d-guide-stat"><span>🟡 DPE C – D</span><span class="d-guide-stat-val" style="color:#5f646d">Référence marché</span></div>'
           +'<div class="d-guide-stat"><span>🟠 DPE E</span><span class="d-guide-stat-val red">−5 à −10%</span></div>'
           +'<div class="d-guide-stat"><span>🔴 DPE F – G</span><span class="d-guide-stat-val red">−10 à −20%</span></div>'
           +'<div class="d-guide-tip-box"><strong>Loi Carrez :</strong> toute erreur de surface supérieure à 5% dans un appartement ouvre droit à réduction du prix pour l\'acheteur. Faites toujours certifier votre surface.</div>';
@@ -2283,7 +2283,7 @@ function gfbPrevScreen(){
             ['Une vidéo commentée fait la différence','ti-video'],
           ];
           var h='';
-          items.forEach(function(it){h+='<div class="d-guide-check-item"><div class="d-guide-check-ico"><i class="ti '+it[1]+'" style="color:#16a34a;font-size:11px"></i></div><span>'+it[0]+'</span></div>';});
+          items.forEach(function(it){h+='<div class="d-guide-check-item"><div class="d-guide-check-ico"><i class="ti '+it[1]+'" style="color:#15803d;font-size:12px"></i></div><span>'+it[0]+'</span></div>';});
           return h;
         }
       },
@@ -2293,20 +2293,20 @@ function gfbPrevScreen(){
           var savings='';
           if(price>0){
             var eco=Math.round((price*0.05-price*0.01)/1000)*1000;
-            savings='<div class="d-guide-savings"><div style="font-size:10px;font-weight:700;color:rgba(255,255,255,.5);text-transform:uppercase;letter-spacing:.06em;margin-bottom:6px">Votre économie estimée</div>'
+            savings='<div class="d-guide-savings"><div style="font-size:11px;font-weight:700;color:rgba(255,255,255,.68);text-transform:uppercase;letter-spacing:.06em;margin-bottom:6px">Votre économie estimée</div>'
               +'<div class="d-guide-savings-val">'+eco.toLocaleString('fr-FR')+'€</div>'
-              +'<div style="font-size:11px;color:rgba(255,255,255,.35);margin-top:4px">vs agence 5% · SansAgents = 1% au succès</div></div>';
+              +'<div style="font-size:12px;color:rgba(255,255,255,.68);margin-top:4px">vs agence 5% · SansAgents = 1% au succès</div></div>';
           }
-          return '<a href="https://app.dvf.etalab.gouv.fr/" target="_blank" class="d-guide-tool"><div class="d-guide-tool-ico"><i class="ti ti-map-search" style="color:#E84533"></i></div><div><div class="d-guide-tool-name">DVF — Demandes de valeur foncière</div><div class="d-guide-tool-desc">Transactions notariées officielles</div></div><i class="ti ti-external-link" style="color:#ddd;font-size:12px;margin-left:auto"></i></a>'
-            +'<a href="https://www.meilleursagents.com/prix-immobilier/" target="_blank" class="d-guide-tool"><div class="d-guide-tool-ico"><i class="ti ti-trending-up" style="color:#3b82f6"></i></div><div><div class="d-guide-tool-name">MeilleursAgents</div><div class="d-guide-tool-desc">Prix au m² par quartier en temps réel</div></div><i class="ti ti-external-link" style="color:#ddd;font-size:12px;margin-left:auto"></i></a>'
-            +'<a href="https://www.immo-data.fr/" target="_blank" class="d-guide-tool"><div class="d-guide-tool-ico"><i class="ti ti-database" style="color:#16a34a"></i></div><div><div class="d-guide-tool-name">Immo Data</div><div class="d-guide-tool-desc">Carte interactive des prix de vente</div></div><i class="ti ti-external-link" style="color:#ddd;font-size:12px;margin-left:auto"></i></a>'
+          return '<a href="https://app.dvf.etalab.gouv.fr/" target="_blank" class="d-guide-tool"><div class="d-guide-tool-ico"><i class="ti ti-map-search" style="color:#c93a2a"></i></div><div><div class="d-guide-tool-name">DVF — Demandes de valeur foncière</div><div class="d-guide-tool-desc">Transactions notariées officielles</div></div><i class="ti ti-external-link" style="color:#b9bdc5;font-size:12px;margin-left:auto"></i></a>'
+            +'<a href="https://www.meilleursagents.com/prix-immobilier/" target="_blank" class="d-guide-tool"><div class="d-guide-tool-ico"><i class="ti ti-trending-up" style="color:#1d4ed8"></i></div><div><div class="d-guide-tool-name">MeilleursAgents</div><div class="d-guide-tool-desc">Prix au m² par quartier en temps réel</div></div><i class="ti ti-external-link" style="color:#b9bdc5;font-size:12px;margin-left:auto"></i></a>'
+            +'<a href="https://www.immo-data.fr/" target="_blank" class="d-guide-tool"><div class="d-guide-tool-ico"><i class="ti ti-database" style="color:#15803d"></i></div><div><div class="d-guide-tool-name">Immo Data</div><div class="d-guide-tool-desc">Carte interactive des prix de vente</div></div><i class="ti ti-external-link" style="color:#b9bdc5;font-size:12px;margin-left:auto"></i></a>'
             +'<div class="d-guide-tip-box"><strong>Règle des 3–5% :</strong> intégrez une marge de négociation dans votre prix. Un bien au juste prix génère des offres en moins de 3 semaines.</div>'
             +savings;
         }
       },
       '4l':{ico:'ti-home-dollar',icoBg:'rgba(22,163,74,.15)',color:'#16a34a',title:'Louer au juste prix',sub:'Encadrement, zones et types de bail',
-        body:function(){return '<a href="https://www.service-public.fr/simulateur/calcul/encadrementDesLoyers" target="_blank" class="d-guide-tool"><div class="d-guide-tool-ico"><i class="ti ti-map-pin" style="color:#E84533"></i></div><div><div class="d-guide-tool-name">Vérifier votre zone tendue</div><div class="d-guide-tool-desc">Service-public.fr — officiel et gratuit</div></div><i class="ti ti-external-link" style="color:#ddd;font-size:12px;margin-left:auto"></i></a>'
-          +'<div style="font-size:10.5px;font-weight:700;color:#aaa;text-transform:uppercase;letter-spacing:.06em;margin:12px 0 8px">Comparatif baux</div>'
+        body:function(){return '<a href="https://www.service-public.fr/simulateur/calcul/encadrementDesLoyers" target="_blank" class="d-guide-tool"><div class="d-guide-tool-ico"><i class="ti ti-map-pin" style="color:#c93a2a"></i></div><div><div class="d-guide-tool-name">Vérifier votre zone tendue</div><div class="d-guide-tool-desc">Service-public.fr — officiel et gratuit</div></div><i class="ti ti-external-link" style="color:#b9bdc5;font-size:12px;margin-left:auto"></i></a>'
+          +'<div style="font-size:12px;font-weight:700;color:#5f646d;text-transform:uppercase;letter-spacing:.06em;margin:12px 0 8px">Comparatif baux</div>'
           +'<div class="d-guide-stat"><span>Bail vide</span><span class="d-guide-stat-val">3 ans · DDG = 1 mois</span></div>'
           +'<div class="d-guide-stat"><span>Bail meublé</span><span class="d-guide-stat-val">1 an · DDG = 2 mois</span></div>'
           +'<div class="d-guide-stat"><span>Bail mobilité</span><span class="d-guide-stat-val">1–10 mois · 0 DDG</span></div>'
@@ -2324,8 +2324,8 @@ function gfbPrevScreen(){
             ['cles','ti-key','#ca8a04','#fefce8','Remise des clés','PV de transfert de propriété'],
           ];
           var h='';
-          docs.forEach(function(d){h+='<div class="d-guide-doc-btn" onclick="openDocModal(\''+d[0]+'\')"><div class="d-guide-doc-ico" style="background:'+d[3]+'"><i class="ti '+d[1]+'" style="color:'+d[2]+'"></i></div><div style="flex:1"><div class="d-guide-doc-name">'+d[4]+'</div><div class="d-guide-doc-desc">'+d[5]+'</div></div><i class="ti ti-chevron-right" style="color:#ddd;font-size:13px"></i></div>';});
-          return h+'<div style="font-size:11px;color:#aaa;margin-top:8px;display:flex;align-items:center;gap:5px"><i class="ti ti-lock" style="color:#E84533;font-size:12px"></i> Documents entre particuliers — valables devant notaire</div>';
+          docs.forEach(function(d){h+='<div class="d-guide-doc-btn" onclick="openDocModal(\''+d[0]+'\')"><div class="d-guide-doc-ico" style="background:'+d[3]+'"><i class="ti '+d[1]+'" style="color:'+d[2]+'"></i></div><div style="flex:1"><div class="d-guide-doc-name">'+d[4]+'</div><div class="d-guide-doc-desc">'+d[5]+'</div></div><i class="ti ti-chevron-right" style="color:#b9bdc5;font-size:13px"></i></div>';});
+          return h+'<div style="font-size:12px;color:#5f646d;margin-top:8px;display:flex;align-items:center;gap:5px"><i class="ti ti-lock" style="color:#c93a2a;font-size:12px"></i> Documents entre particuliers — valables devant notaire</div>';
         }
       },
       6:{ico:'ti-shield-lock',icoBg:'rgba(59,130,246,.15)',color:'#3b82f6',title:'Vos données restent privées',sub:'Zéro coordonnée publiée sans votre accord explicite',
@@ -2337,15 +2337,15 @@ function gfbPrevScreen(){
             ['Tout contact d\'agence peut être signalé immédiatement','ti-shield-check','blue'],
           ];
           var h='';
-          items.forEach(function(it){h+='<div class="d-guide-check-item"><div class="d-guide-check-ico '+it[2]+'"><i class="ti '+it[1]+'" style="color:#3b82f6;font-size:11px"></i></div><span>'+it[0]+'</span></div>';});
+          items.forEach(function(it){h+='<div class="d-guide-check-item"><div class="d-guide-check-ico '+it[2]+'"><i class="ti '+it[1]+'" style="color:#1d4ed8;font-size:12px"></i></div><span>'+it[0]+'</span></div>';});
           return h+'<div class="d-guide-tip-box">Ne communiquez jamais vos coordonnées directement dans la description de l\'annonce. La messagerie SansAgents est votre protection.</div>';
         }
       },
       7:{ico:'ti-rocket',icoBg:'rgba(22,163,74,.15)',color:'#16a34a',title:'Prêt à publier !',sub:'Votre annonce sera visible immédiatement',
         body:function(){
           var checks=['Photos ajoutées (3 minimum)','Prix basé sur les données du marché','Description complète et engageante','Coordonnées renseignées','Bon de visite prêt pour les visites'];
-          var h='<div style="font-size:12.5px;color:#555;margin-bottom:12px;line-height:1.6">Une fois publiée, votre annonce est en ligne immédiatement. Préparez-vous :</div>';
-          checks.forEach(function(c){h+='<div class="d-guide-check-item"><div class="d-guide-check-ico"><i class="ti ti-check" style="color:#16a34a;font-size:11px"></i></div><span>'+c+'</span></div>';});
+          var h='<div style="font-size:13px;color:#3a3e46;margin-bottom:12px;line-height:1.6">Une fois publiée, votre annonce est en ligne immédiatement. Préparez-vous :</div>';
+          checks.forEach(function(c){h+='<div class="d-guide-check-item"><div class="d-guide-check-ico"><i class="ti ti-check" style="color:#15803d;font-size:12px"></i></div><span>'+c+'</span></div>';});
           h+='<div class="d-guide-tip-box"><strong>Après publication :</strong> vous recevrez les demandes de contact par email. Répondez dans les 24h pour maximiser vos chances.</div>';
           return h;
         }
@@ -2402,7 +2402,7 @@ function gfbPrevScreen(){
       ps.classList.toggle('clickable', i < current && i <= maxStepReached);
       if (i < current) {
         ps.classList.add('done');
-        if (num) num.innerHTML = '<i class="ti ti-check" style="font-size:11px"></i>';
+        if (num) num.innerHTML = '<i class="ti ti-check" style="font-size:12px"></i>';
       } else if (i === current) {
         ps.classList.add('active');
         if (num) num.textContent = i;
@@ -2417,7 +2417,7 @@ function gfbPrevScreen(){
         const dpwNum = dpw.querySelector('.d-pw-num');
         if (i < current) {
           dpw.classList.add('done');
-          if (dpwNum) dpwNum.innerHTML = '<i class="ti ti-check" style="font-size:10px"></i>';
+          if (dpwNum) dpwNum.innerHTML = '<i class="ti ti-check" style="font-size:11px"></i>';
         } else if (i === current) {
           dpw.classList.add('active');
           if (dpwNum) dpwNum.textContent = i;
@@ -2555,22 +2555,22 @@ function gfbPrevScreen(){
     var colors={visite:'#ff7a68',offre:'#3b82f6',acceptation:'#16a34a',contre:'#d97706',refus:'#dc2626',cles:'#ca8a04'};
     var overlay=document.createElement('div');
     overlay.style.cssText='position:fixed;inset:0;background:rgba(10,15,25,.7);z-index:10000;display:flex;align-items:center;justify-content:center;padding:20px';
-    var panel='<div style="background:white;border-radius:18px;width:100%;max-width:600px;max-height:85vh;display:flex;flex-direction:column;overflow:hidden;box-shadow:0 32px 80px rgba(0,0,0,.3)">'
-      +'<div style="display:flex;align-items:center;gap:12px;padding:20px 24px;border-bottom:1px solid #f0f0f0">'
-      +'<div style="width:38px;height:38px;background:#fff5f4;border-radius:10px;display:flex;align-items:center;justify-content:center"><i class="ti ti-files" style="color:#E84533;font-size:16px"></i></div>'
-      +'<div><div style="font-size:15px;font-weight:800;color:#111;letter-spacing:-.3px">Mes documents</div><div style="font-size:12.5px;color:#999;margin-top:1px">'+docs.length+' document'+(docs.length>1?'s':'')+' sauvegardé'+(docs.length>1?'s':'')+'</div></div>'
-      +'<button onclick="this.closest(\'div[style*=fixed]\').remove()" style="margin-left:auto;background:none;border:none;font-size:19px;cursor:pointer;color:#bbb;padding:4px"><i class="ti ti-x"></i></button>'
+    var panel='<div style="background:white;border-radius:16px;width:100%;max-width:600px;max-height:85vh;display:flex;flex-direction:column;overflow:hidden;box-shadow:0 32px 80px rgba(0,0,0,.3)">'
+      +'<div style="display:flex;align-items:center;gap:12px;padding:20px 24px;border-bottom:1px solid #eeeff1">'
+      +'<div style="width:38px;height:38px;background:#fff5f4;border-radius:10px;display:flex;align-items:center;justify-content:center"><i class="ti ti-files" style="color:#c93a2a;font-size:16px"></i></div>'
+      +'<div><div style="font-size:15px;font-weight:800;color:#16181d;letter-spacing:-.3px">Mes documents</div><div style="font-size:13px;color:#5f646d;margin-top:1px">'+docs.length+' document'+(docs.length>1?'s':'')+' sauvegardé'+(docs.length>1?'s':'')+'</div></div>'
+      +'<button onclick="this.closest(\'div[style*=fixed]\').remove()" style="margin-left:auto;background:none;border:none;font-size:20px;cursor:pointer;color:#5f646d;padding:4px"><i class="ti ti-x"></i></button>'
       +'</div><div style="overflow-y:auto;padding:16px 24px 24px">';
     if(!docs.length){
-      panel+='<div style="text-align:center;padding:40px 0;color:#bbb"><i class="ti ti-files" style="font-size:32px;display:block;margin-bottom:12px"></i><div style="font-size:14px">Aucun document sauvegardé</div><div style="font-size:12px;margin-top:6px">Utilisez les documents de vente ci-dessous pour en créer</div></div>';
+      panel+='<div style="text-align:center;padding:40px 0;color:#5f646d"><i class="ti ti-files" style="font-size:34px;display:block;margin-bottom:12px"></i><div style="font-size:14px">Aucun document sauvegardé</div><div style="font-size:12px;margin-top:6px">Utilisez les documents de vente ci-dessous pour en créer</div></div>';
     } else {
       docs.forEach(function(d,i){
         var ico=icons[d.type]||'ti-file-text',col=colors[d.type]||'#E84533';
-        panel+='<div style="display:flex;align-items:center;gap:14px;padding:13px 16px;border:1.5px solid #f0f0f0;border-radius:12px;margin-bottom:8px">'
-          +'<div style="width:40px;height:40px;border-radius:10px;background:#f8f9fb;display:flex;align-items:center;justify-content:center;flex-shrink:0"><i class="ti '+ico+'" style="color:'+col+';font-size:16px"></i></div>'
-          +'<div style="flex:1"><div style="font-size:14px;font-weight:700;color:#111">'+d.title+'</div><div style="font-size:12px;color:#aaa;margin-top:1px">Sauvegardé le '+d.date+'</div></div>'
-          +'<button onclick="viewDocFromOverlay('+i+')" style="padding:8px 14px;background:#0f172a;color:white;border:none;border-radius:8px;font-size:12.5px;font-weight:600;cursor:pointer;font-family:inherit;display:flex;align-items:center;gap:5px"><i class="ti ti-eye"></i> Ouvrir</button>'
-          +'<button onclick="deleteDocFromOverlay('+i+',this)" style="padding:8px 10px;background:#fff0ee;border:1px solid #ffd5d0;border-radius:8px;cursor:pointer;color:#E84533;font-size:14px;margin-left:4px"><i class="ti ti-trash"></i></button>'
+        panel+='<div style="display:flex;align-items:center;gap:14px;padding:13px 16px;border:1.5px solid #eeeff1;border-radius:10px;margin-bottom:8px">'
+          +'<div style="width:40px;height:40px;border-radius:10px;background:#f6f7f9;display:flex;align-items:center;justify-content:center;flex-shrink:0"><i class="ti '+ico+'" style="color:'+col+';font-size:16px"></i></div>'
+          +'<div style="flex:1"><div style="font-size:14px;font-weight:700;color:#16181d">'+d.title+'</div><div style="font-size:12px;color:#5f646d;margin-top:1px">Sauvegardé le '+d.date+'</div></div>'
+          +'<button onclick="viewDocFromOverlay('+i+')" style="padding:8px 14px;background:#0f172a;color:white;border:none;border-radius:10px;font-size:13px;font-weight:600;cursor:pointer;font-family:inherit;display:flex;align-items:center;gap:5px"><i class="ti ti-eye"></i> Ouvrir</button>'
+          +'<button onclick="deleteDocFromOverlay('+i+',this)" style="padding:8px 10px;background:#fff0ee;border:1px solid #ffd5d0;border-radius:10px;cursor:pointer;color:#c93a2a;font-size:14px;margin-left:4px"><i class="ti ti-trash"></i></button>'
           +'</div>';
       });
     }
@@ -2588,11 +2588,11 @@ function gfbPrevScreen(){
     var win=window.open('','_blank');
     win.document.write('<!DOCTYPE html><html><head><meta charset="UTF-8"><title>'+d.title+'</title>'
       +'<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.19.0/dist/tabler-icons.min.css">'
-      +'<style>'+allCss+'body{font-family:-apple-system,BlinkMacSystemFont,\'Segoe UI\',sans-serif;background:#f7f8fa;padding:30px}.v-doc-preview{max-width:700px;margin:0 auto}@media print{body{background:white;padding:0}@page{size:A4 portrait;margin:15mm}.no-print{display:none!important}}</style>'
+      +'<style>'+allCss+'body{font-family:-apple-system,BlinkMacSystemFont,\'Segoe UI\',sans-serif;background:#f6f7f9;padding:30px}.v-doc-preview{max-width:700px;margin:0 auto}@media print{body{background:white;padding:0}@page{size:A4 portrait;margin:15mm}.no-print{display:none!important}}</style>'
       +'</head><body>'
       +'<div class="no-print" style="max-width:700px;margin:0 auto 16px;display:flex;gap:10px">'
-      +'<button onclick="window.print()" style="display:flex;align-items:center;gap:6px;padding:10px 18px;background:#0f172a;color:white;border:none;border-radius:9px;font-size:13px;font-weight:600;cursor:pointer;font-family:inherit"><i class="ti ti-printer"></i> Imprimer / PDF</button>'
-      +'<button onclick="window.close()" style="padding:10px 16px;background:#f5f5f5;color:#444;border:none;border-radius:9px;font-size:13px;cursor:pointer;font-family:inherit">Fermer</button>'
+      +'<button onclick="window.print()" style="display:flex;align-items:center;gap:6px;padding:10px 18px;background:#0f172a;color:white;border:none;border-radius:10px;font-size:13px;font-weight:600;cursor:pointer;font-family:inherit"><i class="ti ti-printer"></i> Imprimer / PDF</button>'
+      +'<button onclick="window.close()" style="padding:10px 16px;background:#f6f7f9;color:#3a3e46;border:none;border-radius:10px;font-size:13px;cursor:pointer;font-family:inherit">Fermer</button>'
       +'</div>'
       +'<div class="v-doc-preview">'+d.html+'</div>'
       +'</body></html>');
@@ -2630,57 +2630,57 @@ function gfbPrevScreen(){
     var ref='PR-'+new Date().toISOString().slice(0,10).replace(/-/g,'')+'-'+Math.floor(Math.random()*9000+1000);
 
     var infoTags='';
-    if(typeTxt)infoTags+='<span style="background:#fff5f4;border:1px solid #fdd5d0;border-radius:7px;padding:4px 10px;font-size:11.5px;color:#E84533;font-weight:600">'+typeTxt+'</span>';
-    if(surface)infoTags+='<span style="background:#f8f9fb;border:1px solid #e4e5ea;border-radius:7px;padding:4px 10px;font-size:11.5px;color:#555">'+surface+' m²</span>';
-    if(pieces)infoTags+='<span style="background:#f8f9fb;border:1px solid #e4e5ea;border-radius:7px;padding:4px 10px;font-size:11.5px;color:#555">'+pieces+' pièces</span>';
-    if(chambres)infoTags+='<span style="background:#f8f9fb;border:1px solid #e4e5ea;border-radius:7px;padding:4px 10px;font-size:11.5px;color:#555">'+chambres+' ch.</span>';
-    if(etat&&etatLabels[etat])infoTags+='<span style="background:#f8f9fb;border:1px solid #e4e5ea;border-radius:7px;padding:4px 10px;font-size:11.5px;color:#555">'+etatLabels[etat]+'</span>';
-    if(dpe&&dpeLabels[dpe])infoTags+='<span style="background:#f8f9fb;border:1px solid #e4e5ea;border-radius:7px;padding:4px 10px;font-size:11.5px;color:#555">DPE '+dpeLabels[dpe]+'</span>';
-    if(ville)infoTags+='<span style="background:#f8f9fb;border:1px solid #e4e5ea;border-radius:7px;padding:4px 10px;font-size:11.5px;color:#555">'+ville+'</span>';
+    if(typeTxt)infoTags+='<span style="background:#fff5f4;border:1px solid #fdd5d0;border-radius:6px;padding:4px 10px;font-size:12px;color:#c93a2a;font-weight:600">'+typeTxt+'</span>';
+    if(surface)infoTags+='<span style="background:#f6f7f9;border:1px solid #e6e7ea;border-radius:6px;padding:4px 10px;font-size:12px;color:#3a3e46">'+surface+' m²</span>';
+    if(pieces)infoTags+='<span style="background:#f6f7f9;border:1px solid #e6e7ea;border-radius:6px;padding:4px 10px;font-size:12px;color:#3a3e46">'+pieces+' pièces</span>';
+    if(chambres)infoTags+='<span style="background:#f6f7f9;border:1px solid #e6e7ea;border-radius:6px;padding:4px 10px;font-size:12px;color:#3a3e46">'+chambres+' ch.</span>';
+    if(etat&&etatLabels[etat])infoTags+='<span style="background:#f6f7f9;border:1px solid #e6e7ea;border-radius:6px;padding:4px 10px;font-size:12px;color:#3a3e46">'+etatLabels[etat]+'</span>';
+    if(dpe&&dpeLabels[dpe])infoTags+='<span style="background:#f6f7f9;border:1px solid #e6e7ea;border-radius:6px;padding:4px 10px;font-size:12px;color:#3a3e46">DPE '+dpeLabels[dpe]+'</span>';
+    if(ville)infoTags+='<span style="background:#f6f7f9;border:1px solid #e6e7ea;border-radius:6px;padding:4px 10px;font-size:12px;color:#3a3e46">'+ville+'</span>';
 
     var equipTagsHtml=equips.length>0
-      ?'<div style="display:flex;flex-wrap:wrap;gap:5px;margin:5px 0 10px">'+equips.map(function(e){return'<span style="background:#fff5f4;border:1px solid #fdd5d0;border-radius:6px;padding:3px 9px;font-size:11px;color:#E84533">'+e+'</span>';}).join('')+'</div>'
+      ?'<div style="display:flex;flex-wrap:wrap;gap:5px;margin:5px 0 10px">'+equips.map(function(e){return'<span style="background:#fff5f4;border:1px solid #fdd5d0;border-radius:6px;padding:3px 9px;font-size:12px;color:#c93a2a">'+e+'</span>';}).join('')+'</div>'
       :'';
 
     function sec(n,title,ico,color,content){
-      return '<div style="margin-bottom:18px;border-radius:10px;overflow:hidden;border:1.5px solid #f0f0f2">'
+      return '<div style="margin-bottom:18px;border-radius:10px;overflow:hidden;border:1.5px solid #eeeff1">'
         +'<div style="background:'+color+';padding:9px 14px;display:flex;align-items:center;gap:8px">'
-        +'<div style="width:24px;height:24px;background:rgba(255,255,255,.18);border-radius:5px;display:flex;align-items:center;justify-content:center;font-size:13px;color:white;flex-shrink:0"><i class="ti '+ico+'"></i></div>'
-        +'<span style="font-size:11px;font-weight:800;color:white;text-transform:uppercase;letter-spacing:.08em">'+n+'. '+title+'</span>'
+        +'<div style="width:24px;height:24px;background:rgba(255,255,255,.18);border-radius:6px;display:flex;align-items:center;justify-content:center;font-size:13px;color:white;flex-shrink:0"><i class="ti '+ico+'"></i></div>'
+        +'<span style="font-size:12px;font-weight:800;color:white;text-transform:uppercase;letter-spacing:.08em">'+n+'. '+title+'</span>'
         +'</div>'
         +'<div style="padding:13px 14px 10px;background:white">'+content+'</div>'
         +'</div>';
     }
     function row(label,hint){
       return '<div style="margin-bottom:12px">'
-        +'<div style="font-size:10px;font-weight:700;color:#888;text-transform:uppercase;letter-spacing:.07em;margin-bottom:3px">'+label+'</div>'
-        +(hint?'<p style="font-size:11px;color:#999;font-style:italic;margin:0 0 4px;padding:4px 9px;border-left:2.5px solid #E84533;background:#fff5f4;border-radius:0 5px 5px 0;line-height:1.5">'+hint+'</p>':'')
-        +'<div contenteditable="true" style="min-height:42px;border:1.5px dashed #d0d5dd;border-radius:7px;padding:7px 11px;font-size:13px;color:#111;line-height:1.65;cursor:text;font-family:inherit;outline:none;transition:border-color .15s" onfocus="this.style.borderColor=\'#E84533\';this.style.borderStyle=\'solid\';this.style.background=\'#fffafa\'" onblur="this.style.borderColor=\'#d0d5dd\';this.style.borderStyle=\'dashed\';this.style.background=\'white\'"></div>'
+        +'<div style="font-size:11px;font-weight:700;color:#5f646d;text-transform:uppercase;letter-spacing:.07em;margin-bottom:3px">'+label+'</div>'
+        +(hint?'<p style="font-size:12px;color:#5f646d;font-style:italic;margin:0 0 4px;padding:4px 9px;border-left:2.5px solid #E84533;background:#fff5f4;border-radius:0 6px 6px 0;line-height:1.5">'+hint+'</p>':'')
+        +'<div contenteditable="true" style="min-height:42px;border:1.5px dashed #d0d5dd;border-radius:6px;padding:7px 11px;font-size:13px;color:#16181d;line-height:1.65;cursor:text;font-family:inherit;outline:none;transition:border-color .15s" onfocus="this.style.borderColor=\'#E84533\';this.style.borderStyle=\'solid\';this.style.background=\'#fffafa\'" onblur="this.style.borderColor=\'#d0d5dd\';this.style.borderStyle=\'dashed\';this.style.background=\'white\'"></div>'
         +'</div>';
     }
 
     var docCss='*{box-sizing:border-box;margin:0;padding:0}'
-      +'body{font-family:-apple-system,BlinkMacSystemFont,\'Segoe UI\',Roboto,sans-serif;background:#f0f2f5;padding:24px}'
+      +'body{font-family:-apple-system,BlinkMacSystemFont,\'Segoe UI\',Roboto,sans-serif;background:#f6f7f9;padding:24px}'
       +'.doc-wrap{max-width:720px;margin:0 auto;box-shadow:0 6px 32px rgba(0,0,0,.13);border-radius:16px;overflow:hidden}'
       +'.doc-header{background:linear-gradient(135deg,#0f172a 0%,#1e293b 100%);padding:18px 24px 16px}'
       +'.doc-header-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px}'
-      +'.doc-logo{display:flex;align-items:center;gap:7px;font-size:11px;font-weight:800;color:rgba(255,255,255,.85);letter-spacing:.04em}'
-      +'.doc-logo-badge{width:22px;height:22px;background:#E84533;border-radius:5px;display:flex;align-items:center;justify-content:center;font-size:9px;font-weight:900;color:white;flex-shrink:0}'
-      +'.doc-meta{text-align:right;font-size:10.5px;color:rgba(255,255,255,.4);line-height:1.6}'
+      +'.doc-logo{display:flex;align-items:center;gap:7px;font-size:12px;font-weight:800;color:rgba(255,255,255,.85);letter-spacing:.04em}'
+      +'.doc-logo-badge{width:22px;height:22px;background:#E84533;border-radius:6px;display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:900;color:white;flex-shrink:0}'
+      +'.doc-meta{text-align:right;font-size:12px;color:rgba(255,255,255,.68);line-height:1.6}'
       +'.doc-title-band{border-top:1px solid rgba(255,255,255,.1);padding-top:14px;display:flex;align-items:center;gap:12px}'
-      +'.doc-title-ico{width:38px;height:38px;border-radius:9px;display:flex;align-items:center;justify-content:center;font-size:16px;flex-shrink:0}'
+      +'.doc-title-ico{width:38px;height:38px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:16px;flex-shrink:0}'
       +'.doc-title{font-size:15px;font-weight:800;color:white;letter-spacing:-.2px}'
-      +'.doc-subtitle{font-size:11px;color:rgba(255,255,255,.45);margin-top:2px}'
+      +'.doc-subtitle{font-size:12px;color:rgba(255,255,255,.68);margin-top:2px}'
       +'.doc-body{padding:22px 24px 20px;background:white}'
-      +'.doc-footer{background:#f8f9fb;border-top:1px solid #eeeff2;padding:10px 20px;text-align:center;font-size:10.5px;color:#bbb;display:flex;align-items:center;justify-content:center;gap:10px;flex-wrap:wrap}'
+      +'.doc-footer{background:#f6f7f9;border-top:1px solid #eeeff1;padding:10px 20px;text-align:center;font-size:12px;color:#5f646d;display:flex;align-items:center;justify-content:center;gap:10px;flex-wrap:wrap}'
       +'.doc-footer-dot{width:3px;height:3px;background:#ddd;border-radius:50%;display:inline-block;vertical-align:middle}'
       +'@media print{'
       +'@page{size:A4 portrait;margin:8mm}'
-      +'body{background:#f0f2f5!important;padding:12px!important}'
+      +'body{background:#f6f7f9!important;padding:12px!important}'
       +'.no-print{display:none!important}'
       +'*{-webkit-print-color-adjust:exact!important;print-color-adjust:exact!important}'
-      +'.doc-wrap{border-radius:14px!important;overflow:hidden!important;box-shadow:0 4px 20px rgba(0,0,0,.15)!important}'
-      +'[contenteditable]{border:1px solid #e0e0e0!important;border-style:solid!important;background:white!important}'
+      +'.doc-wrap{border-radius:16px!important;overflow:hidden!important;box-shadow:0 4px 20px rgba(0,0,0,.15)!important}'
+      +'[contenteditable]{border:1px solid #e6e7ea!important;border-style:solid!important;background:white!important}'
       +'}';
 
     var saveJs='function savePlan(){'
@@ -2696,11 +2696,11 @@ function gfbPrevScreen(){
       +'<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.19.0/dist/tabler-icons.min.css">'
       +'<style>'+docCss+'</style></head><body>'
 
-      +'<div class="no-print" style="max-width:720px;margin:0 auto 14px;display:flex;gap:8px;align-items:center;background:white;padding:10px 14px;border-radius:12px;box-shadow:0 2px 10px rgba(0,0,0,.07);flex-wrap:wrap">'
-      +'<button onclick="window.print()" style="display:flex;align-items:center;gap:6px;padding:9px 18px;background:#E84533;color:white;border:none;border-radius:8px;font-size:13px;font-weight:700;cursor:pointer;font-family:inherit"><i class="ti ti-download"></i> Télécharger en PDF</button>'
-      +'<button id="saveBtn" onclick="savePlan()" style="display:flex;align-items:center;gap:6px;padding:9px 16px;background:#0f172a;color:white;border:none;border-radius:8px;font-size:13px;font-weight:600;cursor:pointer;font-family:inherit"><i class="ti ti-bookmark"></i> Sauvegarder</button>'
-      +'<button onclick="window.close()" style="padding:9px 12px;background:#f5f5f5;color:#555;border:1.5px solid #e5e5e5;border-radius:8px;font-size:13px;cursor:pointer;font-family:inherit">Fermer</button>'
-      +'<span style="font-size:11px;color:#999">Cliquez dans les zones pour rédiger, puis sauvegardez ou téléchargez</span>'
+      +'<div class="no-print" style="max-width:720px;margin:0 auto 14px;display:flex;gap:8px;align-items:center;background:white;padding:10px 14px;border-radius:10px;box-shadow:0 2px 10px rgba(0,0,0,.07);flex-wrap:wrap">'
+      +'<button onclick="window.print()" style="display:flex;align-items:center;gap:6px;padding:9px 18px;background:#D93B29;color:white;border:none;border-radius:10px;font-size:13px;font-weight:700;cursor:pointer;font-family:inherit"><i class="ti ti-download"></i> Télécharger en PDF</button>'
+      +'<button id="saveBtn" onclick="savePlan()" style="display:flex;align-items:center;gap:6px;padding:9px 16px;background:#0f172a;color:white;border:none;border-radius:10px;font-size:13px;font-weight:600;cursor:pointer;font-family:inherit"><i class="ti ti-bookmark"></i> Sauvegarder</button>'
+      +'<button onclick="window.close()" style="padding:9px 12px;background:#f6f7f9;color:#3a3e46;border:1.5px solid #e6e7ea;border-radius:10px;font-size:13px;cursor:pointer;font-family:inherit">Fermer</button>'
+      +'<span style="font-size:12px;color:#5f646d">Cliquez dans les zones pour rédiger, puis sauvegardez ou téléchargez</span>'
       +'</div>'
 
       +'<div class="doc-wrap"><div id="planDoc">'
@@ -2715,7 +2715,7 @@ function gfbPrevScreen(){
       +'</div></div>'
 
       +'<div class="doc-body">'
-      +(infoTags?'<div style="display:flex;flex-wrap:wrap;gap:6px;margin-top:2px;margin-bottom:18px;padding:12px 0 14px;border-bottom:1.5px solid #f0f0f2">'+infoTags+'</div>':'')
+      +(infoTags?'<div style="display:flex;flex-wrap:wrap;gap:6px;margin-top:2px;margin-bottom:18px;padding:12px 0 14px;border-bottom:1.5px solid #eeeff1">'+infoTags+'</div>':'')
 
       +sec('1','Titre de l\'annonce','ti-cursor-text','#E84533',
         row('Accroche principale','Un titre court et percutant : type de bien + surface + atout principal. Ex : "'+titreEx+' — lumineux et calme, aucun travaux"')
@@ -2727,7 +2727,7 @@ function gfbPrevScreen(){
         +row('État général & travaux réalisés',(etat&&etatLabels[etat]?'État déclaré : '+etatLabels[etat]+'. ':'')+'Précisez les rénovations : année, nature des travaux (toiture, électricité, salle de bain, cuisine, isolation…). Si aucun travaux : indiquez "prêt à habiter".'))
 
       +sec('3','Équipements & atouts','ti-tool','#334155',
-        (equipTagsHtml?'<div style="font-size:10px;font-weight:700;color:#888;text-transform:uppercase;letter-spacing:.05em;margin-bottom:4px">Équipements sélectionnés à l\'étape 3</div>'+equipTagsHtml:'')
+        (equipTagsHtml?'<div style="font-size:11px;font-weight:700;color:#5f646d;text-transform:uppercase;letter-spacing:.05em;margin-bottom:4px">Équipements sélectionnés à l\'étape 3</div>'+equipTagsHtml:'')
         +row('Équipements intérieurs supplémentaires','Cheminée, dressing, placards intégrés, cuisine de marque, cellier, cave, alarme, interphone, visiophone, fibre…')
         +row('Extérieurs & stationnement','[Jardin / terrasse / balcon] de [X] m², exposition [sud…], vis-à-vis [oui/non], arrosage automatique, abri de jardin, garage, parking privatif ou box…'))
 
@@ -2848,13 +2848,13 @@ function gfbPrevScreen(){
       var img=document.getElementById('dSigCanvas').toDataURL('image/png');
       sigHtml='<div style="display:inline-block;text-align:left">'
         +'<img src="'+img+'" style="height:46px;max-width:160px;display:block;margin-bottom:2px">'
-        +(name?'<div style="font-size:11px;color:#555;margin-bottom:2px">'+name+'</div>':'')
-        +'<div style="font-size:10px;color:#94a3b8;font-style:italic">Lu et approuvé · '+today+'</div>'
+        +(name?'<div style="font-size:12px;color:#3a3e46;margin-bottom:2px">'+name+'</div>':'')
+        +'<div style="font-size:11px;color:#5f646d;font-style:italic">Lu et approuvé · '+today+'</div>'
         +'</div>';
     } else {
       sigHtml='<div style="display:inline-block;text-align:left">'
-        +'<span style="font-family:Georgia,Times,serif;font-size:17.5px;color:#111;font-style:italic;border-bottom:1.5px solid #333;padding:2px 6px;display:inline-block">'+name+'</span>'
-        +'<div style="font-size:10px;color:#94a3b8;font-style:italic;margin-top:4px">Lu et approuvé · '+today+'</div>'
+        +'<span style="font-family:Georgia,Times,serif;font-size:17px;color:#16181d;font-style:italic;border-bottom:1.5px solid #333;padding:2px 6px;display:inline-block">'+name+'</span>'
+        +'<div style="font-size:11px;color:#5f646d;font-style:italic;margin-top:4px">Lu et approuvé · '+today+'</div>'
         +'</div>';
     }
     if(_dSigTarget){
@@ -2887,14 +2887,14 @@ function gfbPrevScreen(){
     var win=window.open('','_blank');
     win.document.write('<!DOCTYPE html><html><head><meta charset="UTF-8"><title>Document SansAgents</title>'
       +'<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.19.0/dist/tabler-icons.min.css">'
-      +'<style>'+docCss+'body{font-family:-apple-system,BlinkMacSystemFont,\'Segoe UI\',Roboto,sans-serif;background:#f0f2f5;padding:24px}'+pCss+'</style>'
+      +'<style>'+docCss+'body{font-family:-apple-system,BlinkMacSystemFont,\'Segoe UI\',Roboto,sans-serif;background:#f6f7f9;padding:24px}'+pCss+'</style>'
       +'</head><body>'
-      +'<div class="no-print" style="max-width:720px;margin:0 auto 14px;display:flex;gap:10px;align-items:center;background:white;padding:12px 16px;border-radius:12px;box-shadow:0 2px 10px rgba(0,0,0,.07)">'
-      +'<button onclick="window.print()" style="display:flex;align-items:center;gap:7px;padding:10px 20px;background:#E84533;color:white;border:none;border-radius:9px;font-size:13px;font-weight:700;cursor:pointer;font-family:inherit"><i class="ti ti-download"></i> Télécharger en PDF</button>'
-      +'<button onclick="window.close()" style="padding:10px 14px;background:#f5f5f5;color:#555;border:1.5px solid #e5e5e5;border-radius:9px;font-size:13px;cursor:pointer;font-family:inherit">Fermer</button>'
-      +'<span style="font-size:11px;color:#999;margin-left:4px">Dans la boîte de dialogue, sélectionnez <strong style="color:#555">Enregistrer en PDF</strong></span>'
+      +'<div class="no-print" style="max-width:720px;margin:0 auto 14px;display:flex;gap:10px;align-items:center;background:white;padding:12px 16px;border-radius:10px;box-shadow:0 2px 10px rgba(0,0,0,.07)">'
+      +'<button onclick="window.print()" style="display:flex;align-items:center;gap:7px;padding:10px 20px;background:#D93B29;color:white;border:none;border-radius:10px;font-size:13px;font-weight:700;cursor:pointer;font-family:inherit"><i class="ti ti-download"></i> Télécharger en PDF</button>'
+      +'<button onclick="window.close()" style="padding:10px 14px;background:#f6f7f9;color:#3a3e46;border:1.5px solid #e6e7ea;border-radius:10px;font-size:13px;cursor:pointer;font-family:inherit">Fermer</button>'
+      +'<span style="font-size:12px;color:#5f646d;margin-left:4px">Dans la boîte de dialogue, sélectionnez <strong style="color:#3a3e46">Enregistrer en PDF</strong></span>'
       +'</div>'
-      +'<div style="max-width:720px;margin:0 auto;box-shadow:0 4px 28px rgba(0,0,0,.1);border-radius:14px;overflow:hidden">'+el.outerHTML+'</div>'
+      +'<div style="max-width:720px;margin:0 auto;box-shadow:0 4px 28px rgba(0,0,0,.1);border-radius:16px;overflow:hidden">'+el.outerHTML+'</div>'
       +'</body></html>');
     win.document.close();
   }
@@ -2921,7 +2921,7 @@ function gfbPrevScreen(){
 <div class="v-overlay" id="overlayDVisite" onclick="closeDocModal('overlayDVisite')">
   <div class="v-modal" onclick="event.stopPropagation()">
     <div class="v-modal-head">
-      <div class="v-modal-icon" style="background:#fff5f4"><i class="ti ti-door-enter" style="color:#E84533"></i></div>
+      <div class="v-modal-icon" style="background:#fff5f4"><i class="ti ti-door-enter" style="color:#c93a2a"></i></div>
       <div><div class="v-modal-title">Bon de visite</div><div class="v-modal-sub">À faire signer à chaque visiteur avant la visite</div></div>
       <button class="v-modal-close" onclick="closeDocModal('overlayDVisite')"><i class="ti ti-x"></i></button>
     </div>
@@ -2936,8 +2936,8 @@ function gfbPrevScreen(){
       <div class="v-doc-preview" id="ddocVisite"></div>
       <div style="display:flex;gap:8px;margin-top:12px">
         <button onclick="openDSigPanel('ddocVisite')" style="flex:1;display:flex;align-items:center;justify-content:center;gap:6px;padding:11px;background:#0f172a;color:white;border:none;border-radius:10px;font-size:13px;font-weight:600;cursor:pointer;font-family:inherit"><i class="ti ti-signature"></i> Signer</button>
-        <button onclick="saveDCurrDoc('visite','Bon de visite',this)" style="display:flex;align-items:center;gap:6px;padding:11px 14px;background:#f8f9fb;color:#333;border:1.5px solid #e5e5e5;border-radius:10px;font-size:13px;font-weight:600;cursor:pointer;font-family:inherit"><i class="ti ti-heart"></i> Sauvegarder</button>
-        <button onclick="printDDoc('ddocVisite')" style="display:flex;align-items:center;gap:6px;padding:11px 14px;background:#f8f9fb;color:#333;border:1.5px solid #e5e5e5;border-radius:10px;font-size:13px;font-weight:600;cursor:pointer;font-family:inherit"><i class="ti ti-printer"></i> PDF</button>
+        <button onclick="saveDCurrDoc('visite','Bon de visite',this)" style="display:flex;align-items:center;gap:6px;padding:11px 14px;background:#f6f7f9;color:#3a3e46;border:1.5px solid #e6e7ea;border-radius:10px;font-size:13px;font-weight:600;cursor:pointer;font-family:inherit"><i class="ti ti-heart"></i> Sauvegarder</button>
+        <button onclick="printDDoc('ddocVisite')" style="display:flex;align-items:center;gap:6px;padding:11px 14px;background:#f6f7f9;color:#3a3e46;border:1.5px solid #e6e7ea;border-radius:10px;font-size:13px;font-weight:600;cursor:pointer;font-family:inherit"><i class="ti ti-printer"></i> PDF</button>
       </div>
     </div>
   </div>
@@ -2947,7 +2947,7 @@ function gfbPrevScreen(){
 <div class="v-overlay" id="overlayDOffre" onclick="closeDocModal('overlayDOffre')">
   <div class="v-modal" onclick="event.stopPropagation()">
     <div class="v-modal-head">
-      <div class="v-modal-icon" style="background:#eff6ff"><i class="ti ti-file-euro" style="color:#3b82f6"></i></div>
+      <div class="v-modal-icon" style="background:#eaf1ff"><i class="ti ti-file-euro" style="color:#1d4ed8"></i></div>
       <div><div class="v-modal-title">Offre d'achat</div><div class="v-modal-sub">Modèle à compléter et remettre au vendeur</div></div>
       <button class="v-modal-close" onclick="closeDocModal('overlayDOffre')"><i class="ti ti-x"></i></button>
     </div>
@@ -2963,8 +2963,8 @@ function gfbPrevScreen(){
       <div class="v-doc-preview" id="ddocOffre"></div>
       <div style="display:flex;gap:8px;margin-top:12px">
         <button onclick="openDSigPanel('ddocOffre')" style="flex:1;display:flex;align-items:center;justify-content:center;gap:6px;padding:11px;background:#0f172a;color:white;border:none;border-radius:10px;font-size:13px;font-weight:600;cursor:pointer;font-family:inherit"><i class="ti ti-signature"></i> Signer</button>
-        <button onclick="saveDCurrDoc('offre','Offre d\'achat',this)" style="display:flex;align-items:center;gap:6px;padding:11px 14px;background:#f8f9fb;color:#333;border:1.5px solid #e5e5e5;border-radius:10px;font-size:13px;font-weight:600;cursor:pointer;font-family:inherit"><i class="ti ti-heart"></i> Sauvegarder</button>
-        <button onclick="printDDoc('ddocOffre')" style="display:flex;align-items:center;gap:6px;padding:11px 14px;background:#f8f9fb;color:#333;border:1.5px solid #e5e5e5;border-radius:10px;font-size:13px;font-weight:600;cursor:pointer;font-family:inherit"><i class="ti ti-printer"></i> PDF</button>
+        <button onclick="saveDCurrDoc('offre','Offre d\'achat',this)" style="display:flex;align-items:center;gap:6px;padding:11px 14px;background:#f6f7f9;color:#3a3e46;border:1.5px solid #e6e7ea;border-radius:10px;font-size:13px;font-weight:600;cursor:pointer;font-family:inherit"><i class="ti ti-heart"></i> Sauvegarder</button>
+        <button onclick="printDDoc('ddocOffre')" style="display:flex;align-items:center;gap:6px;padding:11px 14px;background:#f6f7f9;color:#3a3e46;border:1.5px solid #e6e7ea;border-radius:10px;font-size:13px;font-weight:600;cursor:pointer;font-family:inherit"><i class="ti ti-printer"></i> PDF</button>
       </div>
     </div>
   </div>
@@ -2974,7 +2974,7 @@ function gfbPrevScreen(){
 <div class="v-overlay" id="overlayDAcceptation" onclick="closeDocModal('overlayDAcceptation')">
   <div class="v-modal" onclick="event.stopPropagation()">
     <div class="v-modal-head">
-      <div class="v-modal-icon" style="background:#f0fdf4"><i class="ti ti-circle-check" style="color:#16a34a"></i></div>
+      <div class="v-modal-icon" style="background:#eaf7ef"><i class="ti ti-circle-check" style="color:#15803d"></i></div>
       <div><div class="v-modal-title">Lettre d'acceptation</div><div class="v-modal-sub">Confirmation écrite de l'accord sur le prix</div></div>
       <button class="v-modal-close" onclick="closeDocModal('overlayDAcceptation')"><i class="ti ti-x"></i></button>
     </div>
@@ -2989,8 +2989,8 @@ function gfbPrevScreen(){
       <div class="v-doc-preview" id="ddocAcceptation"></div>
       <div style="display:flex;gap:8px;margin-top:12px">
         <button onclick="openDSigPanel('ddocAcceptation')" style="flex:1;display:flex;align-items:center;justify-content:center;gap:6px;padding:11px;background:#0f172a;color:white;border:none;border-radius:10px;font-size:13px;font-weight:600;cursor:pointer;font-family:inherit"><i class="ti ti-signature"></i> Signer</button>
-        <button onclick="saveDCurrDoc('acceptation','Lettre d\'acceptation',this)" style="display:flex;align-items:center;gap:6px;padding:11px 14px;background:#f8f9fb;color:#333;border:1.5px solid #e5e5e5;border-radius:10px;font-size:13px;font-weight:600;cursor:pointer;font-family:inherit"><i class="ti ti-heart"></i> Sauvegarder</button>
-        <button onclick="printDDoc('ddocAcceptation')" style="display:flex;align-items:center;gap:6px;padding:11px 14px;background:#f8f9fb;color:#333;border:1.5px solid #e5e5e5;border-radius:10px;font-size:13px;font-weight:600;cursor:pointer;font-family:inherit"><i class="ti ti-printer"></i> PDF</button>
+        <button onclick="saveDCurrDoc('acceptation','Lettre d\'acceptation',this)" style="display:flex;align-items:center;gap:6px;padding:11px 14px;background:#f6f7f9;color:#3a3e46;border:1.5px solid #e6e7ea;border-radius:10px;font-size:13px;font-weight:600;cursor:pointer;font-family:inherit"><i class="ti ti-heart"></i> Sauvegarder</button>
+        <button onclick="printDDoc('ddocAcceptation')" style="display:flex;align-items:center;gap:6px;padding:11px 14px;background:#f6f7f9;color:#3a3e46;border:1.5px solid #e6e7ea;border-radius:10px;font-size:13px;font-weight:600;cursor:pointer;font-family:inherit"><i class="ti ti-printer"></i> PDF</button>
       </div>
     </div>
   </div>
@@ -3000,7 +3000,7 @@ function gfbPrevScreen(){
 <div class="v-overlay" id="overlayDContre" onclick="closeDocModal('overlayDContre')">
   <div class="v-modal" onclick="event.stopPropagation()">
     <div class="v-modal-head">
-      <div class="v-modal-icon" style="background:#fff7ed"><i class="ti ti-arrows-exchange" style="color:#d97706"></i></div>
+      <div class="v-modal-icon" style="background:#fbf3da"><i class="ti ti-arrows-exchange" style="color:#8a5a00"></i></div>
       <div><div class="v-modal-title">Contre-proposition</div><div class="v-modal-sub">Répondre à une offre trop basse</div></div>
       <button class="v-modal-close" onclick="closeDocModal('overlayDContre')"><i class="ti ti-x"></i></button>
     </div>
@@ -3017,8 +3017,8 @@ function gfbPrevScreen(){
       <div class="v-doc-preview" id="ddocContre"></div>
       <div style="display:flex;gap:8px;margin-top:12px">
         <button onclick="openDSigPanel('ddocContre')" style="flex:1;display:flex;align-items:center;justify-content:center;gap:6px;padding:11px;background:#0f172a;color:white;border:none;border-radius:10px;font-size:13px;font-weight:600;cursor:pointer;font-family:inherit"><i class="ti ti-signature"></i> Signer</button>
-        <button onclick="saveDCurrDoc('contre','Contre-proposition',this)" style="display:flex;align-items:center;gap:6px;padding:11px 14px;background:#f8f9fb;color:#333;border:1.5px solid #e5e5e5;border-radius:10px;font-size:13px;font-weight:600;cursor:pointer;font-family:inherit"><i class="ti ti-heart"></i> Sauvegarder</button>
-        <button onclick="printDDoc('ddocContre')" style="display:flex;align-items:center;gap:6px;padding:11px 14px;background:#f8f9fb;color:#333;border:1.5px solid #e5e5e5;border-radius:10px;font-size:13px;font-weight:600;cursor:pointer;font-family:inherit"><i class="ti ti-printer"></i> PDF</button>
+        <button onclick="saveDCurrDoc('contre','Contre-proposition',this)" style="display:flex;align-items:center;gap:6px;padding:11px 14px;background:#f6f7f9;color:#3a3e46;border:1.5px solid #e6e7ea;border-radius:10px;font-size:13px;font-weight:600;cursor:pointer;font-family:inherit"><i class="ti ti-heart"></i> Sauvegarder</button>
+        <button onclick="printDDoc('ddocContre')" style="display:flex;align-items:center;gap:6px;padding:11px 14px;background:#f6f7f9;color:#3a3e46;border:1.5px solid #e6e7ea;border-radius:10px;font-size:13px;font-weight:600;cursor:pointer;font-family:inherit"><i class="ti ti-printer"></i> PDF</button>
       </div>
     </div>
   </div>
@@ -3028,7 +3028,7 @@ function gfbPrevScreen(){
 <div class="v-overlay" id="overlayDRefus" onclick="closeDocModal('overlayDRefus')">
   <div class="v-modal" onclick="event.stopPropagation()">
     <div class="v-modal-head">
-      <div class="v-modal-icon" style="background:#fef2f2"><i class="ti ti-x" style="color:#dc2626"></i></div>
+      <div class="v-modal-icon" style="background:#fef2f2"><i class="ti ti-x" style="color:#b42318"></i></div>
       <div><div class="v-modal-title">Lettre de refus d'offre</div><div class="v-modal-sub">Décliner une offre d'achat par écrit</div></div>
       <button class="v-modal-close" onclick="closeDocModal('overlayDRefus')"><i class="ti ti-x"></i></button>
     </div>
@@ -3043,8 +3043,8 @@ function gfbPrevScreen(){
       <div class="v-doc-preview" id="ddocRefus"></div>
       <div style="display:flex;gap:8px;margin-top:12px">
         <button onclick="openDSigPanel('ddocRefus')" style="flex:1;display:flex;align-items:center;justify-content:center;gap:6px;padding:11px;background:#0f172a;color:white;border:none;border-radius:10px;font-size:13px;font-weight:600;cursor:pointer;font-family:inherit"><i class="ti ti-signature"></i> Signer</button>
-        <button onclick="saveDCurrDoc('refus','Lettre de refus',this)" style="display:flex;align-items:center;gap:6px;padding:11px 14px;background:#f8f9fb;color:#333;border:1.5px solid #e5e5e5;border-radius:10px;font-size:13px;font-weight:600;cursor:pointer;font-family:inherit"><i class="ti ti-heart"></i> Sauvegarder</button>
-        <button onclick="printDDoc('ddocRefus')" style="display:flex;align-items:center;gap:6px;padding:11px 14px;background:#f8f9fb;color:#333;border:1.5px solid #e5e5e5;border-radius:10px;font-size:13px;font-weight:600;cursor:pointer;font-family:inherit"><i class="ti ti-printer"></i> PDF</button>
+        <button onclick="saveDCurrDoc('refus','Lettre de refus',this)" style="display:flex;align-items:center;gap:6px;padding:11px 14px;background:#f6f7f9;color:#3a3e46;border:1.5px solid #e6e7ea;border-radius:10px;font-size:13px;font-weight:600;cursor:pointer;font-family:inherit"><i class="ti ti-heart"></i> Sauvegarder</button>
+        <button onclick="printDDoc('ddocRefus')" style="display:flex;align-items:center;gap:6px;padding:11px 14px;background:#f6f7f9;color:#3a3e46;border:1.5px solid #e6e7ea;border-radius:10px;font-size:13px;font-weight:600;cursor:pointer;font-family:inherit"><i class="ti ti-printer"></i> PDF</button>
       </div>
     </div>
   </div>
@@ -3054,7 +3054,7 @@ function gfbPrevScreen(){
 <div class="v-overlay" id="overlayDCles" onclick="closeDocModal('overlayDCles')">
   <div class="v-modal" onclick="event.stopPropagation()">
     <div class="v-modal-head">
-      <div class="v-modal-icon" style="background:#fefce8"><i class="ti ti-key" style="color:#ca8a04"></i></div>
+      <div class="v-modal-icon" style="background:#fbf3da"><i class="ti ti-key" style="color:#8a5a00"></i></div>
       <div><div class="v-modal-title">Remise des clés</div><div class="v-modal-sub">PV à signer le jour du transfert de propriété</div></div>
       <button class="v-modal-close" onclick="closeDocModal('overlayDCles')"><i class="ti ti-x"></i></button>
     </div>
@@ -3070,8 +3070,8 @@ function gfbPrevScreen(){
       <div class="v-doc-preview" id="ddocCles"></div>
       <div style="display:flex;gap:8px;margin-top:12px">
         <button onclick="openDSigPanel('ddocCles')" style="flex:1;display:flex;align-items:center;justify-content:center;gap:6px;padding:11px;background:#0f172a;color:white;border:none;border-radius:10px;font-size:13px;font-weight:600;cursor:pointer;font-family:inherit"><i class="ti ti-signature"></i> Signer</button>
-        <button onclick="saveDCurrDoc('cles','Remise des clés',this)" style="display:flex;align-items:center;gap:6px;padding:11px 14px;background:#f8f9fb;color:#333;border:1.5px solid #e5e5e5;border-radius:10px;font-size:13px;font-weight:600;cursor:pointer;font-family:inherit"><i class="ti ti-heart"></i> Sauvegarder</button>
-        <button onclick="printDDoc('ddocCles')" style="display:flex;align-items:center;gap:6px;padding:11px 14px;background:#f8f9fb;color:#333;border:1.5px solid #e5e5e5;border-radius:10px;font-size:13px;font-weight:600;cursor:pointer;font-family:inherit"><i class="ti ti-printer"></i> PDF</button>
+        <button onclick="saveDCurrDoc('cles','Remise des clés',this)" style="display:flex;align-items:center;gap:6px;padding:11px 14px;background:#f6f7f9;color:#3a3e46;border:1.5px solid #e6e7ea;border-radius:10px;font-size:13px;font-weight:600;cursor:pointer;font-family:inherit"><i class="ti ti-heart"></i> Sauvegarder</button>
+        <button onclick="printDDoc('ddocCles')" style="display:flex;align-items:center;gap:6px;padding:11px 14px;background:#f6f7f9;color:#3a3e46;border:1.5px solid #e6e7ea;border-radius:10px;font-size:13px;font-weight:600;cursor:pointer;font-family:inherit"><i class="ti ti-printer"></i> PDF</button>
       </div>
     </div>
   </div>
@@ -3079,22 +3079,22 @@ function gfbPrevScreen(){
 
 <!-- PANEL SIGNATURE -->
 <div id="dSigPanel" style="display:none;position:fixed;inset:0;background:rgba(15,23,42,.85);z-index:10000;align-items:center;justify-content:center;padding:20px">
-  <div style="background:white;border-radius:18px;padding:24px;width:100%;max-width:440px;box-shadow:0 24px 60px rgba(0,0,0,.3)">
+  <div style="background:white;border-radius:16px;padding:24px;width:100%;max-width:440px;box-shadow:0 24px 60px rgba(0,0,0,.3)">
     <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:14px">
-      <div style="font-size:15px;font-weight:800;color:#0f172a;display:flex;align-items:center;gap:8px"><i class="ti ti-signature" style="color:#E84533"></i> Signer le document</div>
-      <button onclick="closeDSigPanel()" style="background:none;border:none;font-size:19px;cursor:pointer;color:#999;line-height:1"><i class="ti ti-x"></i></button>
+      <div style="font-size:15px;font-weight:800;color:#16181d;display:flex;align-items:center;gap:8px"><i class="ti ti-signature" style="color:#c93a2a"></i> Signer le document</div>
+      <button onclick="closeDSigPanel()" style="background:none;border:none;font-size:20px;cursor:pointer;color:#5f646d;line-height:1"><i class="ti ti-x"></i></button>
     </div>
-    <p style="font-size:12.5px;color:#777;margin-bottom:12px;line-height:1.6">Dessinez votre signature ou tapez votre nom complet.</p>
+    <p style="font-size:13px;color:#5f646d;margin-bottom:12px;line-height:1.6">Dessinez votre signature ou tapez votre nom complet.</p>
     <div style="position:relative">
-      <canvas id="dSigCanvas" style="border:2px solid #e5e5e5;border-radius:10px;touch-action:none;cursor:crosshair;background:#f9fafb;width:100%;height:100px;display:block"></canvas>
+      <canvas id="dSigCanvas" style="border:2px solid #e6e7ea;border-radius:10px;touch-action:none;cursor:crosshair;background:#f6f7f9;width:100%;height:100px;display:block"></canvas>
       <div id="dSigHint" style="position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);font-size:13px;color:#c0c0c0;pointer-events:none">✍ Signez ici</div>
     </div>
     <div style="display:flex;gap:8px;margin-top:10px">
-      <input id="dSigName" type="text" placeholder="Ou tapez votre nom…" style="flex:1;padding:10px 12px;border:1.5px solid #e5e5e5;border-radius:9px;font-size:14px;font-family:inherit;outline:none">
-      <button onclick="clearDSigCanvas()" style="padding:10px 14px;background:#f5f5f5;border:none;border-radius:9px;font-size:13px;cursor:pointer;font-family:inherit">Effacer</button>
+      <input id="dSigName" type="text" placeholder="Ou tapez votre nom…" style="flex:1;padding:10px 12px;border:1.5px solid #e6e7ea;border-radius:10px;font-size:14px;font-family:inherit;outline:none">
+      <button onclick="clearDSigCanvas()" style="padding:10px 14px;background:#f6f7f9;border:none;border-radius:10px;font-size:13px;cursor:pointer;font-family:inherit">Effacer</button>
     </div>
     <div style="display:flex;gap:8px;margin-top:14px">
-      <button onclick="closeDSigPanel()" style="flex:1;padding:12px;background:#f5f5f5;color:#444;border:none;border-radius:10px;font-size:14px;cursor:pointer;font-family:inherit">Annuler</button>
+      <button onclick="closeDSigPanel()" style="flex:1;padding:12px;background:#f6f7f9;color:#3a3e46;border:none;border-radius:10px;font-size:14px;cursor:pointer;font-family:inherit">Annuler</button>
       <button onclick="applyDSig()" style="flex:2;padding:12px;background:#0f172a;color:white;border:none;border-radius:10px;font-size:14px;font-weight:700;cursor:pointer;font-family:inherit;display:flex;align-items:center;justify-content:center;gap:7px"><i class="ti ti-check"></i> Appliquer</button>
     </div>
   </div>

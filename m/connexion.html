@@ -7,24 +7,24 @@
 <link rel="icon" type="image/svg+xml" href="../favicon.svg">
 <meta name="theme-color" content="#E84533">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.19.0/dist/tabler-icons.min.css" media="print" onload="this.media='all'"><noscript><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.19.0/dist/tabler-icons.min.css"></noscript>
-<link rel="stylesheet" href="m.css?v=3">
+<link rel="stylesheet" href="m.css?v=4">
 <style>
 body { background: var(--bg); padding-bottom: 0; }
 .m-auth-wrap { padding: 40px var(--pad) var(--pad); }
 .m-auth-logo { text-align: center; margin-bottom: 28px; }
-.m-auth-logo .icon { width: 52px; height: 52px; background: var(--red); border-radius: 14px; display: inline-flex; align-items: center; justify-content: center; margin-bottom: 10px; }
-.m-auth-logo .icon i { color: white; font-size: 22.5px; }
-.m-auth-logo h1 { font-size: 20.5px; font-weight: 800; margin-bottom: 4px; }
+.m-auth-logo .icon { width: 52px; height: 52px; background: var(--red); border-radius: 16px; display: inline-flex; align-items: center; justify-content: center; margin-bottom: 10px; }
+.m-auth-logo .icon i { color: white; font-size: 24px; }
+.m-auth-logo h1 { font-size: 20px; font-weight: 800; margin-bottom: 4px; }
 .m-auth-logo p { font-size: 13px; color: var(--text2); }
 .m-auth-card { background: white; border-radius: 16px; padding: 22px 18px; box-shadow: 0 2px 12px rgba(0,0,0,0.06); }
 .m-auth-tabs { display: flex; background: var(--bg); border-radius: 10px; padding: 3px; margin-bottom: 20px; }
-.m-auth-tab { flex: 1; padding: 9px; border-radius: 8px; font-size: 13.5px; font-weight: 700; color: var(--text2); text-align: center; cursor: pointer; transition: all .15s; }
+.m-auth-tab { flex: 1; padding: 9px; border-radius: 10px; font-size: 13px; font-weight: 700; color: var(--text2); text-align: center; cursor: pointer; transition: all .15s; }
 .m-auth-tab.active { background: white; color: var(--text); box-shadow: 0 1px 4px rgba(0,0,0,0.1); }
-.m-err { font-size: 12.5px; color: var(--red); margin-top: 10px; display: none; padding: 8px 12px; background: #fff0ee; border-radius: 8px; }
+.m-err { font-size: 13px; color:var(--red-dark,#c93a2a); margin-top: 10px; display: none; padding: 8px 12px; background: #fff0ee; border-radius: 10px; }
 .m-sep { display: flex; align-items: center; gap: 10px; margin: 16px 0; }
 .m-sep-line { flex: 1; height: 1px; background: var(--border); }
-.m-sep span { font-size: 11.5px; color: var(--text3); }
-.m-forgot { font-size: 12.5px; color: var(--red); font-weight: 600; display: block; text-align: right; margin-top: 6px; cursor: pointer; }
+.m-sep span { font-size: 12px; color: var(--text3); }
+.m-forgot { font-size: 13px; color:var(--red-dark,#c93a2a); font-weight: 600; display: block; text-align: right; margin-top: 6px; cursor: pointer; }
 </style>
 <link rel="stylesheet" href="/sa-type.css?v=1">
 </head>
@@ -35,7 +35,7 @@ body { background: var(--bg); padding-bottom: 0; }
     <div class="m-nav-icon"><i class="ti ti-key"></i></div>
     <div class="m-nav-brand">Sans<span>Agents</span></div>
   </div>
-  <button onclick="window.history.back()" style="background:none;border:1.5px solid var(--border);border-radius:8px;padding:6px 10px;font-size:12px;font-weight:600;color:var(--text2);display:flex;align-items:center;gap:4px"><i class="ti ti-arrow-left" style="font-size:14px"></i> Retour</button>
+  <button onclick="window.history.back()" style="background:none;border:1.5px solid var(--border);border-radius:10px;padding:6px 10px;font-size:12px;font-weight:600;color:var(--text2);display:flex;align-items:center;gap:4px"><i class="ti ti-arrow-left" style="font-size:14px"></i> Retour</button>
 </nav>
 
 <div class="m-auth-wrap">
@@ -87,7 +87,7 @@ body { background: var(--bg); padding-bottom: 0; }
       </div>
       <div style="display:flex;align-items:flex-start;gap:8px;margin-top:6px">
         <input type="checkbox" id="signupCgu" style="margin-top:3px;flex-shrink:0">
-        <label for="signupCgu" style="font-size:11.5px;color:var(--text2);line-height:1.5">J'accepte les <a href="/cgu" style="color:var(--red);font-weight:600">CGU</a> et la <a href="/confidentialite" style="color:var(--red);font-weight:600">politique de confidentialité</a> de SansAgents.</label>
+        <label for="signupCgu" style="font-size:12px;color:var(--text2);line-height:1.5">J'accepte les <a href="/cgu" style="color:var(--red-dark,#c93a2a);font-weight:600">CGU</a> et la <a href="/confidentialite" style="color:var(--red-dark,#c93a2a);font-weight:600">politique de confidentialité</a> de SansAgents.</label>
       </div>
       <div class="m-err" id="signupErr"></div>
       <button class="m-btn m-btn-primary m-btn-full" style="margin-top:16px" onclick="doSignup()" id="signupBtn">
@@ -99,7 +99,7 @@ body { background: var(--bg); padding-bottom: 0; }
     <div id="forgotForm" style="display:none">
       <div style="margin-bottom:14px">
         <div style="font-size:15px;font-weight:700;margin-bottom:5px">Mot de passe oublié</div>
-        <div style="font-size:12.5px;color:var(--text2)">Entrez votre email pour recevoir un lien de réinitialisation.</div>
+        <div style="font-size:13px;color:var(--text2)">Entrez votre email pour recevoir un lien de réinitialisation.</div>
       </div>
       <div class="m-field">
         <label class="m-label">Email</label>
@@ -123,7 +123,7 @@ body { background: var(--bg); padding-bottom: 0; }
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.121.0/dist/umd/supabase.js" integrity="sha384-8iyj9fdzaHyaEbnrpV+/XO7DfQDpyCLUCXjvf8ZUSCdo2V6Tl2aFEkgp+PKsaN+p" crossorigin="anonymous"></script>
 <script src="../sa-config.js"></script>
-<script src="../sa-shared.js?v=61"></script>
+<script src="../sa-shared.js?v=62"></script>
 <script>
 var redirect = SA.safeRedirect(new URLSearchParams(window.location.search).get('redirect'), '/');
 var tab = new URLSearchParams(window.location.search).get('tab');
@@ -185,9 +185,9 @@ async function doSignup() {
     setLoading('signupBtn',false);
     if (e && e.code === 'email-confirmation-required') {
       document.getElementById('signupForm').innerHTML = '<div style="text-align:center;padding:14px 4px">'
-        + '<div style="width:52px;height:52px;background:#fff0ee;border-radius:14px;display:inline-flex;align-items:center;justify-content:center;margin-bottom:12px"><i class="ti ti-mail-check" style="font-size:22.5px;color:var(--red)"></i></div>'
+        + '<div style="width:52px;height:52px;background:#fff0ee;border-radius:16px;display:inline-flex;align-items:center;justify-content:center;margin-bottom:12px"><i class="ti ti-mail-check" style="font-size:24px;color:var(--red-dark,#c93a2a)"></i></div>'
         + '<div style="font-size:15px;font-weight:700;margin-bottom:6px">Vérifiez votre boîte mail</div>'
-        + '<div style="font-size:12.5px;color:var(--text2);line-height:1.6">Nous venons d\'envoyer un lien d\'activation à <strong>' + email + '</strong>.<br>Un clic sur ce lien et votre compte sera activé — vous serez connecté automatiquement.</div>'
+        + '<div style="font-size:13px;color:var(--text2);line-height:1.6">Nous venons d\'envoyer un lien d\'activation à <strong>' + email + '</strong>.<br>Un clic sur ce lien et votre compte sera activé — vous serez connecté automatiquement.</div>'
         + '</div>';
     } else {
       showErr('signupErr', (e && e.message) || 'Erreur lors de l\'inscription.');

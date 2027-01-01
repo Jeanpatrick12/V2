@@ -22,37 +22,37 @@ gtag('consent', 'default', {'analytics_storage': (localStorage.getItem('sa_conse
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.19.0/dist/tabler-icons.min.css" media="print" onload="this.media='all'"><noscript><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.19.0/dist/tabler-icons.min.css"></noscript>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.121.0/dist/umd/supabase.js" integrity="sha384-8iyj9fdzaHyaEbnrpV+/XO7DfQDpyCLUCXjvf8ZUSCdo2V6Tl2aFEkgp+PKsaN+p" crossorigin="anonymous"></script>
 <script src="sa-config.js"></script>
-<script src="sa-shared.js?v=61"></script>
+<script src="sa-shared.js?v=62"></script>
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
-body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;color:#222;background:#fff;line-height:1.65}
-.sa-legal-top{border-bottom:1px solid #efefef;padding:18px 40px;display:flex;align-items:center;gap:12px}
-.sa-legal-top .sa-logo{background:#E84533;border-radius:8px;width:32px;height:32px;display:flex;align-items:center;justify-content:center;flex-shrink:0;cursor:pointer}
+body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;color:#16181d;background:#fff;line-height:1.65}
+.sa-legal-top{border-bottom:1px solid #eeeff1;padding:18px max(24px,calc(50vw - 740px));display:flex;align-items:center;gap:12px}
+.sa-legal-top .sa-logo{background:#E84533;border-radius:10px;width:32px;height:32px;display:flex;align-items:center;justify-content:center;flex-shrink:0;cursor:pointer}
 .sa-legal-top .sa-logo i{color:white;font-size:15px}
-.sa-legal-top .sa-brand{font-size:15.5px;font-weight:700;color:#111;cursor:pointer}
+.sa-legal-top .sa-brand{font-size:15px;font-weight:700;color:#16181d;cursor:pointer}
 .sa-legal-top .sa-brand span{color:#E84533}
-.sa-legal-back{margin-left:auto;font-size:13px;color:#666;text-decoration:none;display:flex;align-items:center;gap:6px;cursor:pointer}
-.sa-legal-back:hover{color:#E84533}
+.sa-legal-back{margin-left:auto;font-size:13px;color:#5f646d;text-decoration:none;display:flex;align-items:center;gap:6px;cursor:pointer}
+.sa-legal-back:hover{color:#c93a2a}
 .sa-legal-wrap{max-width:760px;margin:0 auto;padding:3rem 24px 5rem}
-.sa-legal-wrap h1{font-size:25px;font-weight:700;letter-spacing:-0.5px;margin-bottom:8px;color:#111}
-.sa-legal-updated{font-size:12.5px;color:#999;margin-bottom:2.5rem}
-.sa-legal-wrap h2{font-size:16px;font-weight:700;color:#111;margin:2.2rem 0 0.8rem;letter-spacing:-0.2px}
-.sa-legal-wrap p{font-size:14px;color:#444;margin-bottom:0.9rem}
-.sa-legal-wrap ul{font-size:14px;color:#444;margin:0 0 0.9rem 1.3rem}
+.sa-legal-wrap h1{font-size:24px;font-weight:700;letter-spacing:-0.5px;margin-bottom:8px;color:#16181d}
+.sa-legal-updated{font-size:13px;color:#5f646d;margin-bottom:2.5rem}
+.sa-legal-wrap h2{font-size:16px;font-weight:700;color:#16181d;margin:2.2rem 0 0.8rem;letter-spacing:-0.2px}
+.sa-legal-wrap p{font-size:14px;color:#3a3e46;margin-bottom:0.9rem}
+.sa-legal-wrap ul{font-size:14px;color:#3a3e46;margin:0 0 0.9rem 1.3rem}
 .sa-legal-wrap li{margin-bottom:0.4rem}
-.sa-legal-wrap strong{color:#222}
-.sa-legal-callout{background:#fff8f7;border:1px solid #ffd9d2;border-radius:12px;padding:14px 18px;margin:1.2rem 0;font-size:13.5px;color:#a8392b}
-.sa-legal-callout i{color:#E84533;margin-right:6px}
-.sa-legal-foot{border-top:1px solid #efefef;padding:2rem 24px;text-align:center}
-.sa-legal-foot a{color:#888;font-size:12.5px;text-decoration:none;margin:0 10px;cursor:pointer}
-.sa-legal-foot a:hover{color:#E84533}
-.sa-mlbox{border:1px solid #eee;border-radius:12px;padding:1.1rem 1.4rem;margin:1rem 0;background:#fafafa}
-.sa-mlbox dt{font-size:11.5px;font-weight:700;color:#999;text-transform:uppercase;letter-spacing:.04em;margin-top:10px}
+.sa-legal-wrap strong{color:#16181d}
+.sa-legal-callout{background:#fff8f7;border:1px solid #ffd8d3;border-radius:10px;padding:14px 18px;margin:1.2rem 0;font-size:13px;color:#a8392b}
+.sa-legal-callout i{color:#c93a2a;margin-right:6px}
+.sa-legal-foot{border-top:1px solid #eeeff1;padding:2rem 24px;text-align:center}
+.sa-legal-foot a{color:#5f646d;font-size:13px;text-decoration:none;margin:0 10px;cursor:pointer}
+.sa-legal-foot a:hover{color:#c93a2a}
+.sa-mlbox{border:1px solid #eeeff1;border-radius:10px;padding:1.1rem 1.4rem;margin:1rem 0;background:#f6f7f9}
+.sa-mlbox dt{font-size:12px;font-weight:700;color:#5f646d;text-transform:uppercase;letter-spacing:.04em;margin-top:10px}
 .sa-mlbox dt:first-child{margin-top:0}
-.sa-mlbox dd{font-size:13.5px;color:#333;margin-bottom:2px}
+.sa-mlbox dd{font-size:13px;color:#3a3e46;margin-bottom:2px}
 @media(max-width:600px){.sa-legal-top{padding:16px 20px}}
 </style>
-<link rel="stylesheet" href="sa-mobile.css?v=5">
+<link rel="stylesheet" href="sa-mobile.css?v=6">
 <link rel="stylesheet" href="/sa-type.css?v=1">
 </head>
 <body>
@@ -78,14 +78,14 @@ body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Ar
   </div>
 
   <h2>Hébergement</h2>
-  <p>Le site SansAgents est hébergé par : <strong>GitHub, Inc.</strong> (service GitHub Pages), 88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, États-Unis — <a href="https://www.github.com" style="color:#E84533;font-weight:600">github.com</a>.</p>
-  <p>Les données applicatives (comptes, annonces, messages) sont hébergées par <strong>Supabase, Inc.</strong> — <a href="https://supabase.com" style="color:#E84533;font-weight:600">supabase.com</a>.</p>
+  <p>Le site SansAgents est hébergé par : <strong>GitHub, Inc.</strong> (service GitHub Pages), 88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, États-Unis — <a href="https://www.github.com" style="color:#c93a2a;font-weight:600">github.com</a>.</p>
+  <p>Les données applicatives (comptes, annonces, messages) sont hébergées par <strong>Supabase, Inc.</strong> — <a href="https://supabase.com" style="color:#c93a2a;font-weight:600">supabase.com</a>.</p>
 
   <h2>Propriété intellectuelle</h2>
   <p>L'ensemble des éléments présents sur le site SansAgents (textes, graphismes, logo, icônes, structure) est protégé par le droit d'auteur et le droit des marques. Toute reproduction, représentation ou diffusion, totale ou partielle, sans autorisation préalable est interdite et constitue une contrefaçon sanctionnée par les articles L.335-2 et suivants du Code de la propriété intellectuelle.</p>
 
   <h2>Données personnelles</h2>
-  <p>Le traitement des données personnelles des utilisateurs est détaillé dans notre <a href="confidentialite" style="color:#E84533;font-weight:600">Politique de confidentialité</a>.</p>
+  <p>Le traitement des données personnelles des utilisateurs est détaillé dans notre <a href="confidentialite" style="color:#c93a2a;font-weight:600">Politique de confidentialité</a>.</p>
 
   <h2>Médiation de la consommation</h2>
   <p>Conformément à l'article L.616-1 du Code de la consommation, tout consommateur a le droit de recourir gratuitement à un médiateur de la consommation en vue de la résolution amiable d'un litige. Le médiateur de la consommation sera désigné lors de la structuration juridique de la plateforme ; dans l'attente, toute réclamation peut être adressée à contact@sansagents.fr.</p>

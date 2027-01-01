@@ -7,20 +7,20 @@
 <link rel="icon" type="image/svg+xml" href="../favicon.svg">
 <meta name="theme-color" content="#E84533">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.19.0/dist/tabler-icons.min.css" media="print" onload="this.media='all'"><noscript><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.19.0/dist/tabler-icons.min.css"></noscript>
-<link rel="stylesheet" href="m.css?v=3">
+<link rel="stylesheet" href="m.css?v=4">
 <style>
 .m-profile-header { background: #0c1622; padding: 28px var(--pad) 20px; text-align: center; }
-.m-profile-avatar { width: 68px; height: 68px; border-radius: 50%; background: var(--red); color: white; font-size: 26px; font-weight: 700; display: flex; align-items: center; justify-content: center; margin: 0 auto 10px; border: 3px solid rgba(255,255,255,0.2); }
-.m-profile-name { font-size: 16.5px; font-weight: 700; color: white; margin-bottom: 3px; }
-.m-profile-email { font-size: 12px; color: rgba(255,255,255,0.5); }
+.m-profile-avatar { width: 68px; height: 68px; border-radius: 50%; background: var(--red); color: white; font-size: 28px; font-weight: 700; display: flex; align-items: center; justify-content: center; margin: 0 auto 10px; border: 3px solid rgba(255,255,255,0.2); }
+.m-profile-name { font-size: 17px; font-weight: 700; color: white; margin-bottom: 3px; }
+.m-profile-email { font-size: 12px; color:rgba(255,255,255,.68); }
 .m-menu-group { background: white; border-radius: var(--radius); margin: 14px var(--pad); overflow: hidden; border: 1px solid var(--border); }
 .m-menu-row { display: flex; align-items: center; justify-content: space-between; padding: 14px 16px; border-bottom: 1px solid var(--bg); cursor: pointer; }
 .m-menu-row:last-child { border-bottom: none; }
 .m-menu-row:active { background: var(--bg); }
 .m-menu-row-left { display: flex; align-items: center; gap: 10px; }
-.m-menu-row-icon { width: 32px; height: 32px; border-radius: 8px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+.m-menu-row-icon { width: 32px; height: 32px; border-radius: 10px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
 .m-menu-row-label { font-size: 14px; font-weight: 600; }
-.m-menu-row-sub { font-size: 11px; color: var(--text3); margin-top: 1px; }
+.m-menu-row-sub { font-size: 12px; color: var(--text3); margin-top: 1px; }
 </style>
 <link rel="stylesheet" href="/sa-type.css?v=1">
 </head>
@@ -31,13 +31,13 @@
     <div class="m-nav-icon"><i class="ti ti-key"></i></div>
     <div class="m-nav-brand">Sans<span>Agents</span></div>
   </div>
-  <button onclick="window.top.location='/profil?desktop=1'" style="background:none;border:1.5px solid var(--border);border-radius:8px;padding:6px 10px;font-size:12px;font-weight:600;color:var(--text2)"><i class="ti ti-edit" style="font-size:14px"></i></button>
+  <button onclick="window.top.location='/profil?desktop=1'" style="background:none;border:1.5px solid var(--border);border-radius:10px;padding:6px 10px;font-size:12px;font-weight:600;color:var(--text2)"><i class="ti ti-edit" style="font-size:14px"></i></button>
 <button class="m-hamburger" id="hamburger" onclick="toggleMenu()" aria-label="Menu"><span></span><span></span><span></span></button>
 </nav>
 
 <div id="notLoggedIn" style="display:none;padding:60px var(--pad);text-align:center">
-  <i class="ti ti-user-off" style="font-size:37px;color:#ddd;display:block;margin-bottom:14px"></i>
-  <h2 style="font-size:16.5px;font-weight:700;margin-bottom:8px">Vous n'êtes pas connecté</h2>
+  <i class="ti ti-user-off" style="font-size:34px;color:#b9bdc5;display:block;margin-bottom:14px"></i>
+  <h2 style="font-size:17px;font-weight:700;margin-bottom:8px">Vous n'êtes pas connecté</h2>
   <p style="font-size:13px;color:var(--text2);margin-bottom:20px">Connectez-vous pour accéder à votre profil.</p>
   <button class="m-btn m-btn-primary m-btn-full" onclick="window.top.location='/connexion?redirect=/profil'">
     <i class="ti ti-login"></i> Se connecter
@@ -57,21 +57,21 @@
   <div class="m-menu-group" id="mesDocsMobileGroup">
     <div class="m-menu-row" onclick="openMesDocs()">
       <div class="m-menu-row-left">
-        <div class="m-menu-row-icon" style="background:#fff5f4"><i class="ti ti-files" style="color:var(--red);font-size:15px"></i></div>
+        <div class="m-menu-row-icon" style="background:#fff5f4"><i class="ti ti-files" style="color:var(--red-dark,#c93a2a);font-size:15px"></i></div>
         <div><div class="m-menu-row-label">Mes documents</div><div class="m-menu-row-sub" id="mesDocsCount">Vos documents de vente et d'achat</div></div>
       </div>
       <i class="ti ti-chevron-right" style="font-size:15px;color:var(--text3)"></i>
     </div>
     <div class="m-menu-row" onclick="window.top.location='/vendeur'">
       <div class="m-menu-row-left">
-        <div class="m-menu-row-icon" style="background:#fff7ed"><i class="ti ti-home-2" style="color:#d97706;font-size:15px"></i></div>
+        <div class="m-menu-row-icon" style="background:#fbf3da"><i class="ti ti-home-2" style="color:#8a5a00;font-size:15px"></i></div>
         <div><div class="m-menu-row-label">Documents vendeur</div><div class="m-menu-row-sub">Bon de visite, offre, remise des clés…</div></div>
       </div>
       <i class="ti ti-chevron-right" style="font-size:15px;color:var(--text3)"></i>
     </div>
     <div class="m-menu-row" onclick="window.top.location='/acheteur'">
       <div class="m-menu-row-left">
-        <div class="m-menu-row-icon" style="background:#eff6ff"><i class="ti ti-home-search" style="color:#3b82f6;font-size:15px"></i></div>
+        <div class="m-menu-row-icon" style="background:#eaf1ff"><i class="ti ti-home-search" style="color:#1d4ed8;font-size:15px"></i></div>
         <div><div class="m-menu-row-label">Documents acheteur</div><div class="m-menu-row-sub">Offre d'achat, contre-proposition…</div></div>
       </div>
       <i class="ti ti-chevron-right" style="font-size:15px;color:var(--text3)"></i>
@@ -81,7 +81,7 @@
   <div class="m-menu-group">
     <div class="m-menu-row" onclick="window.top.location='/mes-annonces'">
       <div class="m-menu-row-left">
-        <div class="m-menu-row-icon" style="background:#fefce8"><i class="ti ti-home-star" style="color:#ca8a04;font-size:15px"></i></div>
+        <div class="m-menu-row-icon" style="background:#fbf3da"><i class="ti ti-home-star" style="color:#8a5a00;font-size:15px"></i></div>
         <div><div class="m-menu-row-label">Mes annonces</div><div class="m-menu-row-sub">Gérer mes biens publiés</div></div>
       </div>
       <i class="ti ti-chevron-right" style="font-size:15px;color:var(--text3)"></i>
@@ -95,7 +95,7 @@
     </div>
     <div class="m-menu-row" onclick="window.top.location='/messages'">
       <div class="m-menu-row-left">
-        <div class="m-menu-row-icon" style="background:#f0fdf4"><i class="ti ti-message-circle" style="color:#16a34a;font-size:15px"></i></div>
+        <div class="m-menu-row-icon" style="background:#eaf7ef"><i class="ti ti-message-circle" style="color:#15803d;font-size:15px"></i></div>
         <div><div class="m-menu-row-label">Messages</div><div class="m-menu-row-sub">Conversations avec vendeurs</div></div>
       </div>
       <i class="ti ti-chevron-right" style="font-size:15px;color:var(--text3)"></i>
@@ -105,7 +105,7 @@
   <div class="m-menu-group">
     <div class="m-menu-row" onclick="window.top.location='/profil?desktop=1'">
       <div class="m-menu-row-left">
-        <div class="m-menu-row-icon" style="background:#eff6ff"><i class="ti ti-user-edit" style="color:#2563eb;font-size:15px"></i></div>
+        <div class="m-menu-row-icon" style="background:#eaf1ff"><i class="ti ti-user-edit" style="color:#1d4ed8;font-size:15px"></i></div>
         <div><div class="m-menu-row-label">Modifier mon profil</div><div class="m-menu-row-sub">Nom, photo, téléphone</div></div>
       </div>
       <i class="ti ti-chevron-right" style="font-size:15px;color:var(--text3)"></i>
@@ -115,7 +115,7 @@
   <div class="m-menu-group">
     <div class="m-menu-row" onclick="window.top.location='/contact'">
       <div class="m-menu-row-left">
-        <div class="m-menu-row-icon" style="background:#fafafa"><i class="ti ti-help-circle" style="color:var(--text2);font-size:15px"></i></div>
+        <div class="m-menu-row-icon" style="background:#f6f7f9"><i class="ti ti-help-circle" style="color:var(--text2);font-size:15px"></i></div>
         <div><div class="m-menu-row-label">Aide & Contact</div><div class="m-menu-row-sub">Une question ? On répond.</div></div>
       </div>
       <i class="ti ti-chevron-right" style="font-size:15px;color:var(--text3)"></i>
@@ -123,19 +123,19 @@
   </div>
 
   <div style="padding:0 var(--pad) 16px">
-    <button class="m-btn m-btn-full" onclick="doLogout()" style="border:1.5px solid #fee2e2;color:#dc2626;background:white;border-radius:10px">
+    <button class="m-btn m-btn-full" onclick="doLogout()" style="border:1.5px solid #fee2e2;color:#b42318;background:white;border-radius:10px">
       <i class="ti ti-logout"></i> Se déconnecter
     </button>
   </div>
 
   <div style="padding:8px var(--pad) 28px;text-align:center">
-    <div style="display:flex;gap:16px;justify-content:center;flex-wrap:wrap;font-size:11.5px">
+    <div style="display:flex;gap:16px;justify-content:center;flex-wrap:wrap;font-size:12px">
       <a href="/cgu" style="color:var(--text3);text-decoration:none">CGU</a>
       <a href="/confidentialite" style="color:var(--text3);text-decoration:none">Confidentialité</a>
       <a href="/cookies" style="color:var(--text3);text-decoration:none">Cookies</a>
       <a href="/mentions-legales" style="color:var(--text3);text-decoration:none">Mentions légales</a>
     </div>
-    <div style="font-size:10.5px;color:var(--text3);margin-top:10px">SansAgents · Immobilier direct entre particuliers</div>
+    <div style="font-size:12px;color:var(--text3);margin-top:10px">SansAgents · Immobilier direct entre particuliers</div>
   </div>
 </div>
 
@@ -151,7 +151,7 @@
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.121.0/dist/umd/supabase.js" integrity="sha384-8iyj9fdzaHyaEbnrpV+/XO7DfQDpyCLUCXjvf8ZUSCdo2V6Tl2aFEkgp+PKsaN+p" crossorigin="anonymous"></script>
 <script src="../sa-config.js"></script>
-<script src="../sa-shared.js?v=61"></script>
+<script src="../sa-shared.js?v=62"></script>
 <script>
 async function doLogout() {
   await SA.logout();

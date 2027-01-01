@@ -7,14 +7,14 @@
 <link rel="icon" type="image/svg+xml" href="../favicon.svg">
 <meta name="theme-color" content="#E84533">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.19.0/dist/tabler-icons.min.css" media="print" onload="this.media='all'"><noscript><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.19.0/dist/tabler-icons.min.css"></noscript>
-<link rel="stylesheet" href="m.css?v=3">
+<link rel="stylesheet" href="m.css?v=4">
 <style>
 .m-pro-header { background: linear-gradient(135deg,#0c1622,#1c2e44); padding: 28px var(--pad) 24px; }
-.m-pro-header h1 { font-size: 20.5px; font-weight: 800; color: white; margin-bottom: 8px; letter-spacing: -0.3px; line-height: 1.3; }
-.m-pro-header p { font-size: 13px; color: rgba(255,255,255,0.55); margin-bottom: 18px; line-height: 1.6; }
+.m-pro-header h1 { font-size: 20px; font-weight: 800; color: white; margin-bottom: 8px; letter-spacing: -0.3px; line-height: 1.3; }
+.m-pro-header p { font-size: 13px; color:rgba(255,255,255,.68); margin-bottom: 18px; line-height: 1.6; }
 .m-pro-search { display: flex; background: rgba(255,255,255,0.09); border: 1px solid rgba(255,255,255,0.15); border-radius: 10px; overflow: hidden; }
 .m-pro-search input { flex: 1; background: transparent; border: none; padding: 10px 14px; font-size: 14px; color: white; outline: none; font-family: inherit; }
-.m-pro-search input::placeholder { color: rgba(255,255,255,0.4); }
+.m-pro-search input::placeholder { color:rgba(255,255,255,.68); }
 .m-pro-search button { background: var(--red); border: none; padding: 0 14px; color: white; font-size: 15px; cursor: pointer; }
 
 .m-pro-card {
@@ -23,35 +23,35 @@
   cursor: pointer; overflow: hidden;
   box-shadow: 0 2px 8px rgba(0,0,0,0.06);
 }
-.m-pro-card:active { background: #fafafa; }
+.m-pro-card:active { background: #f6f7f9; }
 .m-pro-card-head { display: flex; align-items: center; gap: 12px; padding: 14px 14px 10px; }
-.m-pro-avatar { width: 48px; height: 48px; border-radius: 12px; color: white; font-size: 18.5px; font-weight: 700; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+.m-pro-avatar { width: 48px; height: 48px; border-radius: 10px; color: white; font-size: 20px; font-weight: 700; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
 .m-pro-head-info { flex: 1; min-width: 0; }
 .m-pro-name { font-size: 14px; font-weight: 700; color: var(--text); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.m-pro-job { font-size: 12px; color: var(--red); font-weight: 600; margin-top: 1px; }
+.m-pro-job { font-size: 12px; color:var(--red-dark,#c93a2a); font-weight: 600; margin-top: 1px; }
 .m-pro-head-right { text-align: right; flex-shrink: 0; }
 .m-pro-stars { display: flex; align-items: center; gap: 3px; font-size: 12px; color: #f59e0b; justify-content: flex-end; }
-.m-pro-stars span { color: var(--text2); font-size: 11px; }
-.m-pro-badge { display: inline-flex; align-items: center; gap: 3px; background: #ecfdf5; color: #065f46; font-size: 10px; font-weight: 700; padding: 2px 7px; border-radius: 5px; margin-top: 3px; }
+.m-pro-stars span { color: var(--text2); font-size: 12px; }
+.m-pro-badge { display: inline-flex; align-items: center; gap: 3px; background: #eaf7ef; color: #065f46; font-size: 11px; font-weight: 700; padding: 2px 7px; border-radius: 6px; margin-top: 3px; }
 .m-pro-desc { font-size: 12px; color: var(--text2); line-height: 1.5; padding: 0 14px 10px; overflow: hidden; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; }
 .m-pro-meta { display: flex; align-items: center; gap: 10px; padding: 0 14px 12px; flex-wrap: wrap; }
-.m-pro-meta span { font-size: 11px; color: var(--text3); display: flex; align-items: center; gap: 3px; }
+.m-pro-meta span { font-size: 12px; color: var(--text3); display: flex; align-items: center; gap: 3px; }
 .m-pro-actions { display: flex; gap: 8px; padding: 0 12px 12px; }
 .m-pro-fav { width: 36px; height: 36px; border-radius: 10px; border: 1.5px solid var(--border); background: white; display: flex; align-items: center; justify-content: center; font-size: 15px; color: var(--text3); cursor: pointer; flex-shrink: 0; }
-.m-pro-fav.active { color: var(--red); border-color: #ffd0cb; background: #fff5f4; }
+.m-pro-fav.active { color:var(--red-dark,#c93a2a); border-color: #ffd0cb; background: #fff5f4; }
 .m-pro-contact { flex: 1; background: var(--red); color: white; border: none; border-radius: 10px; padding: 9px 12px; font-size: 13px; font-weight: 600; cursor: pointer; font-family: inherit; }
 
 .m-empty { text-align: center; padding: 48px var(--pad); }
-.m-empty i { font-size: 37px; color: #ddd; display: block; margin-bottom: 12px; }
+.m-empty i { font-size: 34px; color: #b9bdc5; display: block; margin-bottom: 12px; }
 .m-empty h3 { font-size: 15px; font-weight: 700; margin-bottom: 6px; }
 .m-empty p { font-size: 13px; color: var(--text2); }
 
 .m-commission-item { display: flex; align-items: flex-start; gap: 14px; padding: 14px 0; border-bottom: 1px solid rgba(255,255,255,0.07); }
 .m-commission-item:last-child { border-bottom: none; }
 .m-commission-icon { width: 38px; height: 38px; border-radius: 10px; background: rgba(232,69,51,0.15); border: 1px solid rgba(232,69,51,0.25); display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
-.m-commission-icon i { color: #ff7a68; font-size: 16.5px; }
+.m-commission-icon i { color: #ff7a68; font-size: 17px; }
 .m-commission-title { font-size: 13px; font-weight: 700; color: white; margin-bottom: 3px; }
-.m-commission-desc { font-size: 11.5px; color: rgba(255,255,255,0.5); line-height: 1.45; }
+.m-commission-desc { font-size: 12px; color:rgba(255,255,255,.68); line-height: 1.45; }
 </style>
 <link rel="stylesheet" href="/sa-type.css?v=1">
 </head>
@@ -110,25 +110,25 @@ document.addEventListener('DOMContentLoaded',function(){setTimeout(_updateMenuAu
 <!-- FILTER BAR -->
 <div class="m-filter-bar">
   <button class="m-filter-pill" id="pillCat" onclick="openPanel('panelCat')">
-    <i class="ti ti-briefcase"></i> <span id="pillCatLabel">Métier</span> <i class="ti ti-chevron-down" style="font-size:11px"></i>
+    <i class="ti ti-briefcase"></i> <span id="pillCatLabel">Métier</span> <i class="ti ti-chevron-down" style="font-size:12px"></i>
   </button>
   <button class="m-filter-pill" id="pillVille" onclick="openPanel('panelVille')">
-    <i class="ti ti-map-pin"></i> <span id="pillVilleLabel">Ville</span> <i class="ti ti-chevron-down" style="font-size:11px"></i>
+    <i class="ti ti-map-pin"></i> <span id="pillVilleLabel">Ville</span> <i class="ti ti-chevron-down" style="font-size:12px"></i>
   </button>
   <button class="m-filter-pill" id="pillNote" onclick="openPanel('panelNote')">
-    <i class="ti ti-star"></i> <span id="pillNoteLabel">Note</span> <i class="ti ti-chevron-down" style="font-size:11px"></i>
+    <i class="ti ti-star"></i> <span id="pillNoteLabel">Note</span> <i class="ti ti-chevron-down" style="font-size:12px"></i>
   </button>
 </div>
 
 <!-- BANNIÈRE CASHBACK AVANT LA LISTE -->
-<div style="margin:12px var(--pad);background:linear-gradient(135deg,#0c1622,#1c2e44);border-radius:14px;padding:16px">
+<div style="margin:12px var(--pad);background:linear-gradient(135deg,#0c1622,#1c2e44);border-radius:16px;padding:16px">
   <div style="display:flex;align-items:center;gap:12px">
-    <div style="width:44px;height:44px;border-radius:12px;background:rgba(232,69,51,0.2);border:1px solid rgba(232,69,51,0.35);display:flex;align-items:center;justify-content:center;flex-shrink:0">
-      <i class="ti ti-coin" style="color:#ff7a68;font-size:20.5px"></i>
+    <div style="width:44px;height:44px;border-radius:10px;background:rgba(232,69,51,0.2);border:1px solid rgba(232,69,51,0.35);display:flex;align-items:center;justify-content:center;flex-shrink:0">
+      <i class="ti ti-coin" style="color:#ff7a68;font-size:20px"></i>
     </div>
     <div>
       <div style="font-size:15px;font-weight:800;color:white;margin-bottom:2px">Jusqu'à 750 € pour vous</div>
-      <div style="font-size:11.5px;color:rgba(255,255,255,0.6);line-height:1.4">Signez dès 3 000 € avec un professionnel de l'annuaire et déclarez votre contrat : la moitié de notre commission vous revient.</div>
+      <div style="font-size:12px;color:rgba(255,255,255,0.6);line-height:1.4">Signez dès 3 000 € avec un professionnel de l'annuaire et déclarez votre contrat : la moitié de notre commission vous revient.</div>
     </div>
   </div>
 </div>
@@ -136,8 +136,8 @@ document.addEventListener('DOMContentLoaded',function(){setTimeout(_updateMenuAu
 <!-- RESULTS BAR -->
 <div id="resultsBar" style="padding:8px var(--pad);display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--border);background:white">
   <span style="font-size:13px;color:var(--text2)"><strong id="proCount">0</strong> professionnel<span id="proPlural"></span></span>
-  <span style="font-size:11px;color:var(--text3);display:flex;align-items:center;gap:4px">
-    <span style="display:inline-flex;align-items:center;gap:3px;background:#ecfdf5;color:#065f46;font-size:10px;font-weight:700;padding:2px 7px;border-radius:5px"><i class="ti ti-check" style="font-size:10px"></i> Vérifié</span>
+  <span style="font-size:12px;color:var(--text3);display:flex;align-items:center;gap:4px">
+    <span style="display:inline-flex;align-items:center;gap:3px;background:#eaf7ef;color:#065f46;font-size:11px;font-weight:700;padding:2px 7px;border-radius:6px"><i class="ti ti-check" style="font-size:11px"></i> Vérifié</span>
     = SIRET contrôlé
   </span>
 </div>
@@ -146,10 +146,10 @@ document.addEventListener('DOMContentLoaded',function(){setTimeout(_updateMenuAu
 
 <!-- ─── COMMISSION ──────────────────────────────────────── -->
 <div style="background:white;padding:44px var(--pad);border-top:1px solid var(--border)">
-  <div style="display:inline-flex;align-items:center;gap:6px;background:#fff0ee;border:1px solid #ffc5bd;border-radius:20px;padding:4px 12px;font-size:11px;font-weight:700;color:var(--red);margin-bottom:16px">
+  <div style="display:inline-flex;align-items:center;gap:6px;background:#fff0ee;border:1px solid #ffd8d3;border-radius:16px;padding:4px 12px;font-size:12px;font-weight:700;color:var(--red-dark,#c93a2a);margin-bottom:16px">
     <i class="ti ti-receipt"></i> Commission professionnelle
   </div>
-  <h2 style="font-size:17.5px;font-weight:800;color:var(--text);line-height:1.25;margin-bottom:6px">Comment fonctionne<br>la commission ?</h2>
+  <h2 style="font-size:17px;font-weight:800;color:var(--text);line-height:1.25;margin-bottom:6px">Comment fonctionne<br>la commission ?</h2>
   <p style="font-size:13px;color:var(--text2);line-height:1.55;margin-bottom:24px">Un modèle transparent, simple et sans surprise — la commission n'est jamais payée par le particulier.</p>
 
   <!-- Étapes numérotées -->
@@ -160,8 +160,8 @@ document.addEventListener('DOMContentLoaded',function(){setTimeout(_updateMenuAu
         <div style="width:2px;flex:1;background:var(--border);margin-top:6px"></div>
       </div>
       <div style="padding-top:4px">
-        <div style="font-size:13.5px;font-weight:700;color:var(--text);margin-bottom:4px">Le particulier signe un devis</div>
-        <div style="font-size:12.5px;color:var(--text2);line-height:1.55">Il trouve votre fiche sur SansAgents, vous contacte et signe un devis avec vous — au prix normal, sans réduction.</div>
+        <div style="font-size:13px;font-weight:700;color:var(--text);margin-bottom:4px">Le particulier signe un devis</div>
+        <div style="font-size:13px;color:var(--text2);line-height:1.55">Il trouve votre fiche sur SansAgents, vous contacte et signe un devis avec vous — au prix normal, sans réduction.</div>
       </div>
     </div>
     <div style="display:flex;gap:14px;padding-bottom:20px;position:relative">
@@ -170,8 +170,8 @@ document.addEventListener('DOMContentLoaded',function(){setTimeout(_updateMenuAu
         <div style="width:2px;flex:1;background:var(--border);margin-top:6px"></div>
       </div>
       <div style="padding-top:4px">
-        <div style="font-size:13.5px;font-weight:700;color:var(--text);margin-bottom:4px">Moins de 3 000 € : aucune commission</div>
-        <div style="font-size:12.5px;color:var(--text2);line-height:1.55">Sur les petits contrats, vous ne devez rien à SansAgents.</div>
+        <div style="font-size:13px;font-weight:700;color:var(--text);margin-bottom:4px">Moins de 3 000 € : aucune commission</div>
+        <div style="font-size:13px;color:var(--text2);line-height:1.55">Sur les petits contrats, vous ne devez rien à SansAgents.</div>
       </div>
     </div>
     <div style="display:flex;gap:14px;padding-bottom:20px;position:relative">
@@ -180,13 +180,13 @@ document.addEventListener('DOMContentLoaded',function(){setTimeout(_updateMenuAu
         <div style="width:2px;flex:1;background:var(--border);margin-top:6px"></div>
       </div>
       <div style="padding-top:4px">
-        <div style="font-size:13.5px;font-weight:700;color:var(--text);margin-bottom:4px">À partir de 3 000 € : 3%, maximum 1 500 €</div>
-        <div style="font-size:12.5px;color:var(--text2);line-height:1.55">La commission est de <strong>3%</strong> du contrat signé, sans jamais dépasser <strong>1 500 €</strong>. Elle est entièrement à la charge du professionnel, <strong>jamais du particulier</strong>. Nous en reversons la moitié au client qui déclare son contrat.</div>
+        <div style="font-size:13px;font-weight:700;color:var(--text);margin-bottom:4px">À partir de 3 000 € : 3%, maximum 1 500 €</div>
+        <div style="font-size:13px;color:var(--text2);line-height:1.55">La commission est de <strong>3%</strong> du contrat signé, sans jamais dépasser <strong>1 500 €</strong>. Elle est entièrement à la charge du professionnel, <strong>jamais du particulier</strong>. Nous en reversons la moitié au client qui déclare son contrat.</div>
       </div>
     </div>
     <div style="display:flex;gap:14px">
       <div style="flex-shrink:0">
-        <div style="width:32px;height:32px;border-radius:50%;background:#f0f0f0;color:#666;font-size:15px;display:flex;align-items:center;justify-content:center"><i class="ti ti-calculator"></i></div>
+        <div style="width:32px;height:32px;border-radius:50%;background:#eeeff1;color:#5f646d;font-size:15px;display:flex;align-items:center;justify-content:center"><i class="ti ti-calculator"></i></div>
       </div>
       <div style="padding-top:4px">
         <div style="font-size:12px;font-weight:700;color:var(--text2);margin-bottom:4px">Exemple concret</div>
@@ -197,7 +197,7 @@ document.addEventListener('DOMContentLoaded',function(){setTimeout(_updateMenuAu
 
   <!-- Condition -->
   <div style="margin-top:24px;padding-top:20px;border-top:1px solid var(--border);display:flex;gap:10px;align-items:flex-start">
-    <i class="ti ti-circle-check" style="color:#1a8c4e;font-size:16.5px;flex-shrink:0;margin-top:1px"></i>
+    <i class="ti ti-circle-check" style="color:#15803d;font-size:17px;flex-shrink:0;margin-top:1px"></i>
     <div>
       <div style="font-size:12px;font-weight:700;color:var(--text);margin-bottom:3px">Condition d'inscription</div>
       <div style="font-size:12px;color:var(--text2);line-height:1.6"><strong>Notaires et diagnostiqueurs :</strong> inscription gratuite et <strong>aucune commission</strong>, quel que soit le montant.<br><strong>Contrat signé de 3 000 € ou plus :</strong> vous nous le déclarez sous <strong>15 jours</strong>, sinon votre fiche peut être retirée.<br>Tout autre professionnel référencé sur SansAgents accepte ce principe de commission sur les contrats signés via la plateforme. En cas de refus, son profil est retiré de l'annuaire.</div>
@@ -207,37 +207,37 @@ document.addEventListener('DOMContentLoaded',function(){setTimeout(_updateMenuAu
 
 <!-- ─── REJOINDRE ──────────────────────────────────────── -->
 <div id="rejoindre" style="background:#0c1622;padding:44px var(--pad);margin-top:0">
-  <div style="display:inline-flex;align-items:center;gap:6px;background:rgba(232,69,51,0.18);border:1px solid rgba(232,69,51,0.35);border-radius:20px;padding:4px 12px;font-size:11px;font-weight:700;color:#f87364;margin-bottom:12px">
+  <div style="display:inline-flex;align-items:center;gap:6px;background:rgba(232,69,51,0.18);border:1px solid rgba(232,69,51,0.35);border-radius:16px;padding:4px 12px;font-size:12px;font-weight:700;color:#f87364;margin-bottom:12px">
     <i class="ti ti-briefcase"></i> Espace professionnels
   </div>
-  <h2 style="font-size:17.5px;font-weight:800;color:white;line-height:1.25;margin-bottom:8px">Rejoignez le réseau<br>SansAgents</h2>
-  <p style="font-size:12.5px;color:rgba(255,255,255,0.55);line-height:1.5;margin-bottom:20px">Soyez visible auprès des particuliers qui cherchent un notaire, un diagnostiqueur ou un artisan de confiance.</p>
+  <h2 style="font-size:17px;font-weight:800;color:white;line-height:1.25;margin-bottom:8px">Rejoignez le réseau<br>SansAgents</h2>
+  <p style="font-size:13px;color:rgba(255,255,255,.68);line-height:1.5;margin-bottom:20px">Soyez visible auprès des particuliers qui cherchent un notaire, un diagnostiqueur ou un artisan de confiance.</p>
   <div style="display:flex;flex-direction:column;gap:12px;margin-bottom:20px">
     <div style="display:flex;align-items:flex-start;gap:12px">
       <div style="width:28px;height:28px;border-radius:50%;background:var(--red);color:white;font-size:12px;font-weight:700;display:flex;align-items:center;justify-content:center;flex-shrink:0">1</div>
-      <div><div style="font-size:13px;font-weight:700;color:white;margin-bottom:2px">Créez votre profil</div><div style="font-size:11.5px;color:rgba(255,255,255,0.5)">Renseignez votre activité, zone géographique et coordonnées en quelques minutes.</div></div>
+      <div><div style="font-size:13px;font-weight:700;color:white;margin-bottom:2px">Créez votre profil</div><div style="font-size:12px;color:rgba(255,255,255,.68)">Renseignez votre activité, zone géographique et coordonnées en quelques minutes.</div></div>
     </div>
     <div style="display:flex;align-items:flex-start;gap:12px">
       <div style="width:28px;height:28px;border-radius:50%;background:var(--red);color:white;font-size:12px;font-weight:700;display:flex;align-items:center;justify-content:center;flex-shrink:0">2</div>
-      <div><div style="font-size:13px;font-weight:700;color:white;margin-bottom:2px">Vérification SIRET</div><div style="font-size:11.5px;color:rgba(255,255,255,0.5)">Notre équipe contrôle votre numéro SIRET et vos qualifications professionnelles.</div></div>
+      <div><div style="font-size:13px;font-weight:700;color:white;margin-bottom:2px">Vérification SIRET</div><div style="font-size:12px;color:rgba(255,255,255,.68)">Notre équipe contrôle votre numéro SIRET et vos qualifications professionnelles.</div></div>
     </div>
     <div style="display:flex;align-items:flex-start;gap:12px">
       <div style="width:28px;height:28px;border-radius:50%;background:var(--red);color:white;font-size:12px;font-weight:700;display:flex;align-items:center;justify-content:center;flex-shrink:0">3</div>
-      <div><div style="font-size:13px;font-weight:700;color:white;margin-bottom:2px">Badge « Vérifié »</div><div style="font-size:11.5px;color:rgba(255,255,255,0.5)">Votre profil est publié avec le badge de confiance SansAgents.</div></div>
+      <div><div style="font-size:13px;font-weight:700;color:white;margin-bottom:2px">Badge « Vérifié »</div><div style="font-size:12px;color:rgba(255,255,255,.68)">Votre profil est publié avec le badge de confiance SansAgents.</div></div>
     </div>
     <div style="display:flex;align-items:flex-start;gap:12px">
       <div style="width:28px;height:28px;border-radius:50%;background:var(--red);color:white;font-size:12px;font-weight:700;display:flex;align-items:center;justify-content:center;flex-shrink:0">4</div>
-      <div><div style="font-size:13px;font-weight:700;color:white;margin-bottom:2px">Recevez des contacts</div><div style="font-size:11.5px;color:rgba(255,255,255,0.5)">Les particuliers vous contactent directement depuis votre fiche — sans intermédiaire.</div></div>
+      <div><div style="font-size:13px;font-weight:700;color:white;margin-bottom:2px">Recevez des contacts</div><div style="font-size:12px;color:rgba(255,255,255,.68)">Les particuliers vous contactent directement depuis votre fiche — sans intermédiaire.</div></div>
     </div>
     <div style="display:flex;align-items:flex-start;gap:12px">
       <div style="width:28px;height:28px;border-radius:50%;background:var(--red);color:white;font-size:12px;font-weight:700;display:flex;align-items:center;justify-content:center;flex-shrink:0">5</div>
-      <div><div style="font-size:13px;font-weight:700;color:white;margin-bottom:2px">Développez votre activité</div><div style="font-size:11.5px;color:rgba(255,255,255,0.5)">Collectez des avis vérifiés, montez en visibilité et fidélisez votre clientèle.</div></div>
+      <div><div style="font-size:13px;font-weight:700;color:white;margin-bottom:2px">Développez votre activité</div><div style="font-size:12px;color:rgba(255,255,255,.68)">Collectez des avis vérifiés, montez en visibilité et fidélisez votre clientèle.</div></div>
     </div>
   </div>
   <button class="m-btn m-btn-primary m-btn-full" onclick="window.top.location='/inscription-pro'" style="font-size:14px;padding:13px">
     <i class="ti ti-user-plus"></i> Rejoindre le réseau gratuitement
   </button>
-  <p style="text-align:center;font-size:11px;color:rgba(255,255,255,0.35);margin-top:10px">Inscription gratuite · Pas d'engagement</p>
+  <p style="text-align:center;font-size:12px;color:rgba(255,255,255,.68);margin-top:10px">Inscription gratuite · Pas d'engagement</p>
 </div>
 
 <div style="height:20px"></div>
@@ -291,7 +291,7 @@ document.addEventListener('DOMContentLoaded',function(){setTimeout(_updateMenuAu
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.121.0/dist/umd/supabase.js" integrity="sha384-8iyj9fdzaHyaEbnrpV+/XO7DfQDpyCLUCXjvf8ZUSCdo2V6Tl2aFEkgp+PKsaN+p" crossorigin="anonymous"></script>
 <script src="../sa-config.js"></script>
-<script src="../sa-shared.js?v=61"></script>
+<script src="../sa-shared.js?v=62"></script>
 <script>
 var filters = { cat: '', ville: '', note: 0 };
 var allPros = [];
@@ -384,7 +384,7 @@ function renderPros(pros) {
     var init = (p.name || p.nom || 'P').charAt(0).toUpperCase();
     var job = getJob(p);
     var rating = p.reviews > 0 ? (Math.round(p.rating * 10) / 10) : 0;
-    var starsHtml = '<i class="ti ti-star-filled"></i>'.repeat(Math.round(rating)) + '<i class="ti ti-star" style="color:#ddd"></i>'.repeat(5 - Math.round(rating));
+    var starsHtml = '<i class="ti ti-star-filled"></i>'.repeat(Math.round(rating)) + '<i class="ti ti-star" style="color:#b9bdc5"></i>'.repeat(5 - Math.round(rating));
     var desc = p.description || p.desc || 'Ce professionnel n\'a pas encore ajouté de présentation.';
     var ville = p.ville || p.city || '';
     return '<div class="m-pro-card" onclick="seePro(\'' + p.id + '\')">' +
@@ -396,7 +396,7 @@ function renderPros(pros) {
         '</div>' +
         '<div class="m-pro-head-right">' +
           '<div class="m-pro-stars">' + (rating ? starsHtml + ' <span>' + rating.toFixed(1) + '</span>' : '<span>Pas encore d\'avis</span>') + '</div>' +
-          (p.verified && p.siret ? '<span class="m-pro-badge"><i class="ti ti-check" style="font-size:9px"></i> Vérifié</span>' : '') +
+          (p.verified && p.siret ? '<span class="m-pro-badge"><i class="ti ti-check" style="font-size:10px"></i> Vérifié</span>' : '') +
         '</div>' +
       '</div>' +
       '<div class="m-pro-desc">' + desc + '</div>' +

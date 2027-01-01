@@ -22,42 +22,42 @@ gtag('consent', 'default', {'analytics_storage': (localStorage.getItem('sa_conse
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.19.0/dist/tabler-icons.min.css" media="print" onload="this.media='all'"><noscript><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.19.0/dist/tabler-icons.min.css"></noscript>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.121.0/dist/umd/supabase.js" integrity="sha384-8iyj9fdzaHyaEbnrpV+/XO7DfQDpyCLUCXjvf8ZUSCdo2V6Tl2aFEkgp+PKsaN+p" crossorigin="anonymous"></script>
 <script src="sa-config.js"></script>
-<script src="sa-shared.js?v=61"></script>
+<script src="sa-shared.js?v=62"></script>
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
-body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;color:#222;background:#fff;line-height:1.65}
-.sa-legal-top{border-bottom:1px solid #efefef;padding:18px 40px;display:flex;align-items:center;gap:12px}
-.sa-legal-top .sa-logo{background:#E84533;border-radius:8px;width:32px;height:32px;display:flex;align-items:center;justify-content:center;flex-shrink:0;cursor:pointer}
+body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;color:#16181d;background:#fff;line-height:1.65}
+.sa-legal-top{border-bottom:1px solid #eeeff1;padding:18px max(24px,calc(50vw - 740px));display:flex;align-items:center;gap:12px}
+.sa-legal-top .sa-logo{background:#E84533;border-radius:10px;width:32px;height:32px;display:flex;align-items:center;justify-content:center;flex-shrink:0;cursor:pointer}
 .sa-legal-top .sa-logo i{color:white;font-size:15px}
-.sa-legal-top .sa-brand{font-size:15.5px;font-weight:700;color:#111;cursor:pointer}
+.sa-legal-top .sa-brand{font-size:15px;font-weight:700;color:#16181d;cursor:pointer}
 .sa-legal-top .sa-brand span{color:#E84533}
-.sa-legal-back{margin-left:auto;font-size:13px;color:#666;text-decoration:none;display:flex;align-items:center;gap:6px;cursor:pointer}
-.sa-legal-back:hover{color:#E84533}
+.sa-legal-back{margin-left:auto;font-size:13px;color:#5f646d;text-decoration:none;display:flex;align-items:center;gap:6px;cursor:pointer}
+.sa-legal-back:hover{color:#c93a2a}
 .sa-legal-wrap{max-width:680px;margin:0 auto;padding:3rem 24px 5rem}
-.sa-legal-wrap h1{font-size:25px;font-weight:700;letter-spacing:-0.5px;margin-bottom:8px;color:#111;display:flex;align-items:center;gap:12px}
-.sa-legal-wrap h1 i{color:#E84533}
-.sa-legal-sub{font-size:13.5px;color:#888;margin-bottom:2rem;max-width:560px}
-.sa-legal-wrap h2{font-size:15px;font-weight:700;color:#111;margin:1.8rem 0 0.7rem}
-.sa-legal-wrap p{font-size:14px;color:#444;margin-bottom:0.9rem}
-.sa-legal-wrap ul{font-size:14px;color:#444;margin:0 0 0.9rem 1.3rem}
+.sa-legal-wrap h1{font-size:24px;font-weight:700;letter-spacing:-0.5px;margin-bottom:8px;color:#16181d;display:flex;align-items:center;gap:12px}
+.sa-legal-wrap h1 i{color:#c93a2a}
+.sa-legal-sub{font-size:13px;color:#5f646d;margin-bottom:2rem;max-width:560px}
+.sa-legal-wrap h2{font-size:15px;font-weight:700;color:#16181d;margin:1.8rem 0 0.7rem}
+.sa-legal-wrap p{font-size:14px;color:#3a3e46;margin-bottom:0.9rem}
+.sa-legal-wrap ul{font-size:14px;color:#3a3e46;margin:0 0 0.9rem 1.3rem}
 .sa-legal-wrap li{margin-bottom:0.4rem}
-.sa-report-form{border:1px solid #eee;border-radius:14px;padding:1.6rem;margin-top:1.5rem;background:#fafafa}
+.sa-report-form{border:1px solid #eeeff1;border-radius:16px;padding:1.6rem;margin-top:1.5rem;background:#f6f7f9}
 .sa-report-form .field-group{margin-bottom:14px}
-.sa-report-form label{display:block;font-size:12.5px;font-weight:600;color:#333;margin-bottom:5px}
-.sa-report-form input,.sa-report-form textarea{width:100%;padding:10px 12px;border:1px solid #ddd;border-radius:8px;font-size:13.5px;font-family:inherit}
+.sa-report-form label{display:block;font-size:13px;font-weight:600;color:#3a3e46;margin-bottom:5px}
+.sa-report-form input,.sa-report-form textarea{width:100%;padding:10px 12px;border:1px solid #e6e7ea;border-radius:10px;font-size:13px;font-family:inherit}
 .sa-report-form textarea{min-height:90px;resize:vertical}
-.sa-report-form button{background:#E84533;color:#fff;border:none;padding:11px 22px;border-radius:9px;font-size:13.5px;font-weight:700;cursor:pointer;font-family:inherit}
+.sa-report-form button{background:#D93B29;color:#fff;border:none;padding:11px 22px;border-radius:10px;font-size:13px;font-weight:700;cursor:pointer;font-family:inherit}
 .sa-report-form button:hover{background:#c93a2a}
-.sa-legal-foot{border-top:1px solid #efefef;padding:2rem 24px;text-align:center}
-.sa-legal-foot a{color:#888;font-size:12.5px;text-decoration:none;margin:0 10px;cursor:pointer}
-.sa-legal-foot a:hover{color:#E84533}
-.sa-report-login{border:1px solid #eee;border-radius:14px;padding:1.6rem;margin-top:1.5rem;background:#fafafa;text-align:center}
-.sa-report-login p{font-size:13.5px;color:#555;margin-bottom:14px}
-.sa-report-login button{background:#E84533;color:#fff;border:none;padding:11px 24px;border-radius:9px;font-size:13.5px;font-weight:700;cursor:pointer;font-family:inherit}
+.sa-legal-foot{border-top:1px solid #eeeff1;padding:2rem 24px;text-align:center}
+.sa-legal-foot a{color:#5f646d;font-size:13px;text-decoration:none;margin:0 10px;cursor:pointer}
+.sa-legal-foot a:hover{color:#c93a2a}
+.sa-report-login{border:1px solid #eeeff1;border-radius:16px;padding:1.6rem;margin-top:1.5rem;background:#f6f7f9;text-align:center}
+.sa-report-login p{font-size:13px;color:#3a3e46;margin-bottom:14px}
+.sa-report-login button{background:#D93B29;color:#fff;border:none;padding:11px 24px;border-radius:10px;font-size:13px;font-weight:700;cursor:pointer;font-family:inherit}
 .sa-report-login button:hover{background:#c93a2a}
 @media(max-width:600px){.sa-legal-top{padding:16px 20px}}
 </style>
-<link rel="stylesheet" href="sa-mobile.css?v=5">
+<link rel="stylesheet" href="sa-mobile.css?v=6">
 <link rel="stylesheet" href="/sa-type.css?v=1">
 </head>
 <body>
@@ -80,7 +80,7 @@ body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Ar
   </ul>
 
   <h2>Que se passe-t-il après votre signalement ?</h2>
-  <p>Notre équipe vérifie chaque signalement sous 48h. Si le signalement est confirmé, l'annonce ou le profil concerné est retiré immédiatement et le compte associé est suspendu, conformément à nos <a href="cgu" style="color:#E84533;font-weight:600">CGU</a>.</p>
+  <p>Notre équipe vérifie chaque signalement sous 48h. Si le signalement est confirmé, l'annonce ou le profil concerné est retiré immédiatement et le compte associé est suspendu, conformément à nos <a href="cgu" style="color:#c93a2a;font-weight:600">CGU</a>.</p>
 
   <div class="sa-report-login" id="repLoginGate" style="display:none">
     <p>Pour éviter les signalements abusifs anonymes, connectez-vous avant d'envoyer un signalement.</p>
@@ -100,14 +100,14 @@ body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Ar
       <label>Votre e-mail (pour vous tenir informé, facultatif)</label>
       <input type="email" id="repEmail" placeholder="vous@exemple.fr">
     </div>
-    <div id="repError" style="display:none;margin-bottom:14px;background:#fff5f4;border:1px solid #ffc5bd;border-radius:8px;padding:10px 12px;font-size:13px;color:#E84533"></div>
+    <div id="repError" style="display:none;margin-bottom:14px;background:#fff5f4;border:1px solid #ffd8d3;border-radius:10px;padding:10px 12px;font-size:13px;color:#c93a2a"></div>
     <button id="repBtn" onclick="sendReport()"><i class="ti ti-send"></i> Envoyer le signalement</button>
   </div>
 
   <div id="repSuccess" style="display:none;text-align:center;padding:2.5rem 0 1rem">
-    <div style="width:64px;height:64px;border-radius:50%;background:#ecfdf5;border:2px solid #6ee7b7;display:flex;align-items:center;justify-content:center;margin:0 auto 18px;font-size:23.5px;color:#1a8c4e"><i class="ti ti-check"></i></div>
-    <h2 style="font-size:17px;font-weight:800;color:#111;margin-bottom:8px">Signalement envoyé</h2>
-    <p style="font-size:13.5px;color:#777">Merci, notre équipe l'examinera sous 48h.</p>
+    <div style="width:64px;height:64px;border-radius:50%;background:#eaf7ef;border:2px solid #bfe5cd;display:flex;align-items:center;justify-content:center;margin:0 auto 18px;font-size:24px;color:#15803d"><i class="ti ti-check"></i></div>
+    <h2 style="font-size:17px;font-weight:800;color:#16181d;margin-bottom:8px">Signalement envoyé</h2>
+    <p style="font-size:13px;color:#5f646d">Merci, notre équipe l'examinera sous 48h.</p>
   </div>
 </div>
 
