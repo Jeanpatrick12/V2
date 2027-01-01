@@ -32,8 +32,8 @@ gtag('consent', 'default', {'analytics_storage': (localStorage.getItem('sa_conse
 <!-- Leaflet est chargé à la demande (voir loadLeaflet()) uniquement quand la vue carte est ouverte -->
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.121.0/dist/umd/supabase.js" integrity="sha384-8iyj9fdzaHyaEbnrpV+/XO7DfQDpyCLUCXjvf8ZUSCdo2V6Tl2aFEkgp+PKsaN+p" crossorigin="anonymous"></script>
 <script src="sa-config.js"></script>
-<script src="sa-shared.js?v=55"></script>
-<script src="sa-poi.js?v=2"></script>
+<script src="sa-shared.js?v=56"></script>
+<script src="sa-poi.js?v=3"></script>
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
 body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;color:#111;background:#fff;overflow-x:hidden}
@@ -1210,7 +1210,6 @@ function setResultsMode(mode) {
 function initMap() {
   if (saMap) { markMapProgrammatic(); setTimeout(function(){ markMapProgrammatic(); saMap.invalidateSize(); }, 0); return; }
   saMap = L.map('saMap', { zoomControl:false, scrollWheelZoom:true }).setView([46.6, 2.4], 6);
-  L.control.zoom({ position: 'bottomleft' }).addTo(saMap);
   saMap.attributionControl.setPrefix(false);
   SA.addBaseMap(saMap);
   poiCouches = SAPOI.attacher(saMap, document.getElementById('poiPanelBody'), markMapProgrammatic, { zone: document.getElementById('mapViewContainer'), position: 'bottomleft' });
