@@ -43,7 +43,7 @@ Deno.serve(async (req) => {
 
     const { data: pro, error: proErr } = await supabase
       .from('pros')
-      .select('name, email')
+      .select('name, email, job')
       .eq('id', contact.pro_id)
       .single()
 
@@ -74,6 +74,7 @@ Deno.serve(async (req) => {
       <p style="color:#999;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;margin:0 0 10px">Message</p>
       <p style="color:#111;font-size:14px;line-height:1.65;margin:0;white-space:pre-wrap">${esc(messageText)}</p>
     </div>
+    ${/nota(ire|rial)|diagnosti/i.test(pro.job || '') ? '' : `<p style="color:#555;font-size:13px;line-height:1.6;margin:0 0 14px">Si vous signez un contrat de 3 000 € ou plus, déclarez-le sous 15 jours à <a href="mailto:contact@sansagents.fr" style="color:#c93a2a">contact@sansagents.fr</a> (<a href="https://sansagents.fr/cgu" style="color:#c93a2a">conditions</a>).</p>`}
     <p style="color:#999;font-size:11.5px;line-height:1.6;margin:0">Répondez directement à cet email pour recontacter ${esc(senderName)}.</p>
   </div>
   <div style="border-top:1px solid #efefef;padding:16px 24px;background:#fafafa">
