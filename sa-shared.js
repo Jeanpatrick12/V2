@@ -1288,7 +1288,7 @@
   function timeAgo(input) {
     if (!input) return "";
     var ts = typeof input === "number" ? input : new Date(input).getTime();
-    if (!ts) return "";
+    if (!ts || ts < 1e12) return ""; // annonces de démonstration : date fictive
     var day = 86400000;
     var d = Math.floor((Date.now() - ts) / day);
     if (d <= 0) return "Aujourd'hui";

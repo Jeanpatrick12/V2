@@ -6,36 +6,39 @@
    lieux sans nom et les activités sans rapport avec la vie quotidienne sont
    écartés. Geoapify compte 1 crédit par tranche de 20 résultats : on ne
    redemande donc pas une zone déjà chargée.
+   maxKm2 = surface de carte au-delà de laquelle un type n'est plus affiché :
+   large pour ce qu'on accepte d'aller chercher loin (lycée, gare, hôpital),
+   petite pour ce qui ne sert qu'à pied (arrêt de bus).
    ═══════════════════════════════════════════════════════════════════ */
 window.SAPOI = (function () {
   const COUCHES = {
     transports: [
-      { id: "train", nom: "Gare", pl: "gares", couleur: "#1f2937", icone: "ti-train", cat: "public_transport.train" },
-      { id: "metro", nom: "Métro", pl: "stations de métro", couleur: "#0b5cad", lettre: "M", cat: "public_transport.subway,public_transport.light_rail" },
-      { id: "tram", nom: "Tram", pl: "arrêts de tram", couleur: "#7c3aed", lettre: "T", cat: "public_transport.tram" },
-      { id: "bus", nom: "Bus", pl: "arrêts de bus", couleur: "#c27803", icone: "ti-bus", cat: "public_transport.bus", petit: true, maxKm2: 22 }
+      { id: "train", nom: "Gare", pl: "gares", couleur: "#1f2937", icone: "ti-train", cat: "public_transport.train", maxKm2: 12000 },
+      { id: "metro", nom: "Métro", pl: "stations de métro", couleur: "#0b5cad", lettre: "M", cat: "public_transport.subway,public_transport.light_rail", maxKm2: 400 },
+      { id: "tram", nom: "Tram", pl: "arrêts de tram", couleur: "#7c3aed", lettre: "T", cat: "public_transport.tram", maxKm2: 400 },
+      { id: "bus", nom: "Bus", pl: "arrêts de bus", couleur: "#c27803", icone: "ti-bus", cat: "public_transport.bus", petit: true, maxKm2: 60 }
     ],
     commerces: [
-      { id: "super", nom: "Supermarché", pl: "supermarchés", couleur: "#15803d", icone: "ti-shopping-cart", cat: "commercial.supermarket" },
-      { id: "marche", nom: "Marché", pl: "marchés", couleur: "#0f766e", icone: "ti-basket", cat: "commercial.marketplace" },
-      { id: "boulangerie", nom: "Boulangerie", pl: "boulangeries", couleur: "#b45309", icone: "ti-bread", cat: "commercial.food_and_drink.bakery", petit: true, maxKm2: 22 },
-      { id: "epicerie", nom: "Épicerie", pl: "épiceries", couleur: "#4d7c0f", icone: "ti-building-store", cat: "commercial.convenience", petit: true, maxKm2: 22 }
+      { id: "super", nom: "Supermarché", pl: "supermarchés", couleur: "#15803d", icone: "ti-shopping-cart", cat: "commercial.supermarket", maxKm2: 1500 },
+      { id: "marche", nom: "Marché", pl: "marchés", couleur: "#0f766e", icone: "ti-basket", cat: "commercial.marketplace", maxKm2: 1500 },
+      { id: "boulangerie", nom: "Boulangerie", pl: "boulangeries", couleur: "#b45309", icone: "ti-bread", cat: "commercial.food_and_drink.bakery", petit: true, maxKm2: 400 },
+      { id: "epicerie", nom: "Épicerie", pl: "épiceries", couleur: "#4d7c0f", icone: "ti-building-store", cat: "commercial.convenience", petit: true, maxKm2: 150 }
     ],
     sante: [
-      { id: "hopital", nom: "Hôpital ou clinique", pl: "hôpitaux et cliniques", couleur: "#be123c", icone: "ti-building-hospital", cat: "healthcare.hospital" },
-      { id: "pharmacie", nom: "Pharmacie", pl: "pharmacies", couleur: "#16803c", icone: "ti-pill", cat: "healthcare.pharmacy" },
-      { id: "medecin", nom: "Médecin ou centre de santé", pl: "médecins et centres de santé", couleur: "#e0245e", icone: "ti-stethoscope", cat: "healthcare.clinic_or_praxis.general", petit: true },
-      { id: "dentiste", nom: "Dentiste", pl: "dentistes", couleur: "#0e7490", icone: "ti-dental", cat: "healthcare.dentist", petit: true }
+      { id: "hopital", nom: "Hôpital ou clinique", pl: "hôpitaux et cliniques", couleur: "#be123c", icone: "ti-building-hospital", cat: "healthcare.hospital", maxKm2: 12000 },
+      { id: "pharmacie", nom: "Pharmacie", pl: "pharmacies", couleur: "#16803c", icone: "ti-pill", cat: "healthcare.pharmacy", maxKm2: 1500 },
+      { id: "medecin", nom: "Médecin ou centre de santé", pl: "médecins et centres de santé", couleur: "#e0245e", icone: "ti-stethoscope", cat: "healthcare.clinic_or_praxis.general", petit: true, maxKm2: 150 },
+      { id: "dentiste", nom: "Dentiste", pl: "dentistes", couleur: "#0e7490", icone: "ti-dental", cat: "healthcare.dentist", petit: true, maxKm2: 100 }
     ],
-    parcs: [{ id: "parc", nom: "Parc ou jardin", pl: "parcs et jardins", couleur: "#2b9e6f", icone: "ti-trees", cat: "leisure.park" }],
-    universites: [{ id: "sup", nom: "Enseignement supérieur", pl: "établissements supérieurs", couleur: "#7c3aed", icone: "ti-building-bank", cat: "education.university,education.college" }],
+    parcs: [{ id: "parc", nom: "Parc ou jardin", pl: "parcs et jardins", couleur: "#2b9e6f", icone: "ti-trees", cat: "leisure.park", maxKm2: 200 }],
+    universites: [{ id: "sup", nom: "Enseignement supérieur", pl: "établissements supérieurs", couleur: "#7c3aed", icone: "ti-building-bank", cat: "education.university,education.college", maxKm2: 12000 }],
     ecoles: [
-      { id: "ecole", nom: "École", pl: "écoles", couleur: "#1e6abf", icone: "ti-school", petit: true },
-      { id: "college", nom: "Collège", pl: "collèges", couleur: "#0e7490", lettre: "C" },
-      { id: "lycee", nom: "Lycée", pl: "lycées", couleur: "#1e3a8a", lettre: "L" }
+      { id: "ecole", nom: "École", pl: "écoles", couleur: "#1e6abf", icone: "ti-school", petit: true, maxKm2: 900 },
+      { id: "college", nom: "Collège", pl: "collèges", couleur: "#0e7490", lettre: "C", maxKm2: 2500 },
+      { id: "lycee", nom: "Lycée", pl: "lycées", couleur: "#1e3a8a", lettre: "L", maxKm2: 12000 }
     ]
   };
-  const KM2_MAX = 130, esc = function (s) { return SA.escapeHtml(String(s)); };
+  const esc = function (s) { return SA.escapeHtml(String(s)); };
   const SUPERIEUR = /universit|facult|\bufr\b|\biut\b|polytech|sciences po|\binsa\b|\biae\b|\binsp[ée]|arts et m[ée]tiers|[ée]cole (nationale |r[ée]gionale )?sup[ée]rieure|institut (national|sup[ée]rieur|catholique)|beaux-arts|grande [ée]cole/i;
   const PAS_SANTE = /hypno|sophro|naturo|ost[ée]o|r[ée]flexo|bien-[êe]tre|massage|psych|magn[ée]t|[ée]nerg/i;
 
@@ -76,7 +79,7 @@ window.SAPOI = (function () {
     features.forEach(function (f) {
       const p = f.properties || {}, raw = (p.datasource && p.datasource.raw) || {}, nom = (p.name || "").trim();
       const t = type(key, p.categories || [], types), g = f.geometry && f.geometry.coordinates;
-      if (!nom || !t || !g) return;
+      if (!nom || !t || !g || (p.country_code && p.country_code !== "fr")) return;
       if (Object.keys(raw).some(function (k) { return /^(disused|abandoned|construction|proposed):/.test(k); })) return;
       if (key === "universites" && !(raw["ref:UAI"] || SUPERIEUR.test(nom))) return;
       if (key === "sante" && t.id !== "hopital" && t.id !== "pharmacie" && PAS_SANTE.test(nom)) return;
@@ -102,12 +105,17 @@ window.SAPOI = (function () {
     return { lieux: nettoyer(key, f, types), complet: f.length < limite };
   }
 
-  async function ecoles(s, w, n, e) {
-    const q = "in_bbox(position," + [s, w, n, e].map(function (x) { return x.toFixed(5); }).join(",") + ") and type_etablissement in ('Ecole','Collège','Lycée') and etat='OUVERT'";
-    const d = await json("https://data.education.gouv.fr/api/explore/v2.1/catalog/datasets/fr-en-annuaire-education/exports/json?limit=600&select=" +
-      encodeURIComponent("nom_etablissement,type_etablissement,statut_public_prive,ecole_maternelle,ecole_elementaire,voie_generale,voie_technologique,voie_professionnelle,latitude,longitude") + "&where=" + encodeURIComponent(q));
+  const CHAMPS = "nom_etablissement,type_etablissement,statut_public_prive,ecole_maternelle,ecole_elementaire,voie_generale,voie_technologique,voie_professionnelle,latitude,longitude";
+  async function ecoles(s, w, n, e, ids) {
+    const noms = { ecole: "Ecole", college: "Collège", lycee: "Lycée" };
+    const q = "in_bbox(position," + [s, w, n, e].map(function (x) { return x.toFixed(5); }).join(",") + ") and type_etablissement in (" + ids.map(function (i) { return "'" + noms[i] + "'"; }).join(",") + ") and etat='OUVERT'";
+    const d = await json("https://data.education.gouv.fr/api/explore/v2.1/catalog/datasets/fr-en-annuaire-education/exports/json?limit=2000&select=" +
+      encodeURIComponent(CHAMPS) + "&where=" + encodeURIComponent(q));
+    return { lieux: lireEcoles(d), complet: d.length < 2000 };
+  }
+  function lireEcoles(d) {
     const T = COUCHES.ecoles, vrai = function (v) { return v === 1 || v === "1"; };
-    const lieux = d.filter(function (r) { return r.latitude && r.longitude && r.nom_etablissement; }).map(function (r) {
+    return d.filter(function (r) { return r.latitude && r.longitude && r.nom_etablissement; }).map(function (r) {
       const t = r.type_etablissement === "Collège" ? T[1] : r.type_etablissement === "Lycée" ? T[2] : T[0], det = [];
       if (t === T[0]) {
         if (vrai(r.ecole_maternelle)) det.push("maternelle");
@@ -120,23 +128,34 @@ window.SAPOI = (function () {
       const statut = r.statut_public_prive === "Privé" ? "privé" : r.statut_public_prive === "Public" ? "public" : "";
       return { type: t, nom: r.nom_etablissement, lat: r.latitude, lng: r.longitude, lignes: [], detail: [det.join(" et "), statut].filter(Boolean).join(", ") };
     });
-    return { lieux: lieux, complet: d.length < 600 };
+  }
+  // L'établissement le plus proche, sans limite de commune (50 km).
+  async function ecoleProche(nom, lat, lng) {
+    const pt = "geom'POINT(" + lng.toFixed(5) + " " + lat.toFixed(5) + ")'";
+    const d = await json("https://data.education.gouv.fr/api/explore/v2.1/catalog/datasets/fr-en-annuaire-education/records?limit=3&select=" + encodeURIComponent(CHAMPS) +
+      "&where=" + encodeURIComponent("type_etablissement='" + nom + "' and etat='OUVERT' and within_distance(position, " + pt + ", 50km)") + "&order_by=" + encodeURIComponent("distance(position, " + pt + ")"));
+    return lireEcoles(d.results || []);
   }
 
   function style() {
     if (document.getElementById("saPoiCss")) return;
     const st = document.createElement("style"); st.id = "saPoiCss";
-    st.textContent = ".sapoi{box-sizing:border-box;height:24px;min-width:24px;border-radius:12px;padding:0 4px;display:inline-flex;align-items:center;justify-content:center;color:#fff;font:800 11.5px/1 -apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Arial,sans-serif;border:2px solid #fff;box-shadow:0 2px 6px rgba(0,0,0,.28);white-space:nowrap;position:absolute;left:0;top:0;transform:translate(-50%,-50%)}" +
+    st.textContent = ".sapoi{box-sizing:border-box;height:24px;min-width:24px;border-radius:12px;padding:0 4px;display:inline-flex;align-items:center;justify-content:center;color:#fff;font:800 11.5px/1 Figtree,-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Arial,sans-serif;border:2px solid #fff;box-shadow:0 2px 6px rgba(0,0,0,.28);white-space:nowrap;position:absolute;left:0;top:0;transform:translate(-50%,-50%)}" +
       ".sapoi i{font-size:13px}.sapoi.p{height:19px;min-width:19px;padding:0 2px;border-width:1.5px}.sapoi.p i{font-size:10.5px}" +
-      ".sapoi-pop{font:13px/1.45 -apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Arial,sans-serif;color:#333}.sapoi-pop b{display:block;font-size:14px;color:#111}" +
+      ".sapoi-pop{font:13px/1.45 Figtree,-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Arial,sans-serif;color:#333}.sapoi-pop b{display:block;font-size:14px;color:#111}" +
       ".sapoi-l{display:inline-block;background:#eef0f3;color:#222;border-radius:5px;padding:1px 6px;margin:4px 4px 0 0;font-weight:700;font-size:12px}" +
-      ".sapoi-info{font:500 11.5px/1.45 -apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Arial,sans-serif;color:#666;margin-top:8px;padding-top:8px;border-top:1px solid #eee;max-width:190px}.sapoi-info:empty{display:none}" +
-      ".sapoi-pres{margin-top:14px;border:1px solid #ececef;border-radius:14px;overflow:hidden}.sapoi-pres:empty{display:none}.sapoi-pres h3{font-size:14px;margin:0;padding:13px 16px;background:#fafafa;border-bottom:1px solid #f0f0f2;color:#111}" +
-      ".sapoi-li{display:flex;align-items:center;gap:12px;padding:10px 16px;border-bottom:1px solid #f3f3f5;font-size:13.5px;line-height:1.4;color:#222}.sapoi-li .sapoi{position:static;transform:none;box-shadow:none;flex-shrink:0}.sapoi-li span.t{flex:1;min-width:0}.sapoi-li small{display:block;color:#777;font-size:12px}.sapoi-li em{font-style:normal;color:#444;font-weight:600;white-space:nowrap;font-variant-numeric:tabular-nums}" +
-      ".sapoi-pres p{margin:0;padding:10px 16px;font-size:11.5px;line-height:1.5;color:#777}";
-    st.textContent += ".sapoi-titre{display:flex;align-items:center;gap:6px;width:100%;border:none;background:none;padding:0;margin:0 0 6px;font:700 12.5px/1.3 -apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Arial,sans-serif;color:#222;cursor:pointer;text-align:left;min-height:28px;white-space:nowrap}@media(max-width:768px){.leaflet-bottom .sapoi-grand{margin-bottom:42px!important}.sapoi-titre{font-size:12px;gap:4px}}.sapoi-titre i{font-size:15px;color:#E84533}.sapoi-titre i:last-child{margin-left:auto;color:#555;transition:transform .15s}.sapoi-plie .sapoi-titre{margin:0}.sapoi-plie .sapoi-titre i:last-child{transform:rotate(180deg)}.sapoi-plie>:not(.sapoi-titre){display:none!important}" +
+      ".sapoi-info{font:500 11.5px/1.45 Figtree,-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Arial,sans-serif;color:#666;margin-top:8px;padding-top:8px;border-top:1px solid #eee;max-width:190px}.sapoi-info:empty{display:none}" +
+      ".sapoi-pres{margin-top:14px;border:1px solid #e6e7ea;border-radius:16px;overflow:hidden auto;background:#fff}.sapoi-pres:empty{display:none}.sapoi-pres h3{font-size:13px;font-weight:700;margin:0;padding:16px 18px 6px;color:#5f646d}" +
+      "button.sapoi-li{width:100%;border:none;background:none;font-family:inherit;text-align:left;cursor:pointer}button.sapoi-li:hover{background:#f6f7f9}button.sapoi-li.on{background:#eaf1ff}button.sapoi-li:focus-visible{outline:2px solid #1d4ed8;outline-offset:-2px}" +
+      ".sapoi-li{display:flex;align-items:center;gap:12px;padding:9px 18px;font-size:15px;font-weight:600;line-height:1.35;color:#16181d}.sapoi-li .sapoi{position:static;transform:none;box-shadow:none;border:none;flex-shrink:0;width:30px;height:30px;padding:0;border-radius:9px;font-size:13px}.sapoi-li .sapoi i{font-size:16px}" +
+      ".sapoi-li span.t{flex:1;min-width:0}.sapoi-li small{display:block;font-size:13px;font-weight:400;color:#5f646d;margin-top:1px}.sapoi-li em{font-style:normal;text-align:right;white-space:nowrap;flex-shrink:0}.sapoi-li em b{font-size:15px;font-weight:700}" +
+      ".sapoi-moi{padding:16px 18px 12px;background:#f6f7f9;position:relative}.sapoi-moi label{display:block;font-size:15px;font-weight:700;color:#16181d;margin-bottom:8px}.sapoi-moi .c{display:flex;align-items:center;gap:9px;background:#fff;border:1.5px solid #cfd2d8;border-radius:11px;padding:0 13px}.sapoi-moi .c:focus-within{border-color:#1d4ed8}.sapoi-moi .c i{color:#5f646d;font-size:17px}" +
+      ".sapoi-moi input{flex:1;min-width:0;border:none;outline:none;background:none;font-family:inherit;font-size:16px;height:44px;color:#16181d}.sapoi-moi input::placeholder{color:#6b7079}.sapoi-moi .s button{display:block;width:100%;text-align:left;border:none;background:#fff;border-bottom:1px solid #eee;padding:11px 13px;font-family:inherit;font-size:14.5px;color:#16181d;cursor:pointer}.sapoi-moi .s button:hover{background:#eaf1ff}.sapoi-moi .s p{padding:9px 0 0}" +
+      ".sapoi-moi .r{display:flex;align-items:center;margin:6px -18px 0}.sapoi-moi .r:empty{display:none}.sapoi-moi .r .sapoi-li{flex:1;min-width:0;padding-right:6px}.sapoi-moi .r .t{overflow-wrap:anywhere}.sapoi-moi .x{border:none;background:none;padding:10px 14px 10px 4px;color:#5f646d;cursor:pointer;font-size:16px}" +
+      ".sapoi-pres p{margin:0;padding:12px 18px 16px;font-size:13px;line-height:1.5;color:#5f646d}";
+    st.textContent += ".sapoi-titre{display:flex;align-items:center;gap:6px;width:100%;border:none;background:none;padding:0;margin:0 0 6px;font:700 12.5px/1.3 Figtree,-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Arial,sans-serif;color:#222;cursor:pointer;text-align:left;min-height:28px;white-space:nowrap}@media(max-width:768px){.leaflet-bottom .sapoi-grand{margin-bottom:42px!important}.sapoi-titre{font-size:12px;gap:4px}}.sapoi-titre i{font-size:15px;color:#E84533}.sapoi-titre i:last-child{margin-left:auto;color:#555;transition:transform .15s}.sapoi-plie .sapoi-titre{margin:0}.sapoi-plie .sapoi-titre i:last-child{transform:rotate(180deg)}.sapoi-plie>:not(.sapoi-titre){display:none!important}" +
       ".sapoi-oeil{display:none;align-items:center;gap:6px;width:100%;margin-top:8px;padding:7px 9px;border:1px solid #dcdde1;border-radius:8px;background:#fff;color:#333;font-weight:600;font-size:12px;line-height:1.3;text-align:left;font-family:inherit;cursor:pointer}.sapoi-oeil.oui{display:flex}" +
-      ".sapoi-grand{display:flex!important;align-items:center;gap:6px;height:38px;padding:0 13px;border:none;border-radius:10px;background:#fff;color:#222;font:700 12.5px/1 -apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Arial,sans-serif;box-shadow:0 2px 10px rgba(15,20,25,.25);cursor:pointer}.sapoi-grand i{font-size:17px}.sapoi-grand:hover{color:#E84533}" +
+      ".sapoi-grand{display:flex!important;align-items:center;gap:6px;height:38px;padding:0 13px;border:none;border-radius:10px;background:#fff;color:#222;font:700 12.5px/1 Figtree,-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Arial,sans-serif;box-shadow:0 2px 10px rgba(15,20,25,.25);cursor:pointer}.sapoi-grand i{font-size:17px}.sapoi-grand:hover{color:#E84533}" +
       ".sapoi-plein{position:fixed!important;inset:0!important;width:100%!important;height:100%!important;max-width:none!important;max-height:none!important;min-height:0!important;margin:0!important;border:none!important;border-radius:0!important;z-index:100000!important;background:#eef1f3}.sapoi-plein .leaflet-container{height:100%!important}body.sapoi-fixe{overflow:hidden!important}";
     document.head.appendChild(st);
   }
@@ -233,30 +252,42 @@ window.SAPOI = (function () {
     function dessiner(key) {
       const c = actives[key], b = map.getBounds().pad(0.15), vus = {}, ids = c.types;
       c.groupe.clearLayers();
-      c.lieux.forEach(function (l) {
+      // Vue large : on n'empile pas les icônes. Les lieux importants passent
+      // d'abord, ceux qui les recouvriraient attendent le zoom suivant.
+      const places = [], centre = map.getCenter(); let caches2 = 0;
+      c.lieux.slice().sort(function (x, y) {
+        return (x.type.petit ? 1 : 0) - (y.type.petit ? 1 : 0) || metres(centre.lat, centre.lng, x.lat, x.lng) - metres(centre.lat, centre.lng, y.lat, y.lng);
+      }).forEach(function (l) {
         if (ids.indexOf(l.type.id) < 0 || !b.contains([l.lat, l.lng])) return;
         if (map.getBounds().contains([l.lat, l.lng])) vus[l.type.id] = (vus[l.type.id] || 0) + 1;
+        const q = map.latLngToContainerPoint([l.lat, l.lng]);
+        if (map.getZoom() < 16 && places.some(function (o) { return Math.abs(o.x - q.x) < 22 && Math.abs(o.y - q.y) < 22; })) { caches2++; return; }
+        places.push(q);
         L.marker([l.lat, l.lng], { icon: L.divIcon({ className: "", html: pastille(l), iconSize: [0, 0] }), title: l.nom, zIndexOffset: l.type.petit ? -200 : 0 })
           .bindPopup(fiche(l), { closeButton: false, offset: [0, -6], autoPan: false }).addTo(c.groupe);
       });
       const liste = COUCHES[key].filter(function (t) { return vus[t.id]; }).map(function (t) { return vus[t.id] + " " + (vus[t.id] > 1 ? t.pl : t.nom.toLowerCase()); });
       const caches = COUCHES[key].filter(function (t) { return ids.indexOf(t.id) < 0; });
       c.texte = (liste.length ? liste.join(", ") : caches.length ? "" : "Aucun résultat ici (" + COUCHES[key][0].pl + ")") + (c.complet ? "" : " (liste partielle, zoomez)") +
-        (caches.length ? (liste.length ? ". " : "") + "Zoomez pour voir : " + caches.map(function (t) { return t.pl; }).join(", ") : "");
+        (caches.length ? (liste.length ? ". " : "") + "Zoomez pour voir : " + caches.map(function (t) { return t.pl; }).join(", ") : "") +
+        (caches2 > 5 ? ". Zoomez pour toutes les voir" : "");
       dire();
+      // Fiche annonce : rien autour du bien ? On élargit tout seul.
+      if (c.chercher && !liste.length && map.getZoom() > 9) map.setZoom(map.getZoom() - 1);
+      else c.chercher = false;
     }
     async function charger(key) {
       const c = actives[key]; if (!c) return;
       const b = map.getBounds(), surface = km2(b);
-      if (surface > KM2_MAX) { c.groupe.clearLayers(); c.texte = "Zoomez pour voir les " + COUCHES[key][0].pl; c.types = []; return dire(); }
-      const types = COUCHES[key].filter(function (t) { return !t.maxKm2 || surface <= t.maxKm2; }), ids = types.map(function (t) { return t.id; });
+      if (!COUCHES[key].some(function (t) { return surface <= t.maxKm2; })) { c.groupe.clearLayers(); c.texte = "Zoomez pour voir les " + COUCHES[key][0].pl; c.types = []; return dire(); }
+      const types = COUCHES[key].filter(function (t) { return surface <= t.maxKm2; }), ids = types.map(function (t) { return t.id; });
       const couvert = c.zone && c.zone.contains(b) && (c.complet || c.surface <= surface) && ids.every(function (i) { return c.charges.indexOf(i) >= 0; });
       c.types = ids;
       if (couvert) return dessiner(key);
       const z = b.pad(0.2), tour = ++c.tour, r = [z.getSouth(), z.getWest(), z.getNorth(), z.getEast()];
       try {
-        const res = key === "ecoles" ? await ecoles(r[0], r[1], r[2], r[3])
-          : await geoapify(key, "rect:" + [r[1], r[0], r[3], r[2]].map(function (x) { return x.toFixed(5); }).join(","), types, 500);
+        const res = key === "ecoles" ? await ecoles(r[0], r[1], r[2], r[3], ids)
+          : await geoapify(key, "rect:" + [r[1], r[0], r[3], r[2]].map(function (x) { return x.toFixed(5); }).join(","), types, 400, map.getCenter().lng.toFixed(4) + "," + map.getCenter().lat.toFixed(4));
         if (actives[key] !== c || tour !== c.tour) return;
         c.lieux = res.lieux; c.complet = res.complet; c.zone = z; c.surface = surface; c.charges = ids;
         dessiner(key);
@@ -277,41 +308,128 @@ window.SAPOI = (function () {
           return;
         }
         if (actives[key]) return;
-        actives[key] = { groupe: L.layerGroup().addTo(map), lieux: [], charges: [], types: [], tour: 0, texte: "Chargement…", complet: true };
+        actives[key] = { groupe: L.layerGroup().addTo(map), lieux: [], charges: [], types: [], tour: 0, chercher: !!opt.elargir, texte: "Chargement…", complet: true };
         masquer(false);
         dire();
         if (key === "ecoles") map.attributionControl.addAttribution("Éducation nationale");
-        if (map.getZoom() < 14 && avantZoom) { avantZoom(); map.setView(map.getCenter(), 14, { animate: false }); }
+        if (map.getZoom() < 11 && avantZoom) { avantZoom(); map.setView(map.getCenter(), 12, { animate: false }); }
         charger(key);
       }
     };
   }
 
-  // Fiche annonce : les lieux les plus proches, calculés depuis le centre de la
-  // zone affichée (jamais l'adresse exacte). Chargé seulement quand on y arrive.
-  function proximite(el, lat, lng) {
+  // Itinéraires : service public de l'IGN (gratuit, sans clé, environ 10 appels
+  // par seconde) : trois à la fois au plus.
+  const file = []; let encours = 0;
+  function suivant() {
+    if (encours >= 3 || !file.length) return;
+    const x = file.shift(); encours++;
+    json(x.url).then(x.ok, x.ko).then(function () { encours--; suivant(); });
+  }
+  function trajet(de, vers, mode) {
+    return new Promise(function (ok, ko) {
+      file.push({ ok: ok, ko: ko, url: "https://data.geopf.fr/navigation/itineraire?resource=bdtopo-osrm&profile=" + mode + "&optimization=fastest&getSteps=false&distanceUnit=meter&timeUnit=second&start=" +
+        de[1].toFixed(5) + "," + de[0].toFixed(5) + "&end=" + vers[1].toFixed(5) + "," + vers[0].toFixed(5) });
+      suivant();
+    });
+  }
+  const duree = function (s) { const m = Math.max(1, Math.round(s / 60)); return m < 60 ? m + " min" : Math.floor(m / 60) + " h" + (m % 60 ? " " + String(m % 60).padStart(2, "0") : ""); };
+  const distance = function (m) { return m < 950 ? Math.max(100, Math.round(m / 100) * 100) + " m" : (m / 1000).toFixed(m < 9950 ? 1 : 0).replace(".", ",") + " km"; };
+
+  // Fiche annonce : le plus proche de chaque type, avec le temps de trajet, et
+  // le trajet vers une adresse choisie par le visiteur. Départ = centre de la
+  // zone affichée (jamais l'adresse exacte).
+  function proximite(el, lat, lng, map) {
     if (!el) return;
     style();
+    const ici = [lat, lng], CLE = "sa_mon_adresse"; let trace = null, ouvert = null;
+    function montrer(l, bouton) {
+      if (!map) return;
+      if (trace) { map.removeLayer(trace); trace = null; }
+      if (ouvert) { ouvert.classList.remove("on"); ouvert.setAttribute("aria-pressed", "false"); }
+      if (ouvert === bouton) { ouvert = null; map.setView(ici, 14); return; }
+      ouvert = bouton; bouton.classList.add("on"); bouton.setAttribute("aria-pressed", "true");
+      trace = L.featureGroup().addTo(map);
+      if (l.trace) { L.geoJSON(l.trace, { interactive: false, style: { color: "#fff", weight: 9, opacity: .9 } }).addTo(trace); L.geoJSON(l.trace, { interactive: false, style: { color: "#1d4ed8", weight: 5, dashArray: l.pied ? "2 9" : null } }).addTo(trace); }
+      L.circleMarker(ici, { radius: 7, color: "#fff", weight: 3, fillColor: "#E84533", fillOpacity: 1, interactive: false }).addTo(trace);
+      L.marker([l.lat, l.lng], { icon: L.divIcon({ className: "", html: pastille({ type: l.type, lignes: [] }), iconSize: [0, 0] }), zIndexOffset: 900 }).bindPopup(fiche(l), { closeButton: false, offset: [0, -6], autoPan: false }).addTo(trace);
+      map.fitBounds(trace.getBounds(), { padding: [50, 50], maxZoom: 16 });
+      const z = map.getContainer(), r = z.getBoundingClientRect();
+      if (r.bottom < 120 || r.top > innerHeight - 120) z.scrollIntoView({ behavior: "smooth", block: "center" });
+    }
+    function calculer(l, em, toujoursVoiture) {
+      const m = metres(lat, lng, l.lat, l.lng); l.pied = !toujoursVoiture && m < 1300;
+      return trajet(ici, [l.lat, l.lng], l.pied ? "pedestrian" : "car").then(function (r) {
+        if (!r.duration && r.duration !== 0) throw new Error("trajet");
+        l.trace = r.geometry;
+        em.innerHTML = '<b>' + duree(r.duration) + '</b><small><i class="ti ' + (l.pied ? "ti-walk" : "ti-car") + '"></i> ' + (l.pied ? "à pied" : "en voiture") + ", " + distance(r.distance) + "</small>";
+      }).catch(function () { em.innerHTML = "<b>" + distance(m) + "</b><small>en ligne droite</small>"; });
+    }
+    function ligne(l) {
+      const b = document.createElement("button"); b.type = "button"; b.className = "sapoi-li"; b.setAttribute("aria-pressed", "false"); b.title = "Voir le trajet sur la carte";
+      const plus = l.type.nom + (l.detail ? " (" + l.detail + ")" : "") + (l.lignes.length ? " · " + (l.lignes.length > 1 ? "lignes " : "ligne ") + l.lignes.slice(0, 6).join(", ") : "");
+      b.innerHTML = pastille({ type: l.type, lignes: [] }) + '<span class="t">' + esc(l.nom) + "<small>" + esc(plus) + "</small></span><em><small>calcul…</small></em>";
+      b.addEventListener("click", function () { montrer(l, b); });
+      return b;
+    }
+    function adresse() {
+      const MOI = { id: "moi", nom: "Votre adresse", couleur: "#1d4ed8", icone: "ti-briefcase" };
+      const f = document.createElement("div"); f.className = "sapoi-moi";
+      f.innerHTML = '<label for="sapoiAdr">Votre trajet</label><div class="c"><i class="ti ti-briefcase"></i><input id="sapoiAdr" type="text" autocomplete="off" maxlength="120" placeholder="Adresse du travail, de la famille…"></div><div class="s"></div><div class="r"></div>';
+      const champ = f.querySelector("input"), sug = f.querySelector(".s"), res = f.querySelector(".r"); let t = null, tour = 0;
+      function choisir(x, garder) {
+        sug.innerHTML = ""; champ.value = ""; res.innerHTML = "";
+        const l = { type: MOI, nom: x.nom, lat: x.lat, lng: x.lng, lignes: [], detail: "" }, b = ligne(l), o = document.createElement("button");
+        b.querySelector(".t small").textContent = "Gardée sur cet appareil pour les autres annonces";
+        o.type = "button"; o.className = "x"; o.setAttribute("aria-label", "Retirer cette adresse"); o.innerHTML = '<i class="ti ti-x"></i>';
+        o.addEventListener("click", function () { if (ouvert === b) montrer(l, b); res.innerHTML = ""; try { localStorage.removeItem(CLE); } catch (e) {} });
+        res.appendChild(b); res.appendChild(o);
+        if (garder) try { localStorage.setItem(CLE, JSON.stringify(x)); } catch (e) {}
+        return calculer(l, b.querySelector("em"), true).then(function () { if (garder) montrer(l, b); });
+      }
+      champ.addEventListener("input", function () {
+        clearTimeout(t); const q = champ.value.trim(), n = ++tour; if (q.length < 4) { sug.innerHTML = ""; return; }
+        t = setTimeout(function () {
+          json("https://data.geopf.fr/geocodage/search?limit=5&autocomplete=1&q=" + encodeURIComponent(q)).then(function (d) {
+            if (n !== tour) return; sug.innerHTML = "";
+            (d.features || []).forEach(function (g) {
+              const b = document.createElement("button"), p = g.properties || {}; b.type = "button"; b.textContent = p.label + (p.type === "municipality" && p.postcode ? " (" + p.postcode + ")" : "");
+              b.addEventListener("click", function () { choisir({ nom: b.textContent, lat: g.geometry.coordinates[1], lng: g.geometry.coordinates[0] }, true); });
+              sug.appendChild(b);
+            });
+            if (!sug.children.length) sug.innerHTML = "<p>Adresse introuvable. Ajoutez la ville.</p>";
+          }).catch(function () { if (n === tour) sug.innerHTML = "<p>Recherche indisponible pour le moment.</p>"; });
+        }, 300);
+      });
+      champ.addEventListener("keydown", function (e) { if (e.key === "Enter") { e.preventDefault(); const b = sug.querySelector("button"); if (b) b.click(); } });
+      let garde = null; try { garde = JSON.parse(localStorage.getItem(CLE)); } catch (e) {}
+      if (garde && garde.nom && isFinite(garde.lat) && isFinite(garde.lng)) choisir({ nom: String(garde.nom), lat: +garde.lat, lng: +garde.lng }, false);
+      return f;
+    }
     const lancer = async function () {
-      const pt = lng.toFixed(4) + "," + lat.toFixed(4), cercle = function (m) { return "circle:" + pt + "," + m; }, T = COUCHES;
-      const dl = 2 / 111, dg = dl / Math.cos(lat * Math.PI / 180);
-      const g = function (key, ids, rayon, n) { return geoapify(key, cercle(rayon), T[key].filter(function (t) { return ids.indexOf(t.id) >= 0; }), n || 20, pt).then(function (r) { return r.lieux; }); };
+      const pt = lng.toFixed(4) + "," + lat.toFixed(4);
+      el.innerHTML = ""; el.appendChild(adresse());
+      const att = document.createElement("p"); att.textContent = "Recherche des lieux les plus proches…"; el.appendChild(att);
+      // Les 20 plus proches de chaque type, aussi loin qu'il le faut à la campagne.
+      const g = function (key, ids, km) { return geoapify(key, "circle:" + pt + "," + km * 1000, COUCHES[key].filter(function (t) { return ids.indexOf(t.id) >= 0; }), 20, pt).then(function (r) { return r.lieux; }); };
       const rep = await Promise.all([
-        g("transports", ["train"], 10000), g("transports", ["metro", "tram"], 1500), g("transports", ["bus"], 1200),
-        ecoles(lat - dl, lng - dg, lat + dl, lng + dg).then(function (r) { return r.lieux; }),
-        g("commerces", ["super"], 3000), g("commerces", ["boulangerie"], 2000), g("sante", ["pharmacie"], 3000)
+        ecoleProche("Ecole", lat, lng), ecoleProche("Collège", lat, lng), ecoleProche("Lycée", lat, lng), g("universites", ["sup"], 60),
+        g("commerces", ["super"], 30), g("commerces", ["boulangerie"], 20), g("sante", ["pharmacie"], 30), g("sante", ["medecin"], 20), g("sante", ["hopital"], 60),
+        g("transports", ["train"], 60), g("transports", ["metro", "tram"], 2), g("transports", ["bus"], 3)
       ].map(function (p) { return p.catch(function () { return []; }); }));
       const tous = [].concat.apply([], rep);
       tous.forEach(function (l) { l.m = metres(lat, lng, l.lat, l.lng); });
-      const choix = ["train", "metro", "tram", "bus", "ecole", "college", "lycee", "super", "boulangerie", "pharmacie"].map(function (id) {
-        return tous.filter(function (l) { return l.type.id === id; }).sort(function (a, b) { return a.m - b.m; })[0];
-      }).filter(Boolean);
-      if (!choix.length) return;
-      const dist = function (m) { return m < 1000 ? "≈ " + Math.max(100, Math.round(m / 100) * 100) + " m" : "≈ " + (m / 1000).toFixed(1).replace(".", ",") + " km"; };
-      el.innerHTML = "<h3>Le plus proche du secteur</h3>" + choix.map(function (l) {
-        const plus = [l.type.nom + (l.detail ? " (" + l.detail + ")" : ""), l.lignes.length ? (l.lignes.length > 1 ? "lignes " : "ligne ") + l.lignes.slice(0, 8).join(", ") : ""].filter(Boolean).join(" · ");
-        return '<div class="sapoi-li">' + pastille({ type: l.type, lignes: [] }) + '<span class="t">' + esc(l.nom) + "<small>" + esc(plus) + "</small></span><em>" + dist(l.m) + "</em></div>";
-      }).join("") + "<p>Distances à vol d'oiseau depuis le centre de la zone affichée, car l'adresse exacte n'est pas publique. Sources : annuaire de l'Éducation nationale pour les écoles, OpenStreetMap via Geoapify pour le reste. À vérifier sur place.</p>";
+      tous.sort(function (a, b) { return a.m - b.m; });
+      att.remove();
+      [["Écoles et études", ["ecole", "college", "lycee", "sup"]], ["Courses et santé", ["super", "boulangerie", "pharmacie", "medecin", "hopital"]], ["Transports", ["metro", "tram", "bus", "train"]]].forEach(function (gr) {
+        const choix = gr[1].map(function (id) { return tous.find(function (l) { return l.type.id === id; }); }).filter(Boolean);
+        if (!choix.length) return;
+        const h = document.createElement("h3"); h.textContent = gr[0]; el.appendChild(h);
+        choix.forEach(function (l) { const b = ligne(l); el.appendChild(b); calculer(l, b.querySelector("em")); });
+      });
+      const p = document.createElement("p");
+      p.textContent = "Cliquez sur un lieu pour voir le trajet. Temps estimés sans les bouchons, depuis le centre de la zone affichée, car l'adresse exacte n'est pas publique. Sources : Éducation nationale, OpenStreetMap via Geoapify, itinéraires IGN.";
+      el.appendChild(p);
     };
     if (!("IntersectionObserver" in window)) return lancer();
     const o = new IntersectionObserver(function (e) { if (e.some(function (x) { return x.isIntersecting; })) { o.disconnect(); lancer(); } }, { rootMargin: "300px" });
