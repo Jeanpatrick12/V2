@@ -16,11 +16,11 @@ gtag('consent', 'default', {'analytics_storage': (localStorage.getItem('sa_conse
 <meta name="description" content="Laissez un avis sur votre expérience d'achat, de vente ou de location entre particuliers sur SansAgents.">
 <meta name="theme-color" content="#E84533">
 <meta name="viewport" content="width=device-width, initial-scale=1.0"><!--sa_mloader--><script>(function(){if(window.innerWidth>768||localStorage.sa_force_desktop||/[?&]desktop=1/.test(location.search))return;document.documentElement.style.visibility="hidden";document.addEventListener("DOMContentLoaded",function(){document.body.innerHTML="";document.body.style.margin="0";document.body.style.overflow="hidden";var f=document.createElement("iframe");f.src="/m/avis.html"+location.search;f.style.cssText="position:fixed;top:0;left:0;width:100%;height:100%;border:0;background:#fff";f.onload=function(){try{document.title=f.contentDocument.title}catch(e){}document.documentElement.style.visibility=""};f.setAttribute("scrolling","yes");document.body.appendChild(f);});})();</script>
-<title>Laisser un avis — SansAgents</title>
+<title>Laisser un avis | SansAgents</title>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.19.0/dist/tabler-icons.min.css" media="print" onload="this.media='all'"><noscript><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.19.0/dist/tabler-icons.min.css"></noscript>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.121.0/dist/umd/supabase.js" integrity="sha384-8iyj9fdzaHyaEbnrpV+/XO7DfQDpyCLUCXjvf8ZUSCdo2V6Tl2aFEkgp+PKsaN+p" crossorigin="anonymous"></script>
 <script src="sa-config.js"></script>
-<script src="sa-shared.js?v=64"></script>
+<script src="sa-shared.js?v=65"></script>
 <link rel="stylesheet" href="sa-mobile.css?v=6">
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
@@ -55,7 +55,7 @@ body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Ar
 
 /* Hero sombre : même langage visuel que les autres pages (guide, déposer) */
 .avis-hero{background:linear-gradient(135deg,#0c1622 0%,#152233 60%,#1c2e44 100%);padding:2.2rem 40px 3.2rem}
-.avis-hero-inner{max-width:680px;margin:0 auto}
+.avis-hero-inner{max-width:1480px;margin:0 auto}
 .avis-hero-back{display:inline-flex;align-items:center;gap:6px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.14);border-radius:10px;padding:8px 14px;font-size:13px;font-weight:600;color:rgba(255,255,255,.75);cursor:pointer;font-family:inherit;margin-bottom:24px}
 .avis-hero-back:hover{background:rgba(255,255,255,.14);color:white}
 .avis-hero-eyebrow{font-size:12px;font-weight:700;color:rgba(255,255,255,.68);text-transform:uppercase;letter-spacing:.08em;margin-bottom:14px}
@@ -64,7 +64,7 @@ body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Ar
 .avis-hero-name{font-size:20px;font-weight:800;color:white;letter-spacing:-.3px;margin-bottom:3px}
 .avis-hero-type{font-size:13px;color:rgba(255,255,255,.68)}
 
-.avis-wrap{max-width:680px;margin:-1.6rem auto 4rem;padding:0 40px}
+.avis-wrap{max-width:1560px;margin:-1.6rem auto 4rem;padding:0 40px}.avis-wrap .pg-aside{padding-top:0}
 .avis-card{background:white;border:1px solid #e6e7ea;border-radius:16px;padding:2rem 2.2rem;box-shadow:0 20px 50px rgba(0,0,0,.06)}
 .avis-section{margin-bottom:24px}
 .avis-section:last-of-type{margin-bottom:0}
@@ -117,24 +117,28 @@ body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Ar
 }
 </style>
 <link rel="stylesheet" href="/sa-type.css?v=1">
+<link rel="stylesheet" href="/sa-page.css?v=1">
 </head>
-<body>
+<body class="pg-nav">
 
 <div class="sa-nav-wrapper">
   <nav class="sa-nav">
-    <div class="sa-nav-left" onclick="window.location.href='./'">
+    <div class="sa-nav-left" onclick="window.location.href='/'">
       <div class="sa-logo"><i class="ti ti-key"></i></div>
       <div class="sa-brand">Sans<span>Agents</span></div>
     </div>
     <div class="sa-nav-links">
-      <button class="sa-nav-link" onclick="window.location.href='./'">Accueil</button>
+      <button class="sa-nav-link" onclick="window.location.href='/'">Accueil</button>
       <button class="sa-nav-link" onclick="window.location.href='guides'">Guides</button>
       <button class="sa-nav-link" onclick="window.location.href='annonces'">Annonces</button>
-      <button class="sa-nav-link" onclick="window.open('professionnels','_blank')">Professionnels</button>
+      <button class="sa-nav-link pro-highlight" onclick="window.location.href='professionnels'">Professionnels</button>
     </div>
     <div class="sa-nav-actions">
       <button class="sa-nav-cta" onclick="window.location.href='deposer'"><i class="ti ti-plus"></i> Déposer une annonce</button>
       <div class="sa-nav-divider"></div>
+      <button class="sa-nav-icon-btn" style="position:relative" onclick="window.location.href='recherches'"><span class="sa-nav-icon-wrap"><i class="ti ti-search"></i><span class="sa-nav-badge" data-nav-search-badge></span></span><span class="sa-nav-icon-label">Mes recherches</span></button>
+      <button class="sa-nav-icon-btn" style="position:relative" onclick="window.location.href='favoris'"><span class="sa-nav-icon-wrap"><i class="ti ti-heart"></i><span class="sa-nav-badge" data-nav-fav-badge></span></span><span class="sa-nav-icon-label">Favoris</span></button>
+      <button class="sa-nav-icon-btn" style="position:relative" onclick="window.location.href='messages'"><span class="sa-nav-icon-wrap"><i class="ti ti-message-2"></i><span class="sa-nav-badge" data-nav-msg-badge></span></span><span class="sa-nav-icon-label">Messages</span></button>
       <div class="sa-nav-account-wrap" data-nav-account>
         <button class="sa-nav-icon-btn"><i class="ti ti-user"></i><span class="sa-nav-icon-label">Se connecter</span></button>
         <div class="sa-account-dropdown"></div>
@@ -158,7 +162,7 @@ body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Ar
     </div>
   </div>
 
-  <div class="avis-wrap">
+  <div class="avis-wrap"><div class="pg-split">
     <div class="avis-card">
       <form id="avisForm" onsubmit="submitAvis(event)">
 
@@ -194,19 +198,23 @@ body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Ar
         <div class="avis-error" id="avisError"><i class="ti ti-alert-circle"></i> <span id="avisErrorMsg"></span></div>
 
         <button type="submit" class="avis-submit" id="submitBtn"><i class="ti ti-send"></i> Publier mon avis</button>
-        <p class="avis-fineprint">Votre avis sera examiné avant publication. Tout avis diffamatoire sera supprimé.</p>
+        <p class="avis-fineprint">Chaque avis est relu avant d'être publié. Les insultes et les fausses accusations sont refusées.</p>
       </form>
 
       <div class="avis-success" id="successScreen">
         <div class="avis-success-icon"><i class="ti ti-check"></i></div>
-        <h2>Merci pour votre avis !</h2>
-        <p>Il sera examiné et publié dans les 24h. Vos retours aident la communauté SansAgents à faire les bons choix.</p>
+        <h2>Merci pour votre avis</h2>
+        <p>Nous le relisons avant de le publier.</p>
         <div class="avis-success-actions">
           <button class="avis-btn-ghost" onclick="history.back()"><i class="ti ti-arrow-left"></i> Retour</button>
           <button class="avis-btn-primary" onclick="window.location='/'">Accueil</button>
         </div>
       </div>
     </div>
+    <aside class="pg-aside">
+      <div class="pg-card"><h3>Un avis utile, c'est</h3><ul><li>Des faits : délai, prix, qualité du travail ou de l'échange.</li><li>Ce qui s'est bien passé, et ce qui s'est mal passé.</li><li>Pas de nom de famille, d'adresse ni de numéro.</li></ul></div>
+      <div class="pg-card"><h3>Ce que nous vérifions</h3><p>Nous relisons chaque avis et nous acceptons un seul avis par membre. Nous ne vérifions pas que vous avez signé un contrat.</p></div>
+    </aside></div>
   </div>
 </div>
 

@@ -25,11 +25,11 @@ gtag('consent', 'default', {'analytics_storage': (localStorage.getItem('sa_conse
 <meta name="twitter:image" content="https://sansagents.fr/apple-touch-icon.png">
 <meta name="theme-color" content="#E84533">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>SansAgents — Inscrire mon activité</title>
+  <title>Inscrire mon activité dans l'annuaire | SansAgents</title>
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.19.0/dist/tabler-icons.min.css" media="print" onload="this.media='all'"><noscript><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.19.0/dist/tabler-icons.min.css"></noscript>
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.121.0/dist/umd/supabase.js" integrity="sha384-8iyj9fdzaHyaEbnrpV+/XO7DfQDpyCLUCXjvf8ZUSCdo2V6Tl2aFEkgp+PKsaN+p" crossorigin="anonymous"></script>
 <script src="sa-config.js"></script>
-<script src="sa-shared.js?v=64"></script>
+<script src="sa-shared.js?v=65"></script>
   <style>
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
@@ -152,17 +152,42 @@ gtag('consent', 'default', {'analytics_storage': (localStorage.getItem('sa_conse
     .success-actions .btn-prev, .success-actions .btn-next { flex: 1; justify-content: center; }
 
     @media(max-width:560px){ .type-grid,.grid-2{grid-template-columns:1fr} .prog-label{display:none} }
-  </style>
+  .pg .step-title{font-size:20px}.pg .pg-card .step-sub{font-size:14px;margin-bottom:26px!important}.pg-nav .pg-card p.success-title{font-size:20px}
+</style>
 <link rel="stylesheet" href="sa-mobile.css?v=6">
 <link rel="stylesheet" href="/sa-type.css?v=1">
+<link rel="stylesheet" href="/sa-page.css?v=1">
 </head>
-<body>
-<div class="page-wrap">
-
-  <div class="sa-header" onclick="window.location.href='./'">
-    <div class="sa-logo"><i class="ti ti-key"></i></div>
-    <div class="sa-brand">Sans<span>Agents</span></div>
-  </div>
+<body class="pg-nav">
+<!-- NAV -->
+<div class="sa-nav-wrapper">
+  <nav class="sa-nav">
+    <div class="sa-nav-left" onclick="window.location.href='/'">
+      <div class="sa-logo"><i class="ti ti-key"></i></div>
+      <div class="sa-brand">Sans<span>Agents</span></div>
+    </div>
+    <div class="sa-nav-links">
+      <button class="sa-nav-link" onclick="window.location.href='/'">Accueil</button>
+      <button class="sa-nav-link" onclick="window.location.href='guides'">Guides</button>
+      <button class="sa-nav-link" onclick="window.location.href='annonces'">Annonces</button>
+      <button class="sa-nav-link pro-highlight" onclick="window.location.href='professionnels'">Professionnels</button>
+    </div>
+    <div class="sa-nav-actions">
+      <button class="sa-nav-cta" onclick="window.location.href='deposer'"><i class="ti ti-plus"></i> Déposer une annonce</button>
+      <div class="sa-nav-divider"></div>
+      <button class="sa-nav-icon-btn" style="position:relative" onclick="window.location.href='recherches'"><span class="sa-nav-icon-wrap"><i class="ti ti-search"></i><span class="sa-nav-badge" data-nav-search-badge></span></span><span class="sa-nav-icon-label">Mes recherches</span></button>
+      <button class="sa-nav-icon-btn" style="position:relative" onclick="window.location.href='favoris'"><span class="sa-nav-icon-wrap"><i class="ti ti-heart"></i><span class="sa-nav-badge" data-nav-fav-badge></span></span><span class="sa-nav-icon-label">Favoris</span></button>
+      <button class="sa-nav-icon-btn" style="position:relative" onclick="window.location.href='messages'"><span class="sa-nav-icon-wrap"><i class="ti ti-message-2"></i><span class="sa-nav-badge" data-nav-msg-badge></span></span><span class="sa-nav-icon-label">Messages</span></button>
+      <div class="sa-nav-account-wrap" data-nav-account>
+        <button class="sa-nav-icon-btn"><i class="ti ti-user"></i><span class="sa-nav-icon-label">Se connecter</span></button>
+        <div class="sa-account-dropdown"></div>
+      </div>
+    </div>
+  </nav>
+</div>
+<div class="page-wrap pg">
+  <div class="pg-head"><h1>Inscrivez votre activité dans l'annuaire</h1><p>C'est gratuit. Des particuliers qui vendent, achètent ou font des travaux pourront vous trouver et vous écrire.</p></div>
+  <div class="pg-split"><div class="pg-card" style="padding:32px">
 
   <div class="progress-bar" id="progressBar">
     <div class="prog-step"><div class="prog-dot active" id="dot1" onclick="goToStep(1)">1</div><div class="prog-label active" id="lbl1">Activité</div></div>
@@ -190,7 +215,7 @@ gtag('consent', 'default', {'analytics_storage': (localStorage.getItem('sa_conse
         <div class="field-label">Précisez votre métier <span class="req">*</span></div>
         <input type="text" id="jobAutre" placeholder="Ex : Architecte d'intérieur" oninput="checkStep1()">
       </div>
-      <div class="tip-box"><strong>Rappel SansAgents :</strong> l'inscription est gratuite. SansAgents se rémunère uniquement lorsqu'un particulier trouvé sur la plateforme signe un devis avec vous (voir le détail à l'étape 4).</div>
+      <div class="tip-box"><strong>Rappel SansAgents :</strong> l'inscription est gratuite. Vous ne payez que si un client trouvé ici signe avec vous, à partir de 3 000 € (détail à l'étape 4).</div>
       <div class="nav-row"><div></div><button class="btn-next" id="btnNext1" onclick="goNext(1)" disabled>Continuer <i class="ti ti-arrow-right"></i></button></div>
     </div>
 
@@ -205,7 +230,7 @@ gtag('consent', 'default', {'analytics_storage': (localStorage.getItem('sa_conse
       </div>
       <div class="field-group">
         <div class="field-label">Logo ou photo <span style="font-weight:400;color:var(--text-tertiary)">(facultatif)</span></div>
-        <div class="field-hint">Affiché sur votre fiche et dans l'annuaire — une présence visuelle inspire davantage confiance.</div>
+        <div class="field-hint">Affiché sur votre fiche et dans l'annuaire.</div>
         <div class="sa-logo-upload" id="logoUploadZone" onclick="document.getElementById('logoFileInput').click()">
           <i class="ti ti-camera-plus"></i>
           <span>Ajouter un logo</span>
@@ -214,7 +239,7 @@ gtag('consent', 'default', {'analytics_storage': (localStorage.getItem('sa_conse
       </div>
       <div class="grid-2">
         <div class="field-group"><div class="field-label">Ville <span class="req">*</span></div><input type="text" id="proCity" placeholder="Ex : Lyon" oninput="checkStep2()"></div>
-        <div class="field-group"><div class="field-label">SIRET <span class="req">*</span></div><div class="field-hint">Obligatoire — permet aux particuliers de vérifier votre entreprise et limite les risques d'arnaque. Affiché sur votre fiche.</div><input type="text" id="proSiret" placeholder="14 chiffres" oninput="checkStep2()"></div>
+        <div class="field-group"><div class="field-label">SIRET <span class="req">*</span></div><div class="field-hint">Obligatoire et affiché sur votre fiche : vos clients peuvent vérifier votre entreprise.</div><input type="text" id="proSiret" placeholder="14 chiffres" oninput="checkStep2()"></div>
       </div>
       <div class="field-group">
         <div class="field-label">Zone d'intervention <span class="req">*</span></div>
@@ -261,7 +286,7 @@ gtag('consent', 'default', {'analytics_storage': (localStorage.getItem('sa_conse
     <!-- STEP 4 — Contact -->
     <div class="step-panel" id="step4">
       <p class="step-title">Vos coordonnées</p>
-      <p class="step-sub">Elles seront visibles publiquement : à la différence des annonces entre particuliers, l'annuaire est conçu pour être contacté directement.</p>
+      <p class="step-sub">Elles seront visibles sur votre fiche, pour que vos clients vous joignent directement.</p>
       <div class="grid-2">
         <div class="field-group"><div class="field-label">Téléphone <span class="req">*</span></div><input type="tel" id="proPhone" placeholder="06 12 34 56 78" oninput="checkStep4()"></div>
         <div class="field-group"><div class="field-label">Email <span class="req">*</span></div><input type="email" id="proEmail" placeholder="contact@votre-activite.fr" oninput="checkStep4()"></div>
@@ -269,7 +294,7 @@ gtag('consent', 'default', {'analytics_storage': (localStorage.getItem('sa_conse
       <div class="field-group"><div class="field-label">Site internet <span style="color:var(--text-tertiary);font-weight:400">(optionnel)</span></div><input type="url" id="proWebsite" placeholder="https://votre-site.fr"></div>
       <div class="fee-banner" id="feeBanner">
         <i class="ti ti-info-circle"></i>
-        <p><strong>Inscription gratuite.</strong> Pour un contrat signé grâce à SansAgents, la commission est de <strong>3%</strong>, avec un maximum de <strong>1 500 €</strong>. <strong>Rien à payer en dessous de 3 000 €.</strong> Le particulier signe avec vous au prix normal. Quand il nous déclare le contrat, nous lui reversons la moitié de cette commission. <strong>De votre côté, vous nous déclarez chaque contrat de 3 000 € ou plus sous 15 jours.</strong></p>
+        <p><strong>Inscription gratuite.</strong> Pour un contrat signé grâce à SansAgents, la commission est de <strong>3%</strong>, avec un maximum de <strong>1 500 €</strong>. <strong>Rien à payer en dessous de 3 000 €.</strong> Le particulier signe avec vous au prix normal. Quand il nous déclare le contrat, nous lui reversons la moitié de cette commission. <strong>De votre côté, vous nous déclarez chaque contrat de 3 000 € ou plus sous 15 jours.</strong></p>
       </div>
       <div class="cgu-row">
         <input type="checkbox" id="cguCheck" onchange="checkStep4()">
@@ -313,6 +338,13 @@ gtag('consent', 'default', {'analytics_storage': (localStorage.getItem('sa_conse
     </div>
   </div>
 
+  </div>
+  <aside class="pg-aside">
+    <div class="pg-card"><h3>Ce que vous obtenez</h3><ul><li>Une fiche avec vos services, votre zone et vos coordonnées.</li><li>Les demandes de devis, envoyées sur votre email.</li><li>Les avis de vos clients, relus avant publication.</li></ul></div>
+    <div class="pg-card"><h3>Ce que ça coûte</h3><p>L'inscription est gratuite. Si un client trouvé ici signe un contrat de 3 000 € ou plus, vous payez 3 % du contrat, 1 500 € maximum.</p><p>Notaires et diagnostiqueurs ne paient rien.</p></div>
+    <div class="pg-card"><h3>Une question ?</h3><p><a href="contact">Écrivez-nous</a>, nous répondons en général sous 24 à 48 h.</p></div>
+  </aside>
+  </div>
 </div><!-- /page-wrap -->
 
 <script>

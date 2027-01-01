@@ -18,11 +18,11 @@ gtag('consent', 'default', {'analytics_storage': (localStorage.getItem('sa_conse
 <meta property="og:image" content="https://sansagents.fr/favicon.svg">
 <meta name="theme-color" content="#E84533">
 <meta name="viewport" content="width=device-width, initial-scale=1.0"><!--sa_mloader--><script>(function(){if(window.innerWidth>768||localStorage.sa_force_desktop||/[?&]desktop=1/.test(location.search))return;document.documentElement.style.visibility="hidden";document.addEventListener("DOMContentLoaded",function(){document.body.innerHTML="";document.body.style.margin="0";document.body.style.overflow="hidden";var f=document.createElement("iframe");f.src="/m/profil.html"+location.search;f.style.cssText="position:fixed;top:0;left:0;width:100%;height:100%;border:0;background:#fff";f.onload=function(){try{document.title=f.contentDocument.title}catch(e){}document.documentElement.style.visibility=""};f.setAttribute("scrolling","yes");document.body.appendChild(f);});})();</script>
-<title>SansAgents — Mon profil</title>
+<title>Mon profil | SansAgents</title>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.19.0/dist/tabler-icons.min.css" media="print" onload="this.media='all'"><noscript><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.19.0/dist/tabler-icons.min.css"></noscript>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.121.0/dist/umd/supabase.js" integrity="sha384-8iyj9fdzaHyaEbnrpV+/XO7DfQDpyCLUCXjvf8ZUSCdo2V6Tl2aFEkgp+PKsaN+p" crossorigin="anonymous"></script>
 <script src="sa-config.js"></script>
-<script src="sa-shared.js?v=64"></script>
+<script src="sa-shared.js?v=65"></script>
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
 body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;color:#16181d;background:#fff}
@@ -55,11 +55,11 @@ body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Ar
 .sa-account-dropdown-logout{width:100%;text-align:left;background:none;border:none;font-family:inherit;font-size:13px;color:#b42318;padding:9px 10px;border-radius:10px;cursor:pointer;display:flex;align-items:center;gap:8px}
 .sa-account-dropdown-logout:hover{background:#fff0ee}
 
-.sa-page-header{max-width:760px;margin:0 auto;padding:2.75rem 40px 0.5rem}
+.sa-page-header{max-width:1560px;margin:0 auto;padding:2.75rem 40px 0.5rem}
 .sa-page-header h1{font-size:24px;font-weight:700;letter-spacing:-0.6px;margin-bottom:6px;display:flex;align-items:center;gap:10px}
 .sa-page-header h1 i{color:#c93a2a}
 .sa-page-header p{font-size:14px;color:#5f646d}
-.sa-page-body{max-width:760px;margin:0 auto;padding:1.75rem 40px 4rem}
+.sa-page-body{max-width:1560px;margin:0 auto;padding:1.75rem 40px 4rem}
 
 .sa-auth-gate{position:fixed;inset:0;background:#fff;z-index:9999;display:none;align-items:center;justify-content:center;padding:20px}
 .sa-auth-gate-card{max-width:380px;text-align:center}
@@ -93,6 +93,7 @@ body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Ar
 </style>
 <link rel="stylesheet" href="sa-mobile.css?v=6">
 <link rel="stylesheet" href="/sa-type.css?v=1">
+<link rel="stylesheet" href="/sa-page.css?v=1">
 </head>
 <body>
 
@@ -115,7 +116,7 @@ body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Ar
       <button class="sa-nav-link" onclick="window.location.href='./'">Accueil</button>
       <button class="sa-nav-link" onclick="window.location.href='guides'">Guides</button>
       <button class="sa-nav-link" onclick="window.location.href='annonces'">Annonces</button>
-      <button class="sa-nav-link" onclick="window.open('professionnels','_blank')">Professionnels</button>
+      <button class="sa-nav-link pro-highlight" onclick="window.location.href='professionnels'">Professionnels</button>
     </div>
     <div class="sa-nav-actions">
       <button class="sa-nav-cta" onclick="window.open('deposer','_blank')">
@@ -147,10 +148,10 @@ body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Ar
 
 <div class="sa-page-header">
   <h1><i class="ti ti-user-circle"></i> Mon profil</h1>
-  <p>Vos informations personnelles, telles que renseignées à la création de votre compte.</p>
+  <p>Vos informations. Vous seul les voyez.</p>
 </div>
 
-<div class="sa-page-body">
+<div class="sa-page-body"><div class="pg-split">
   <div class="sa-profile-card">
     <div class="sa-profile-top">
       <div class="sa-profile-avatar-wrap">
@@ -173,6 +174,10 @@ body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Ar
 
     <button class="sa-profile-save" onclick="saveProfile()"><i class="ti ti-device-floppy"></i> Enregistrer les modifications</button>
   </div>
+  <aside class="pg-aside">
+    <div class="pg-card"><h3>Vos raccourcis</h3><ul><li><a href="mes-annonces">Mes annonces</a></li><li><a href="messages">Mes messages</a></li><li><a href="favoris">Mes favoris</a></li><li><a href="recherches">Mes recherches et alertes</a></li><li><a href="documents">Mes documents</a></li></ul></div>
+    <div class="pg-card"><h3>Vos données</h3><p>Votre email et votre téléphone ne sont jamais affichés sur vos annonces. Pour supprimer votre compte, écrivez à <a href="mailto:contact@sansagents.fr">contact@sansagents.fr</a>.</p></div>
+  </aside></div>
 
 </div>
 

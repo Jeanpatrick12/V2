@@ -12,17 +12,17 @@ gtag('consent', 'default', {'analytics_storage': (localStorage.getItem('sa_conse
 </script>
 <meta charset="UTF-8">
 <link rel="icon" type="image/svg+xml" href="favicon.svg">
-<meta name="description" content="Quels diagnostics et documents sont obligatoires pour vendre ou louer un bien immobilier en France ? Le guide complet SansAgents.">
+<meta name="description" content="DPE, état des risques, loi Carrez, électricité, gaz… Les documents obligatoires pour vendre ou louer un logement, et leur durée de validité.">
 <link rel="canonical" href="https://sansagents.fr/aide-documents">
 <meta property="og:site_name" content="SansAgents">
 <meta property="og:image" content="https://sansagents.fr/favicon.svg">
 <meta name="theme-color" content="#E84533">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>SansAgents — Documents obligatoires</title>
+<title>Documents obligatoires pour vendre ou louer | SansAgents</title>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.19.0/dist/tabler-icons.min.css" media="print" onload="this.media='all'"><noscript><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.19.0/dist/tabler-icons.min.css"></noscript>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.121.0/dist/umd/supabase.js" integrity="sha384-8iyj9fdzaHyaEbnrpV+/XO7DfQDpyCLUCXjvf8ZUSCdo2V6Tl2aFEkgp+PKsaN+p" crossorigin="anonymous"></script>
 <script src="sa-config.js"></script>
-<script src="sa-shared.js?v=64"></script>
+<script src="sa-shared.js?v=65"></script>
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
 body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;color:#16181d;background:#fff;line-height:1.65}
@@ -54,47 +54,72 @@ body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Ar
 .sa-legal-foot a{color:#5f646d;font-size:13px;text-decoration:none;margin:0 10px;cursor:pointer}
 .sa-legal-foot a:hover{color:#c93a2a}
 @media(max-width:600px){.sa-legal-top{padding:16px 20px}}
+.sa-doc-card{background:#fff;padding:20px;border-color:#e6e7ea}.sa-doc-card strong{font-size:15px;line-height:1.4}.sa-doc-card span:not(.sa-doc-badge){font-size:14px;line-height:1.55}.sa-doc-badge{display:inline-block;text-transform:none;margin:6px 0 0;font-size:12px;width:fit-content}.sa-doc-card strong .sa-doc-badge{display:block}.sa-legal-wrap h2{font-size:20px;margin:36px 0 16px}.pg-head+h2{margin-top:0}
 </style>
 <link rel="stylesheet" href="sa-mobile.css?v=6">
 <link rel="stylesheet" href="/sa-type.css?v=1">
+<link rel="stylesheet" href="/sa-page.css?v=1">
 </head>
-<body>
-<div class="sa-legal-top">
-  <div class="sa-logo" onclick="window.location.href='./'"><i class="ti ti-key"></i></div>
-  <div class="sa-brand" onclick="window.location.href='./'">Sans<span>Agents</span></div>
-  <a class="sa-legal-back" onclick="window.location.href='./'"><i class="ti ti-arrow-left"></i> Retour à l'accueil</a>
+<body class="pg-nav">
+<!-- NAV -->
+<div class="sa-nav-wrapper">
+  <nav class="sa-nav">
+    <div class="sa-nav-left" onclick="window.location.href='/'">
+      <div class="sa-logo"><i class="ti ti-key"></i></div>
+      <div class="sa-brand">Sans<span>Agents</span></div>
+    </div>
+    <div class="sa-nav-links">
+      <button class="sa-nav-link" onclick="window.location.href='/'">Accueil</button>
+      <button class="sa-nav-link" onclick="window.location.href='guides'">Guides</button>
+      <button class="sa-nav-link" onclick="window.location.href='annonces'">Annonces</button>
+      <button class="sa-nav-link pro-highlight" onclick="window.location.href='professionnels'">Professionnels</button>
+    </div>
+    <div class="sa-nav-actions">
+      <button class="sa-nav-cta" onclick="window.location.href='deposer'"><i class="ti ti-plus"></i> Déposer une annonce</button>
+      <div class="sa-nav-divider"></div>
+      <button class="sa-nav-icon-btn" style="position:relative" onclick="window.location.href='recherches'"><span class="sa-nav-icon-wrap"><i class="ti ti-search"></i><span class="sa-nav-badge" data-nav-search-badge></span></span><span class="sa-nav-icon-label">Mes recherches</span></button>
+      <button class="sa-nav-icon-btn" style="position:relative" onclick="window.location.href='favoris'"><span class="sa-nav-icon-wrap"><i class="ti ti-heart"></i><span class="sa-nav-badge" data-nav-fav-badge></span></span><span class="sa-nav-icon-label">Favoris</span></button>
+      <button class="sa-nav-icon-btn" style="position:relative" onclick="window.location.href='messages'"><span class="sa-nav-icon-wrap"><i class="ti ti-message-2"></i><span class="sa-nav-badge" data-nav-msg-badge></span></span><span class="sa-nav-icon-label">Messages</span></button>
+      <div class="sa-nav-account-wrap" data-nav-account>
+        <button class="sa-nav-icon-btn"><i class="ti ti-user"></i><span class="sa-nav-icon-label">Se connecter</span></button>
+        <div class="sa-account-dropdown"></div>
+      </div>
+    </div>
+  </nav>
 </div>
 
-<div class="sa-legal-wrap">
+<div class="sa-legal-wrap pg">
+  <div class="pg-head">
   <h1><i class="ti ti-file-text"></i> Documents obligatoires</h1>
-  <p class="sa-legal-sub">SansAgents vous met en relation directement avec l'acheteur ou le locataire, mais la loi impose certains documents avant de vendre ou de louer. Voici la liste à connaître.</p>
+  <p class="sa-legal-sub">Les papiers que la loi vous demande pour vendre ou louer, avec leur durée de validité. Beaucoup ne concernent pas votre bien : lisez l'étiquette de chaque carte.</p>
+  </div>
 
   <h2><i class="ti ti-home-dollar"></i> Pour une vente</h2>
+  <div class="pg-grid3">
   <div class="sa-doc-card"><i class="ti ti-bolt"></i><div><strong>Diagnostic de performance énergétique (DPE) <span class="sa-doc-badge req">Obligatoire</span></strong><span>Valable 10 ans. Les DPE faits avant juillet 2021 ne sont plus valables. Doit figurer sur l'annonce dès sa publication.</span></div></div>
   <div class="sa-doc-card"><i class="ti ti-flame"></i><div><strong>Audit énergétique <span class="sa-doc-badge cond">Maison classée E, F ou G</span></strong><span>Pour vendre une maison, ou un immeuble entier, classé E, F ou G. À remettre dès la première visite. Valable 5 ans. Pas pour un appartement en copropriété.</span></div></div>
   <div class="sa-doc-card"><i class="ti ti-map-2"></i><div><strong>État des risques (ERP) <span class="sa-doc-badge req">Obligatoire</span></strong><span>Si le bien est dans une zone à risques (cas très fréquent). À remettre dès la première visite, daté de moins de 6 mois.</span></div></div>
   <div class="sa-doc-card"><i class="ti ti-ruler-2"></i><div><strong>Mesurage loi Carrez <span class="sa-doc-badge req">Obligatoire</span></strong><span>Pour tout lot en copropriété (appartement). Ne s'applique pas aux maisons individuelles.</span></div></div>
   <div class="sa-doc-card"><i class="ti ti-bug"></i><div><strong>Diagnostic termites <span class="sa-doc-badge cond">Selon zones à risque</span></strong><span>Obligatoire dans les zones fixées par le préfet. Valable 6 mois.</span></div></div>
   <div class="sa-doc-card"><i class="ti ti-flask"></i><div><strong>Diagnostic amiante <span class="sa-doc-badge cond">Si permis avant 1997</span></strong><span>Obligatoire pour tout bien dont le permis de construire est antérieur au 1er juillet 1997.</span></div></div>
-  <div class="sa-doc-card"><i class="ti ti-droplet"></i><div><strong>Diagnostic plomb (CREP) <span class="sa-doc-badge cond">Si construit avant 1949</span></strong><span>Valable 1 an pour une vente et 6 ans pour une location s'il y a du plomb, sans limite sinon.</span></div></div>
-  <div class="sa-doc-card"><i class="ti ti-plug"></i><div><strong>Diagnostics électricité et gaz <span class="sa-doc-badge cond">Si installation de plus de 15 ans</span></strong><span>Valables 3 ans pour une vente, 6 ans pour une location.</span></div></div>
+  <div class="sa-doc-card"><i class="ti ti-droplet"></i><div><strong>Diagnostic plomb (CREP) <span class="sa-doc-badge cond">Si construit avant 1949</span></strong><span>Valable 1 an s'il y a du plomb, sans limite sinon.</span></div></div>
+  <div class="sa-doc-card"><i class="ti ti-plug"></i><div><strong>Diagnostics électricité et gaz <span class="sa-doc-badge cond">Si installation de plus de 15 ans</span></strong><span>Valables 3 ans.</span></div></div>
   <div class="sa-doc-card"><i class="ti ti-building-community"></i><div><strong>Documents de copropriété <span class="sa-doc-badge cond">Si appartement</span></strong><span>Règlement de copropriété, procès-verbaux d'assemblée générale des 3 dernières années, carnet d'entretien, fiche synthétique, montant des charges, plan pluriannuel de travaux s'il existe.</span></div></div>
+  </div>
 
   <h2><i class="ti ti-key"></i> Pour une location</h2>
+  <div class="pg-grid3">
   <div class="sa-doc-card"><i class="ti ti-bolt"></i><div><strong>DPE <span class="sa-doc-badge req">Obligatoire</span></strong><span>Doit figurer sur l'annonce.</span></div></div>
   <div class="sa-doc-card"><i class="ti ti-map-2"></i><div><strong>État des risques (ERP) <span class="sa-doc-badge req">Obligatoire</span></strong><span>Si le bien est dans une zone à risques. À remettre dès la première visite, puis joint au bail.</span></div></div>
-  <div class="sa-doc-card"><i class="ti ti-clipboard-list"></i><div><strong>État des lieux d'entrée <span class="sa-doc-badge req">Obligatoire</span></strong><span>Réalisé contradictoirement entre le bailleur et le locataire.</span></div></div>
-  <div class="sa-doc-card"><i class="ti ti-droplet"></i><div><strong>Diagnostic plomb (CREP) <span class="sa-doc-badge cond">Si construit avant 1949</span></strong><span>Valable 1 an pour une vente et 6 ans pour une location s'il y a du plomb, sans limite sinon.</span></div></div>
-  <div class="sa-doc-card"><i class="ti ti-plug"></i><div><strong>Diagnostics électricité et gaz <span class="sa-doc-badge cond">Si installation de plus de 15 ans</span></strong><span>Valables 3 ans pour une vente, 6 ans pour une location.</span></div></div>
+  <div class="sa-doc-card"><i class="ti ti-clipboard-list"></i><div><strong>État des lieux d'entrée <span class="sa-doc-badge req">Obligatoire</span></strong><span>Rempli et signé ensemble par le propriétaire et le locataire.</span></div></div>
+  <div class="sa-doc-card"><i class="ti ti-droplet"></i><div><strong>Diagnostic plomb (CREP) <span class="sa-doc-badge cond">Si construit avant 1949</span></strong><span>Valable 6 ans s'il y a du plomb, sans limite sinon.</span></div></div>
+  <div class="sa-doc-card"><i class="ti ti-plug"></i><div><strong>Diagnostics électricité et gaz <span class="sa-doc-badge cond">Si installation de plus de 15 ans</span></strong><span>Valables 6 ans.</span></div></div>
   <div class="sa-doc-card"><i class="ti ti-list-details"></i><div><strong>Inventaire du mobilier <span class="sa-doc-badge cond">Si location meublée</span></strong><span>Liste minimale fixée par décret, à signer à l'entrée et à la sortie.</span></div></div>
+  </div>
 
-  <div class="sa-legal-callout"><i class="ti ti-bulb"></i>SansAgents ne réalise pas ces diagnostics. Trouvez un diagnostiqueur certifié près de chez vous dans notre <a onclick="window.open('professionnels','_blank')">annuaire de professionnels</a>.</div>
+  <div class="sa-legal-callout"><i class="ti ti-bulb"></i>SansAgents ne réalise pas ces diagnostics. Trouvez un diagnostiqueur certifié près de chez vous dans notre <a onclick="window.location.href='professionnels'">annuaire de professionnels</a>.</div>
 </div>
 
-<div class="sa-legal-foot">
-  <a onclick="window.location.href='cgu'">CGU</a>
-  <a onclick="window.location.href='confidentialite'">Confidentialité</a>
-  <a onclick="window.location.href='aide-signaler'">Signaler une agence</a>
-</div>
+<script>SA.init().then(function(){ SA.mountNavAuth(); });</script>
 </body>
 </html>

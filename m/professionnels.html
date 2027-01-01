@@ -3,7 +3,7 @@
 <head><!--sa_mguard--><script>if(window.self===window.top&&location.pathname.indexOf("/m/")===0){var _f=location.pathname.replace(/^\/m\//,"").replace(/\.html$/,"");var _map={vendre:"guide-vendeur",professionnel:"pro",index:""};var _t=_map.hasOwnProperty(_f)?_map[_f]:_f;location.replace("/"+_t+location.search);}</script><base target="_top">
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-<title>Professionnels — SansAgents</title>
+<title>Professionnels | SansAgents</title>
 <link rel="icon" type="image/svg+xml" href="../favicon.svg">
 <meta name="theme-color" content="#E84533">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.19.0/dist/tabler-icons.min.css" media="print" onload="this.media='all'"><noscript><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.19.0/dist/tabler-icons.min.css"></noscript>
@@ -100,7 +100,7 @@ document.addEventListener('DOMContentLoaded',function(){setTimeout(_updateMenuAu
 <!-- HEADER -->
 <div class="m-pro-header">
   <h1>Trouvez le <span style="color:#ff7a68">professionnel</span><br>qu'il vous faut</h1>
-  <p>Comparez les professionnels près de chez vous grâce aux avis vérifiés.</p>
+  <p>Comparez les fiches et les avis, puis demandez un devis.</p>
   <div class="m-pro-search">
     <input type="text" id="searchInput" placeholder="Rechercher un professionnel…" oninput="applyFilters()">
     <button onclick="applyFilters()"><i class="ti ti-search"></i></button>
@@ -127,8 +127,8 @@ document.addEventListener('DOMContentLoaded',function(){setTimeout(_updateMenuAu
       <i class="ti ti-coin" style="color:#ff7a68;font-size:20px"></i>
     </div>
     <div>
-      <div style="font-size:15px;font-weight:800;color:white;margin-bottom:2px">Jusqu'à 750 € pour vous</div>
-      <div style="font-size:12px;color:rgba(255,255,255,0.6);line-height:1.4">Signez dès 3 000 € avec un professionnel de l'annuaire et déclarez votre contrat : la moitié de notre commission vous revient.</div>
+      <div style="font-size:15px;font-weight:800;color:white;margin-bottom:2px">Jusqu'à 750 € pour vous</div>
+      <div style="font-size:12px;color:rgba(255,255,255,0.6);line-height:1.4">Signez dès 3 000 € avec un professionnel de l'annuaire et déclarez votre contrat : la moitié de notre commission vous revient.</div>
     </div>
   </div>
 </div>
@@ -150,7 +150,7 @@ document.addEventListener('DOMContentLoaded',function(){setTimeout(_updateMenuAu
     <i class="ti ti-receipt"></i> Commission professionnelle
   </div>
   <h2 style="font-size:17px;font-weight:800;color:var(--text);line-height:1.25;margin-bottom:6px">Comment fonctionne<br>la commission ?</h2>
-  <p style="font-size:13px;color:var(--text2);line-height:1.55;margin-bottom:24px">Un modèle transparent, simple et sans surprise — la commission n'est jamais payée par le particulier.</p>
+  <p style="font-size:13px;color:var(--text2);line-height:1.55;margin-bottom:24px">Le particulier ne paie jamais la commission.</p>
 
   <!-- Étapes numérotées -->
   <div style="display:flex;flex-direction:column;gap:0">
@@ -161,7 +161,7 @@ document.addEventListener('DOMContentLoaded',function(){setTimeout(_updateMenuAu
       </div>
       <div style="padding-top:4px">
         <div style="font-size:13px;font-weight:700;color:var(--text);margin-bottom:4px">Le particulier signe un devis</div>
-        <div style="font-size:13px;color:var(--text2);line-height:1.55">Il trouve votre fiche sur SansAgents, vous contacte et signe un devis avec vous — au prix normal, sans réduction.</div>
+        <div style="font-size:13px;color:var(--text2);line-height:1.55">Il trouve votre fiche sur SansAgents, vous contacte et signe un devis avec vous, au prix normal.</div>
       </div>
     </div>
     <div style="display:flex;gap:14px;padding-bottom:20px;position:relative">
@@ -170,7 +170,7 @@ document.addEventListener('DOMContentLoaded',function(){setTimeout(_updateMenuAu
         <div style="width:2px;flex:1;background:var(--border);margin-top:6px"></div>
       </div>
       <div style="padding-top:4px">
-        <div style="font-size:13px;font-weight:700;color:var(--text);margin-bottom:4px">Moins de 3 000 € : aucune commission</div>
+        <div style="font-size:13px;font-weight:700;color:var(--text);margin-bottom:4px">Moins de 3 000 € : aucune commission</div>
         <div style="font-size:13px;color:var(--text2);line-height:1.55">Sur les petits contrats, vous ne devez rien à SansAgents.</div>
       </div>
     </div>
@@ -180,8 +180,8 @@ document.addEventListener('DOMContentLoaded',function(){setTimeout(_updateMenuAu
         <div style="width:2px;flex:1;background:var(--border);margin-top:6px"></div>
       </div>
       <div style="padding-top:4px">
-        <div style="font-size:13px;font-weight:700;color:var(--text);margin-bottom:4px">À partir de 3 000 € : 3%, maximum 1 500 €</div>
-        <div style="font-size:13px;color:var(--text2);line-height:1.55">La commission est de <strong>3%</strong> du contrat signé, sans jamais dépasser <strong>1 500 €</strong>. Elle est entièrement à la charge du professionnel, <strong>jamais du particulier</strong>. Nous en reversons la moitié au client qui déclare son contrat.</div>
+        <div style="font-size:13px;font-weight:700;color:var(--text);margin-bottom:4px">À partir de 3 000 € : 3%, maximum 1 500 €</div>
+        <div style="font-size:13px;color:var(--text2);line-height:1.55">La commission est de <strong>3%</strong> du contrat signé, sans jamais dépasser <strong>1 500 €</strong>. Elle est entièrement à la charge du professionnel, <strong>jamais du particulier</strong>. Nous en reversons la moitié au client qui déclare son contrat.</div>
       </div>
     </div>
     <div style="display:flex;gap:14px">
@@ -190,7 +190,7 @@ document.addEventListener('DOMContentLoaded',function(){setTimeout(_updateMenuAu
       </div>
       <div style="padding-top:4px">
         <div style="font-size:12px;font-weight:700;color:var(--text2);margin-bottom:4px">Exemple concret</div>
-        <div style="font-size:12px;color:var(--text2);line-height:1.6">Contrat de 2 000 € → <strong>0 €</strong>. Contrat de 10 000 € → <strong>300 €</strong>. Contrat de 80 000 € → <strong>1 500 €</strong>.</div>
+        <div style="font-size:12px;color:var(--text2);line-height:1.6">Contrat de 2 000 € → <strong>0 €</strong>. Contrat de 10 000 € → <strong>300 €</strong>. Contrat de 80 000 € → <strong>1 500 €</strong>.</div>
       </div>
     </div>
   </div>
@@ -200,7 +200,7 @@ document.addEventListener('DOMContentLoaded',function(){setTimeout(_updateMenuAu
     <i class="ti ti-circle-check" style="color:#15803d;font-size:17px;flex-shrink:0;margin-top:1px"></i>
     <div>
       <div style="font-size:12px;font-weight:700;color:var(--text);margin-bottom:3px">Condition d'inscription</div>
-      <div style="font-size:12px;color:var(--text2);line-height:1.6"><strong>Notaires et diagnostiqueurs :</strong> inscription gratuite et <strong>aucune commission</strong>, quel que soit le montant.<br><strong>Contrat signé de 3 000 € ou plus :</strong> vous nous le déclarez sous <strong>15 jours</strong>, sinon votre fiche peut être retirée.<br>Tout autre professionnel référencé sur SansAgents accepte ce principe de commission sur les contrats signés via la plateforme. En cas de refus, son profil est retiré de l'annuaire.</div>
+      <div style="font-size:12px;color:var(--text2);line-height:1.6"><strong>Notaires et diagnostiqueurs :</strong> inscription gratuite et <strong>aucune commission</strong>, quel que soit le montant.<br><strong>Contrat signé de 3 000 € ou plus :</strong> vous nous le déclarez sous <strong>15 jours</strong>, sinon votre fiche peut être retirée.<br>Tout autre professionnel référencé sur SansAgents accepte ce principe de commission sur les contrats signés via la plateforme. En cas de refus, son profil est retiré de l'annuaire.</div>
     </div>
   </div>
 </div>
@@ -219,19 +219,19 @@ document.addEventListener('DOMContentLoaded',function(){setTimeout(_updateMenuAu
     </div>
     <div style="display:flex;align-items:flex-start;gap:12px">
       <div style="width:28px;height:28px;border-radius:50%;background:var(--red);color:white;font-size:12px;font-weight:700;display:flex;align-items:center;justify-content:center;flex-shrink:0">2</div>
-      <div><div style="font-size:13px;font-weight:700;color:white;margin-bottom:2px">Vérification SIRET</div><div style="font-size:12px;color:rgba(255,255,255,.68)">Notre équipe contrôle votre numéro SIRET et vos qualifications professionnelles.</div></div>
+      <div><div style="font-size:13px;font-weight:700;color:white;margin-bottom:2px">Vérification SIRET</div><div style="font-size:12px;color:rgba(255,255,255,.68)">Nous contrôlons votre numéro SIRET.</div></div>
     </div>
     <div style="display:flex;align-items:flex-start;gap:12px">
       <div style="width:28px;height:28px;border-radius:50%;background:var(--red);color:white;font-size:12px;font-weight:700;display:flex;align-items:center;justify-content:center;flex-shrink:0">3</div>
-      <div><div style="font-size:13px;font-weight:700;color:white;margin-bottom:2px">Badge « Vérifié »</div><div style="font-size:12px;color:rgba(255,255,255,.68)">Votre profil est publié avec le badge de confiance SansAgents.</div></div>
+      <div><div style="font-size:13px;font-weight:700;color:white;margin-bottom:2px">Badge « Vérifié »</div><div style="font-size:12px;color:rgba(255,255,255,.68)">Il s'affiche une fois votre SIRET contrôlé.</div></div>
     </div>
     <div style="display:flex;align-items:flex-start;gap:12px">
       <div style="width:28px;height:28px;border-radius:50%;background:var(--red);color:white;font-size:12px;font-weight:700;display:flex;align-items:center;justify-content:center;flex-shrink:0">4</div>
-      <div><div style="font-size:13px;font-weight:700;color:white;margin-bottom:2px">Recevez des contacts</div><div style="font-size:12px;color:rgba(255,255,255,.68)">Les particuliers vous contactent directement depuis votre fiche — sans intermédiaire.</div></div>
+      <div><div style="font-size:13px;font-weight:700;color:white;margin-bottom:2px">Recevez des contacts</div><div style="font-size:12px;color:rgba(255,255,255,.68)">Les particuliers vous écrivent depuis votre fiche.</div></div>
     </div>
     <div style="display:flex;align-items:flex-start;gap:12px">
       <div style="width:28px;height:28px;border-radius:50%;background:var(--red);color:white;font-size:12px;font-weight:700;display:flex;align-items:center;justify-content:center;flex-shrink:0">5</div>
-      <div><div style="font-size:13px;font-weight:700;color:white;margin-bottom:2px">Développez votre activité</div><div style="font-size:12px;color:rgba(255,255,255,.68)">Collectez des avis vérifiés, montez en visibilité et fidélisez votre clientèle.</div></div>
+      <div><div style="font-size:13px;font-weight:700;color:white;margin-bottom:2px">Recevez des avis</div><div style="font-size:12px;color:rgba(255,255,255,.68)">Vos clients peuvent laisser un avis, relu avant publication.</div></div>
     </div>
   </div>
   <button class="m-btn m-btn-primary m-btn-full" onclick="window.top.location='/inscription-pro'" style="font-size:14px;padding:13px">
@@ -291,7 +291,7 @@ document.addEventListener('DOMContentLoaded',function(){setTimeout(_updateMenuAu
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.121.0/dist/umd/supabase.js" integrity="sha384-8iyj9fdzaHyaEbnrpV+/XO7DfQDpyCLUCXjvf8ZUSCdo2V6Tl2aFEkgp+PKsaN+p" crossorigin="anonymous"></script>
 <script src="../sa-config.js"></script>
-<script src="../sa-shared.js?v=64"></script>
+<script src="../sa-shared.js?v=65"></script>
 <script>
 var filters = { cat: '', ville: '', note: 0 };
 var allPros = [];

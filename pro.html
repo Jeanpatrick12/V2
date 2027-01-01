@@ -24,11 +24,11 @@ gtag('consent', 'default', {'analytics_storage': (localStorage.getItem('sa_conse
 <meta name="twitter:image" content="https://sansagents.fr/apple-touch-icon.png">
 <meta name="theme-color" content="#E84533">
 <meta name="viewport" content="width=device-width, initial-scale=1.0"><!--sa_mloader--><script>(function(){if(window.innerWidth>768||localStorage.sa_force_desktop||/[?&]desktop=1/.test(location.search))return;document.documentElement.style.visibility="hidden";document.addEventListener("DOMContentLoaded",function(){document.body.innerHTML="";document.body.style.margin="0";document.body.style.overflow="hidden";var f=document.createElement("iframe");var _sq=location.search;if(!_sq){var _pm=location.pathname.match(/^\/pro\/([a-z0-9-]+?)\/?$/i);var _seg=_pm&&_pm[1].split('-').pop();if(_seg)_sq="?id="+encodeURIComponent(_seg);}f.src="/m/professionnel.html"+_sq;f.style.cssText="position:fixed;top:0;left:0;width:100%;height:100%;border:0;background:#fff";f.onload=function(){try{document.title=f.contentDocument.title}catch(e){}document.documentElement.style.visibility=""};f.setAttribute("scrolling","yes");document.body.appendChild(f);});})();</script>
-<title>SansAgents — Profil professionnel</title>
+<title>Professionnel de l'immobilier et des travaux | SansAgents</title>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.19.0/dist/tabler-icons.min.css" media="print" onload="this.media='all'"><noscript><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.19.0/dist/tabler-icons.min.css"></noscript>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.121.0/dist/umd/supabase.js" integrity="sha384-8iyj9fdzaHyaEbnrpV+/XO7DfQDpyCLUCXjvf8ZUSCdo2V6Tl2aFEkgp+PKsaN+p" crossorigin="anonymous"></script>
 <script src="sa-config.js"></script>
-<script src="sa-shared.js?v=64"></script>
+<script src="sa-shared.js?v=65"></script>
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
 body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;color:#16181d;background:#fff}
@@ -135,6 +135,7 @@ body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Ar
 </style>
 <link rel="stylesheet" href="sa-mobile.css?v=6">
 <link rel="stylesheet" href="/sa-type.css?v=1">
+<link rel="stylesheet" href="/sa-page.css?v=1">
 </head>
 <body>
 
@@ -211,7 +212,7 @@ function render() {
           <div>
             <div class="sa-pro-name">
               ${SA.escapeHtml(p.name)}
-              ${p.verified && p.siret ? '<span class="sa-pro-badge verified" title="Le SIRET de ce professionnel a ete verifie manuellement par l\'equipe SansAgents"><i class="ti ti-check" style="font-size:10px"></i> Vérifié</span>' : ''}
+              ${p.verified && p.siret ? '<span class="sa-pro-badge verified" title="Le SIRET de ce professionnel a été vérifié par SansAgents"><i class="ti ti-check" style="font-size:10px"></i> Vérifié</span>' : ''}
               ${p.isUserPro ? '<span class="sa-pro-badge new"><i class="ti ti-sparkles" style="font-size:10px"></i> Nouveau</span>' : ''}
               ${SA.isDemoPro(p.id) ? '<span class="sa-pro-badge demo">Démo</span>' : ''}
             </div>
@@ -261,7 +262,7 @@ function render() {
         </div>
 
         <div class="sa-section" style="border-top:1px solid #eeeff1;padding-top:1.5rem">
-          <div class="sa-section-title"><i class="ti ti-messages"></i> Avis de la communauté SansAgents</div>
+          <div class="sa-section-title"><i class="ti ti-messages"></i> Avis des clients</div>
           <div id="avisSummary"></div>
           <div id="avisList"></div>
         </div>
@@ -289,7 +290,7 @@ function render() {
           <a href="aide-signaler?type=pro&target=${p.id}&name=${SA.urlArg(p.name)}" target="_blank" style="margin-top:10px;width:100%;box-sizing:border-box;display:flex;align-items:center;justify-content:center;text-align:center;gap:6px;background:#fff5f4;border:1px solid #ffd8d3;border-radius:10px;padding:9px 12px;font-size:12px;font-weight:600;color:#c93a2a;text-decoration:none"><i class="ti ti-flag"></i> Profil suspect ou agence déguisée ? Signalez-le</a>
           ${SA.isCommissionExempt(p.job) ? '' : `<button class="sa-claim-btn" onclick="window.location.href='reclamer-commission?pro=${p.id}&name=${SA.urlArg(p.name)}'"><i class="ti ti-receipt"></i> J'ai signé : récupérer ma part</button>`}
         ` : `<p style="font-size:13px;color:#5f646d;line-height:1.6">Profil de démonstration — aucune coordonnée réelle n'est associée à ce professionnel.</p>`}
-        <div class="sa-contact-note"><i class="ti ti-info-circle"></i> Les coordonnées des professionnels sont publiques : à la différence des annonces entre particuliers, l'annuaire est conçu pour être contacté directement.</div>
+        <div class="sa-contact-note"><i class="ti ti-info-circle"></i> Vous pouvez appeler ou écrire directement à ce professionnel.</div>
       </div>
     </div>`;
 

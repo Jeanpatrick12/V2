@@ -45,7 +45,6 @@ const STATIC_PAGES = [
   ["/professionnels", "weekly", "0.7"],
   ["/a-propos", "monthly", "0.5"],
   ["/inscription-pro", "monthly", "0.6"],
-  ["/accord", "monthly", "0.6"],
   ["/aide-documents", "monthly", "0.6"],
   ["/contact", "monthly", "0.5"],
   ["/aide-signaler", "monthly", "0.4"],

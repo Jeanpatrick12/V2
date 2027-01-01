@@ -11,7 +11,7 @@ gtag('consent', 'default', {'analytics_storage': (localStorage.getItem('sa_conse
   gtag('config', 'G-RWT8PG68M3');
 </script>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0"><title>Estimer le prix de son bien soi-même — SansAgents</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"><title>Estimer le prix de son bien soi-même | SansAgents</title>
 <meta name="description" content="La méthode complète pour estimer gratuitement le prix de vente de votre bien immobilier vous-même, avec 6 outils gratuits, dont les données officielles de l'État et des notaires.">
 <link rel="canonical" href="https://sansagents.fr/estimer-son-bien">
 <meta property="og:type" content="article">
@@ -97,7 +97,7 @@ button{font-family:inherit;cursor:pointer}
 /* ── Hero (même style que le guide) ── */
 .v-hero{background:linear-gradient(135deg,#0c1622 0%,#152233 60%,#1c2e44 100%);padding:72px 40px 80px;position:relative;overflow:hidden}
 .v-hero::after{content:'';position:absolute;right:-120px;top:-80px;width:520px;height:520px;border-radius:50%;background:radial-gradient(circle,rgba(232,69,51,.12) 0%,transparent 70%);pointer-events:none}
-.v-hero-inner{max-width:1200px;margin:0 auto;position:relative;display:grid;grid-template-columns:1fr 300px;gap:50px;align-items:center}
+.v-hero-inner{max-width:1480px;margin:0 auto;position:relative;display:grid;grid-template-columns:1fr 300px;gap:50px;align-items:center}
 .v-hero-badge{display:inline-flex;align-items:center;gap:7px;background:rgba(255,122,104,.12);border:1px solid rgba(255,122,104,.3);border-radius:999px;padding:6px 14px;font-size:12px;font-weight:700;color:#ff7a68;letter-spacing:.05em;margin-bottom:22px}
 .v-hero h1{font-size:34px;font-weight:700;color:white;line-height:1.15;letter-spacing:-.6px;margin-bottom:16px}
 .v-hero h1 em{color:#ff7a68;font-style:normal}
@@ -124,9 +124,9 @@ button{font-family:inherit;cursor:pointer}
 .v-stat-lbl{font-size:12px;color:rgba(255,255,255,.68);margin-top:6px;line-height:1.4}
 
 /* ── Content ── */
-.v-content{max-width:1280px;margin:0 auto;padding:44px 40px 0}
+.v-content{max-width:1560px;margin:0 auto;padding:44px 40px 0}
 .v-content h2{font-size:20px;font-weight:800;margin:0 0 8px;letter-spacing:-.3px}
-.v-content .v-lead{font-size:13px;color:#5f646d;line-height:1.7;margin-bottom:26px;max-width:70ch}
+.v-content .v-lead{font-size:13px;color:#5f646d;line-height:1.7;margin-bottom:26px;max-width:900px}
 .v-crumb{font-size:13px;color:#5f646d;margin-bottom:10px}
 .v-crumb a{color:#c93a2a;font-weight:600}
 
@@ -142,7 +142,7 @@ button{font-family:inherit;cursor:pointer}
 .v-ccard p{font-size:13px;line-height:1.65;color:#3a3e46;margin:0}
 
 /* ── Method steps ── */
-.v-method{display:flex;flex-direction:column;gap:14px;margin-bottom:12px}
+.v-method{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:16px;margin-bottom:12px}
 .v-method-step{display:flex;gap:16px;background:white;border:1.5px solid #e6e7ea;border-radius:16px;padding:18px 20px}
 .v-method-num{width:34px;height:34px;border-radius:10px;background:#fff5f4;color:#c93a2a;font-weight:800;font-size:14px;display:flex;align-items:center;justify-content:center;flex-shrink:0}
 .v-method-title{font-size:13px;font-weight:700;margin-bottom:4px}
@@ -180,7 +180,7 @@ button{font-family:inherit;cursor:pointer}
 .v-cta-inner p{font-size:13px;color:rgba(255,255,255,.68);margin-bottom:26px}
 
 /* ── Capture visiteurs pas encore prêts (newsletter) ── */
-.sa-lead-wrap{max-width:1280px;margin:0 auto;padding:40px 40px}
+.sa-lead-wrap{max-width:1560px;margin:0 auto;padding:40px 40px}
 .sa-lead-card{background:#fff5f4;border:1px solid #ffd4cb;border-radius:16px;padding:1.8rem 2rem;display:flex;align-items:center;gap:22px;flex-wrap:wrap}
 .sa-lead-icon{width:50px;height:50px;border-radius:16px;background:#D93B29;display:flex;align-items:center;justify-content:center;flex-shrink:0}
 .sa-lead-icon i{color:white;font-size:20px}
@@ -215,6 +215,7 @@ button{font-family:inherit;cursor:pointer}
 </style>
 <link rel="stylesheet" href="sa-mobile.css?v=6">
 <link rel="stylesheet" href="/sa-type.css?v=1">
+<link rel="stylesheet" href="/sa-page.css?v=1">
 </head>
 <body>
 
@@ -229,7 +230,7 @@ button{font-family:inherit;cursor:pointer}
       <button class="sa-nav-link" onclick="window.location.href='/'">Accueil</button>
       <button class="sa-nav-link" onclick="window.location.href='guides'">Guides</button>
       <button class="sa-nav-link" onclick="window.location.href='annonces'">Annonces</button>
-      <button class="sa-nav-link pro-highlight" onclick="window.open('professionnels','_blank')">Professionnels</button>
+      <button class="sa-nav-link pro-highlight" onclick="window.location.href='professionnels'">Professionnels</button>
     </div>
     <div class="sa-nav-actions">
       <button class="sa-nav-cta" onclick="window.location.href='deposer'"><i class="ti ti-plus"></i> Déposer une annonce</button>
@@ -249,9 +250,9 @@ button{font-family:inherit;cursor:pointer}
 <div class="v-hero">
   <div class="v-hero-inner">
     <div>
-      <div class="v-hero-badge"><i class="ti ti-calculator"></i> Outil gratuit — 15 minutes</div>
+      <div class="v-hero-badge"><i class="ti ti-calculator"></i> Gratuit, 15 minutes</div>
       <h1>Le prix juste, <em>ni trop haut ni trop bas</em></h1>
-      <p class="v-hero-sub">Un bien surestimé reste des mois sans offre. Un bien sous-estimé vous coûte cher dès la signature. Voici comment trouver le juste prix vous-même, avec les prix de vente réels publiés par l'État.</p>
+      <p class="v-hero-sub">Trop cher, votre bien reste en ligne. Pas assez, vous perdez de l'argent. Voici comment trouver le bon prix vous-même, avec les ventes réelles publiées par l'État.</p>
       <p class="v-byline">Rédigé par SansAgents · Vérifié et mis à jour le 1er janvier 2027</p>
       <div class="v-hero-cta">
         <button class="v-hero-btn v-hero-btn-primary" onclick="document.getElementById('outils').scrollIntoView({behavior:'smooth'})"><i class="ti ti-tools"></i> Voir les 6 outils</button>
@@ -261,7 +262,7 @@ button{font-family:inherit;cursor:pointer}
     <div class="v-stats-grid">
       <div class="v-stat"><div class="v-stat-val">6</div><div class="v-stat-lbl">outils gratuits</div></div>
       <div class="v-stat"><div class="v-stat-val">2</div><div class="v-stat-lbl">sources officielles</div></div>
-      <div class="v-stat"><div class="v-stat-val">15 min</div><div class="v-stat-lbl">pour un prix fiable</div></div>
+      <div class="v-stat"><div class="v-stat-val">15 min</div><div class="v-stat-lbl">pour faire le tour</div></div>
     </div>
   </div>
 </div>
@@ -271,8 +272,8 @@ button{font-family:inherit;cursor:pointer}
   <div class="sa-lead-card">
     <div class="sa-lead-icon"><i class="ti ti-mail"></i></div>
     <div class="sa-lead-text">
-      <div class="sa-lead-title">Recevez votre estimation par email</div>
-      <div class="sa-lead-sub">Et nos conseils pour vendre au meilleur prix quand vous serez prêt. Zéro spam, désinscription en un clic.</div>
+      <div class="sa-lead-title">Recevez nos conseils de vente par email</div>
+      <div class="sa-lead-sub">Quelques emails utiles, quand vous serez prêt. Désinscription en un clic.</div>
     </div>
     <form class="sa-lead-form" id="leadForm">
       <input type="email" class="sa-lead-input" placeholder="vous@email.com" required>
@@ -286,7 +287,7 @@ button{font-family:inherit;cursor:pointer}
   <p class="v-crumb"><a href="guides">Guides</a> › Estimer son bien</p>
 
   <h2>Pourquoi le prix est la décision qui pèse le plus</h2>
-  <p class="v-lead">Toutes les autres étapes de la vente sont réversibles : une photo se change, une annonce se corrige. Le prix, lui, marque les esprits dès la première visite — le corriger après coup revient toujours plus cher que de le fixer juste dès le départ.</p>
+  <p class="v-lead">Une photo se change, un texte se corrige. Le prix, lui, décide qui vient visiter. Mieux vaut le fixer juste dès le départ que le baisser après des mois.</p>
 
   <div class="v-compare2">
     <div class="v-ccard bad">
@@ -326,7 +327,7 @@ button{font-family:inherit;cursor:pointer}
       <div class="v-method-num">4</div>
       <div>
         <div class="v-method-title">Fixer un prix de vente et un prix plancher</div>
-        <div class="v-method-desc">Le prix de vente inclut une marge de négociation raisonnable (3 à 5 %). Le prix plancher se fixe avant de recevoir des offres — jamais pendant.</div>
+        <div class="v-method-desc">Le prix de vente inclut une marge de négociation raisonnable (3 à 5 %). Le prix plancher se fixe avant de recevoir des offres — jamais pendant.</div>
       </div>
     </div>
   </div>
@@ -411,7 +412,7 @@ button{font-family:inherit;cursor:pointer}
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.121.0/dist/umd/supabase.js" integrity="sha384-8iyj9fdzaHyaEbnrpV+/XO7DfQDpyCLUCXjvf8ZUSCdo2V6Tl2aFEkgp+PKsaN+p" crossorigin="anonymous"></script>
 <script src="sa-config.js"></script>
-<script src="sa-shared.js?v=64"></script>
+<script src="sa-shared.js?v=65"></script>
 <script>
 SA.init().then(function() { SA.mountNavAuth(); });
 SA.wireLeadForm(document.getElementById('leadForm'), 'estimer-son-bien');

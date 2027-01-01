@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="robots" content="noindex,follow">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Documents vendeur — SansAgents</title>
+<title>Documents vendeur | SansAgents</title>
 <link rel="icon" type="image/svg+xml" href="favicon.svg">
 <meta name="theme-color" content="#E84533">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.19.0/dist/tabler-icons.min.css" media="print" onload="this.media='all'"><noscript><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.19.0/dist/tabler-icons.min.css"></noscript>
@@ -61,27 +61,46 @@ body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;b
 }
 @media(max-width:768px){.page-header{padding:32px 18px 28px}.page-body{padding:24px 18px}}
 </style>
+<link rel="stylesheet" href="sa-mobile.css?v=6">
 <link rel="stylesheet" href="/sa-type.css?v=1">
+<link rel="stylesheet" href="/sa-page.css?v=1">
 </head>
-<body>
+<body class="pg-nav">
 
-<div data-nav-account style="display:none"></div>
+<div class="sa-nav-wrapper">
+  <nav class="sa-nav">
+    <div class="sa-nav-left" onclick="window.location.href='/'">
+      <div class="sa-logo"><i class="ti ti-key"></i></div>
+      <div class="sa-brand">Sans<span>Agents</span></div>
+    </div>
+    <div class="sa-nav-links">
+      <button class="sa-nav-link" onclick="window.location.href='/'">Accueil</button>
+      <button class="sa-nav-link" onclick="window.location.href='guides'">Guides</button>
+      <button class="sa-nav-link" onclick="window.location.href='annonces'">Annonces</button>
+      <button class="sa-nav-link pro-highlight" onclick="window.location.href='professionnels'">Professionnels</button>
+    </div>
+    <div class="sa-nav-actions">
+      <button class="sa-nav-cta" onclick="window.location.href='deposer'"><i class="ti ti-plus"></i> Déposer une annonce</button>
+      <div class="sa-nav-divider"></div>
+      <button class="sa-nav-icon-btn" style="position:relative" onclick="window.location.href='recherches'"><span class="sa-nav-icon-wrap"><i class="ti ti-search"></i><span class="sa-nav-badge" data-nav-search-badge></span></span><span class="sa-nav-icon-label">Mes recherches</span></button>
+      <button class="sa-nav-icon-btn" style="position:relative" onclick="window.location.href='favoris'"><span class="sa-nav-icon-wrap"><i class="ti ti-heart"></i><span class="sa-nav-badge" data-nav-fav-badge></span></span><span class="sa-nav-icon-label">Favoris</span></button>
+      <button class="sa-nav-icon-btn" style="position:relative" onclick="window.location.href='messages'"><span class="sa-nav-icon-wrap"><i class="ti ti-message-2"></i><span class="sa-nav-badge" data-nav-msg-badge></span></span><span class="sa-nav-icon-label">Messages</span></button>
+      <div class="sa-nav-account-wrap" data-nav-account>
+        <button class="sa-nav-icon-btn"><i class="ti ti-user"></i><span class="sa-nav-icon-label">Se connecter</span></button>
+        <div class="sa-account-dropdown"></div>
+      </div>
+    </div>
+  </nav>
+</div>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.121.0/dist/umd/supabase.js" integrity="sha384-8iyj9fdzaHyaEbnrpV+/XO7DfQDpyCLUCXjvf8ZUSCdo2V6Tl2aFEkgp+PKsaN+p" crossorigin="anonymous"></script>
 <script src="sa-config.js"></script>
-<script src="sa-shared.js?v=64"></script>
+<script src="sa-shared.js?v=65"></script>
 
 <div class="page-header">
   <div class="page-header-inner">
-    <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:24px">
-      <a href="./" style="display:flex;align-items:center;gap:10px;text-decoration:none">
-        <div style="width:44px;height:44px;background:#D93B29;border-radius:10px;display:flex;align-items:center;justify-content:center;box-shadow:0 4px 12px rgba(232,69,51,.35)"><i class="ti ti-key" style="color:white;font-size:20px"></i></div>
-        <span style="font-size:17px;font-weight:800;color:white;letter-spacing:-.3px">Sans<span style="color:#ff7a68">Agents</span></span>
-      </a>
-      <a href="./" style="font-size:13px;color:rgba(255,255,255,.68);text-decoration:none;display:flex;align-items:center;gap:5px"><i class="ti ti-arrow-left" style="font-size:14px"></i> Accueil</a>
-    </div>
     <div class="page-header-badge"><i class="ti ti-home-2"></i> Espace vendeur</div>
     <h1>Vos documents de vente</h1>
-    <p>Générez, personnalisez et sauvegardez vos documents pour chaque étape de votre vente immobilière.</p>
+    <p>Des modèles gratuits pour les visites, les offres et la remise des clés. Remplissez, imprimez, signez.</p>
   </div>
 </div>
 
@@ -89,7 +108,7 @@ body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;b
 
   <!-- Generate section -->
   <div class="gen-section">
-    <div class="section-title"><i class="ti ti-wand"></i> Générer un document</div>
+    <div class="section-title"><i class="ti ti-wand"></i> Choisir un modèle</div>
     <div class="gen-grid">
       <div class="gen-card" onclick="window.location.href='guide?doc=visite'">
         <div class="gen-card-ico" style="background:#fff5f4"><i class="ti ti-door-enter" style="color:#ff7a68"></i></div>
@@ -97,7 +116,7 @@ body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;b
           <div class="gen-card-title">Bon de visite</div>
           <div class="gen-card-desc">Gardez une trace écrite de chaque visite.</div>
         </div>
-        <button class="gen-card-btn"><i class="ti ti-plus"></i> Générer</button>
+        <button class="gen-card-btn"><i class="ti ti-plus"></i> Remplir</button>
       </div>
       <div class="gen-card" onclick="window.location.href='guide?doc=offre'">
         <div class="gen-card-ico" style="background:#eaf1ff"><i class="ti ti-file-euro" style="color:#1d4ed8"></i></div>
@@ -105,7 +124,7 @@ body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;b
           <div class="gen-card-title">Offre d'achat</div>
           <div class="gen-card-desc">Formalisez la proposition écrite d'un acheteur.</div>
         </div>
-        <button class="gen-card-btn"><i class="ti ti-plus"></i> Générer</button>
+        <button class="gen-card-btn"><i class="ti ti-plus"></i> Remplir</button>
       </div>
       <div class="gen-card" onclick="window.location.href='guide?doc=contre'">
         <div class="gen-card-ico" style="background:#fbf3da"><i class="ti ti-arrows-exchange" style="color:#8a5a00"></i></div>
@@ -113,7 +132,7 @@ body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;b
           <div class="gen-card-title">Contre-proposition</div>
           <div class="gen-card-desc">Répondez à une offre avec votre propre prix.</div>
         </div>
-        <button class="gen-card-btn"><i class="ti ti-plus"></i> Générer</button>
+        <button class="gen-card-btn"><i class="ti ti-plus"></i> Remplir</button>
       </div>
       <div class="gen-card" onclick="window.location.href='guide?doc=acceptation'">
         <div class="gen-card-ico" style="background:#eaf7ef"><i class="ti ti-circle-check" style="color:#15803d"></i></div>
@@ -121,7 +140,7 @@ body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;b
           <div class="gen-card-title">Lettre d'acceptation</div>
           <div class="gen-card-desc">Confirmez par écrit votre accord sur le prix.</div>
         </div>
-        <button class="gen-card-btn"><i class="ti ti-plus"></i> Générer</button>
+        <button class="gen-card-btn"><i class="ti ti-plus"></i> Remplir</button>
       </div>
       <div class="gen-card" onclick="window.location.href='guide?doc=refus'">
         <div class="gen-card-ico" style="background:#fef2f2"><i class="ti ti-x" style="color:#b42318"></i></div>
@@ -129,7 +148,7 @@ body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;b
           <div class="gen-card-title">Lettre de refus</div>
           <div class="gen-card-desc">Déclinez poliment une offre trop basse.</div>
         </div>
-        <button class="gen-card-btn"><i class="ti ti-plus"></i> Générer</button>
+        <button class="gen-card-btn"><i class="ti ti-plus"></i> Remplir</button>
       </div>
       <div class="gen-card" onclick="window.location.href='guide?doc=cles'">
         <div class="gen-card-ico" style="background:#fbf3da"><i class="ti ti-key" style="color:#8a5a00"></i></div>
@@ -137,7 +156,7 @@ body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;b
           <div class="gen-card-title">Remise des clés</div>
           <div class="gen-card-desc">Actez la remise des clés le jour J.</div>
         </div>
-        <button class="gen-card-btn"><i class="ti ti-plus"></i> Générer</button>
+        <button class="gen-card-btn"><i class="ti ti-plus"></i> Remplir</button>
       </div>
     </div>
   </div>
@@ -148,7 +167,7 @@ body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;b
   <div id="emptyState" class="empty-state" style="display:none">
     <i class="ti ti-files"></i>
     <h2>Aucun document sauvegardé</h2>
-    <p>Générez vos documents ci-dessus — bon de visite, offre d'achat, remise des clés… ils seront sauvegardés ici.</p>
+    <p>Choisissez un modèle ci-dessus : il sera gardé ici.</p>
   </div>
 
 </div>
@@ -179,7 +198,7 @@ function loadDocs(){
       +'<div class="doc-card-actions">'
       +'<button class="doc-btn-open" onclick="openDoc('+i+')"><i class="ti ti-eye"></i> Ouvrir</button>'
       +'<button class="doc-btn-print" onclick="openDoc('+i+')" title="Télécharger en PDF"><i class="ti ti-printer"></i> PDF</button>'
-      +'<button class="doc-btn-print" onclick="editDoc('+i+')" title="Modifier le document" style="color:#7c3aed;border-color:#e9d5ff;background:#faf5ff"><i class="ti ti-pencil"></i></button>'
+      +'<button class="doc-btn-print" onclick="editDoc('+i+')" title="Modifier le document" style="color:#3a3e46;border-color:#cfd2d8;background:#fff"><i class="ti ti-pencil"></i></button>'
       +'<button class="doc-btn-del" onclick="deleteDoc('+i+')" title="Supprimer"><i class="ti ti-trash"></i></button>'
       +'</div>'
       +'</div>';
@@ -275,5 +294,6 @@ function openDoc(idx){
 
 SA.init().then(loadDocs).catch(loadDocs);
 </script>
+<script>SA.init().then(function(){ SA.mountNavAuth(); });</script>
 </body>
 </html>
