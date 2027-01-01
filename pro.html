@@ -28,7 +28,7 @@ gtag('consent', 'default', {'analytics_storage': (localStorage.getItem('sa_conse
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.19.0/dist/tabler-icons.min.css" media="print" onload="this.media='all'"><noscript><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.19.0/dist/tabler-icons.min.css"></noscript>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.121.0/dist/umd/supabase.js" integrity="sha384-8iyj9fdzaHyaEbnrpV+/XO7DfQDpyCLUCXjvf8ZUSCdo2V6Tl2aFEkgp+PKsaN+p" crossorigin="anonymous"></script>
 <script src="sa-config.js"></script>
-<script src="sa-shared.js?v=52"></script>
+<script src="sa-shared.js?v=53"></script>
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
 body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;color:#111;background:#fff}
@@ -100,12 +100,6 @@ body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Ar
 
 /* contact card */
 .sa-contact-card{border:1px solid #e8e8e8;border-radius:18px;padding:1.4rem;position:sticky;top:88px}
-.sa-cashback-box{background:#fff8f7;border:1px solid #ffd8d3;border-radius:14px;padding:14px 16px;margin-bottom:1rem}
-.sa-cashback-head{display:flex;align-items:center;gap:10px;margin-bottom:8px}
-.sa-cashback-icon{width:32px;height:32px;border-radius:9px;background:#ffe4df;color:#E84533;display:flex;align-items:center;justify-content:center;font-size:15px;flex-shrink:0}
-.sa-cashback-title{font-size:13.5px;font-weight:700;color:#111;line-height:1.35}
-.sa-cashback-title strong{color:#E84533}
-.sa-cashback-desc{font-size:12px;color:#888;line-height:1.55}
 .sa-contact-coords-row{font-size:13.5px;color:#333;display:flex;align-items:center;gap:9px;padding:8px 0}
 .sa-contact-coords-row i{color:#E84533;width:16px}
 .sa-contact-coords-row a{color:#333;text-decoration:none}
@@ -269,13 +263,6 @@ function render() {
       </div>
 
       <div class="sa-contact-card">
-        <div class="sa-cashback-box">
-          <div class="sa-cashback-head">
-            <div class="sa-cashback-icon"><i class="ti ti-gift"></i></div>
-            <div class="sa-cashback-title"><strong>5%</strong> reversés si vous signez avec lui</div>
-          </div>
-          <div class="sa-cashback-desc">SansAgents facture une commission aux professionnels de l'annuaire. Pour vous remercier de l'avoir choisi ici, on vous en reverse une partie par virement, dès que le professionnel a réglé la sienne.</div>
-        </div>
         ${hasCoords ? `
           ${p.phone ? `<div class="sa-contact-coords-row"><i class="ti ti-phone"></i> ${SA.escapeHtml(p.phone)}</div>` : ''}
           ${p.email ? `<div class="sa-contact-coords-row"><i class="ti ti-mail"></i> ${SA.escapeHtml(p.email)}</div>` : ''}
@@ -287,7 +274,7 @@ function render() {
             <button class="sa-quote-btn" onclick="sendProContact('${p.id}')"><i class="ti ti-check"></i> Envoyer la demande</button>
           </div>
           <a href="aide-signaler?type=pro&target=${p.id}&name=${SA.urlArg(p.name)}" target="_blank" style="margin-top:10px;width:100%;box-sizing:border-box;display:flex;align-items:center;justify-content:center;text-align:center;gap:6px;background:#fff5f4;border:1px solid #ffd8d3;border-radius:9px;padding:9px 12px;font-size:12px;font-weight:600;color:#E84533;text-decoration:none"><i class="ti ti-flag"></i> Profil suspect ou agence déguisée ? Signalez-le</a>
-          <button class="sa-claim-btn" onclick="window.location.href='reclamer-commission?pro=${p.id}&name=${SA.urlArg(p.name)}'"><i class="ti ti-receipt"></i> J'ai déjà signé — réclamer mes 5%</button>
+          <button class="sa-claim-btn" onclick="window.location.href='reclamer-commission?pro=${p.id}&name=${SA.urlArg(p.name)}'"><i class="ti ti-receipt"></i> J'ai signé un devis : le signaler</button>
         ` : `<p style="font-size:12.5px;color:#aaa;line-height:1.6">Profil de démonstration — aucune coordonnée réelle n'est associée à ce professionnel.</p>`}
         <div class="sa-contact-note"><i class="ti ti-info-circle"></i> Les coordonnées des professionnels sont publiques : à la différence des annonces entre particuliers, l'annuaire est conçu pour être contacté directement.</div>
       </div>
