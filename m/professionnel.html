@@ -250,6 +250,7 @@ function renderPro(p) {
       '<input type="text" id="pcName" placeholder="Votre nom">' +
       '<input type="email" id="pcEmail" placeholder="Votre email">' +
       '<textarea id="pcMsg" rows="3" placeholder="Décrivez votre besoin"></textarea>' +
+      (SA.isCommissionExempt(p.job) ? '' : '<p style="font-size:12px;color:#777;line-height:1.5;margin:0">Nous vous écrirons une fois, dans 30 jours, pour savoir si vous avez signé.</p>') +
       '<button onclick="sendProContact()" style="width:100%;background:var(--red);color:white;border:none;border-radius:12px;padding:13px;font-size:14px;font-weight:700;font-family:inherit;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:8px"><i class="ti ti-check"></i> Envoyer la demande</button>' +
     '</div>' +
     (SA.isCommissionExempt(p.job) ? '' : '<button onclick="window.top.location=\'/reclamer-commission?pro='+p.id+'&name='+SA.urlArg(p.name||'')+'\'" style="width:100%;margin-top:8px;background:#fff;color:#c93a2a;border:1.5px solid #f5c1ba;border-radius:12px;padding:12px;font-size:13px;font-weight:700;font-family:inherit;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:7px"><i class="ti ti-receipt"></i> J\'ai signé : récupérer ma part</button>') +
