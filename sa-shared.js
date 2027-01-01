@@ -1306,6 +1306,7 @@
 
   /* ── Avis (pro / vendeur / acheteur / général) ──────────────────── */
   async function submitReview(payload) {
+    if (!getUser()) throw new Error("CONNEXION_REQUISE");
     const row = {
       type:        payload.type || "general",
       target_id:   payload.target_id || "",
@@ -1342,13 +1343,21 @@
     const MOTS = ["", "Mauvais", "Décevant", "Correct", "Bien", "Excellent"];
     if (!document.getElementById("sa-noter-css")) {
       const s = document.createElement("style"); s.id = "sa-noter-css";
-      s.textContent = ".sa-noter{background:#f6f7f9;border-radius:16px;padding:18px 20px;margin-top:14px}.sa-noter-q{font-size:15px;font-weight:700;color:#16181d}.sa-noter-e{display:flex;align-items:center;gap:2px;margin:6px 0 0 -6px}.sa-noter-e button{background:none;border:none;padding:6px;cursor:pointer;font-size:34px;line-height:1;color:#b9bdc5}.sa-noter-e button.on{color:#f59e0b}.sa-noter-e button:focus-visible{outline:2px solid #1d4ed8;border-radius:10px}.sa-noter-m{font-size:14px;color:#3a3e46;margin-left:8px;font-weight:600}.sa-noter-f{margin-top:10px;display:flex;flex-direction:column;gap:10px}.sa-noter-f[hidden]{display:none}.sa-noter-f textarea,.sa-noter-f input{width:100%;box-sizing:border-box;border:1px solid #cfd2d8;border-radius:10px;background:#fff;padding:11px 13px;font-family:inherit;font-size:16px;color:#16181d}.sa-noter-f textarea{height:92px;resize:vertical}.sa-noter-f>button{align-self:flex-start;background:#D93B29;color:#fff;border:none;border-radius:10px;padding:12px 20px;font-family:inherit;font-size:15px;font-weight:700;cursor:pointer}.sa-noter-f>button:disabled{opacity:.6}.sa-noter-i{font-size:13px;color:#5f646d;line-height:1.5;margin:0}.sa-noter-i.err{color:#b42318;font-weight:600}.sa-noter-a{background:none;border:none;padding:8px 0 0;font-family:inherit;font-size:13px;color:#5f646d;text-decoration:underline;cursor:pointer}";
+      s.textContent = ".sa-noter{background:#f6f7f9;border-radius:16px;padding:18px 20px;margin-top:14px}.sa-noter-q{font-size:15px;font-weight:700;color:#16181d}.sa-noter-e{display:flex;align-items:center;gap:2px;margin:6px 0 0 -6px}.sa-noter-e button{background:none;border:none;padding:6px;cursor:pointer;font-size:34px;line-height:1;color:#b9bdc5}.sa-noter-e button.on{color:#f59e0b}.sa-noter-e button:focus-visible{outline:2px solid #1d4ed8;border-radius:10px}.sa-noter-m{font-size:14px;color:#3a3e46;margin-left:8px;font-weight:600}.sa-noter-f{margin-top:10px;display:flex;flex-direction:column;gap:10px}.sa-noter-f[hidden]{display:none}.sa-noter-f textarea,.sa-noter-f input{width:100%;box-sizing:border-box;border:1px solid #cfd2d8;border-radius:10px;background:#fff;padding:11px 13px;font-family:inherit;font-size:16px;color:#16181d}.sa-noter-f textarea{height:92px;resize:vertical}.sa-noter-f>button{align-self:flex-start;background:#D93B29;color:#fff;border:none;border-radius:10px;padding:12px 20px;font-family:inherit;font-size:15px;font-weight:700;cursor:pointer}.sa-noter-f>button:disabled{opacity:.6}.sa-noter-c{margin-top:10px}.sa-noter-c a{display:inline-block;margin-top:10px;background:#D93B29;color:#fff;border-radius:10px;padding:12px 20px;font-size:15px;font-weight:700;text-decoration:none}.sa-noter-i{font-size:13px;color:#5f646d;line-height:1.5;margin:0}.sa-noter-i.err{color:#b42318;font-weight:600}.sa-noter-a{background:none;border:none;padding:8px 0 0;font-family:inherit;font-size:13px;color:#5f646d;text-decoration:underline;cursor:pointer}";
       document.head.appendChild(s);
     }
     let i = 0, note = 0;
     el.innerHTML = '<div class="sa-noter"><div class="sa-noter-q"></div><div class="sa-noter-e">' + [1, 2, 3, 4, 5].map((n) => '<button type="button" data-n="' + n + '" aria-label="' + n + " étoile" + (n > 1 ? "s" : "") + " sur 5 : " + MOTS[n] + '" aria-pressed="false"><i class="ti ti-star-filled"></i></button>').join("") + '<span class="sa-noter-m" aria-live="polite"></span></div>' +
       '<form class="sa-noter-f" hidden><textarea maxlength="1000" aria-label="Votre avis" placeholder="Racontez en quelques mots (10 caractères minimum)"></textarea><input maxlength="50" aria-label="Votre prénom" placeholder="Votre prénom (facultatif)"><p class="sa-noter-i">Chaque avis est relu avant d\'être publié.</p><button type="submit">Publier mon avis</button></form>' +
       (choix.length > 1 ? '<button type="button" class="sa-noter-a"></button>' : "") + "</div>";
+    // Un avis demande un compte. La note choisie est gardée le temps de se connecter.
+    const connexion = () => {
+      try { localStorage.setItem("sa_avis_brouillon", JSON.stringify({ type: choix[i].type, cible: choix[i].cible, note: note, le: Date.now() })); } catch (e) {}
+      if (el.querySelector(".sa-noter-c")) return;
+      const p = window.top.location, c = document.createElement("div"); c.className = "sa-noter-c";
+      c.innerHTML = '<p class="sa-noter-i">Connectez-vous pour publier votre avis. C\'est gratuit et votre note est gardée.</p><a target="_top" href="/connexion?redirect=' + encodeURIComponent(p.pathname + p.search) + '">Se connecter ou créer un compte</a>';
+      f.before(c);
+    };
     const $ = (q) => el.querySelector(q), bs = [...el.querySelectorAll(".sa-noter-e button")], f = $("form"), info = $(".sa-noter-i");
     const voir = (n) => { bs.forEach((b) => { b.classList.toggle("on", +b.dataset.n <= n); b.setAttribute("aria-pressed", +b.dataset.n === note); }); $(".sa-noter-m").textContent = MOTS[n]; };
     const titres = () => { $(".sa-noter-q").textContent = choix[i].titre; if (choix.length > 1) $(".sa-noter-a").textContent = choix[1 - i].autre; };
@@ -1356,9 +1365,9 @@
     bs.forEach((b) => {
       b.addEventListener("mouseenter", () => voir(+b.dataset.n));
       b.addEventListener("mouseleave", () => voir(note));
-      b.addEventListener("click", () => { note = +b.dataset.n; voir(note); f.hidden = false; });
+      b.addEventListener("click", () => { note = +b.dataset.n; voir(note); if (getUser()) f.hidden = false; else connexion(); });
     });
-    if (choix.length > 1) $(".sa-noter-a").addEventListener("click", () => { i = 1 - i; titres(); });
+    if (choix.length > 1) $(".sa-noter-a").addEventListener("click", () => { i = 1 - i; titres(); if (note && !getUser()) connexion(); });
     f.addEventListener("submit", (e) => {
       e.preventDefault();
       const mot = $("textarea").value.trim(), ok = f.querySelector("button");
@@ -1368,6 +1377,13 @@
         .then(() => { el.innerHTML = '<div class="sa-noter"><div class="sa-noter-q">Merci pour votre avis !</div><p class="sa-noter-i" style="margin-top:6px">Il sera relu, puis publié.</p></div>'; })
         .catch((err) => { console.error("noterIci:", err); ok.disabled = false; dire("L'envoi a échoué. Réessayez dans un instant.", true); });
     });
+    try {
+      const b = JSON.parse(localStorage.getItem("sa_avis_brouillon") || "null"), k = b ? choix.findIndex((c) => c.type === b.type && c.cible === b.cible) : -1;
+      if (k >= 0 && getUser()) {
+        localStorage.removeItem("sa_avis_brouillon");
+        if (Date.now() - b.le < 864e5 && b.note >= 1 && b.note <= 5) { i = k; note = b.note; voir(note); f.hidden = false; setTimeout(() => el.scrollIntoView({ block: "center" }), 800); }
+      }
+    } catch (e) {}
     titres();
   }
   function noterAnnonce(el, id) {
