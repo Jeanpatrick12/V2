@@ -1320,6 +1320,15 @@
     if (error) throw error;
   }
 
+  // Un seul avis par membre et par annonce ou professionnel (règle tenue par la base).
+  const AVIS_DEJA = "Vous avez déjà donné votre avis ici. Un seul avis par membre.";
+  async function avisDejaLaisse(cible) {
+    if (!getUser()) return false;
+    const { data, error } = await _sb.rpc("avis_deja_laisse", { cible: cible });
+    return !error && data === true;
+  }
+  const messageAvis = (err) => /AVIS_DEJA_LAISSE/.test((err && err.message) || "") ? AVIS_DEJA : "L'envoi a échoué. Réessayez dans un instant.";
+
   async function getReviews(type, targetId) {
     const { data, error } = await _sb.from("avis").select("*")
       .eq("type", type).eq("target_id", targetId).eq("status", "approved")
@@ -1360,12 +1369,16 @@
     };
     const $ = (q) => el.querySelector(q), bs = [...el.querySelectorAll(".sa-noter-e button")], f = $("form"), info = $(".sa-noter-i");
     const voir = (n) => { bs.forEach((b) => { b.classList.toggle("on", +b.dataset.n <= n); b.setAttribute("aria-pressed", +b.dataset.n === note); }); $(".sa-noter-m").textContent = MOTS[n]; };
+    const ouvrir = () => {
+      f.hidden = false;
+      avisDejaLaisse(choix[i].cible).then((oui) => { if (oui) el.innerHTML = '<div class="sa-noter"><div class="sa-noter-q">Merci, votre avis est bien enregistré</div><p class="sa-noter-i" style="margin-top:6px">' + AVIS_DEJA + "</p></div>"; });
+    };
     const titres = () => { $(".sa-noter-q").textContent = choix[i].titre; if (choix.length > 1) $(".sa-noter-a").textContent = choix[1 - i].autre; };
     const dire = (t, err) => { info.textContent = t; info.classList.toggle("err", !!err); };
     bs.forEach((b) => {
       b.addEventListener("mouseenter", () => voir(+b.dataset.n));
       b.addEventListener("mouseleave", () => voir(note));
-      b.addEventListener("click", () => { note = +b.dataset.n; voir(note); if (getUser()) f.hidden = false; else connexion(); });
+      b.addEventListener("click", () => { note = +b.dataset.n; voir(note); if (getUser()) ouvrir(); else connexion(); });
     });
     if (choix.length > 1) $(".sa-noter-a").addEventListener("click", () => { i = 1 - i; titres(); if (note && !getUser()) connexion(); });
     f.addEventListener("submit", (e) => {
@@ -1375,13 +1388,13 @@
       ok.disabled = true; dire("Envoi…");
       submitReview({ type: choix[i].type, target_id: choix[i].cible, note: note, commentaire: mot, auteur: f.querySelector("input").value.trim() || "Anonyme" })
         .then(() => { el.innerHTML = '<div class="sa-noter"><div class="sa-noter-q">Merci pour votre avis !</div><p class="sa-noter-i" style="margin-top:6px">Il sera relu, puis publié.</p></div>'; })
-        .catch((err) => { console.error("noterIci:", err); ok.disabled = false; dire("L'envoi a échoué. Réessayez dans un instant.", true); });
+        .catch((err) => { console.error("noterIci:", err); ok.disabled = false; dire(messageAvis(err), true); });
     });
     try {
       const b = JSON.parse(localStorage.getItem("sa_avis_brouillon") || "null"), k = b ? choix.findIndex((c) => c.type === b.type && c.cible === b.cible) : -1;
       if (k >= 0 && getUser()) {
         localStorage.removeItem("sa_avis_brouillon");
-        if (Date.now() - b.le < 864e5 && b.note >= 1 && b.note <= 5) { i = k; note = b.note; voir(note); f.hidden = false; setTimeout(() => el.scrollIntoView({ block: "center" }), 800); }
+        if (Date.now() - b.le < 864e5 && b.note >= 1 && b.note <= 5) { i = k; note = b.note; voir(note); ouvrir(); setTimeout(() => el.scrollIntoView({ block: "center" }), 800); }
       }
     } catch (e) {}
     titres();
@@ -1608,7 +1621,10 @@
   async function getAllAvisAdmin() {
     const { data, error } = await _sb.from("avis").select("*").order("created_at", { ascending: false });
     if (error) { console.error("getAllAvisAdmin error:", error); return []; }
-    return _clean(data || []);
+    // Compte qui a écrit l'avis : lisible par les administrateurs seulement.
+    const { data: qui } = await _sb.from("avis_auteurs").select("avis_id,email");
+    const par = {}; (qui || []).forEach((q) => { par[q.avis_id] = q.email; });
+    return _clean((data || []).map((r) => ({ ...r, compte: par[r.id] || "" })));
   }
 
   async function updateAvisStatus(id, status) {
@@ -2076,7 +2092,7 @@
     markConversationRead, deleteConversation, getUnreadMessageCount, isMessageFromOther,
     getListingContact,
     // Pros
-    noterIci, noterAnnonce, MENTION_RISQUES, risquesIndisponibles,
+    noterIci, noterAnnonce, avisDejaLaisse, messageAvis, MENTION_RISQUES, risquesIndisponibles,
     getAllPros, getAllProsAdmin, inviterPros, getProById, getUserPros, addPro, setProVerified, setProGoogleRating, proGoogleMapsUrl, proWebsiteUrl, submitReview, getReviews, getReviewsForListing, timeAgo, submitReport, isDemoListing, isDemoPro,
     submitProContact, getProContactCountsAdmin,
     computeProCommission, computeCommissionReward, isValidIban, isCommissionExempt, submitCommissionClaim, getAllCommissionClaimsAdmin, getCommissionClaimFileUrl, updateCommissionClaimStatus, confirmProCommissionReceived,
