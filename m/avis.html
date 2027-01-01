@@ -7,7 +7,7 @@
 <link rel="icon" type="image/svg+xml" href="../favicon.svg">
 <meta name="theme-color" content="#E84533">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.19.0/dist/tabler-icons.min.css" media="print" onload="this.media='all'"><noscript><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.19.0/dist/tabler-icons.min.css"></noscript>
-<link rel="stylesheet" href="m.css?v=3">
+<link rel="stylesheet" href="m.css?v=4">
 <style>
 .avis-hero {
   background: linear-gradient(135deg,#0c1622,#1c2e44);
@@ -16,7 +16,7 @@
 .avis-hero-back {
   display: inline-flex; align-items: center; gap: 6px;
   background: rgba(255,255,255,0.1); border: 1px solid rgba(255,255,255,0.15);
-  border-radius: 8px; padding: 6px 12px; font-size: 12px; font-weight: 600;
+  border-radius: 10px; padding: 6px 12px; font-size: 12px; font-weight: 600;
   color: rgba(255,255,255,0.8); cursor: pointer; border: none; font-family: inherit;
   margin-bottom: 20px;
 }
@@ -25,13 +25,13 @@
   display: flex; gap: 14px; align-items: center;
 }
 .avis-hero-avatar {
-  width: 52px; height: 52px; border-radius: 14px;
+  width: 52px; height: 52px; border-radius: 16px;
   background: var(--red); color: white;
-  font-size: 20.5px; font-weight: 800;
+  font-size: 20px; font-weight: 800;
   display: flex; align-items: center; justify-content: center; flex-shrink: 0;
 }
 .avis-hero-name { font-size: 16px; font-weight: 800; color: white; margin-bottom: 2px; }
-.avis-hero-type { font-size: 12px; color: rgba(255,255,255,0.55); }
+.avis-hero-type { font-size: 12px; color:rgba(255,255,255,.68); }
 
 .avis-section { padding: 28px var(--pad) 0; }
 .avis-label { font-size: 13px; font-weight: 700; color: var(--text); margin-bottom: 12px; }
@@ -39,8 +39,8 @@
 /* Star picker */
 .star-picker { display: flex; gap: 10px; margin-bottom: 6px; }
 .star-btn {
-  font-size: 33.5px; background: none; border: none; cursor: pointer;
-  color: #ddd; padding: 0; line-height: 1; transition: color .15s, transform .1s;
+  font-size: 34px; background: none; border: none; cursor: pointer;
+  color: #b9bdc5; padding: 0; line-height: 1; transition: color .15s, transform .1s;
 }
 .star-btn.active { color: #f59e0b; }
 .star-btn:active { transform: scale(1.2); }
@@ -55,13 +55,13 @@
   cursor: pointer; font-family: inherit; transition: all .15s;
 }
 .role-chip.selected {
-  border-color: var(--red); background: #fff5f4; color: var(--red);
+  border-color: var(--red); background: #fff5f4; color:var(--red-dark,#c93a2a);
 }
 
 /* Textarea */
 .avis-textarea {
   width: 100%; box-sizing: border-box;
-  border: 1.5px solid var(--border); border-radius: 12px;
+  border: 1.5px solid var(--border); border-radius: 10px;
   padding: 13px 14px; font-size: 14px; font-family: inherit;
   color: var(--text); resize: none; outline: none;
   line-height: 1.55;
@@ -70,7 +70,7 @@
 
 .avis-input {
   width: 100%; box-sizing: border-box;
-  border: 1.5px solid var(--border); border-radius: 12px;
+  border: 1.5px solid var(--border); border-radius: 10px;
   padding: 13px 14px; font-size: 14px; font-family: inherit;
   color: var(--text); outline: none;
 }
@@ -83,9 +83,9 @@
 }
 .avis-success-icon {
   width: 72px; height: 72px; border-radius: 50%;
-  background: #ecfdf5; border: 2px solid #6ee7b7;
+  background: #eaf7ef; border: 2px solid #bfe5cd;
   display: flex; align-items: center; justify-content: center;
-  margin: 0 auto 20px; font-size: 30px; color: #1a8c4e;
+  margin: 0 auto 20px; font-size: 34px; color: #15803d;
 }
 </style>
 <link rel="stylesheet" href="/sa-type.css?v=1">
@@ -99,7 +99,7 @@
   <button class="avis-hero-back" onclick="history.back()">
     <i class="ti ti-arrow-left"></i> Retour
   </button>
-  <div style="font-size:11px;color:rgba(255,255,255,0.45);text-transform:uppercase;letter-spacing:0.8px;font-weight:700;margin-bottom:12px">Votre avis</div>
+  <div style="font-size:12px;color:rgba(255,255,255,.68);text-transform:uppercase;letter-spacing:0.8px;font-weight:700;margin-bottom:12px">Votre avis</div>
   <div class="avis-hero-target">
     <div class="avis-hero-avatar" id="heroAvatar">?</div>
     <div>
@@ -114,7 +114,7 @@
 
   <!-- Stars -->
   <div class="avis-section">
-    <div class="avis-label">Note globale <span style="color:var(--red)">*</span></div>
+    <div class="avis-label">Note globale <span style="color:var(--red-dark,#c93a2a)">*</span></div>
     <div class="star-picker" id="starPicker">
       <button type="button" class="star-btn" data-v="1" onclick="setStar(1)"><i class="ti ti-star-filled"></i></button>
       <button type="button" class="star-btn" data-v="2" onclick="setStar(2)"><i class="ti ti-star-filled"></i></button>
@@ -135,29 +135,29 @@
 
   <!-- Commentaire -->
   <div class="avis-section" style="margin-top:20px">
-    <div class="avis-label">Votre commentaire <span style="color:var(--red)">*</span></div>
+    <div class="avis-label">Votre commentaire <span style="color:var(--red-dark,#c93a2a)">*</span></div>
     <textarea class="avis-textarea" id="avisComment" rows="5" placeholder="Décrivez votre expérience : réactivité, professionnalisme, rapport qualité/prix…" maxlength="1000"></textarea>
-    <div style="font-size:11px;color:var(--text3);margin-top:5px;text-align:right"><span id="charCount">0</span>/1000</div>
+    <div style="font-size:12px;color:var(--text3);margin-top:5px;text-align:right"><span id="charCount">0</span>/1000</div>
   </div>
 
   <!-- Nom -->
   <div class="avis-section" style="margin-top:20px">
     <div class="avis-label">Votre prénom (facultatif)</div>
     <input class="avis-input" id="avisNom" type="text" placeholder="Prénom ou initiale — laissez vide pour rester anonyme" maxlength="50">
-    <div style="font-size:11px;color:var(--text3);margin-top:6px;display:flex;align-items:center;gap:5px"><i class="ti ti-lock" style="font-size:13px"></i> Votre adresse e-mail n'est jamais publiée.</div>
+    <div style="font-size:12px;color:var(--text3);margin-top:6px;display:flex;align-items:center;gap:5px"><i class="ti ti-lock" style="font-size:13px"></i> Votre adresse e-mail n'est jamais publiée.</div>
   </div>
 
   <!-- Error -->
-  <div id="avisError" style="display:none;margin:16px var(--pad) 0;background:#fff5f4;border:1px solid #ffc5bd;border-radius:10px;padding:12px 14px;font-size:13px;color:var(--red);align-items:center;gap:8px">
+  <div id="avisError" style="display:none;margin:16px var(--pad) 0;background:#fff5f4;border:1px solid #ffd8d3;border-radius:10px;padding:12px 14px;font-size:13px;color:var(--red-dark,#c93a2a);align-items:center;gap:8px">
     <i class="ti ti-alert-circle"></i> <span id="avisErrorMsg"></span>
   </div>
 
   <!-- Submit -->
   <div style="padding:28px var(--pad) 12px">
-    <button type="submit" id="submitBtn" style="width:100%;background:var(--red);color:white;border:none;border-radius:14px;padding:15px;font-size:15px;font-weight:700;cursor:pointer;font-family:inherit;display:flex;align-items:center;justify-content:center;gap:8px">
+    <button type="submit" id="submitBtn" style="width:100%;background:var(--red);color:white;border:none;border-radius:16px;padding:15px;font-size:15px;font-weight:700;cursor:pointer;font-family:inherit;display:flex;align-items:center;justify-content:center;gap:8px">
       <i class="ti ti-send"></i> Publier mon avis
     </button>
-    <p style="text-align:center;font-size:11.5px;color:var(--text3);margin-top:10px;line-height:1.5">Votre avis sera examiné avant publication. Tout avis diffamatoire sera supprimé.</p>
+    <p style="text-align:center;font-size:12px;color:var(--text3);margin-top:10px;line-height:1.5">Votre avis sera examiné avant publication. Tout avis diffamatoire sera supprimé.</p>
   </div>
 
   <div style="height:30px"></div>
@@ -168,12 +168,12 @@
 <!-- SUCCESS -->
 <div class="avis-success" id="successScreen">
   <div class="avis-success-icon"><i class="ti ti-check"></i></div>
-  <div style="font-size:18.5px;font-weight:800;color:var(--text);margin-bottom:10px">Merci pour votre avis !</div>
+  <div style="font-size:20px;font-weight:800;color:var(--text);margin-bottom:10px">Merci pour votre avis !</div>
   <div style="font-size:14px;color:var(--text2);line-height:1.6;margin-bottom:32px">Il sera examiné et publié dans les 24h. Vos retours aident la communauté SansAgents à faire les bons choix.</div>
-  <button onclick="history.back()" style="width:100%;background:var(--red);color:white;border:none;border-radius:14px;padding:14px;font-size:14px;font-weight:700;cursor:pointer;font-family:inherit">
+  <button onclick="history.back()" style="width:100%;background:var(--red);color:white;border:none;border-radius:16px;padding:14px;font-size:14px;font-weight:700;cursor:pointer;font-family:inherit">
     <i class="ti ti-arrow-left"></i> Retour
   </button>
-  <button onclick="window.top.location='/'" style="width:100%;background:white;color:var(--text);border:1.5px solid var(--border);border-radius:14px;padding:14px;font-size:14px;font-weight:600;cursor:pointer;font-family:inherit;margin-top:10px">
+  <button onclick="window.top.location='/'" style="width:100%;background:white;color:var(--text);border:1.5px solid var(--border);border-radius:16px;padding:14px;font-size:14px;font-weight:600;cursor:pointer;font-family:inherit;margin-top:10px">
     Accueil
   </button>
 </div>
@@ -191,7 +191,7 @@
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.121.0/dist/umd/supabase.js" integrity="sha384-8iyj9fdzaHyaEbnrpV+/XO7DfQDpyCLUCXjvf8ZUSCdo2V6Tl2aFEkgp+PKsaN+p" crossorigin="anonymous"></script>
 <script src="../sa-config.js"></script>
-<script src="../sa-shared.js?v=61"></script>
+<script src="../sa-shared.js?v=62"></script>
 <script>
 var selectedStar = 0;
 var selectedRole = '';

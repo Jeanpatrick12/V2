@@ -105,15 +105,15 @@
     style.textContent =
       "#saCookieBanner{position:fixed;left:50%;bottom:20px;transform:translateX(-50%) translateY(12px);opacity:0;transition:opacity .35s ease,transform .35s ease;z-index:999999;width:calc(100% - 32px);max-width:400px;background:#fff;border-radius:16px;box-shadow:0 12px 40px rgba(17,17,17,.16),0 0 0 1px rgba(17,17,17,.05);padding:22px 22px 18px;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif}" +
       "#saCookieBanner.sa-cb-in{opacity:1;transform:translateX(-50%) translateY(0)}" +
-      "#saCookieBanner .sa-cb-icon{width:38px;height:38px;border-radius:10px;background:#fdeceb;color:#E84533;display:flex;align-items:center;justify-content:center;font-size:17px;margin-bottom:12px}" +
-      "#saCookieBanner h3{margin:0 0 6px;font-size:14px;font-weight:700;color:#111}" +
-      "#saCookieBanner p{margin:0;color:#666;font-size:13px;line-height:1.55}" +
-      "#saCookieBanner a{color:#E84533;text-decoration:underline}" +
+      "#saCookieBanner .sa-cb-icon{width:38px;height:38px;border-radius:10px;background:#fdeceb;color:#c93a2a;display:flex;align-items:center;justify-content:center;font-size:17px;margin-bottom:12px}" +
+      "#saCookieBanner h3{margin:0 0 6px;font-size:14px;font-weight:700;color:#16181d}" +
+      "#saCookieBanner p{margin:0;color:#5f646d;font-size:13px;line-height:1.55}" +
+      "#saCookieBanner a{color:#c93a2a;text-decoration:underline}" +
       "#saCookieBanner .sa-cb-actions{display:flex;gap:8px;margin-top:16px}" +
-      "#saCookieBanner button{flex:1;border:none;border-radius:9px;padding:11px 16px;font-size:13px;font-weight:700;cursor:pointer;white-space:nowrap;font-family:inherit;transition:background .15s ease}" +
-      "#saCookieBanner .sa-cb-refuse{background:#f2f2f2;color:#333}" +
+      "#saCookieBanner button{flex:1;border:none;border-radius:10px;padding:11px 16px;font-size:13px;font-weight:700;cursor:pointer;white-space:nowrap;font-family:inherit;transition:background .15s ease}" +
+      "#saCookieBanner .sa-cb-refuse{background:#f6f7f9;color:#3a3e46}" +
       "#saCookieBanner .sa-cb-refuse:hover{background:#e7e7e7}" +
-      "#saCookieBanner .sa-cb-accept{background:#E84533;color:#fff}" +
+      "#saCookieBanner .sa-cb-accept{background:#D93B29;color:#fff}" +
       "#saCookieBanner .sa-cb-accept:hover{background:#c93a2a}" +
       "@media(max-width:480px){#saCookieBanner{bottom:12px;padding:20px 18px 16px}}";
     document.head.appendChild(style);
@@ -729,8 +729,8 @@
     if (MASQUER_DEMOS || !document.body || (window === window.top && window.innerWidth <= 768 && document.querySelector("iframe"))) return;
     const d = document.createElement("div");
     d.className = "sa-apercu";
-    d.style.cssText = "position:fixed;left:12px;bottom:" + (window.innerWidth <= 768 ? 84 : 14) + "px;z-index:5000;display:flex;align-items:center;gap:12px;background:#16181d;color:#fff;border-radius:12px;padding:9px 10px 9px 15px;font:500 13.5px/1.35 var(--font,sans-serif);box-shadow:0 6px 24px rgba(0,0,0,.25)";
-    d.innerHTML = '<span>Aperçu avec des exemples, visible sur cet appareil seulement</span><button type="button" style="border:none;border-radius:8px;background:#fff;color:#16181d;font:600 13.5px var(--font,sans-serif);padding:7px 12px;cursor:pointer">Quitter</button>';
+    d.style.cssText = "position:fixed;left:12px;bottom:" + (window.innerWidth <= 768 ? 84 : 14) + "px;z-index:5000;display:flex;align-items:center;gap:12px;background:#16181d;color:#fff;border-radius:10px;padding:9px 10px 9px 15px;font:500 13px/1.35 var(--font,sans-serif);box-shadow:0 6px 24px rgba(0,0,0,.25)";
+    d.innerHTML = '<span>Aperçu avec des exemples, visible sur cet appareil seulement</span><button type="button" style="border:none;border-radius:10px;background:#fff;color:#16181d;font:600 13px var(--font,sans-serif);padding:7px 12px;cursor:pointer">Quitter</button>';
     d.querySelector("button").addEventListener("click", function () {
       try { localStorage.removeItem("sa_apercu"); } catch (e) {}
       window.top.location.href = "/";
@@ -749,9 +749,9 @@
   function inviterAPublier(el) {
     if (!el || getAllListings().length >= 8) return;
     el.insertAdjacentHTML("beforeend", '<div class="sa-invite" style="flex:1 1 280px;min-width:0;box-sizing:border-box;display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:8px;background:#f6f7f9;border-radius:16px;padding:26px 28px">' +
-      '<strong style="font-size:18px;line-height:1.3;color:#16181d">Soyez parmi les premiers à publier</strong>' +
+      '<strong style="font-size:20px;line-height:1.3;color:#16181d">Soyez parmi les premiers à publier</strong>' +
       '<span style="font-size:15px;line-height:1.5;color:#3a3e46">SansAgents démarre. La publication est gratuite' + (isLaunchFree() ? ", sans aucune commission pendant l'offre de lancement" : "") + '.</span>' +
-      '<a href="/deposer" target="_top" style="margin-top:8px;background:#E84533;color:#fff;text-decoration:none;font-size:15px;font-weight:700;padding:13px 20px;border-radius:12px">Déposer mon annonce</a></div>');
+      '<a href="/deposer" target="_top" style="margin-top:8px;background:#D93B29;color:#fff;text-decoration:none;font-size:15px;font-weight:700;padding:13px 20px;border-radius:10px">Déposer mon annonce</a></div>');
   }
   function isDemoListing(id) {
     if (DEMO_LISTINGS.some((l) => l.id === id)) return true;
@@ -1243,9 +1243,9 @@
   function inviterPros(el) {
     if (!el) return;
     el.innerHTML = '<div class="sa-invite-pro" style="box-sizing:border-box;display:flex;flex-direction:column;align-items:flex-start;gap:8px;background:#f6f7f9;border-radius:16px;padding:26px 28px;text-align:left">' +
-      '<strong style="font-size:18px;line-height:1.3;color:#16181d">Notaire, diagnostiqueur, artisan : rejoignez l\'annuaire</strong>' +
+      '<strong style="font-size:20px;line-height:1.3;color:#16181d">Notaire, diagnostiqueur, artisan : rejoignez l\'annuaire</strong>' +
       '<span style="font-size:15px;line-height:1.5;color:#3a3e46">L\'annuaire vient d\'ouvrir et les premiers professionnels sont attendus. L\'inscription est gratuite, et il n\'y a aucune commission sur les contrats de moins de 3 000 €.</span>' +
-      '<a href="/inscription-pro" target="_top" style="margin-top:8px;background:#E84533;color:#fff;text-decoration:none;font-size:15px;font-weight:700;padding:13px 20px;border-radius:12px">Inscrire mon activité</a></div>';
+      '<a href="/inscription-pro" target="_top" style="margin-top:8px;background:#D93B29;color:#fff;text-decoration:none;font-size:15px;font-weight:700;padding:13px 20px;border-radius:10px">Inscrire mon activité</a></div>';
   }
   function getProById(id) { return getAllPros().find(p => p.id === id) || null; }
   function isDemoPro(id) { return DEMO_PROS.some((p) => p.id === id); }
@@ -1333,6 +1333,54 @@
       .order("created_at", { ascending: false });
     if (error) { console.error("getReviewsForListing error:", error); return []; }
     return _clean(data || []);
+  }
+
+  // Étoiles cliquables sur place : une note, un mot, c'est envoyé.
+  // choix = [{ type, cible, titre, autre }] ; "autre" est le lien qui bascule vers ce choix.
+  function noterIci(el, choix) {
+    if (!el || !choix.length) return;
+    const MOTS = ["", "Mauvais", "Décevant", "Correct", "Bien", "Excellent"];
+    if (!document.getElementById("sa-noter-css")) {
+      const s = document.createElement("style"); s.id = "sa-noter-css";
+      s.textContent = ".sa-noter{background:#f6f7f9;border-radius:16px;padding:18px 20px;margin-top:14px}.sa-noter-q{font-size:15px;font-weight:700;color:#16181d}.sa-noter-e{display:flex;align-items:center;gap:2px;margin:6px 0 0 -6px}.sa-noter-e button{background:none;border:none;padding:6px;cursor:pointer;font-size:34px;line-height:1;color:#b9bdc5}.sa-noter-e button.on{color:#f59e0b}.sa-noter-e button:focus-visible{outline:2px solid #1d4ed8;border-radius:10px}.sa-noter-m{font-size:14px;color:#3a3e46;margin-left:8px;font-weight:600}.sa-noter-f{margin-top:10px;display:flex;flex-direction:column;gap:10px}.sa-noter-f[hidden]{display:none}.sa-noter-f textarea,.sa-noter-f input{width:100%;box-sizing:border-box;border:1px solid #cfd2d8;border-radius:10px;background:#fff;padding:11px 13px;font-family:inherit;font-size:16px;color:#16181d}.sa-noter-f textarea{height:92px;resize:vertical}.sa-noter-f>button{align-self:flex-start;background:#D93B29;color:#fff;border:none;border-radius:10px;padding:12px 20px;font-family:inherit;font-size:15px;font-weight:700;cursor:pointer}.sa-noter-f>button:disabled{opacity:.6}.sa-noter-i{font-size:13px;color:#5f646d;line-height:1.5;margin:0}.sa-noter-i.err{color:#b42318;font-weight:600}.sa-noter-a{background:none;border:none;padding:8px 0 0;font-family:inherit;font-size:13px;color:#5f646d;text-decoration:underline;cursor:pointer}";
+      document.head.appendChild(s);
+    }
+    let i = 0, note = 0;
+    el.innerHTML = '<div class="sa-noter"><div class="sa-noter-q"></div><div class="sa-noter-e">' + [1, 2, 3, 4, 5].map((n) => '<button type="button" data-n="' + n + '" aria-label="' + n + " étoile" + (n > 1 ? "s" : "") + " sur 5 : " + MOTS[n] + '" aria-pressed="false"><i class="ti ti-star-filled"></i></button>').join("") + '<span class="sa-noter-m" aria-live="polite"></span></div>' +
+      '<form class="sa-noter-f" hidden><textarea maxlength="1000" aria-label="Votre avis" placeholder="Racontez en quelques mots (10 caractères minimum)"></textarea><input maxlength="50" aria-label="Votre prénom" placeholder="Votre prénom (facultatif)"><p class="sa-noter-i">Chaque avis est relu avant d\'être publié.</p><button type="submit">Publier mon avis</button></form>' +
+      (choix.length > 1 ? '<button type="button" class="sa-noter-a"></button>' : "") + "</div>";
+    const $ = (q) => el.querySelector(q), bs = [...el.querySelectorAll(".sa-noter-e button")], f = $("form"), info = $(".sa-noter-i");
+    const voir = (n) => { bs.forEach((b) => { b.classList.toggle("on", +b.dataset.n <= n); b.setAttribute("aria-pressed", +b.dataset.n === note); }); $(".sa-noter-m").textContent = MOTS[n]; };
+    const titres = () => { $(".sa-noter-q").textContent = choix[i].titre; if (choix.length > 1) $(".sa-noter-a").textContent = choix[1 - i].autre; };
+    const dire = (t, err) => { info.textContent = t; info.classList.toggle("err", !!err); };
+    bs.forEach((b) => {
+      b.addEventListener("mouseenter", () => voir(+b.dataset.n));
+      b.addEventListener("mouseleave", () => voir(note));
+      b.addEventListener("click", () => { note = +b.dataset.n; voir(note); f.hidden = false; });
+    });
+    if (choix.length > 1) $(".sa-noter-a").addEventListener("click", () => { i = 1 - i; titres(); });
+    f.addEventListener("submit", (e) => {
+      e.preventDefault();
+      const mot = $("textarea").value.trim(), ok = f.querySelector("button");
+      if (mot.length < 10) { dire("Écrivez au moins 10 caractères.", true); $("textarea").focus(); return; }
+      ok.disabled = true; dire("Envoi…");
+      submitReview({ type: choix[i].type, target_id: choix[i].cible, note: note, commentaire: mot, auteur: f.querySelector("input").value.trim() || "Anonyme" })
+        .then(() => { el.innerHTML = '<div class="sa-noter"><div class="sa-noter-q">Merci pour votre avis !</div><p class="sa-noter-i" style="margin-top:6px">Il sera relu, puis publié.</p></div>'; })
+        .catch((err) => { console.error("noterIci:", err); ok.disabled = false; dire("L'envoi a échoué. Réessayez dans un instant.", true); });
+    });
+    titres();
+  }
+  function noterAnnonce(el, id) {
+    noterIci(el, [
+      { type: "vendeur", cible: id, titre: "Vous avez visité ce bien ? Notez le vendeur", autre: "Vous avez visité ce bien ? Notez plutôt le vendeur" },
+      { type: "acheteur", cible: id, titre: "Vous êtes le vendeur ? Notez l'acheteur", autre: "Vous êtes le vendeur ? Notez plutôt l'acheteur" }
+    ]);
+  }
+  // Mention exigée dans l'annonce : article R. 125-25 du code de l'environnement.
+  const MENTION_RISQUES = 'Les informations sur les risques auxquels ce bien est exposé sont disponibles sur le site Géorisques : <a href="https://www.georisques.gouv.fr" target="_blank" rel="noopener" style="color:inherit">www.georisques.gouv.fr</a>.';
+  function risquesIndisponibles(el, relancer) {
+    el.innerHTML = '<p style="font-size:15px;line-height:1.55;color:#3a3e46;margin:0 0 10px">Le service public Géorisques ne répond pas en ce moment. Ce n\'est pas lié à cette annonce.</p><button type="button" style="background:#fff;color:#16181d;border:1px solid #cfd2d8;border-radius:10px;padding:10px 16px;font-family:inherit;font-size:14px;font-weight:600;cursor:pointer">Réessayer</button>';
+    el.querySelector("button").addEventListener("click", relancer);
   }
 
   function timeAgo(input) {
@@ -1688,7 +1736,7 @@
   function toast(msg, icon) {
     const root = ensureToastRoot();
     const el = document.createElement("div");
-    el.style.cssText = "background:#111;color:white;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;font-size:13.5px;line-height:1.45;padding:12px 16px;border-radius:14px;box-shadow:0 6px 24px rgba(0,0,0,0.25);display:flex;align-items:flex-start;gap:9px;opacity:0;transition:opacity .2s, transform .2s;transform:translateY(8px);max-width:100%;box-sizing:border-box";
+    el.style.cssText = "background:#111;color:white;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;font-size:13px;line-height:1.45;padding:12px 16px;border-radius:16px;box-shadow:0 6px 24px rgba(0,0,0,0.25);display:flex;align-items:flex-start;gap:9px;opacity:0;transition:opacity .2s, transform .2s;transform:translateY(8px);max-width:100%;box-sizing:border-box";
     el.innerHTML = (icon ? '<i class="ti ' + icon + '" style="color:#ff7a68;font-size:14px;flex-shrink:0;margin-top:1px"></i>' : "") + "<span>" + escapeHtml(msg) + "</span>";
     root.appendChild(el);
     requestAnimationFrame(() => { el.style.opacity = "1"; el.style.transform = "translateY(0)"; });
@@ -1845,9 +1893,9 @@
         btn.onclick = function(e) { e.stopPropagation(); dropdown.classList.toggle("show"); };
         dropdown.innerHTML =
           '<div class="sa-account-dropdown-email"><i class="ti ti-user-circle"></i> ' + escapeHtml(user.email || "") + "</div>" +
-          '<button class="sa-account-dropdown-logout" style="color:#333" onclick="window.top.location.href=\'profil\'"><i class="ti ti-user-circle"></i> Mon profil</button>' +
-          '<button class="sa-account-dropdown-logout" style="color:#333" onclick="window.top.location.href=\'mes-annonces\'"><i class="ti ti-home"></i> Mes annonces' + (getUserListings().length > 0 ? ' <span style="margin-left:6px;flex-shrink:0;display:inline-flex;align-items:center;justify-content:center;background:#E84533;color:white;font-size:9px;font-weight:700;min-width:16px;max-width:16px;min-height:16px;max-height:16px;border-radius:8px;box-sizing:border-box;padding:1px 0 2px">' + getUserListings().length + '</span>' : '') + '</button>' +
-          '<button class="sa-account-dropdown-logout" style="color:#333" onclick="window.top.location.href=\'documents\'"><i class="ti ti-files"></i> Mes documents' + (function(){ var n = getDocs().length + getDocs("acheteur").length; return n > 0 ? ' <span style="margin-left:6px;flex-shrink:0;display:inline-flex;align-items:center;justify-content:center;background:#E84533;color:white;font-size:9px;font-weight:700;min-width:16px;max-width:16px;min-height:16px;max-height:16px;border-radius:8px;box-sizing:border-box;padding:1px 0 2px">' + n + '</span>' : ''; })() + '</button>' +
+          '<button class="sa-account-dropdown-logout" style="color:#3a3e46" onclick="window.top.location.href=\'profil\'"><i class="ti ti-user-circle"></i> Mon profil</button>' +
+          '<button class="sa-account-dropdown-logout" style="color:#3a3e46" onclick="window.top.location.href=\'mes-annonces\'"><i class="ti ti-home"></i> Mes annonces' + (getUserListings().length > 0 ? ' <span style="margin-left:6px;flex-shrink:0;display:inline-flex;align-items:center;justify-content:center;background:#E84533;color:white;font-size:10px;font-weight:700;min-width:16px;max-width:16px;min-height:16px;max-height:16px;border-radius:10px;box-sizing:border-box;padding:1px 0 2px">' + getUserListings().length + '</span>' : '') + '</button>' +
+          '<button class="sa-account-dropdown-logout" style="color:#3a3e46" onclick="window.top.location.href=\'documents\'"><i class="ti ti-files"></i> Mes documents' + (function(){ var n = getDocs().length + getDocs("acheteur").length; return n > 0 ? ' <span style="margin-left:6px;flex-shrink:0;display:inline-flex;align-items:center;justify-content:center;background:#E84533;color:white;font-size:10px;font-weight:700;min-width:16px;max-width:16px;min-height:16px;max-height:16px;border-radius:10px;box-sizing:border-box;padding:1px 0 2px">' + n + '</span>' : ''; })() + '</button>' +
           '<button class="sa-account-dropdown-logout" onclick="SA.logout()"><i class="ti ti-logout"></i> Se déconnecter</button>';
       } else {
         btn.onclick = function() {
@@ -1931,9 +1979,9 @@
         '<button class="sa-mobile-menu-item" onclick="window.top.location.href=\'a-propos\'"><i class="ti ti-info-circle"></i> À propos</button>' +
         '<div class="sa-mobile-menu-divider"></div>' +
         '<div class="sa-mobile-menu-section">Mon espace</div>' +
-        '<button class="sa-mobile-menu-item" onclick="window.top.location.href=\'favoris\'"><i class="ti ti-heart"></i> Favoris' + (favN > 0 ? ' <span style="margin-left:auto;background:#E84533;color:white;font-size:9px;font-weight:700;padding:1px 6px;border-radius:99px">' + favN + '</span>' : '') + '</button>' +
-        '<button class="sa-mobile-menu-item" onclick="window.top.location.href=\'messages\'"><i class="ti ti-message-2"></i> Messages' + (msgN > 0 ? ' <span style="margin-left:auto;background:#E84533;color:white;font-size:9px;font-weight:700;padding:1px 6px;border-radius:99px">' + msgN + '</span>' : '') + '</button>' +
-        '<button class="sa-mobile-menu-item" onclick="window.top.location.href=\'recherches\'"><i class="ti ti-search"></i> Mes recherches' + (searchN > 0 ? ' <span style="margin-left:auto;background:#E84533;color:white;font-size:9px;font-weight:700;padding:1px 6px;border-radius:99px">' + searchN + '</span>' : '') + '</button>' +
+        '<button class="sa-mobile-menu-item" onclick="window.top.location.href=\'favoris\'"><i class="ti ti-heart"></i> Favoris' + (favN > 0 ? ' <span style="margin-left:auto;background:#D93B29;color:white;font-size:10px;font-weight:700;padding:1px 6px;border-radius:99px">' + favN + '</span>' : '') + '</button>' +
+        '<button class="sa-mobile-menu-item" onclick="window.top.location.href=\'messages\'"><i class="ti ti-message-2"></i> Messages' + (msgN > 0 ? ' <span style="margin-left:auto;background:#D93B29;color:white;font-size:10px;font-weight:700;padding:1px 6px;border-radius:99px">' + msgN + '</span>' : '') + '</button>' +
+        '<button class="sa-mobile-menu-item" onclick="window.top.location.href=\'recherches\'"><i class="ti ti-search"></i> Mes recherches' + (searchN > 0 ? ' <span style="margin-left:auto;background:#D93B29;color:white;font-size:10px;font-weight:700;padding:1px 6px;border-radius:99px">' + searchN + '</span>' : '') + '</button>' +
         '<button class="sa-mobile-menu-item" onclick="window.top.location.href=\'mes-annonces\'"><i class="ti ti-home-edit"></i> Mes annonces</button>' +
         '<button class="sa-mobile-menu-item" onclick="window.top.location.href=\'documents\'"><i class="ti ti-files"></i> Mes documents</button>' +
         '<div class="sa-mobile-menu-divider"></div>' +
@@ -1941,7 +1989,7 @@
         '<div class="sa-mobile-menu-divider"></div>' +
         (user
           ? '<button class="sa-mobile-menu-item" onclick="window.top.location.href=\'profil\'"><i class="ti ti-user-circle"></i> ' + escapeHtml(user.prenom || "Mon profil") + '</button>' +
-            '<button class="sa-mobile-menu-item" style="color:#c0392b" onclick="SA.logout()"><i class="ti ti-logout" style="color:#c0392b"></i> Se déconnecter</button>'
+            '<button class="sa-mobile-menu-item" style="color:#b42318" onclick="SA.logout()"><i class="ti ti-logout" style="color:#b42318"></i> Se déconnecter</button>'
           : '<button class="sa-mobile-menu-item" onclick="window.top.location.href=\'connexion\'"><i class="ti ti-login-2"></i> Se connecter</button>'
         );
       document.body.appendChild(menu);
@@ -2012,6 +2060,7 @@
     markConversationRead, deleteConversation, getUnreadMessageCount, isMessageFromOther,
     getListingContact,
     // Pros
+    noterIci, noterAnnonce, MENTION_RISQUES, risquesIndisponibles,
     getAllPros, getAllProsAdmin, inviterPros, getProById, getUserPros, addPro, setProVerified, setProGoogleRating, proGoogleMapsUrl, proWebsiteUrl, submitReview, getReviews, getReviewsForListing, timeAgo, submitReport, isDemoListing, isDemoPro,
     submitProContact, getProContactCountsAdmin,
     computeProCommission, computeCommissionReward, isValidIban, isCommissionExempt, submitCommissionClaim, getAllCommissionClaimsAdmin, getCommissionClaimFileUrl, updateCommissionClaimStatus, confirmProCommissionReceived,

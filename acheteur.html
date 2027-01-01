@@ -10,115 +10,116 @@
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.19.0/dist/tabler-icons.min.css" media="print" onload="this.media='all'"><noscript><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.19.0/dist/tabler-icons.min.css"></noscript>
 <style>
 /* ── Doc preview CSS ── */
-.v-doc-preview{max-width:720px;margin:0 auto;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;font-size:13.5px;line-height:1.6;color:#111}
-.v-doc-preview .doc-header{background:linear-gradient(135deg,#0f172a 0%,#1e293b 100%);border-radius:14px 14px 0 0;overflow:hidden}
+.v-doc-preview{max-width:720px;margin:0 auto;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;font-size:13px;line-height:1.6;color:#16181d}
+.v-doc-preview .doc-header{background:linear-gradient(135deg,#0f172a 0%,#1e293b 100%);border-radius:16px 16px 0 0;overflow:hidden}
 .v-doc-preview .doc-header-top{display:flex;justify-content:space-between;align-items:center;padding:12px 18px 8px;border-bottom:1px solid rgba(255,255,255,.08)}
-.v-doc-preview .doc-brand{display:flex;align-items:center;gap:7px;font-size:12px;font-weight:700;color:rgba(255,255,255,.5);letter-spacing:.03em}
-.v-doc-preview .doc-badge{background:#E84533;color:white;font-size:9px;font-weight:800;padding:2px 5px;border-radius:4px}
-.v-doc-preview .doc-meta{font-size:11px;color:rgba(255,255,255,.3);text-align:right;line-height:1.5}
+.v-doc-preview .doc-brand{display:flex;align-items:center;gap:7px;font-size:12px;font-weight:700;color:rgba(255,255,255,.68);letter-spacing:.03em}
+.v-doc-preview .doc-badge{background:#D93B29;color:white;font-size:10px;font-weight:800;padding:2px 5px;border-radius:6px}
+.v-doc-preview .doc-meta{font-size:12px;color:rgba(255,255,255,.68);text-align:right;line-height:1.5}
 .v-doc-preview .doc-header-band{display:flex;align-items:center;gap:12px;padding:16px 18px}
-.v-doc-preview .doc-header-ico{width:40px;height:40px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:17.5px;flex-shrink:0}
+.v-doc-preview .doc-header-ico{width:40px;height:40px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:17px;flex-shrink:0}
 .v-doc-preview .doc-header-title{font-size:17px;font-weight:800;color:white;letter-spacing:-.3px}
-.v-doc-preview .doc-header-sub{font-size:11.5px;color:rgba(255,255,255,.45);margin-top:2px}
-.v-doc-preview .doc-body{background:white;border:1px solid #e2e8f0;border-top:none;border-radius:0 0 14px 14px;padding:20px}
-.v-doc-preview .doc-address{display:flex;align-items:flex-start;gap:9px;padding:10px 12px;background:#f8fafc;border:1px solid #e2e8f0;border-radius:9px;margin-bottom:14px}
-.v-doc-preview .doc-address i{color:#E84533;font-size:14px;margin-top:1px;flex-shrink:0}
+.v-doc-preview .doc-header-sub{font-size:12px;color:rgba(255,255,255,.68);margin-top:2px}
+.v-doc-preview .doc-body{background:white;border:1px solid #e6e7ea;border-top:none;border-radius:0 0 16px 16px;padding:20px}
+.v-doc-preview .doc-address{display:flex;align-items:flex-start;gap:9px;padding:10px 12px;background:#f6f7f9;border:1px solid #e6e7ea;border-radius:10px;margin-bottom:14px}
+.v-doc-preview .doc-address i{color:#c93a2a;font-size:14px;margin-top:1px;flex-shrink:0}
 .v-doc-preview .doc-parties{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:14px}
-.v-doc-preview .doc-party{background:#f8fafc;border:1px solid #e2e8f0;border-radius:9px;padding:10px 12px}
-.v-doc-preview .doc-party-label{font-size:9.5px;font-weight:700;color:#aaa;text-transform:uppercase;letter-spacing:.07em;margin-bottom:4px}
-.v-doc-preview .doc-party-value{font-size:13px;font-weight:700;color:#111}
-.v-doc-preview .doc-section{background:#f8fafc;border:1px solid #e2e8f0;border-radius:9px;padding:12px 14px;margin-bottom:12px}
-.v-doc-preview .doc-section-title{display:flex;align-items:center;gap:7px;font-size:11px;font-weight:800;color:#64748b;text-transform:uppercase;letter-spacing:.06em;margin-bottom:10px;padding-bottom:8px;border-bottom:1px solid #e2e8f0}
-.v-doc-preview .doc-kv{display:flex;justify-content:space-between;align-items:center;padding:5px 0;border-bottom:1px solid #f0f2f5;font-size:12.5px}
+.v-doc-preview .doc-party{background:#f6f7f9;border:1px solid #e6e7ea;border-radius:10px;padding:10px 12px}
+.v-doc-preview .doc-party-label{font-size:10px;font-weight:700;color:#5f646d;text-transform:uppercase;letter-spacing:.07em;margin-bottom:4px}
+.v-doc-preview .doc-party-value{font-size:13px;font-weight:700;color:#16181d}
+.v-doc-preview .doc-section{background:#f6f7f9;border:1px solid #e6e7ea;border-radius:10px;padding:12px 14px;margin-bottom:12px}
+.v-doc-preview .doc-section-title{display:flex;align-items:center;gap:7px;font-size:12px;font-weight:800;color:#5f646d;text-transform:uppercase;letter-spacing:.06em;margin-bottom:10px;padding-bottom:8px;border-bottom:1px solid #e6e7ea}
+.v-doc-preview .doc-kv{display:flex;justify-content:space-between;align-items:center;padding:5px 0;border-bottom:1px solid #eeeff1;font-size:13px}
 .v-doc-preview .doc-kv:last-child{border-bottom:none}
-.v-doc-preview .doc-kv-k{color:#64748b}
-.v-doc-preview .doc-kv-v{font-weight:700;color:#111}
-.v-doc-preview .doc-kv-v.big{font-size:14px;color:#E84533}
-.v-doc-preview .doc-legal{font-size:12.5px;line-height:1.85;color:#334155;background:#fafafa;border:1px solid #e2e8f0;border-radius:8px;padding:12px 14px}
-.v-doc-preview .doc-sigs{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:22px;padding-top:18px;border-top:1.5px solid #f0f0f2}
-.v-doc-preview .doc-sig-box{border:1.5px solid #e4e5ea;border-radius:10px;overflow:hidden}
-.v-doc-preview .doc-sig-header{background:#f4f5f7;padding:8px 12px;font-size:10px;font-weight:800;color:#777;text-transform:uppercase;letter-spacing:.06em;border-bottom:1px solid #e4e5ea}
+.v-doc-preview .doc-kv-k{color:#5f646d}
+.v-doc-preview .doc-kv-v{font-weight:700;color:#16181d}
+.v-doc-preview .doc-kv-v.big{font-size:14px;color:#c93a2a}
+.v-doc-preview .doc-legal{font-size:13px;line-height:1.85;color:#3a3e46;background:#f6f7f9;border:1px solid #e6e7ea;border-radius:10px;padding:12px 14px}
+.v-doc-preview .doc-sigs{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:22px;padding-top:18px;border-top:1.5px solid #eeeff1}
+.v-doc-preview .doc-sig-box{border:1.5px solid #e6e7ea;border-radius:10px;overflow:hidden}
+.v-doc-preview .doc-sig-header{background:#f6f7f9;padding:8px 12px;font-size:11px;font-weight:800;color:#5f646d;text-transform:uppercase;letter-spacing:.06em;border-bottom:1px solid #e6e7ea}
 .v-doc-preview .doc-sig-body{padding:12px 14px}
-.v-doc-preview .doc-sig-space{min-height:80px;border:1.5px dashed #d8dce6;border-radius:7px;margin-bottom:12px;display:flex;align-items:center;justify-content:center;padding:8px}
+.v-doc-preview .doc-sig-space{min-height:80px;border:1.5px dashed #e6e7ea;border-radius:6px;margin-bottom:12px;display:flex;align-items:center;justify-content:center;padding:8px}
 .v-doc-preview .doc-sig-fields{display:flex;gap:10px}
-.v-doc-preview .doc-sig-field{font-size:10.5px;color:#777;flex:1;padding-bottom:14px;border-bottom:1px solid #e0e2e8}
-.v-doc-preview .doc-footer{background:#f8f9fb;border-top:1px solid #eeeff2;padding:10px 20px;text-align:center;font-size:10.5px;color:#bbb;display:flex;align-items:center;justify-content:center;gap:10px;flex-wrap:wrap;border-radius:0 0 14px 14px}
+.v-doc-preview .doc-sig-field{font-size:12px;color:#5f646d;flex:1;padding-bottom:14px;border-bottom:1px solid #e6e7ea}
+.v-doc-preview .doc-footer{background:#f6f7f9;border-top:1px solid #eeeff1;padding:10px 20px;text-align:center;font-size:12px;color:#5f646d;display:flex;align-items:center;justify-content:center;gap:10px;flex-wrap:wrap;border-radius:0 0 16px 16px}
 
 /* ── Page styles ── */
 *{box-sizing:border-box;margin:0;padding:0}
-body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;background:#f4f5f7;color:#111}
+body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;background:#f6f7f9;color:#16181d}
 
-.page-header{background:linear-gradient(135deg,#0f172a 0%,#1e293b 100%);padding:48px 24px 40px}
-.page-header-inner{max-width:960px;margin:0 auto}
-.page-header-badge{display:inline-flex;align-items:center;gap:6px;background:rgba(232,69,51,.15);color:#ff7a68;border:1px solid rgba(232,69,51,.25);padding:5px 12px;border-radius:20px;font-size:11.5px;font-weight:700;margin-bottom:16px}
-.page-header h1{font-size:25px;font-weight:800;color:white;letter-spacing:-.5px;margin-bottom:8px}
-.page-header p{font-size:14px;color:rgba(255,255,255,.5);max-width:480px}
+.page-header{background:linear-gradient(135deg,#0c1622,#1c2e44);padding:40px 40px 34px}
+.page-header-inner{max-width:1480px;margin:0 auto}
+.page-header-badge{display:inline-flex;align-items:center;gap:6px;background:rgba(232,69,51,.15);color:#ff7a68;border:1px solid rgba(232,69,51,.25);padding:5px 12px;border-radius:16px;font-size:12px;font-weight:700;margin-bottom:16px}
+.page-header h1{font-size:24px;font-weight:800;color:white;letter-spacing:-.5px;margin-bottom:8px}
+.page-header p{font-size:14px;color:rgba(255,255,255,.68);max-width:480px}
 
-.page-body{max-width:960px;margin:0 auto;padding:32px 24px}
+.page-body{max-width:1560px;margin:0 auto;padding:32px 40px}
 
 /* Generate section */
 .gen-section{margin-bottom:40px}
-.section-title{font-size:13px;font-weight:800;color:#888;text-transform:uppercase;letter-spacing:.07em;margin-bottom:16px;display:flex;align-items:center;gap:8px}
+.section-title{font-size:13px;font-weight:800;color:#5f646d;text-transform:uppercase;letter-spacing:.07em;margin-bottom:16px;display:flex;align-items:center;gap:8px}
 .gen-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:12px}
-.gen-card{background:white;border:1.5px solid #ebebeb;border-radius:14px;padding:20px;cursor:pointer;transition:border-color .2s,box-shadow .2s,transform .15s;display:flex;flex-direction:column;align-items:flex-start;gap:10px}
+.gen-card{background:white;border:1.5px solid #e6e7ea;border-radius:16px;padding:20px;cursor:pointer;transition:border-color .2s,box-shadow .2s,transform .15s;display:flex;flex-direction:column;align-items:flex-start;gap:10px}
 .gen-card:hover{border-color:#E84533;box-shadow:0 4px 20px rgba(232,69,51,.1);transform:translateY(-2px)}
-.gen-card-ico{width:44px;height:44px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:19px;flex-shrink:0}
-.gen-card-title{font-size:14px;font-weight:700;color:#111;letter-spacing:-.2px}
-.gen-card-desc{font-size:12px;color:#888;line-height:1.5}
-.gen-card-btn{display:inline-flex;align-items:center;gap:5px;background:#E84533;color:white;border:none;border-radius:8px;padding:7px 14px;font-size:12px;font-weight:700;cursor:pointer;font-family:inherit;margin-top:4px}
+.gen-card-ico{width:44px;height:44px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:20px;flex-shrink:0}
+.gen-card-title{font-size:14px;font-weight:700;color:#16181d;letter-spacing:-.2px}
+.gen-card-desc{font-size:12px;color:#5f646d;line-height:1.5}
+.gen-card-btn{display:inline-flex;align-items:center;gap:5px;background:#D93B29;color:white;border:none;border-radius:10px;padding:7px 14px;font-size:12px;font-weight:700;cursor:pointer;font-family:inherit;margin-top:4px}
 
 /* Doc cards */
 .doc-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:16px}
-.doc-card{background:white;border:1.5px solid #ebebeb;border-radius:14px;overflow:hidden;transition:border-color .2s,box-shadow .2s}
+.doc-card{background:white;border:1.5px solid #e6e7ea;border-radius:16px;overflow:hidden;transition:border-color .2s,box-shadow .2s}
 .doc-card:hover{border-color:#E84533;box-shadow:0 4px 20px rgba(232,69,51,.08)}
-.doc-card-header{padding:16px 18px;display:flex;align-items:center;gap:12px;border-bottom:1px solid #f5f5f5}
-.doc-card-ico{width:42px;height:42px;border-radius:11px;display:flex;align-items:center;justify-content:center;font-size:17.5px;flex-shrink:0}
-.doc-card-title{font-size:14px;font-weight:700;color:#111;letter-spacing:-.2px}
-.doc-card-date{font-size:11.5px;color:#aaa;margin-top:2px}
+.doc-card-header{padding:16px 18px;display:flex;align-items:center;gap:12px;border-bottom:1px solid #eeeff1}
+.doc-card-ico{width:42px;height:42px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:17px;flex-shrink:0}
+.doc-card-title{font-size:14px;font-weight:700;color:#16181d;letter-spacing:-.2px}
+.doc-card-date{font-size:12px;color:#5f646d;margin-top:2px}
 .doc-card-actions{padding:12px 18px;display:flex;gap:8px}
-.doc-btn-open{flex:1;padding:9px 14px;background:#0f172a;color:white;border:none;border-radius:9px;font-size:12.5px;font-weight:600;cursor:pointer;font-family:inherit;display:flex;align-items:center;justify-content:center;gap:6px;transition:background .2s}
+.doc-btn-open{flex:1;padding:9px 14px;background:#0f172a;color:white;border:none;border-radius:10px;font-size:13px;font-weight:600;cursor:pointer;font-family:inherit;display:flex;align-items:center;justify-content:center;gap:6px;transition:background .2s}
 .doc-btn-open:hover{background:#1e293b}
-.doc-btn-print{padding:9px 12px;background:#f8f9fb;color:#555;border:1.5px solid #e5e5e5;border-radius:9px;font-size:13px;cursor:pointer;font-family:inherit;display:flex;align-items:center;gap:5px;transition:all .2s}
-.doc-btn-print:hover{border-color:#0f172a;color:#0f172a}
-.doc-btn-del{padding:9px 12px;background:#fff5f4;color:#E84533;border:1.5px solid #fdd5d0;border-radius:9px;font-size:13px;cursor:pointer;font-family:inherit;transition:all .2s}
+.doc-btn-print{padding:9px 12px;background:#f6f7f9;color:#3a3e46;border:1.5px solid #e6e7ea;border-radius:10px;font-size:13px;cursor:pointer;font-family:inherit;display:flex;align-items:center;gap:5px;transition:all .2s}
+.doc-btn-print:hover{border-color:#0f172a;color:#16181d}
+.doc-btn-del{padding:9px 12px;background:#fff5f4;color:#c93a2a;border:1.5px solid #fdd5d0;border-radius:10px;font-size:13px;cursor:pointer;font-family:inherit;transition:all .2s}
 .doc-btn-del:hover{background:#fee2e2;border-color:#E84533}
 
-.empty-state{text-align:center;padding:60px 20px;color:#aaa}
-.empty-state i{font-size:42px;display:block;margin-bottom:16px;color:#ddd}
-.empty-state h2{font-size:16px;font-weight:700;color:#555;margin-bottom:8px}
+.empty-state{text-align:center;padding:60px 20px;color:#5f646d}
+.empty-state i{font-size:42px;display:block;margin-bottom:16px;color:#b9bdc5}
+.empty-state h2{font-size:16px;font-weight:700;color:#3a3e46;margin-bottom:8px}
 .empty-state p{font-size:14px;line-height:1.6;max-width:360px;margin:0 auto}
 
 /* Modal */
 .modal-overlay{position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:1000;display:flex;align-items:center;justify-content:center;padding:20px;opacity:0;pointer-events:none;transition:opacity .2s}
 .modal-overlay.open{opacity:1;pointer-events:all}
-.modal{background:white;border-radius:18px;width:100%;max-width:520px;max-height:90vh;overflow-y:auto;box-shadow:0 20px 60px rgba(0,0,0,.2);transform:translateY(12px);transition:transform .2s}
+.modal{background:white;border-radius:16px;width:100%;max-width:520px;max-height:90vh;overflow-y:auto;box-shadow:0 20px 60px rgba(0,0,0,.2);transform:translateY(12px);transition:transform .2s}
 .modal-overlay.open .modal{transform:translateY(0)}
-.modal-header{padding:22px 24px 18px;border-bottom:1px solid #f0f0f2}
-.modal-header h2{font-size:15.5px;font-weight:800;color:#111;letter-spacing:-.3px;margin-bottom:2px}
-.modal-header p{font-size:13px;color:#888}
+.modal-header{padding:22px 24px 18px;border-bottom:1px solid #eeeff1}
+.modal-header h2{font-size:15px;font-weight:800;color:#16181d;letter-spacing:-.3px;margin-bottom:2px}
+.modal-header p{font-size:13px;color:#5f646d}
 .modal-body{padding:20px 24px}
-.modal-footer{padding:16px 24px;border-top:1px solid #f0f0f2;display:flex;gap:10px;justify-content:flex-end}
+.modal-footer{padding:16px 24px;border-top:1px solid #eeeff1;display:flex;gap:10px;justify-content:flex-end}
 .field{margin-bottom:16px}
-.field label{display:block;font-size:12px;font-weight:700;color:#555;margin-bottom:6px}
-.field input,.field textarea,.field select{width:100%;padding:10px 13px;border:1.5px solid #e5e5e5;border-radius:9px;font-size:13.5px;font-family:inherit;color:#111;transition:border-color .2s;background:white}
+.field label{display:block;font-size:12px;font-weight:700;color:#3a3e46;margin-bottom:6px}
+.field input,.field textarea,.field select{width:100%;padding:10px 13px;border:1.5px solid #e6e7ea;border-radius:10px;font-size:13px;font-family:inherit;color:#16181d;transition:border-color .2s;background:white}
 .field input:focus,.field textarea:focus,.field select:focus{outline:none;border-color:#E84533}
 .field textarea{resize:vertical;min-height:72px}
 .field-row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.btn-primary{padding:11px 22px;background:#E84533;color:white;border:none;border-radius:10px;font-size:13.5px;font-weight:700;cursor:pointer;font-family:inherit;display:flex;align-items:center;gap:7px;transition:background .2s}
+.btn-primary{padding:11px 22px;background:#D93B29;color:white;border:none;border-radius:10px;font-size:13px;font-weight:700;cursor:pointer;font-family:inherit;display:flex;align-items:center;gap:7px;transition:background .2s}
 .btn-primary:hover{background:#c73b2a}
 .btn-primary:disabled{opacity:.6;cursor:default}
-.btn-secondary{padding:11px 18px;background:#f5f5f5;color:#555;border:1.5px solid #e5e5e5;border-radius:10px;font-size:13.5px;font-weight:600;cursor:pointer;font-family:inherit;transition:all .2s}
-.btn-secondary:hover{border-color:#ccc;color:#333}
+.btn-secondary{padding:11px 18px;background:#f6f7f9;color:#3a3e46;border:1.5px solid #e6e7ea;border-radius:10px;font-size:13px;font-weight:600;cursor:pointer;font-family:inherit;transition:all .2s}
+.btn-secondary:hover{border-color:#ccc;color:#3a3e46}
 
 @media(max-width:600px){
   .page-header{padding:32px 16px 28px}
-  .page-header h1{font-size:19px}
+  .page-header h1{font-size:20px}
   .page-body{padding:20px 16px}
   .doc-grid,.gen-grid{grid-template-columns:1fr}
   .field-row{grid-template-columns:1fr}
   .v-doc-preview .doc-parties{grid-template-columns:1fr}
   .v-doc-preview .doc-sigs{grid-template-columns:1fr}
 }
+@media(max-width:768px){.page-header{padding:32px 18px 28px}.page-body{padding:24px 18px}}
 </style>
 <link rel="stylesheet" href="/sa-type.css?v=1">
 </head>
@@ -127,16 +128,16 @@ body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;b
 <div data-nav-account style="display:none"></div>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.121.0/dist/umd/supabase.js" integrity="sha384-8iyj9fdzaHyaEbnrpV+/XO7DfQDpyCLUCXjvf8ZUSCdo2V6Tl2aFEkgp+PKsaN+p" crossorigin="anonymous"></script>
 <script src="sa-config.js"></script>
-<script src="sa-shared.js?v=61"></script>
+<script src="sa-shared.js?v=62"></script>
 
 <div class="page-header">
   <div class="page-header-inner">
     <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:24px">
       <a href="./" style="display:flex;align-items:center;gap:10px;text-decoration:none">
-        <div style="width:44px;height:44px;background:#E84533;border-radius:11px;display:flex;align-items:center;justify-content:center;box-shadow:0 4px 12px rgba(232,69,51,.35)"><i class="ti ti-key" style="color:white;font-size:19px"></i></div>
-        <span style="font-size:17.5px;font-weight:800;color:white;letter-spacing:-.3px">Sans<span style="color:#ff7a68">Agents</span></span>
+        <div style="width:44px;height:44px;background:#D93B29;border-radius:10px;display:flex;align-items:center;justify-content:center;box-shadow:0 4px 12px rgba(232,69,51,.35)"><i class="ti ti-key" style="color:white;font-size:20px"></i></div>
+        <span style="font-size:17px;font-weight:800;color:white;letter-spacing:-.3px">Sans<span style="color:#ff7a68">Agents</span></span>
       </a>
-      <a href="./" style="font-size:13px;color:rgba(255,255,255,.5);text-decoration:none;display:flex;align-items:center;gap:5px"><i class="ti ti-arrow-left" style="font-size:14px"></i> Accueil</a>
+      <a href="./" style="font-size:13px;color:rgba(255,255,255,.68);text-decoration:none;display:flex;align-items:center;gap:5px"><i class="ti ti-arrow-left" style="font-size:14px"></i> Accueil</a>
     </div>
     <div class="page-header-badge"><i class="ti ti-home-search"></i> Espace acheteur</div>
     <h1>Vos documents d'achat</h1>
@@ -151,7 +152,7 @@ body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;b
     <div class="section-title"><i class="ti ti-wand" style="font-size:15px"></i> Générer un document</div>
     <div class="gen-grid">
       <div class="gen-card" onclick="openModal('visite')">
-        <div class="gen-card-ico" style="background:#fff5f4"><i class="ti ti-door-enter" style="color:#E84533"></i></div>
+        <div class="gen-card-ico" style="background:#fff5f4"><i class="ti ti-door-enter" style="color:#c93a2a"></i></div>
         <div>
           <div class="gen-card-title">Bon de visite</div>
           <div class="gen-card-desc">Enregistrez chaque visite — bien, date, vendeur et conditions.</div>
@@ -159,7 +160,7 @@ body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;b
         <button class="gen-card-btn"><i class="ti ti-plus"></i> Générer</button>
       </div>
       <div class="gen-card" onclick="openModal('offre')">
-        <div class="gen-card-ico" style="background:#fff5f4"><i class="ti ti-file-euro" style="color:#E84533"></i></div>
+        <div class="gen-card-ico" style="background:#fff5f4"><i class="ti ti-file-euro" style="color:#c93a2a"></i></div>
         <div>
           <div class="gen-card-title">Offre d'achat</div>
           <div class="gen-card-desc">Formulez une offre écrite avec prix, conditions et délai de réponse.</div>
@@ -167,7 +168,7 @@ body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;b
         <button class="gen-card-btn"><i class="ti ti-plus"></i> Générer</button>
       </div>
       <div class="gen-card" onclick="openModal('contre')">
-        <div class="gen-card-ico" style="background:#fff7ed"><i class="ti ti-arrows-exchange" style="color:#d97706"></i></div>
+        <div class="gen-card-ico" style="background:#fbf3da"><i class="ti ti-arrows-exchange" style="color:#8a5a00"></i></div>
         <div>
           <div class="gen-card-title">Contre-proposition</div>
           <div class="gen-card-desc">Répondez à une contre-offre du vendeur avec votre nouveau prix.</div>
@@ -175,7 +176,7 @@ body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;b
         <button class="gen-card-btn"><i class="ti ti-plus"></i> Générer</button>
       </div>
       <div class="gen-card" onclick="openModal('acceptation')">
-        <div class="gen-card-ico" style="background:#f0fdf4"><i class="ti ti-circle-check" style="color:#16a34a"></i></div>
+        <div class="gen-card-ico" style="background:#eaf7ef"><i class="ti ti-circle-check" style="color:#15803d"></i></div>
         <div>
           <div class="gen-card-title">Acceptation d'offre</div>
           <div class="gen-card-desc">Confirmez par écrit que vous acceptez le prix convenu avec le vendeur.</div>
@@ -200,7 +201,7 @@ body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;b
 <div class="modal-overlay" id="modal-visite" onclick="closeModal('visite',event)">
   <div class="modal">
     <div class="modal-header">
-      <h2><i class="ti ti-door-enter" style="color:#E84533;margin-right:6px"></i> Bon de visite</h2>
+      <h2><i class="ti ti-door-enter" style="color:#c93a2a;margin-right:6px"></i> Bon de visite</h2>
       <p>Renseignez les informations de votre visite</p>
     </div>
     <div class="modal-body">
@@ -241,7 +242,7 @@ body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;b
 <div class="modal-overlay" id="modal-offre" onclick="closeModal('offre',event)">
   <div class="modal">
     <div class="modal-header">
-      <h2><i class="ti ti-file-euro" style="color:#E84533;margin-right:6px"></i> Offre d'achat</h2>
+      <h2><i class="ti ti-file-euro" style="color:#c93a2a;margin-right:6px"></i> Offre d'achat</h2>
       <p>Rédigez votre offre formelle d'acquisition</p>
     </div>
     <div class="modal-body">
@@ -286,7 +287,7 @@ body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;b
 <div class="modal-overlay" id="modal-contre" onclick="closeModal('contre',event)">
   <div class="modal">
     <div class="modal-header">
-      <h2><i class="ti ti-arrows-exchange" style="color:#d97706;margin-right:6px"></i> Contre-proposition</h2>
+      <h2><i class="ti ti-arrows-exchange" style="color:#8a5a00;margin-right:6px"></i> Contre-proposition</h2>
       <p>Répondez à la contre-offre du vendeur</p>
     </div>
     <div class="modal-body">
@@ -316,7 +317,7 @@ body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;b
 <div class="modal-overlay" id="modal-acceptation" onclick="closeModal('acceptation',event)">
   <div class="modal">
     <div class="modal-header">
-      <h2><i class="ti ti-circle-check" style="color:#16a34a;margin-right:6px"></i> Acceptation d'offre</h2>
+      <h2><i class="ti ti-circle-check" style="color:#15803d;margin-right:6px"></i> Acceptation d'offre</h2>
       <p>Confirmez par écrit l'accord sur le prix</p>
     </div>
     <div class="modal-body">
@@ -368,7 +369,7 @@ function loadDocs(){
     return '<div class="doc-card" id="card'+i+'">'
       +'<div class="doc-card-header">'
       +'<div class="doc-card-ico" style="background:'+bkg+'"><i class="ti '+ico+'" style="color:'+col+'"></i></div>'
-      +'<div><div class="doc-card-title">'+SA.escapeHtml(d.title)+'</div><div class="doc-card-date"><i class="ti ti-calendar" style="font-size:11px"></i> Sauvegardé le '+SA.escapeHtml(d.date)+'</div></div>'
+      +'<div><div class="doc-card-title">'+SA.escapeHtml(d.title)+'</div><div class="doc-card-date"><i class="ti ti-calendar" style="font-size:12px"></i> Sauvegardé le '+SA.escapeHtml(d.date)+'</div></div>'
       +'</div>'
       +'<div class="doc-card-actions">'
       +'<button class="doc-btn-open" onclick="openDoc('+i+')"><i class="ti ti-eye"></i> Ouvrir</button>'
@@ -482,7 +483,7 @@ function docHeader(ico,color,bkg,title,sub){
 }
 
 function docFooter(){
-  return '<div class="doc-footer" style="background:#f8f9fb;border-top:1px solid #eeeff2;padding:10px 20px;text-align:center;font-size:10.5px;color:#bbb;display:flex;align-items:center;justify-content:center;gap:10px;flex-wrap:wrap;border-radius:0 0 14px 14px">'
+  return '<div class="doc-footer" style="background:#f6f7f9;border-top:1px solid #eeeff1;padding:10px 20px;text-align:center;font-size:12px;color:#5f646d;display:flex;align-items:center;justify-content:center;gap:10px;flex-wrap:wrap;border-radius:0 0 16px 16px">'
     +'SansAgents <span style="width:3px;height:3px;background:#ddd;border-radius:50%;display:inline-block;vertical-align:middle"></span> Immobilier direct entre particuliers <span style="width:3px;height:3px;background:#ddd;border-radius:50%;display:inline-block;vertical-align:middle"></span> sansagents.fr'
     +'</div>';
 }
@@ -491,8 +492,8 @@ function sigBox(label,name){
   return '<div class="doc-sig-box">'
     +'<div class="doc-sig-header">'+esc(label)+'</div>'
     +'<div class="doc-sig-body">'
-    +'<div class="doc-sig-space" style="min-height:80px;border:1.5px dashed #d8dce6;border-radius:7px;margin-bottom:12px;display:flex;align-items:center;justify-content:center;color:#ccc;font-size:11px">Signature</div>'
-    +'<div style="font-size:10.5px;color:#777;padding-bottom:14px;border-bottom:1px solid #e0e2e8">'+esc(name||'')+'</div>'
+    +'<div class="doc-sig-space" style="min-height:80px;border:1.5px dashed #e6e7ea;border-radius:6px;margin-bottom:12px;display:flex;align-items:center;justify-content:center;color:#b9bdc5;font-size:12px">Signature</div>'
+    +'<div style="font-size:12px;color:#5f646d;padding-bottom:14px;border-bottom:1px solid #e6e7ea">'+esc(name||'')+'</div>'
     +'</div>'
     +'</div>';
 }
@@ -500,8 +501,8 @@ function sigBox(label,name){
 function buildVisite(f){
   return '<div class="v-doc-preview">'
     +docHeader('ti-door-enter','#E84533','#fff5f4','Bon de visite','Enregistrement de visite entre particuliers')
-    +'<div class="doc-body" style="background:white;border:1px solid #e2e8f0;border-top:none;padding:20px">'
-    +'<div class="doc-address"><i class="ti ti-map-pin"></i><div><div style="font-size:9.5px;font-weight:700;color:#aaa;text-transform:uppercase;letter-spacing:.07em;margin-bottom:3px">Bien visité</div><div style="font-size:14px;font-weight:700;color:#111">'+esc(f.adresse)+'</div></div></div>'
+    +'<div class="doc-body" style="background:white;border:1px solid #e6e7ea;border-top:none;padding:20px">'
+    +'<div class="doc-address"><i class="ti ti-map-pin"></i><div><div style="font-size:10px;font-weight:700;color:#5f646d;text-transform:uppercase;letter-spacing:.07em;margin-bottom:3px">Bien visité</div><div style="font-size:14px;font-weight:700;color:#16181d">'+esc(f.adresse)+'</div></div></div>'
     +'<div class="doc-parties">'
     +'<div class="doc-party"><div class="doc-party-label">Acheteur</div><div class="doc-party-value">'+esc(f.acheteur)+'</div></div>'
     +'<div class="doc-party"><div class="doc-party-label">Vendeur</div><div class="doc-party-value">'+esc(f.vendeur||'Non renseigné')+'</div></div>'
@@ -526,8 +527,8 @@ function buildVisite(f){
 function buildOffre(f){
   return '<div class="v-doc-preview">'
     +docHeader('ti-file-euro','#E84533','#fff5f4',"Offre d'achat","Offre formelle d'acquisition immobilière")
-    +'<div class="doc-body" style="background:white;border:1px solid #e2e8f0;border-top:none;padding:20px">'
-    +'<div class="doc-address"><i class="ti ti-map-pin"></i><div><div style="font-size:9.5px;font-weight:700;color:#aaa;text-transform:uppercase;letter-spacing:.07em;margin-bottom:3px">Bien concerné</div><div style="font-size:14px;font-weight:700;color:#111">'+esc(f.adresse)+'</div></div></div>'
+    +'<div class="doc-body" style="background:white;border:1px solid #e6e7ea;border-top:none;padding:20px">'
+    +'<div class="doc-address"><i class="ti ti-map-pin"></i><div><div style="font-size:10px;font-weight:700;color:#5f646d;text-transform:uppercase;letter-spacing:.07em;margin-bottom:3px">Bien concerné</div><div style="font-size:14px;font-weight:700;color:#16181d">'+esc(f.adresse)+'</div></div></div>'
     +'<div class="doc-parties">'
     +'<div class="doc-party"><div class="doc-party-label">Acheteur</div><div class="doc-party-value">'+esc(f.acheteur)+'</div></div>'
     +'<div class="doc-party"><div class="doc-party-label">Vendeur</div><div class="doc-party-value">'+esc(f.vendeur||'Non renseigné')+'</div></div>'
@@ -540,7 +541,7 @@ function buildOffre(f){
     +'<div class="doc-kv"><span class="doc-kv-k">Délai de réponse</span><span class="doc-kv-v">'+esc(f.delai)+'</span></div>'
     +'</div>'
     +(f.conditions?'<div class="doc-section"><div class="doc-section-title"><i class="ti ti-list-check"></i> Conditions suspensives</div><div class="doc-legal">'+esc(f.conditions)+'</div></div>':'')
-    +'<div class="doc-legal" style="margin-bottom:16px;font-size:12px;color:#64748b">La présente offre d\'achat est valable pendant '+esc(f.delai)+' à compter de sa réception par le vendeur. Passé ce délai, elle sera considérée comme nulle et non avenue. Cette offre est établie entre particuliers, sans intermédiaire.</div>'
+    +'<div class="doc-legal" style="margin-bottom:16px;font-size:12px;color:#5f646d">La présente offre d\'achat est valable pendant '+esc(f.delai)+' à compter de sa réception par le vendeur. Passé ce délai, elle sera considérée comme nulle et non avenue. Cette offre est établie entre particuliers, sans intermédiaire.</div>'
     +'<div class="doc-sigs">'
     +sigBox('Signature de l\'acheteur',f.acheteur)
     +sigBox('Signature du vendeur (acceptation)',f.vendeur)
@@ -553,8 +554,8 @@ function buildOffre(f){
 function buildContre(f){
   return '<div class="v-doc-preview">'
     +docHeader('ti-arrows-exchange','#d97706','#fff7ed','Contre-proposition','Proposition révisée de l\'acheteur')
-    +'<div class="doc-body" style="background:white;border:1px solid #e2e8f0;border-top:none;padding:20px">'
-    +'<div class="doc-address"><i class="ti ti-map-pin"></i><div><div style="font-size:9.5px;font-weight:700;color:#aaa;text-transform:uppercase;letter-spacing:.07em;margin-bottom:3px">Bien concerné</div><div style="font-size:14px;font-weight:700;color:#111">'+esc(f.adresse)+'</div></div></div>'
+    +'<div class="doc-body" style="background:white;border:1px solid #e6e7ea;border-top:none;padding:20px">'
+    +'<div class="doc-address"><i class="ti ti-map-pin"></i><div><div style="font-size:10px;font-weight:700;color:#5f646d;text-transform:uppercase;letter-spacing:.07em;margin-bottom:3px">Bien concerné</div><div style="font-size:14px;font-weight:700;color:#16181d">'+esc(f.adresse)+'</div></div></div>'
     +'<div class="doc-parties">'
     +'<div class="doc-party"><div class="doc-party-label">Acheteur</div><div class="doc-party-value">'+esc(f.acheteur)+'</div></div>'
     +'<div class="doc-party"><div class="doc-party-label">Vendeur</div><div class="doc-party-value">'+esc(f.vendeur||'Non renseigné')+'</div></div>'
@@ -578,8 +579,8 @@ function buildContre(f){
 function buildAcceptation(f){
   return '<div class="v-doc-preview">'
     +docHeader('ti-circle-check','#16a34a','#f0fdf4',"Acceptation d'offre","Confirmation d'accord sur le prix")
-    +'<div class="doc-body" style="background:white;border:1px solid #e2e8f0;border-top:none;padding:20px">'
-    +'<div class="doc-address"><i class="ti ti-map-pin"></i><div><div style="font-size:9.5px;font-weight:700;color:#aaa;text-transform:uppercase;letter-spacing:.07em;margin-bottom:3px">Bien concerné</div><div style="font-size:14px;font-weight:700;color:#111">'+esc(f.adresse)+'</div></div></div>'
+    +'<div class="doc-body" style="background:white;border:1px solid #e6e7ea;border-top:none;padding:20px">'
+    +'<div class="doc-address"><i class="ti ti-map-pin"></i><div><div style="font-size:10px;font-weight:700;color:#5f646d;text-transform:uppercase;letter-spacing:.07em;margin-bottom:3px">Bien concerné</div><div style="font-size:14px;font-weight:700;color:#16181d">'+esc(f.adresse)+'</div></div></div>'
     +'<div class="doc-parties">'
     +'<div class="doc-party"><div class="doc-party-label">Acheteur</div><div class="doc-party-value">'+esc(f.acheteur)+'</div></div>'
     +'<div class="doc-party"><div class="doc-party-label">Vendeur</div><div class="doc-party-value">'+esc(f.vendeur||'Non renseigné')+'</div></div>'
@@ -590,7 +591,7 @@ function buildAcceptation(f){
     +'<div class="doc-kv"><span class="doc-kv-k">Prochaine étape</span><span class="doc-kv-v">'+esc(f.etape)+'</span></div>'
     +'</div>'
     +(f.message?'<div class="doc-section"><div class="doc-section-title"><i class="ti ti-notes"></i> Message</div><div class="doc-legal">'+esc(f.message)+'</div></div>':'')
-    +'<div class="doc-legal" style="margin-bottom:16px;font-size:12px;color:#64748b">Les deux parties confirment s\'être accordées sur le prix de vente mentionné ci-dessus. La prochaine étape sera la '+esc(f.etape)+'. Ce document ne constitue pas un avant-contrat et n\'a pas de valeur juridique contraignante sans signature d\'un compromis de vente chez un notaire.</div>'
+    +'<div class="doc-legal" style="margin-bottom:16px;font-size:12px;color:#5f646d">Les deux parties confirment s\'être accordées sur le prix de vente mentionné ci-dessus. La prochaine étape sera la '+esc(f.etape)+'. Ce document ne constitue pas un avant-contrat et n\'a pas de valeur juridique contraignante sans signature d\'un compromis de vente chez un notaire.</div>'
     +'<div class="doc-sigs">'
     +sigBox("Signature de l'acheteur",f.acheteur)
     +sigBox('Signature du vendeur',f.vendeur)
@@ -601,52 +602,52 @@ function buildAcceptation(f){
 }
 
 function openDocFromHtml(d){
-  var docCss='.v-doc-preview{max-width:720px;margin:0 auto;font-family:-apple-system,BlinkMacSystemFont,\'Segoe UI\',Roboto,sans-serif;font-size:13.5px;line-height:1.6;color:#111}'
-    +'.doc-header{background:linear-gradient(135deg,#0f172a 0%,#1e293b 100%);border-radius:14px 14px 0 0;overflow:hidden}'
+  var docCss='.v-doc-preview{max-width:720px;margin:0 auto;font-family:-apple-system,BlinkMacSystemFont,\'Segoe UI\',Roboto,sans-serif;font-size:13px;line-height:1.6;color:#16181d}'
+    +'.doc-header{background:linear-gradient(135deg,#0f172a 0%,#1e293b 100%);border-radius:16px 16px 0 0;overflow:hidden}'
     +'.doc-header-top{display:flex;justify-content:space-between;align-items:center;padding:12px 18px 8px;border-bottom:1px solid rgba(255,255,255,.08)}'
-    +'.doc-brand{display:flex;align-items:center;gap:7px;font-size:12px;font-weight:700;color:rgba(255,255,255,.5)}'
-    +'.doc-badge{background:#E84533;color:white;font-size:9px;font-weight:800;padding:2px 5px;border-radius:4px}'
-    +'.doc-meta{font-size:11px;color:rgba(255,255,255,.3);text-align:right}'
+    +'.doc-brand{display:flex;align-items:center;gap:7px;font-size:12px;font-weight:700;color:rgba(255,255,255,.68)}'
+    +'.doc-badge{background:#D93B29;color:white;font-size:10px;font-weight:800;padding:2px 5px;border-radius:6px}'
+    +'.doc-meta{font-size:12px;color:rgba(255,255,255,.68);text-align:right}'
     +'.doc-header-band{display:flex;align-items:center;gap:12px;padding:16px 18px}'
-    +'.doc-header-ico{width:40px;height:40px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:17.5px}'
+    +'.doc-header-ico{width:40px;height:40px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:17px}'
     +'.doc-header-title{font-size:17px;font-weight:800;color:white;letter-spacing:-.3px}'
-    +'.doc-header-sub{font-size:11.5px;color:rgba(255,255,255,.45);margin-top:2px}'
-    +'.doc-body{background:white;border:1px solid #e2e8f0;border-top:none;border-radius:0 0 14px 14px;padding:20px}'
-    +'.doc-address{display:flex;align-items:flex-start;gap:9px;padding:10px 12px;background:#f8fafc;border:1px solid #e2e8f0;border-radius:9px;margin-bottom:14px}'
+    +'.doc-header-sub{font-size:12px;color:rgba(255,255,255,.68);margin-top:2px}'
+    +'.doc-body{background:white;border:1px solid #e6e7ea;border-top:none;border-radius:0 0 16px 16px;padding:20px}'
+    +'.doc-address{display:flex;align-items:flex-start;gap:9px;padding:10px 12px;background:#f6f7f9;border:1px solid #e6e7ea;border-radius:10px;margin-bottom:14px}'
     +'.doc-parties{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:14px}'
-    +'.doc-party{background:#f8fafc;border:1px solid #e2e8f0;border-radius:9px;padding:10px 12px}'
-    +'.doc-party-label{font-size:9.5px;font-weight:700;color:#aaa;text-transform:uppercase;letter-spacing:.07em;margin-bottom:4px}'
-    +'.doc-party-value{font-size:13px;font-weight:700;color:#111}'
-    +'.doc-section{background:#f8fafc;border:1px solid #e2e8f0;border-radius:9px;padding:12px 14px;margin-bottom:12px}'
-    +'.doc-section-title{display:flex;align-items:center;gap:7px;font-size:11px;font-weight:800;color:#64748b;text-transform:uppercase;letter-spacing:.06em;margin-bottom:10px;padding-bottom:8px;border-bottom:1px solid #e2e8f0}'
-    +'.doc-kv{display:flex;justify-content:space-between;align-items:center;padding:5px 0;border-bottom:1px solid #f0f2f5;font-size:12.5px}'
+    +'.doc-party{background:#f6f7f9;border:1px solid #e6e7ea;border-radius:10px;padding:10px 12px}'
+    +'.doc-party-label{font-size:10px;font-weight:700;color:#5f646d;text-transform:uppercase;letter-spacing:.07em;margin-bottom:4px}'
+    +'.doc-party-value{font-size:13px;font-weight:700;color:#16181d}'
+    +'.doc-section{background:#f6f7f9;border:1px solid #e6e7ea;border-radius:10px;padding:12px 14px;margin-bottom:12px}'
+    +'.doc-section-title{display:flex;align-items:center;gap:7px;font-size:12px;font-weight:800;color:#5f646d;text-transform:uppercase;letter-spacing:.06em;margin-bottom:10px;padding-bottom:8px;border-bottom:1px solid #e6e7ea}'
+    +'.doc-kv{display:flex;justify-content:space-between;align-items:center;padding:5px 0;border-bottom:1px solid #eeeff1;font-size:13px}'
     +'.doc-kv:last-child{border-bottom:none}'
-    +'.doc-kv-k{color:#64748b}'
-    +'.doc-kv-v{font-weight:700;color:#111}'
-    +'.doc-kv-v.big{font-size:14px;color:#E84533}'
-    +'.doc-legal{font-size:12.5px;line-height:1.85;color:#334155;background:#fafafa;border:1px solid #e2e8f0;border-radius:8px;padding:12px 14px}'
-    +'.doc-sigs{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:22px;padding-top:18px;border-top:1.5px solid #f0f0f2}'
-    +'.doc-sig-box{border:1.5px solid #e4e5ea;border-radius:10px;overflow:hidden}'
-    +'.doc-sig-header{background:#f4f5f7;padding:8px 12px;font-size:10px;font-weight:800;color:#777;text-transform:uppercase;letter-spacing:.06em;border-bottom:1px solid #e4e5ea}'
+    +'.doc-kv-k{color:#5f646d}'
+    +'.doc-kv-v{font-weight:700;color:#16181d}'
+    +'.doc-kv-v.big{font-size:14px;color:#c93a2a}'
+    +'.doc-legal{font-size:13px;line-height:1.85;color:#3a3e46;background:#f6f7f9;border:1px solid #e6e7ea;border-radius:10px;padding:12px 14px}'
+    +'.doc-sigs{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:22px;padding-top:18px;border-top:1.5px solid #eeeff1}'
+    +'.doc-sig-box{border:1.5px solid #e6e7ea;border-radius:10px;overflow:hidden}'
+    +'.doc-sig-header{background:#f6f7f9;padding:8px 12px;font-size:11px;font-weight:800;color:#5f646d;text-transform:uppercase;letter-spacing:.06em;border-bottom:1px solid #e6e7ea}'
     +'.doc-sig-body{padding:12px 14px}'
-    +'.doc-footer{background:#f8f9fb;border-top:1px solid #eeeff2;padding:10px 20px;text-align:center;font-size:10.5px;color:#bbb;display:flex;align-items:center;justify-content:center;gap:10px;flex-wrap:wrap;border-radius:0 0 14px 14px}';
+    +'.doc-footer{background:#f6f7f9;border-top:1px solid #eeeff1;padding:10px 20px;text-align:center;font-size:12px;color:#5f646d;display:flex;align-items:center;justify-content:center;gap:10px;flex-wrap:wrap;border-radius:0 0 16px 16px}';
   var pCss='@media print{'
     +'@page{size:A4 portrait;margin:8mm}'
-    +'body{padding:12px!important;margin:0!important;background:#f0f2f5!important}'
+    +'body{padding:12px!important;margin:0!important;background:#f6f7f9!important}'
     +'.no-print{display:none!important}'
     +'*{-webkit-print-color-adjust:exact!important;print-color-adjust:exact!important}'
-    +'.doc-wrap{border-radius:14px!important;overflow:hidden!important}'
+    +'.doc-wrap{border-radius:16px!important;overflow:hidden!important}'
     +'.v-doc-preview{max-width:none!important;width:100%!important}'
     +'}';
   var win=window.open('','_blank');
   win.document.write('<!DOCTYPE html><html><head><meta charset="UTF-8"><title>'+d.title+'</title>'
     +'<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.19.0/dist/tabler-icons.min.css">'
-    +'<style>'+docCss+'body{background:#f0f2f5;padding:24px;font-family:-apple-system,BlinkMacSystemFont,\'Segoe UI\',Roboto,sans-serif}.doc-wrap{max-width:720px;margin:0 auto;box-shadow:0 6px 32px rgba(0,0,0,.13);border-radius:16px;overflow:hidden}'+pCss+'</style>'
+    +'<style>'+docCss+'body{background:#f6f7f9;padding:24px;font-family:-apple-system,BlinkMacSystemFont,\'Segoe UI\',Roboto,sans-serif}.doc-wrap{max-width:720px;margin:0 auto;box-shadow:0 6px 32px rgba(0,0,0,.13);border-radius:16px;overflow:hidden}'+pCss+'</style>'
     +'</head><body>'
-    +'<div class="no-print" style="max-width:720px;margin:0 auto 14px;display:flex;gap:10px;align-items:center;background:white;padding:12px 16px;border-radius:12px;box-shadow:0 2px 10px rgba(0,0,0,.07)">'
-    +'<button onclick="window.print()" style="display:flex;align-items:center;gap:7px;padding:10px 20px;background:#E84533;color:white;border:none;border-radius:9px;font-size:13px;font-weight:700;cursor:pointer;font-family:inherit"><i class="ti ti-download"></i> Télécharger en PDF</button>'
-    +'<button onclick="window.close()" style="padding:10px 14px;background:#f5f5f5;color:#555;border:1.5px solid #e5e5e5;border-radius:9px;font-size:13px;cursor:pointer;font-family:inherit">Fermer</button>'
-    +'<span style="font-size:11px;color:#999;margin-left:4px">Sélectionnez <strong style="color:#555">Enregistrer en PDF</strong></span>'
+    +'<div class="no-print" style="max-width:720px;margin:0 auto 14px;display:flex;gap:10px;align-items:center;background:white;padding:12px 16px;border-radius:10px;box-shadow:0 2px 10px rgba(0,0,0,.07)">'
+    +'<button onclick="window.print()" style="display:flex;align-items:center;gap:7px;padding:10px 20px;background:#D93B29;color:white;border:none;border-radius:10px;font-size:13px;font-weight:700;cursor:pointer;font-family:inherit"><i class="ti ti-download"></i> Télécharger en PDF</button>'
+    +'<button onclick="window.close()" style="padding:10px 14px;background:#f6f7f9;color:#3a3e46;border:1.5px solid #e6e7ea;border-radius:10px;font-size:13px;cursor:pointer;font-family:inherit">Fermer</button>'
+    +'<span style="font-size:12px;color:#5f646d;margin-left:4px">Sélectionnez <strong style="color:#3a3e46">Enregistrer en PDF</strong></span>'
     +'</div>'
     +'<div class="doc-wrap">'+d.html+'</div>'
     +'</body></html>');

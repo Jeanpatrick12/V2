@@ -149,6 +149,7 @@ window.SAPOI = (function () {
       "button.sapoi-li{width:100%;border:none;background:none;font-family:inherit;text-align:left;cursor:pointer}button.sapoi-li:hover{background:#f6f7f9}button.sapoi-li.on{background:#eaf1ff}button.sapoi-li:focus-visible{outline:2px solid #1d4ed8;outline-offset:-2px}" +
       ".sapoi-li{display:flex;align-items:center;gap:12px;padding:9px 18px;font-size:14px;font-weight:600;line-height:1.35;color:#16181d}.sapoi-li .sapoi{position:static;transform:none;box-shadow:none;border:none;flex-shrink:0;width:30px;height:30px;padding:0;border-radius:9px;font-size:13px}.sapoi-li .sapoi i{font-size:15px}" +
       ".sapoi-li span.t{flex:1;min-width:0}.sapoi-li small{display:block;font-size:13px;font-weight:400;color:#5f646d;margin-top:1px}.sapoi-li em{font-style:normal;text-align:right;white-space:nowrap;flex-shrink:0}.sapoi-li em .d{display:flex;align-items:center;gap:6px;line-height:1.5}.sapoi-li em .d i{font-size:15px;color:#5f646d}.sapoi-li em .d b{min-width:44px;text-align:left}.sapoi-li em .d small{margin:0;min-width:44px;text-align:right}.sapoi-li em b{font-size:14px;font-weight:700}" +
+      ".sapoi-iso{padding:4px 18px 14px;background:#f6f7f9;border-bottom:1px solid #e6e7ea}.sapoi-iso .q{font-size:14px;font-weight:700;color:#16181d;margin-bottom:8px}.sapoi-iso .m,.sapoi-iso .n{display:flex;gap:6px;margin-bottom:6px}.sapoi-iso button{flex:1;min-width:0;height:36px;border:1px solid #cfd2d8;border-radius:10px;background:#fff;color:#16181d;font:600 13px/1 inherit;font-family:inherit;font-size:13px;font-weight:600;cursor:pointer;white-space:nowrap;padding:0 4px}.sapoi-iso button:hover{border-color:#16181d}.sapoi-iso button.on{background:#1d4ed8;border-color:#1d4ed8;color:#fff}.sapoi-iso button:focus-visible{outline:2px solid #1d4ed8;outline-offset:2px}.sapoi-pres p.i{padding:0;margin:4px 0 0;font-size:13px;line-height:1.45;color:#3a3e46}.sapoi-pres p.i:empty{display:none}.sapoi-choisi:not(:empty){border-bottom:1px solid #e6e7ea;padding-bottom:8px}.sapoi-tps{margin-top:6px}.sapoi-tps .d{display:flex;align-items:center;gap:6px;margin-top:2px}.sapoi-tps .d b{display:inline;margin:0}.sapoi-tps small{color:#5f646d;font-size:13px}" +
       ".sapoi-moi{padding:16px 18px 12px;background:#f6f7f9;position:relative}.sapoi-moi label{display:block;font-size:14px;font-weight:700;color:#16181d;margin-bottom:8px}.sapoi-moi .c{display:flex;align-items:center;gap:9px;background:#fff;border:1.5px solid #cfd2d8;border-radius:11px;padding:0 13px}.sapoi-moi .c:focus-within{border-color:#1d4ed8}.sapoi-moi .c i{color:#5f646d;font-size:15.5px}" +
       ".sapoi-moi input{flex:1;min-width:0;border:none;outline:none;background:none;font-family:inherit;font-size:16px;height:44px;color:#16181d}.sapoi-moi input::placeholder{color:#6b7079}.sapoi-moi .s button{display:block;width:100%;text-align:left;border:none;background:#fff;border-bottom:1px solid #eee;padding:11px 13px;font-family:inherit;font-size:13.5px;color:#16181d;cursor:pointer}.sapoi-moi .s button:hover{background:#eaf1ff}.sapoi-moi .s p{padding:9px 0 0}" +
       ".sapoi-moi .r{display:flex;align-items:center;margin:6px -18px 0}.sapoi-moi .r:empty{display:none}.sapoi-moi .r .sapoi-li{flex:1;min-width:0;padding-right:6px}.sapoi-moi .r .t{overflow-wrap:anywhere}.sapoi-moi .x{border:none;background:none;padding:10px 14px 10px 4px;color:#5f646d;cursor:pointer;font-size:15px}" +
@@ -264,7 +265,7 @@ window.SAPOI = (function () {
         if (map.getZoom() < 16 && places.some(function (o) { return Math.abs(o.x - q.x) < 22 && Math.abs(o.y - q.y) < 22; })) { caches2++; return; }
         places.push(q);
         L.marker([l.lat, l.lng], { icon: L.divIcon({ className: "", html: pastille(l), iconSize: [0, 0] }), title: l.nom, zIndexOffset: l.type.petit ? -200 : 0 })
-          .bindPopup(fiche(l), { closeButton: false, offset: [0, -6], autoPan: false }).addTo(c.groupe);
+          .bindPopup(fiche(l), { closeButton: false, offset: [0, -6], autoPan: false }).on("click", function () { if (map.saChoisir) map.saChoisir(l, this); }).addTo(c.groupe);
       });
       const liste = COUCHES[key].filter(function (t) { return vus[t.id]; }).map(function (t) { return vus[t.id] + " " + (vus[t.id] > 1 ? t.pl : t.nom.toLowerCase()); });
       const caches = COUCHES[key].filter(function (t) { return ids.indexOf(t.id) < 0; });
@@ -343,7 +344,7 @@ window.SAPOI = (function () {
     if (!el) return;
     style();
     const ici = [lat, lng], CLE = "sa_mon_adresse"; let trace = null, ouvert = null;
-    function montrer(l, bouton) {
+    function montrer(l, bouton, surPlace) {
       if (!map) return;
       if (trace) { map.removeLayer(trace); trace = null; }
       if (ouvert) { ouvert.classList.remove("on"); ouvert.setAttribute("aria-pressed", "false"); }
@@ -353,6 +354,7 @@ window.SAPOI = (function () {
       if (l.trace) { L.geoJSON(l.trace, { interactive: false, style: { color: "#fff", weight: 9, opacity: .9 } }).addTo(trace); L.geoJSON(l.trace, { interactive: false, style: { color: "#1d4ed8", weight: 5, dashArray: l.pied ? "2 9" : null } }).addTo(trace); }
       L.circleMarker(ici, { radius: 7, color: "#fff", weight: 3, fillColor: "#E84533", fillOpacity: 1, interactive: false }).addTo(trace);
       L.marker([l.lat, l.lng], { icon: L.divIcon({ className: "", html: pastille({ type: l.type, lignes: [] }), iconSize: [0, 0] }), zIndexOffset: 900 }).bindPopup(fiche(l), { closeButton: false, offset: [0, -6], autoPan: false }).addTo(trace);
+      if (surPlace) return;
       map.fitBounds(trace.getBounds(), { padding: [50, 50], maxZoom: 16 });
       const z = map.getContainer(), r = z.getBoundingClientRect();
       if (r.bottom < 120 || r.top > innerHeight - 120) z.scrollIntoView({ behavior: "smooth", block: "center" });
@@ -367,6 +369,7 @@ window.SAPOI = (function () {
         if (!p && !v) { em.innerHTML = "<b>" + distance(m) + "</b><small>en ligne droite</small>"; return; }
         l.pied = !!p && (l.pied || !v); l.trace = (l.pied ? p : v).geometry;
         em.innerHTML = ecrire(p, "ti-walk", "À pied") + ecrire(v, "ti-car", "En voiture");
+        return em.innerHTML;
       });
     }
     function ligne(l) {
@@ -375,6 +378,48 @@ window.SAPOI = (function () {
       b.innerHTML = pastille({ type: l.type, lignes: [] }) + '<span class="t">' + esc(l.nom) + "<small>" + esc(plus) + "</small></span><em><small>calcul…</small></em>";
       b.addEventListener("click", function () { montrer(l, b); });
       return b;
+    }
+    // Icône cliquée sur la carte : le lieu, ses temps et son trajet s'affichent à droite.
+    const choisi = document.createElement("div"); choisi.className = "sapoi-choisi";
+    if (map) map.saChoisir = function (l, repere) {
+      if (trace) { map.removeLayer(trace); trace = null; }
+      if (ouvert) { ouvert.classList.remove("on"); ouvert.setAttribute("aria-pressed", "false"); ouvert = null; }
+      const b = ligne(l), h = document.createElement("h3"); h.textContent = "Lieu choisi sur la carte";
+      choisi.innerHTML = ""; choisi.appendChild(h); choisi.appendChild(b);
+      if (getComputedStyle(el).overflowY !== "visible") el.scrollTop = Math.max(0, choisi.offsetTop - el.offsetTop - 60);
+      calculer(l, b.querySelector("em")).then(function (temps) {
+        if (b.parentNode !== choisi) return;
+        montrer(l, b, true);
+        if (repere && temps) { repere.setPopupContent(fiche(l) + '<div class="sapoi-pop sapoi-tps">' + temps + "</div>"); if (repere._map) repere.openPopup(); }
+      });
+    };
+    // « Jusqu'où va-t-on en 15 minutes ? » : zone réellement accessible par la route (isochrone IGN).
+    function zone() {
+      const f = document.createElement("div"); f.className = "sapoi-iso";
+      f.innerHTML = '<div class="q" id="sapoiIsoQ">Jusqu\'où va-t-on ?</div><div class="m" role="group" aria-label="Moyen de transport"><button type="button" data-p="pedestrian"><i class="ti ti-walk"></i> À pied</button><button type="button" data-p="car"><i class="ti ti-car"></i> En voiture</button></div><div class="n" role="group" aria-label="Durée du trajet">' +
+        [5, 10, 15, 20, 30].map(function (n) { return '<button type="button" data-n="' + n + '">' + n + " min</button>"; }).join("") + '</div><p class="i" aria-live="polite"></p>';
+      const info = f.querySelector(".i"), garde = {}; let mode = "car", min = 0, calque = null, tour = 0;
+      function etat() { f.querySelectorAll("button").forEach(function (b) { const oui = b.dataset.p ? b.dataset.p === mode : +b.dataset.n === min; b.classList.toggle("on", oui); b.setAttribute("aria-pressed", oui); }); }
+      function dessinerZone() {
+        const n = ++tour; etat();
+        if (calque) { map.removeLayer(calque); calque = null; }
+        if (!min) { info.textContent = ""; map.setView(ici, 14); return; }
+        const cle = mode + min; info.textContent = "Calcul de la zone…";
+        (garde[cle] || (garde[cle] = json("https://data.geopf.fr/navigation/isochrone?resource=bdtopo-valhalla&costType=time&timeUnit=second&distanceUnit=meter&direction=departure&crs=EPSG:4326&profile=" + mode + "&costValue=" + min * 60 + "&point=" + lng.toFixed(5) + "," + lat.toFixed(5)))).then(function (r) {
+          if (n !== tour) return;
+          calque = L.geoJSON(r.geometry, { interactive: false, style: { color: "#1d4ed8", weight: 2.5, fillColor: "#1d4ed8", fillOpacity: .12 } }).addTo(map); calque.bringToBack();
+          map.fitBounds(calque.getBounds(), { padding: [24, 24] });
+          const z = map.getContainer(), q = z.getBoundingClientRect();
+          if (q.bottom < 200 || q.top > innerHeight - 200) z.scrollIntoView({ behavior: "smooth", block: "center" });
+          info.textContent = "En bleu : tout ce qu'on atteint en " + min + " min " + (mode === "car" ? "en voiture, sans les bouchons." : "à pied.");
+        }).catch(function () { if (n === tour) { delete garde[cle]; info.textContent = "Calcul indisponible pour le moment."; } });
+      }
+      f.addEventListener("click", function (e) {
+        const b = e.target.closest("button"); if (!b) return;
+        if (b.dataset.p) { mode = b.dataset.p; if (!min) min = 15; } else min = +b.dataset.n === min ? 0 : +b.dataset.n;
+        dessinerZone();
+      });
+      etat(); return f;
     }
     function adresse() {
       const MOI = { id: "moi", nom: "Votre adresse", couleur: "#1d4ed8", icone: "ti-briefcase" };
@@ -412,7 +457,7 @@ window.SAPOI = (function () {
     }
     const lancer = async function () {
       const pt = lng.toFixed(4) + "," + lat.toFixed(4);
-      el.innerHTML = ""; el.appendChild(adresse());
+      el.innerHTML = ""; el.appendChild(adresse()); if (map) el.appendChild(zone()); el.appendChild(choisi);
       const att = document.createElement("p"); att.textContent = "Recherche des lieux les plus proches…"; el.appendChild(att);
       // Les 20 plus proches de chaque type, aussi loin qu'il le faut à la campagne.
       const g = function (key, ids, km) { return geoapify(key, "circle:" + pt + "," + km * 1000, COUCHES[key].filter(function (t) { return ids.indexOf(t.id) >= 0; }), 20, pt).then(function (r) { return r.lieux; }); };

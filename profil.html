@@ -22,67 +22,67 @@ gtag('consent', 'default', {'analytics_storage': (localStorage.getItem('sa_conse
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.19.0/dist/tabler-icons.min.css" media="print" onload="this.media='all'"><noscript><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.19.0/dist/tabler-icons.min.css"></noscript>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.121.0/dist/umd/supabase.js" integrity="sha384-8iyj9fdzaHyaEbnrpV+/XO7DfQDpyCLUCXjvf8ZUSCdo2V6Tl2aFEkgp+PKsaN+p" crossorigin="anonymous"></script>
 <script src="sa-config.js"></script>
-<script src="sa-shared.js?v=61"></script>
+<script src="sa-shared.js?v=62"></script>
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
-body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;color:#111;background:#fff}
+body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;color:#16181d;background:#fff}
 
-.sa-nav-wrapper{background:white;border-bottom:1px solid #efefef;position:sticky;top:0;z-index:100}
+.sa-nav-wrapper{background:white;border-bottom:1px solid #eeeff1;position:sticky;top:0;z-index:100}
 .sa-nav{max-width:1560px;margin:0 auto;padding:0 40px;display:flex;align-items:center;height:64px;gap:0}
 .sa-nav-left{display:flex;align-items:center;gap:10px;flex-shrink:0;cursor:pointer}
-.sa-logo{background:#E84533;border-radius:8px;width:36px;height:36px;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.sa-logo{background:#E84533;border-radius:10px;width:36px;height:36px;display:flex;align-items:center;justify-content:center;flex-shrink:0}
 .sa-logo i{color:white;font-size:16px}
-.sa-brand{font-size:17px;font-weight:700;color:#111;letter-spacing:-0.3px}
+.sa-brand{font-size:17px;font-weight:700;color:#16181d;letter-spacing:-0.3px}
 .sa-brand span{color:#E84533}
 .sa-nav-links{display:flex;align-items:center;gap:4px;margin-left:auto}
-.sa-nav-link{font-size:13.5px;color:#555;padding:8px 14px;border-radius:8px;cursor:pointer;border:none;background:none;font-family:inherit}
-.sa-nav-link:hover{background:#f7f7f7;color:#111}
+.sa-nav-link{font-size:13px;color:#3a3e46;padding:8px 14px;border-radius:10px;cursor:pointer;border:none;background:none;font-family:inherit}
+.sa-nav-link:hover{background:#f6f7f9;color:#16181d}
 .sa-nav-actions{display:flex;align-items:center;gap:4px;margin-left:16px}
-.sa-nav-cta{font-size:13.5px;color:white;background:#E84533;padding:9px 18px;border-radius:8px;cursor:pointer;font-weight:600;border:none;font-family:inherit;display:flex;align-items:center;gap:6px;flex-shrink:0}
+.sa-nav-cta{font-size:13px;color:white;background:#D93B29;padding:9px 18px;border-radius:10px;cursor:pointer;font-weight:600;border:none;font-family:inherit;display:flex;align-items:center;gap:6px;flex-shrink:0}
 .sa-nav-cta:hover{background:#c93a2a}
 .sa-nav-divider{width:1px;height:32px;background:#e5e5e5;margin:0 6px;flex-shrink:0}
-.sa-nav-icon-btn{display:flex;flex-direction:column;align-items:center;gap:2px;background:none;border:none;cursor:pointer;padding:5px 9px;border-radius:8px;color:#444;font-family:inherit}
-.sa-nav-icon-btn:hover{background:#f5f5f5;color:#111}
+.sa-nav-icon-btn{display:flex;flex-direction:column;align-items:center;gap:2px;background:none;border:none;cursor:pointer;padding:5px 9px;border-radius:10px;color:#3a3e46;font-family:inherit}
+.sa-nav-icon-btn:hover{background:#f6f7f9;color:#16181d}
 .sa-nav-icon-btn i{font-size:17px}
-.sa-nav-icon-label{font-size:10.5px;font-weight:500;white-space:nowrap}
+.sa-nav-icon-label{font-size:12px;font-weight:500;white-space:nowrap}
 .sa-nav-account-wrap{position:relative}
-.sa-nav-avatar{width:19px;height:19px;border-radius:50%;background:#E84533;color:white;font-size:10.5px;font-weight:700;display:flex;align-items:center;justify-content:center;margin:0 auto}
-.sa-nav-icon-wrap{position:relative;display:inline-flex}.sa-nav-badge{position:absolute;top:-9px;right:-10px;background:#E84533;color:white;font-size:9px;font-weight:700;min-width:16px;height:16px;border-radius:8px;display:none;align-items:center;justify-content:center;box-sizing:border-box;padding:1px 4px 2px}
-.sa-account-dropdown{display:none;position:absolute;top:calc(100% + 8px);right:0;background:white;border:1px solid #e8e8e8;border-radius:12px;box-shadow:0 12px 32px rgba(0,0,0,0.12);min-width:220px;padding:8px;z-index:200}
+.sa-nav-avatar{width:19px;height:19px;border-radius:50%;background:#D93B29;color:white;font-size:12px;font-weight:700;display:flex;align-items:center;justify-content:center;margin:0 auto}
+.sa-nav-icon-wrap{position:relative;display:inline-flex}.sa-nav-badge{position:absolute;top:-9px;right:-10px;background:#D93B29;color:white;font-size:10px;font-weight:700;min-width:16px;height:16px;border-radius:10px;display:none;align-items:center;justify-content:center;box-sizing:border-box;padding:1px 4px 2px}
+.sa-account-dropdown{display:none;position:absolute;top:calc(100% + 8px);right:0;background:white;border:1px solid #e6e7ea;border-radius:10px;box-shadow:0 12px 32px rgba(0,0,0,0.12);min-width:220px;padding:8px;z-index:200}
 .sa-account-dropdown.show{display:block}
-.sa-account-dropdown-email{font-size:12px;color:#888;padding:8px 10px;display:flex;align-items:center;gap:7px;border-bottom:1px solid #f0f0f0;margin-bottom:4px;word-break:break-all}
-.sa-account-dropdown-email i{color:#E84533;flex-shrink:0}
-.sa-account-dropdown-logout{width:100%;text-align:left;background:none;border:none;font-family:inherit;font-size:13px;color:#c0392b;padding:9px 10px;border-radius:8px;cursor:pointer;display:flex;align-items:center;gap:8px}
+.sa-account-dropdown-email{font-size:12px;color:#5f646d;padding:8px 10px;display:flex;align-items:center;gap:7px;border-bottom:1px solid #eeeff1;margin-bottom:4px;word-break:break-all}
+.sa-account-dropdown-email i{color:#c93a2a;flex-shrink:0}
+.sa-account-dropdown-logout{width:100%;text-align:left;background:none;border:none;font-family:inherit;font-size:13px;color:#b42318;padding:9px 10px;border-radius:10px;cursor:pointer;display:flex;align-items:center;gap:8px}
 .sa-account-dropdown-logout:hover{background:#fff0ee}
 
 .sa-page-header{max-width:760px;margin:0 auto;padding:2.75rem 40px 0.5rem}
-.sa-page-header h1{font-size:23.5px;font-weight:700;letter-spacing:-0.6px;margin-bottom:6px;display:flex;align-items:center;gap:10px}
-.sa-page-header h1 i{color:#E84533}
-.sa-page-header p{font-size:14px;color:#888}
+.sa-page-header h1{font-size:24px;font-weight:700;letter-spacing:-0.6px;margin-bottom:6px;display:flex;align-items:center;gap:10px}
+.sa-page-header h1 i{color:#c93a2a}
+.sa-page-header p{font-size:14px;color:#5f646d}
 .sa-page-body{max-width:760px;margin:0 auto;padding:1.75rem 40px 4rem}
 
 .sa-auth-gate{position:fixed;inset:0;background:#fff;z-index:9999;display:none;align-items:center;justify-content:center;padding:20px}
 .sa-auth-gate-card{max-width:380px;text-align:center}
-.sa-auth-gate-card i{font-size:31px;color:#E84533;margin-bottom:14px;display:block}
-.sa-auth-gate-card h2{font-size:17.5px;font-weight:700;color:#111;margin-bottom:10px;letter-spacing:-0.3px}
-.sa-auth-gate-card p{font-size:13.5px;color:#777;line-height:1.6;margin-bottom:20px}
-.sa-auth-gate-card button{background:#E84533;color:#fff;border:none;padding:13px 24px;border-radius:10px;font-size:14px;font-weight:700;cursor:pointer;font-family:inherit}
+.sa-auth-gate-card i{font-size:34px;color:#c93a2a;margin-bottom:14px;display:block}
+.sa-auth-gate-card h2{font-size:17px;font-weight:700;color:#16181d;margin-bottom:10px;letter-spacing:-0.3px}
+.sa-auth-gate-card p{font-size:13px;color:#5f646d;line-height:1.6;margin-bottom:20px}
+.sa-auth-gate-card button{background:#D93B29;color:#fff;border:none;padding:13px 24px;border-radius:10px;font-size:14px;font-weight:700;cursor:pointer;font-family:inherit}
 
-.sa-profile-card{border:1px solid #e8e8e8;border-radius:18px;padding:2rem}
-.sa-profile-top{display:flex;align-items:center;gap:18px;margin-bottom:1.8rem;padding-bottom:1.8rem;border-bottom:1px solid #f0f0f0}
+.sa-profile-card{border:1px solid #e6e7ea;border-radius:16px;padding:2rem}
+.sa-profile-top{display:flex;align-items:center;gap:18px;margin-bottom:1.8rem;padding-bottom:1.8rem;border-bottom:1px solid #eeeff1}
 .sa-profile-avatar-wrap{position:relative;flex-shrink:0}
-.sa-profile-avatar{width:84px;height:84px;border-radius:50%;background:#E84533;color:#fff;font-size:25px;font-weight:700;display:flex;align-items:center;justify-content:center;background-size:cover;background-position:center}
+.sa-profile-avatar{width:84px;height:84px;border-radius:50%;background:#D93B29;color:#fff;font-size:24px;font-weight:700;display:flex;align-items:center;justify-content:center;background-size:cover;background-position:center}
 .sa-profile-avatar-edit{position:absolute;bottom:-2px;right:-2px;width:30px;height:30px;border-radius:50%;background:#111;color:#fff;border:3px solid #fff;display:flex;align-items:center;justify-content:center;cursor:pointer;font-size:13px}
-.sa-profile-avatar-edit:hover{background:#E84533}
-.sa-profile-name{font-size:16px;font-weight:700;color:#111}
-.sa-profile-email{font-size:13px;color:#999;margin-top:2px}
+.sa-profile-avatar-edit:hover{background:#D93B29}
+.sa-profile-name{font-size:16px;font-weight:700;color:#16181d}
+.sa-profile-email{font-size:13px;color:#5f646d;margin-top:2px}
 .sa-pfield{margin-bottom:16px}
-.sa-pfield label{display:block;font-size:12.5px;font-weight:600;color:#333;margin-bottom:5px}
-.sa-pfield input{width:100%;padding:10px 12px;border:1px solid #ddd;border-radius:8px;font-size:13.5px;font-family:inherit;color:#111}
+.sa-pfield label{display:block;font-size:13px;font-weight:600;color:#3a3e46;margin-bottom:5px}
+.sa-pfield input{width:100%;padding:10px 12px;border:1px solid #e6e7ea;border-radius:10px;font-size:13px;font-family:inherit;color:#16181d}
 .sa-pfield input:focus{outline:none;border-color:#E84533}
 .sa-pgrid-2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
-.sa-profile-save{background:#111;color:#fff;border:none;padding:11px 22px;border-radius:9px;font-size:13.5px;font-weight:700;cursor:pointer;font-family:inherit;display:flex;align-items:center;gap:7px;margin-top:6px}
-.sa-profile-save:hover{background:#E84533}
+.sa-profile-save{background:#111;color:#fff;border:none;padding:11px 22px;border-radius:10px;font-size:13px;font-weight:700;cursor:pointer;font-family:inherit;display:flex;align-items:center;gap:7px;margin-top:6px}
+.sa-profile-save:hover{background:#D93B29}
 
 @media(max-width:700px){
   .sa-nav{padding:0 24px}
@@ -91,7 +91,7 @@ body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Ar
   .sa-pgrid-2{grid-template-columns:1fr}
 }
 </style>
-<link rel="stylesheet" href="sa-mobile.css?v=5">
+<link rel="stylesheet" href="sa-mobile.css?v=6">
 <link rel="stylesheet" href="/sa-type.css?v=1">
 </head>
 <body>
@@ -236,22 +236,22 @@ function openMesDocsOverlay(){
   var overlay=document.createElement('div');
   overlay.id='mesDocsOverlay';
   overlay.style.cssText='position:fixed;inset:0;background:rgba(15,23,42,.7);z-index:9999;display:flex;align-items:center;justify-content:center;padding:20px';
-  var inner='<div style="background:white;border-radius:18px;width:100%;max-width:580px;max-height:80vh;overflow-y:auto;box-shadow:0 24px 60px rgba(0,0,0,.3)">';
-  inner+='<div style="display:flex;align-items:center;justify-content:space-between;padding:22px 24px 16px;border-bottom:1px solid #f0f0f0">';
-  inner+='<div style="font-size:15.5px;font-weight:800;color:#111;display:flex;align-items:center;gap:8px"><i class="ti ti-files" style="color:#E84533"></i> Mes documents</div>';
-  inner+='<button onclick="document.getElementById(\'mesDocsOverlay\').remove()" style="background:none;border:none;font-size:17.5px;cursor:pointer;color:#aaa;line-height:1"><i class="ti ti-x"></i></button></div>';
+  var inner='<div style="background:white;border-radius:16px;width:100%;max-width:580px;max-height:80vh;overflow-y:auto;box-shadow:0 24px 60px rgba(0,0,0,.3)">';
+  inner+='<div style="display:flex;align-items:center;justify-content:space-between;padding:22px 24px 16px;border-bottom:1px solid #eeeff1">';
+  inner+='<div style="font-size:15px;font-weight:800;color:#16181d;display:flex;align-items:center;gap:8px"><i class="ti ti-files" style="color:#c93a2a"></i> Mes documents</div>';
+  inner+='<button onclick="document.getElementById(\'mesDocsOverlay\').remove()" style="background:none;border:none;font-size:17px;cursor:pointer;color:#5f646d;line-height:1"><i class="ti ti-x"></i></button></div>';
   inner+='<div style="padding:18px 24px">';
   if(!docs.length){
-    inner+='<div style="text-align:center;padding:40px 20px;color:#999"><i class="ti ti-files" style="font-size:29px;display:block;margin-bottom:12px;color:#ddd"></i>Aucun document sauvegardé</div>';
+    inner+='<div style="text-align:center;padding:40px 20px;color:#5f646d"><i class="ti ti-files" style="font-size:28px;display:block;margin-bottom:12px;color:#b9bdc5"></i>Aucun document sauvegardé</div>';
   } else {
     docs.forEach(function(d,idx){
       var ico=icons[d.type]||'ti-file-text', col=colors[d.type]||'#E84533';
-      inner+='<div id="docRow'+idx+'" style="display:flex;align-items:center;gap:12px;padding:13px 14px;border:1px solid #f0f0f0;border-radius:12px;margin-bottom:10px;transition:opacity .3s">';
-      inner+='<div style="width:38px;height:38px;border-radius:10px;background:#f8f9fb;display:flex;align-items:center;justify-content:center;flex-shrink:0"><i class="ti '+ico+'" style="color:'+col+';font-size:16px"></i></div>';
-      inner+='<div style="flex:1"><div style="font-size:14px;font-weight:600;color:#111">'+d.title+'</div><div style="font-size:11.5px;color:#aaa;margin-top:2px">'+d.date+'</div></div>';
+      inner+='<div id="docRow'+idx+'" style="display:flex;align-items:center;gap:12px;padding:13px 14px;border:1px solid #eeeff1;border-radius:10px;margin-bottom:10px;transition:opacity .3s">';
+      inner+='<div style="width:38px;height:38px;border-radius:10px;background:#f6f7f9;display:flex;align-items:center;justify-content:center;flex-shrink:0"><i class="ti '+ico+'" style="color:'+col+';font-size:16px"></i></div>';
+      inner+='<div style="flex:1"><div style="font-size:14px;font-weight:600;color:#16181d">'+d.title+'</div><div style="font-size:12px;color:#5f646d;margin-top:2px">'+d.date+'</div></div>';
       inner+='<div style="display:flex;gap:6px">';
-      inner+='<button onclick="viewDocOverlay('+idx+')" style="padding:8px 14px;background:#E84533;color:white;border:none;border-radius:8px;font-size:12.5px;font-weight:600;cursor:pointer;font-family:inherit">Ouvrir</button>';
-      inner+='<button onclick="deleteDocOverlay('+idx+')" style="padding:8px 10px;background:#f5f5f5;color:#999;border:none;border-radius:8px;font-size:14px;cursor:pointer;font-family:inherit" title="Supprimer"><i class="ti ti-trash"></i></button>';
+      inner+='<button onclick="viewDocOverlay('+idx+')" style="padding:8px 14px;background:#D93B29;color:white;border:none;border-radius:10px;font-size:13px;font-weight:600;cursor:pointer;font-family:inherit">Ouvrir</button>';
+      inner+='<button onclick="deleteDocOverlay('+idx+')" style="padding:8px 10px;background:#f6f7f9;color:#5f646d;border:none;border-radius:10px;font-size:14px;cursor:pointer;font-family:inherit" title="Supprimer"><i class="ti ti-trash"></i></button>';
       inner+='</div></div>';
     });
   }
@@ -270,7 +270,7 @@ function viewDocOverlay(idx){
   var w=window.open('','_blank');
   w.document.write('<!DOCTYPE html><html><head><meta charset="UTF-8"><title>'+doc.title+'</title>'+
     '<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.19.0/dist/tabler-icons.min.css" media="print" onload="this.media=\'all\'"><noscript><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.19.0/dist/tabler-icons.min.css"></noscript>'+
-    styles+'<style>body{background:#f4f5f7;padding:30px;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif}@media print{body{padding:0;background:white}}</style>'+
+    styles+'<style>body{background:#f6f7f9;padding:30px;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif}@media print{body{padding:0;background:white}}</style>'+
     '</head><body>'+doc.html+'</body></html>');
   w.document.close();
 }

@@ -22,78 +22,78 @@ gtag('consent', 'default', {'analytics_storage': (localStorage.getItem('sa_conse
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.19.0/dist/tabler-icons.min.css" media="print" onload="this.media='all'"><noscript><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.19.0/dist/tabler-icons.min.css"></noscript>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.121.0/dist/umd/supabase.js" integrity="sha384-8iyj9fdzaHyaEbnrpV+/XO7DfQDpyCLUCXjvf8ZUSCdo2V6Tl2aFEkgp+PKsaN+p" crossorigin="anonymous"></script>
 <script src="sa-config.js"></script>
-<script src="sa-shared.js?v=61"></script>
+<script src="sa-shared.js?v=62"></script>
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
-body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;color:#111;background:#f7f8fa}
+body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;color:#16181d;background:#f6f7f9}
 a{text-decoration:none;color:inherit}
 
 /* ── Nav (identique au reste du site) ── */
-.sa-nav-wrapper{background:white;border-bottom:1px solid #efefef;position:sticky;top:0;z-index:200}
-.sa-nav{max-width:1180px;margin:0 auto;padding:0 32px;display:flex;align-items:center;height:64px;gap:14px}
+.sa-nav-wrapper{background:white;border-bottom:1px solid #eeeff1;position:sticky;top:0;z-index:200}
+.sa-nav{max-width:1560px;margin:0 auto;padding:0 40px;display:flex;align-items:center;height:64px;gap:14px}
 .sa-nav-left{display:flex;align-items:center;gap:10px;flex-shrink:0;cursor:pointer}
-.sa-logo{width:36px;height:36px;background:#E84533;border-radius:8px;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.sa-logo{width:36px;height:36px;background:#E84533;border-radius:10px;display:flex;align-items:center;justify-content:center;flex-shrink:0}
 .sa-logo i{color:white;font-size:16px}
-.sa-brand{font-size:17px;font-weight:700;color:#111;letter-spacing:-.3px}
+.sa-brand{font-size:17px;font-weight:700;color:#16181d;letter-spacing:-.3px}
 .sa-brand span{color:#E84533}
-.adm-nav-badge{display:inline-flex;align-items:center;gap:6px;background:#fff0ee;color:#E84533;font-size:11.5px;font-weight:700;padding:5px 12px;border-radius:999px;letter-spacing:.02em}
-.adm-auth{margin-left:auto;font-size:12.5px;color:#888;text-align:right}
-.adm-auth a{color:#E84533;font-weight:600}
+.adm-nav-badge{display:inline-flex;align-items:center;gap:6px;background:#fff0ee;color:#c93a2a;font-size:12px;font-weight:700;padding:5px 12px;border-radius:999px;letter-spacing:.02em}
+.adm-auth{margin-left:auto;font-size:13px;color:#5f646d;text-align:right}
+.adm-auth a{color:#c93a2a;font-weight:600}
 
 /* ── Bandeau sombre (même dégradé que les pages guides) ── */
 .adm-header{background:linear-gradient(135deg,#0c1622 0%,#152233 60%,#1c2e44 100%);padding:34px 32px}
-.adm-header-inner{max-width:1180px;margin:0 auto}
-.adm-header h1{display:flex;align-items:center;gap:10px;font-size:20.5px;font-weight:800;color:white;letter-spacing:-.4px;margin-bottom:6px}
-.adm-header h1 i{color:#ff7a68;font-size:19px}
-.adm-header p{font-size:13.5px;color:rgba(255,255,255,.5)}
+.adm-header-inner{max-width:1496px;margin:0 auto}
+.adm-header h1{display:flex;align-items:center;gap:10px;font-size:20px;font-weight:800;color:white;letter-spacing:-.4px;margin-bottom:6px}
+.adm-header h1 i{color:#ff7a68;font-size:20px}
+.adm-header p{font-size:13px;color:rgba(255,255,255,.68)}
 
 /* ── Layout ── */
-.adm-wrap{max-width:1180px;margin:0 auto;padding:28px 32px 60px;display:flex;flex-direction:column;gap:20px}
-.adm-card{background:white;border:1.5px solid #ebebeb;border-radius:18px;padding:24px 26px;box-shadow:0 4px 20px rgba(12,22,34,.04)}
-.adm-card-head{display:flex;align-items:flex-start;gap:14px;margin-bottom:18px;padding-bottom:16px;border-bottom:1px solid #f2f2f2}
-.adm-card-ico{width:40px;height:40px;border-radius:11px;background:#fff0ee;color:#E84533;display:flex;align-items:center;justify-content:center;font-size:16px;flex-shrink:0}
-.adm-card-title{font-size:15px;font-weight:800;color:#111;letter-spacing:-.2px}
-.adm-card-sub{font-size:12.5px;color:#888;margin-top:3px;line-height:1.5}
+.adm-wrap{max-width:1560px;margin:0 auto;padding:28px 40px 60px;display:flex;flex-direction:column;gap:20px}
+.adm-card{background:white;border:1.5px solid #e6e7ea;border-radius:16px;padding:24px 26px;box-shadow:0 4px 20px rgba(12,22,34,.04)}
+.adm-card-head{display:flex;align-items:flex-start;gap:14px;margin-bottom:18px;padding-bottom:16px;border-bottom:1px solid #eeeff1}
+.adm-card-ico{width:40px;height:40px;border-radius:10px;background:#fff0ee;color:#c93a2a;display:flex;align-items:center;justify-content:center;font-size:16px;flex-shrink:0}
+.adm-card-title{font-size:15px;font-weight:800;color:#16181d;letter-spacing:-.2px}
+.adm-card-sub{font-size:13px;color:#5f646d;margin-top:3px;line-height:1.5}
 
-.sa-admin-callout{background:#fff9f8;border:1px solid #ffd9d2;border-left:4px solid #E84533;border-radius:4px 12px 12px 4px;padding:13px 16px;margin-bottom:18px;display:flex;gap:12px;align-items:flex-start}
-.sa-admin-callout-ico{width:32px;height:32px;border-radius:9px;background:#ffe4de;color:#E84533;display:flex;align-items:center;justify-content:center;font-size:14px;flex-shrink:0}
-.sa-admin-callout-body{font-size:12.5px;color:#7a3226;line-height:1.65}
+.sa-admin-callout{background:#fff9f8;border:1px solid #ffd8d3;border-left:4px solid #E84533;border-radius:6px 10px 10px 6px;padding:13px 16px;margin-bottom:18px;display:flex;gap:12px;align-items:flex-start}
+.sa-admin-callout-ico{width:32px;height:32px;border-radius:10px;background:#ffe4de;color:#c93a2a;display:flex;align-items:center;justify-content:center;font-size:14px;flex-shrink:0}
+.sa-admin-callout-body{font-size:13px;color:#7a3226;line-height:1.65}
 .sa-admin-callout-body strong{color:#a8392b;font-weight:700}
-.adm-note{font-size:12px;color:#999;margin-bottom:14px;line-height:1.5;display:flex;align-items:flex-start;gap:6px}
-.adm-note i{margin-top:2px;flex-shrink:0;color:#bbb}
-.sa-admin-table{width:100%;background:#fff;border:1px solid #eee;border-radius:14px;overflow:hidden;border-collapse:collapse}
-.sa-admin-table th{text-align:left;background:#fafbfc;padding:11px 16px;font-size:10.5px;color:#999;text-transform:uppercase;letter-spacing:.05em;font-weight:700;border-bottom:1px solid #eee}
-.sa-admin-table td{padding:12px 16px;border-bottom:1px solid #f3f3f3;font-size:13.5px;vertical-align:middle}
+.adm-note{font-size:12px;color:#5f646d;margin-bottom:14px;line-height:1.5;display:flex;align-items:flex-start;gap:6px}
+.adm-note i{margin-top:2px;flex-shrink:0;color:#5f646d}
+.sa-admin-table{width:100%;background:#fff;border:1px solid #eeeff1;border-radius:16px;overflow:hidden;border-collapse:collapse}
+.sa-admin-table th{text-align:left;background:#f6f7f9;padding:11px 16px;font-size:12px;color:#5f646d;text-transform:uppercase;letter-spacing:.05em;font-weight:700;border-bottom:1px solid #eeeff1}
+.sa-admin-table td{padding:12px 16px;border-bottom:1px solid #f3f3f3;font-size:13px;vertical-align:middle}
 .sa-admin-table tr:last-child td{border-bottom:none}
-.sa-admin-name{font-weight:700;color:#111}
-.sa-admin-job{font-size:11.5px;color:#888}
-.sa-admin-siret{font-family:monospace;font-size:12.5px;color:#444}
-.sa-admin-siret.missing{color:#c0392b;font-style:italic;font-family:inherit}
-.sa-admin-badge{font-size:10px;font-weight:700;padding:3px 9px;border-radius:999px;text-transform:uppercase;letter-spacing:.02em}
-.sa-admin-badge.yes{background:#e9f7ef;color:#1a8c4e}
-.sa-admin-badge.no{background:#f1f1f1;color:#888}
-.sa-admin-toggle{border:1.5px solid #ddd;background:#fff;color:#444;font-size:12px;font-weight:600;padding:7px 14px;border-radius:8px;cursor:pointer;font-family:inherit;transition:all .15s}
-.sa-admin-toggle.on{background:#1a8c4e;border-color:#1a8c4e;color:#fff}
-.sa-admin-toggle:hover{border-color:#E84533;color:#E84533}
+.sa-admin-name{font-weight:700;color:#16181d}
+.sa-admin-job{font-size:12px;color:#5f646d}
+.sa-admin-siret{font-family:monospace;font-size:13px;color:#3a3e46}
+.sa-admin-siret.missing{color:#b42318;font-style:italic;font-family:inherit}
+.sa-admin-badge{font-size:11px;font-weight:700;padding:3px 9px;border-radius:999px;text-transform:uppercase;letter-spacing:.02em}
+.sa-admin-badge.yes{background:#eaf7ef;color:#15803d}
+.sa-admin-badge.no{background:#eeeff1;color:#5f646d}
+.sa-admin-toggle{border:1.5px solid #e6e7ea;background:#fff;color:#3a3e46;font-size:12px;font-weight:600;padding:7px 14px;border-radius:10px;cursor:pointer;font-family:inherit;transition:all .15s}
+.sa-admin-toggle.on{background:#15803d;border-color:#1a8c4e;color:#fff}
+.sa-admin-toggle:hover{border-color:#E84533;color:#c93a2a}
 .sa-admin-toggle.on:hover{color:#fff}
 .sa-admin-actions{display:flex;gap:6px;flex-wrap:wrap}
-.sa-admin-btn{border:1.5px solid #ddd;background:#fff;color:#444;font-size:11.5px;font-weight:600;padding:6px 11px;border-radius:7px;cursor:pointer;font-family:inherit;white-space:nowrap;transition:all .15s}
-.sa-admin-btn:hover{border-color:#E84533;color:#E84533}
-.sa-admin-btn.approve{background:#1a8c4e;border-color:#1a8c4e;color:#fff}
+.sa-admin-btn{border:1.5px solid #e6e7ea;background:#fff;color:#3a3e46;font-size:12px;font-weight:600;padding:6px 11px;border-radius:6px;cursor:pointer;font-family:inherit;white-space:nowrap;transition:all .15s}
+.sa-admin-btn:hover{border-color:#E84533;color:#c93a2a}
+.sa-admin-btn.approve{background:#15803d;border-color:#1a8c4e;color:#fff}
 .sa-admin-btn.approve:hover{color:#fff;opacity:.9}
-.sa-admin-btn.reject{background:#c0392b;border-color:#c0392b;color:#fff}
+.sa-admin-btn.reject{background:#b42318;border-color:#c0392b;color:#fff}
 .sa-admin-btn.reject:hover{color:#fff;opacity:.9}
-.sa-admin-badge.pending{background:#fff4e5;color:#b7791f}
-.sa-admin-badge.approved{background:#e9f7ef;color:#1a8c4e}
-.sa-admin-badge.rejected{background:#fdeceb;color:#c0392b}
-.sa-admin-badge.traite{background:#e9f7ef;color:#1a8c4e}
-.sa-admin-empty{font-size:13px;color:#aaa;padding:1.4rem;text-align:center;background:#fafbfc;border:1px dashed #e5e5e5;border-radius:12px}
+.sa-admin-badge.pending{background:#fbf3da;color:#8a5a00}
+.sa-admin-badge.approved{background:#eaf7ef;color:#15803d}
+.sa-admin-badge.rejected{background:#fdeceb;color:#b42318}
+.sa-admin-badge.traite{background:#eaf7ef;color:#15803d}
+.sa-admin-empty{font-size:13px;color:#5f646d;padding:1.4rem;text-align:center;background:#f6f7f9;border:1px dashed #e6e7ea;border-radius:10px}
 .sa-admin-stars{color:#f59e0b;font-size:12px;white-space:nowrap}
-.sa-admin-comment{max-width:260px;font-size:12.5px;color:#555;line-height:1.5}
-.sa-admin-denied{font-size:13px;color:#a8392b;background:#fff8f7;border:1px solid #ffd9d2;border-radius:14px;padding:1.2rem;text-align:center}
+.sa-admin-comment{max-width:260px;font-size:13px;color:#3a3e46;line-height:1.5}
+.sa-admin-denied{font-size:13px;color:#a8392b;background:#fff8f7;border:1px solid #ffd8d3;border-radius:16px;padding:1.2rem;text-align:center}
 @media(max-width:640px){.adm-wrap,.adm-header-inner,.sa-nav{padding-left:16px;padding-right:16px}.sa-admin-table{display:block;overflow-x:auto}}
 </style>
-<link rel="stylesheet" href="sa-mobile.css?v=5">
+<link rel="stylesheet" href="sa-mobile.css?v=6">
 <link rel="stylesheet" href="/sa-type.css?v=1">
 </head>
 <body>
@@ -120,7 +120,7 @@ a{text-decoration:none;color:inherit}
   <div class="adm-card">
     <div class="adm-card-head">
       <div class="adm-card-ico"><i class="ti ti-shield-check"></i></div>
-      <div><div class="adm-card-title">Vérification des professionnels</div><div class="adm-card-sub">Activez le badge « Vérifié » uniquement après avoir contrôlé le SIRET sur <a href="https://annuaire-entreprises.data.gouv.fr" target="_blank" style="color:#E84533;font-weight:600">annuaire-entreprises.data.gouv.fr</a>.</div></div>
+      <div><div class="adm-card-title">Vérification des professionnels</div><div class="adm-card-sub">Activez le badge « Vérifié » uniquement après avoir contrôlé le SIRET sur <a href="https://annuaire-entreprises.data.gouv.fr" target="_blank" style="color:#c93a2a;font-weight:600">annuaire-entreprises.data.gouv.fr</a>.</div></div>
     </div>
 
     <div class="sa-admin-callout">
@@ -186,7 +186,7 @@ async function render() {
       <td><div class="sa-admin-name">${SA.escapeHtml(p.name)}</div><div class="sa-admin-job">${SA.escapeHtml(p.job)} · ${SA.escapeHtml(p.city)}</div></td>
       <td>${p.siret ? `<span class="sa-admin-siret">${SA.escapeHtml(p.siret)}</span>` : `<span class="sa-admin-siret missing">Non renseigné</span>`}</td>
       <td><span class="sa-admin-badge ${p.verified ? 'yes' : 'no'}">${p.verified ? 'Vérifié' : 'Non vérifié'}</span>${p.suspended ? ' <span class="sa-admin-badge no" title="'+SA.escapeHtml(p.suspendedReason||'')+'">Suspendu</span>' : ''}</td>
-      <td>${admin ? `<div style="display:flex;align-items:center;gap:6px"><input type="number" min="0" max="5" step="0.1" id="grate_${p.id}" value="${p.googleRating != null ? p.googleRating : ''}" placeholder="—" style="width:56px;padding:5px 7px;border:1px solid #ddd;border-radius:6px;font-size:12.5px;font-family:inherit"><button class="sa-admin-btn" onclick="saveGoogleRating('${p.id}')">OK</button><a href="${SA.proGoogleMapsUrl(p)}" target="_blank" title="Voir sur Google" style="color:#888"><i class="ti ti-external-link"></i></a></div>` : (p.googleRating != null ? p.googleRating.toFixed(1) : '—')}</td>
+      <td>${admin ? `<div style="display:flex;align-items:center;gap:6px"><input type="number" min="0" max="5" step="0.1" id="grate_${p.id}" value="${p.googleRating != null ? p.googleRating : ''}" placeholder="—" style="width:56px;padding:5px 7px;border:1px solid #e6e7ea;border-radius:6px;font-size:13px;font-family:inherit"><button class="sa-admin-btn" onclick="saveGoogleRating('${p.id}')">OK</button><a href="${SA.proGoogleMapsUrl(p)}" target="_blank" title="Voir sur Google" style="color:#5f646d"><i class="ti ti-external-link"></i></a></div>` : (p.googleRating != null ? p.googleRating.toFixed(1) : '—')}</td>
       <td>${contactCounts[p.id] || 0}</td>
       <td>${admin ? `<button class="sa-admin-toggle${p.verified ? ' on' : ''}" onclick="toggleVerified('${p.id}', ${!p.verified})">${p.verified ? 'Retirer' : 'Vérifier'}</button>` : ''}</td>
     </tr>`).join('');
@@ -475,7 +475,7 @@ SA.init().then(function(){
         '<i class="ti ti-lock"></i> Cette page est réservée à l\'équipe SansAgents. ' +
         (SA.getUser()
           ? 'Votre compte n\'a pas le rôle administrateur.'
-          : '<a href="#" onclick="window.location.href=\'connexion?redirect=\' + encodeURIComponent(\'admin\');return false" style="color:#E84533;font-weight:600">Connectez-vous avec un compte administrateur</a>.') +
+          : '<a href="#" onclick="window.location.href=\'connexion?redirect=\' + encodeURIComponent(\'admin\');return false" style="color:#c93a2a;font-weight:600">Connectez-vous avec un compte administrateur</a>.') +
       '</div>';
     return;
   }

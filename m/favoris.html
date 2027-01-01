@@ -7,7 +7,7 @@
 <link rel="icon" type="image/svg+xml" href="../favicon.svg">
 <meta name="theme-color" content="#E84533">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.19.0/dist/tabler-icons.min.css" media="print" onload="this.media='all'"><noscript><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.19.0/dist/tabler-icons.min.css"></noscript>
-<link rel="stylesheet" href="m.css?v=3">
+<link rel="stylesheet" href="m.css?v=4">
 <link rel="stylesheet" href="/sa-type.css?v=1">
 </head>
 <body>
@@ -21,8 +21,8 @@
 </nav>
 
 <div id="notLoggedIn" style="display:none;padding:60px var(--pad);text-align:center">
-  <i class="ti ti-heart-off" style="font-size:37px;color:#ddd;display:block;margin-bottom:14px"></i>
-  <h2 style="font-size:16.5px;font-weight:700;margin-bottom:8px">Connectez-vous</h2>
+  <i class="ti ti-heart-off" style="font-size:34px;color:#b9bdc5;display:block;margin-bottom:14px"></i>
+  <h2 style="font-size:17px;font-weight:700;margin-bottom:8px">Connectez-vous</h2>
   <p style="font-size:13px;color:var(--text2);margin-bottom:20px">Connectez-vous pour retrouver vos annonces favorites.</p>
   <button class="m-btn m-btn-primary m-btn-full" onclick="window.top.location='/connexion?redirect=/favoris'">
     <i class="ti ti-login"></i> Se connecter
@@ -46,9 +46,9 @@
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.121.0/dist/umd/supabase.js" integrity="sha384-8iyj9fdzaHyaEbnrpV+/XO7DfQDpyCLUCXjvf8ZUSCdo2V6Tl2aFEkgp+PKsaN+p" crossorigin="anonymous"></script>
 <script src="../sa-config.js"></script>
-<script src="../sa-shared.js?v=61"></script>
+<script src="../sa-shared.js?v=62"></script>
 <script>
-function favHeart(id, btn){ event.stopPropagation(); SA.toggleFavorite(id,'listing'); btn.innerHTML='<i class="ti ti-heart" style="color:#ccc"></i>'; }
+function favHeart(id, btn){ event.stopPropagation(); SA.toggleFavorite(id,'listing'); btn.innerHTML='<i class="ti ti-heart" style="color:#b9bdc5"></i>'; }
 
 SA.init().then(function(){
   var u = SA.getUser();
@@ -67,7 +67,7 @@ SA.init().then(function(){
 
   var elL = document.getElementById('favListings');
   if(favListings.length){
-    elL.innerHTML = '<div style="font-size:11px;font-weight:700;color:var(--text3);text-transform:uppercase;letter-spacing:.06em;margin-bottom:10px">'
+    elL.innerHTML = '<div style="font-size:12px;font-weight:700;color:var(--text3);text-transform:uppercase;letter-spacing:.06em;margin-bottom:10px">'
       +'Annonces sauvegardées <span style="color:var(--text);font-weight:800">'+favListings.length+'</span></div>'
       +'<div style="display:flex;overflow-x:auto;gap:12px;padding-bottom:12px;margin:0 -16px;padding-left:16px;scrollbar-width:none;-webkit-overflow-scrolling:touch">'
       + favListings.map(function(l){
@@ -76,15 +76,15 @@ SA.init().then(function(){
         var badge = l.transaction==='vente' ? 'vente' : 'location';
         var badgeLbl = l.transaction==='vente' ? 'Vente' : 'Location';
         var title = l.titre || (SA.TYPE_LABELS&&SA.TYPE_LABELS[l.type]||l.type||'Bien');
-        return '<div style="flex-shrink:0;width:200px;background:white;border-radius:14px;overflow:hidden;border:1.5px solid var(--border);cursor:pointer" onclick="SA.openListing(\''+l.id+'\')">'
+        return '<div style="flex-shrink:0;width:200px;background:white;border-radius:16px;overflow:hidden;border:1.5px solid var(--border);cursor:pointer" onclick="SA.openListing(\''+l.id+'\')">'
           +'<div style="height:130px;background-image:'+photo+';background-size:cover;background-position:center;position:relative">'
           +'<span class="m-listing-row-badge '+badge+'" style="position:absolute;top:8px;left:8px">'+badgeLbl+'</span>'
-          +'<button class="m-listing-row-heart" style="top:8px;right:8px;bottom:auto" onclick="favHeart(\''+l.id+'\',this)"><i class="ti ti-heart-filled" style="color:#E84533"></i></button>'
+          +'<button class="m-listing-row-heart" style="top:8px;right:8px;bottom:auto" onclick="favHeart(\''+l.id+'\',this)"><i class="ti ti-heart-filled" style="color:#c93a2a"></i></button>'
           +'</div>'
           +'<div style="padding:10px 11px">'
-          +'<div style="font-size:15px;font-weight:800;color:var(--red);margin-bottom:3px">'+price+'</div>'
+          +'<div style="font-size:15px;font-weight:800;color:var(--red-dark,#c93a2a);margin-bottom:3px">'+price+'</div>'
           +'<div style="font-size:12px;font-weight:600;color:var(--text);margin-bottom:5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">'+title+'</div>'
-          +'<div style="display:flex;gap:7px;font-size:11px;color:var(--text3);flex-wrap:wrap">'
+          +'<div style="display:flex;gap:7px;font-size:12px;color:var(--text3);flex-wrap:wrap">'
           +(l.surface?'<span><i class="ti ti-ruler-2"></i> '+l.surface+' m²</span>':'')
           +(l.pieces?'<span><i class="ti ti-door"></i> '+l.pieces+' p.</span>':'')
           +(l.ville?'<span><i class="ti ti-map-pin"></i> '+l.ville+'</span>':'')
@@ -93,9 +93,9 @@ SA.init().then(function(){
       +'<div style="flex-shrink:0;width:16px"></div></div>';
   } else {
     elL.innerHTML = '<div style="text-align:center;padding:40px 0 20px">'
-      +'<i class="ti ti-heart" style="font-size:33.5px;color:#ddd;display:block;margin-bottom:12px"></i>'
-      +'<div style="font-size:15px;font-weight:700;color:#333;margin-bottom:6px">Aucune annonce favorite</div>'
-      +'<p style="font-size:12.5px;color:var(--text2);margin-bottom:18px">Cliquez sur ♡ sur une annonce pour la sauvegarder ici.</p>'
+      +'<i class="ti ti-heart" style="font-size:34px;color:#b9bdc5;display:block;margin-bottom:12px"></i>'
+      +'<div style="font-size:15px;font-weight:700;color:#3a3e46;margin-bottom:6px">Aucune annonce favorite</div>'
+      +'<p style="font-size:13px;color:var(--text2);margin-bottom:18px">Cliquez sur ♡ sur une annonce pour la sauvegarder ici.</p>'
       +'<button class="m-btn m-btn-primary" onclick="window.top.location=\'/annonces\'" style="display:inline-flex"><i class="ti ti-building-estate"></i> Parcourir</button>'
       +'</div>';
   }
@@ -109,7 +109,7 @@ SA.init().then(function(){
   if(true){
     if(favPros.length){
       var colors=['#E84533','#3b82f6','#16a34a','#d97706','#7c3aed'];
-      elP.innerHTML = '<div style="font-size:11px;font-weight:700;color:var(--text3);text-transform:uppercase;letter-spacing:.06em;margin:16px 0 10px">'
+      elP.innerHTML = '<div style="font-size:12px;font-weight:700;color:var(--text3);text-transform:uppercase;letter-spacing:.06em;margin:16px 0 10px">'
         +'Professionnels sauvegardés <span style="color:var(--text);font-weight:800">'+favPros.length+'</span></div>'
         +'<div style="display:flex;overflow-x:auto;gap:10px;padding-bottom:12px;margin:0 -16px;padding-left:16px;scrollbar-width:none;-webkit-overflow-scrolling:touch">'
         + favPros.map(function(p,i){
@@ -121,14 +121,14 @@ SA.init().then(function(){
           var job = p.job || p.metier || 'Professionnel';
           var city = p.city || p.ville || '';
           var stars = '';
-          if(rating){ for(var s=0;s<5;s++) stars+='<i class="ti ti-star'+(s<Math.round(rating)?'-filled':'')+'" style="font-size:9px;color:'+(s<Math.round(rating)?'#fbbf24':'#ddd')+'"></i>'; stars='<div style="display:flex;justify-content:center;align-items:center;gap:1px;margin-bottom:4px">'+stars+'<span style="font-size:9.5px;color:#999;margin-left:3px">'+rating.toFixed(1)+(reviews?' ('+reviews+')':'')+'</span></div>'; }
-          return '<div style="flex-shrink:0;width:150px;background:white;border-radius:14px;border:1.5px solid var(--border);padding:14px 10px;cursor:pointer;text-align:center;position:relative" onclick="window.top.location=\'/pro/'+SA.proSlug(p)+'\'">'
-            +'<button style="position:absolute;top:7px;right:7px;background:none;border:none;cursor:pointer;padding:2px;font-size:15px;color:#E84533;line-height:1" onclick="event.stopPropagation();SA.toggleFavorite(\''+p.id+'\');this.style.opacity=\'0.3\'"><i class="ti ti-heart-filled"></i></button>'
-            +'<div style="width:46px;height:46px;border-radius:12px;'+(p.logo?'background-image:url(\''+p.logo+'\');background-size:cover;background-position:center':'background:'+col+';display:flex;align-items:center;justify-content:center;font-size:16px;font-weight:700;color:white')+';margin:0 auto 8px">'+(p.logo?'':'<i class="ti '+(p.icon||'ti-user')+'"></i>')+'</div>'
-            +'<div style="font-size:12.5px;font-weight:700;color:var(--text);margin-bottom:2px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">'+name+'</div>'
-            +'<div style="font-size:11px;color:var(--red);font-weight:600;margin-bottom:4px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">'+job+'</div>'
+          if(rating){ for(var s=0;s<5;s++) stars+='<i class="ti ti-star'+(s<Math.round(rating)?'-filled':'')+'" style="font-size:10px;color:'+(s<Math.round(rating)?'#fbbf24':'#ddd')+'"></i>'; stars='<div style="display:flex;justify-content:center;align-items:center;gap:1px;margin-bottom:4px">'+stars+'<span style="font-size:10px;color:#5f646d;margin-left:3px">'+rating.toFixed(1)+(reviews?' ('+reviews+')':'')+'</span></div>'; }
+          return '<div style="flex-shrink:0;width:150px;background:white;border-radius:16px;border:1.5px solid var(--border);padding:14px 10px;cursor:pointer;text-align:center;position:relative" onclick="window.top.location=\'/pro/'+SA.proSlug(p)+'\'">'
+            +'<button style="position:absolute;top:7px;right:7px;background:none;border:none;cursor:pointer;padding:2px;font-size:15px;color:#c93a2a;line-height:1" onclick="event.stopPropagation();SA.toggleFavorite(\''+p.id+'\');this.style.opacity=\'0.3\'"><i class="ti ti-heart-filled"></i></button>'
+            +'<div style="width:46px;height:46px;border-radius:10px;'+(p.logo?'background-image:url(\''+p.logo+'\');background-size:cover;background-position:center':'background:'+col+';display:flex;align-items:center;justify-content:center;font-size:16px;font-weight:700;color:white')+';margin:0 auto 8px">'+(p.logo?'':'<i class="ti '+(p.icon||'ti-user')+'"></i>')+'</div>'
+            +'<div style="font-size:13px;font-weight:700;color:var(--text);margin-bottom:2px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">'+name+'</div>'
+            +'<div style="font-size:12px;color:var(--red-dark,#c93a2a);font-weight:600;margin-bottom:4px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">'+job+'</div>'
             +stars
-            +(city?'<div style="font-size:10px;color:var(--text3)"><i class="ti ti-map-pin" style="font-size:9px"></i> '+city+'</div>':'')
+            +(city?'<div style="font-size:11px;color:var(--text3)"><i class="ti ti-map-pin" style="font-size:10px"></i> '+city+'</div>':'')
             +'</div>';
         }).join('')
         +'<div style="flex-shrink:0;width:16px"></div></div>';

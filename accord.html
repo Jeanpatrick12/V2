@@ -29,139 +29,139 @@ gtag('consent', 'default', {'analytics_storage': (localStorage.getItem('sa_conse
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.19.0/dist/tabler-icons.min.css" media="print" onload="this.media='all'"><noscript><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.19.0/dist/tabler-icons.min.css"></noscript>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.121.0/dist/umd/supabase.js" integrity="sha384-8iyj9fdzaHyaEbnrpV+/XO7DfQDpyCLUCXjvf8ZUSCdo2V6Tl2aFEkgp+PKsaN+p" crossorigin="anonymous"></script>
 <script src="sa-config.js"></script>
-<script src="sa-shared.js?v=61"></script>
-<link rel="stylesheet" href="sa-mobile.css?v=5">
+<script src="sa-shared.js?v=62"></script>
+<link rel="stylesheet" href="sa-mobile.css?v=6">
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
-body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;color:#111;background:#fafafa;min-height:100vh}
+body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;color:#16181d;background:#f6f7f9;min-height:100vh}
 
 /* NAV */
-.sa-nav-wrapper{background:white;border-bottom:1px solid #efefef;position:sticky;top:0;z-index:100}
+.sa-nav-wrapper{background:white;border-bottom:1px solid #eeeff1;position:sticky;top:0;z-index:100}
 .sa-nav{max-width:1560px;margin:0 auto;padding:0 40px;display:flex;align-items:center;height:64px;gap:0}
 .sa-nav-left{display:flex;align-items:center;gap:10px;flex-shrink:0;cursor:pointer}
-.sa-logo{background:#E84533;border-radius:8px;width:36px;height:36px;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.sa-logo{background:#E84533;border-radius:10px;width:36px;height:36px;display:flex;align-items:center;justify-content:center;flex-shrink:0}
 .sa-logo i{color:white;font-size:16px}
-.sa-brand{font-size:17px;font-weight:700;color:#111;letter-spacing:-0.3px}
+.sa-brand{font-size:17px;font-weight:700;color:#16181d;letter-spacing:-0.3px}
 .sa-brand span{color:#E84533}
 .sa-nav-links{display:flex;align-items:center;gap:4px;margin-left:auto}
-.sa-nav-link{font-size:13.5px;color:#555;padding:8px 14px;border-radius:8px;cursor:pointer;border:none;background:none;font-family:inherit}
-.sa-nav-link:hover{background:#f7f7f7;color:#111}
+.sa-nav-link{font-size:13px;color:#3a3e46;padding:8px 14px;border-radius:10px;cursor:pointer;border:none;background:none;font-family:inherit}
+.sa-nav-link:hover{background:#f6f7f9;color:#16181d}
 .sa-nav-actions{display:flex;align-items:center;gap:4px;margin-left:16px}
-.sa-nav-cta{font-size:13.5px;color:white;background:#E84533;padding:9px 18px;border-radius:8px;cursor:pointer;font-weight:600;border:none;font-family:inherit;display:flex;align-items:center;gap:6px}
+.sa-nav-cta{font-size:13px;color:white;background:#D93B29;padding:9px 18px;border-radius:10px;cursor:pointer;font-weight:600;border:none;font-family:inherit;display:flex;align-items:center;gap:6px}
 .sa-nav-cta:hover{background:#c93a2a}
 .sa-nav-divider{width:1px;height:32px;background:#e5e5e5;margin:0 6px;flex-shrink:0}
-.sa-nav-icon-btn{display:flex;flex-direction:column;align-items:center;gap:2px;background:none;border:none;cursor:pointer;padding:5px 9px;border-radius:8px;color:#444;font-family:inherit}
+.sa-nav-icon-btn{display:flex;flex-direction:column;align-items:center;gap:2px;background:none;border:none;cursor:pointer;padding:5px 9px;border-radius:10px;color:#3a3e46;font-family:inherit}
 .sa-nav-icon-btn i{font-size:17px}
-.sa-nav-icon-label{font-size:10.5px;font-weight:500;white-space:nowrap}
+.sa-nav-icon-label{font-size:12px;font-weight:500;white-space:nowrap}
 .sa-nav-account-wrap{position:relative}
-.sa-nav-avatar{width:19px;height:19px;border-radius:50%;background:#E84533;color:white;font-size:10.5px;font-weight:700;display:flex;align-items:center;justify-content:center;margin:0 auto}
-.sa-nav-icon-wrap{position:relative;display:inline-flex}.sa-nav-badge{position:absolute;top:-9px;right:-10px;background:#E84533;color:white;font-size:9px;font-weight:700;min-width:16px;height:16px;border-radius:8px;display:none;align-items:center;justify-content:center;box-sizing:border-box;padding:1px 4px 2px}
-.sa-account-dropdown{display:none;position:absolute;top:calc(100%+8px);right:0;background:white;border:1px solid #e8e8e8;border-radius:12px;box-shadow:0 12px 32px rgba(0,0,0,0.12);min-width:220px;padding:8px;z-index:200}
+.sa-nav-avatar{width:19px;height:19px;border-radius:50%;background:#D93B29;color:white;font-size:12px;font-weight:700;display:flex;align-items:center;justify-content:center;margin:0 auto}
+.sa-nav-icon-wrap{position:relative;display:inline-flex}.sa-nav-badge{position:absolute;top:-9px;right:-10px;background:#D93B29;color:white;font-size:10px;font-weight:700;min-width:16px;height:16px;border-radius:10px;display:none;align-items:center;justify-content:center;box-sizing:border-box;padding:1px 4px 2px}
+.sa-account-dropdown{display:none;position:absolute;top:calc(100%+8px);right:0;background:white;border:1px solid #e6e7ea;border-radius:10px;box-shadow:0 12px 32px rgba(0,0,0,0.12);min-width:220px;padding:8px;z-index:200}
 .sa-account-dropdown.show{display:block}
-.sa-account-dropdown-email{font-size:12px;color:#888;padding:8px 10px;display:flex;align-items:center;gap:7px;border-bottom:1px solid #f0f0f0;margin-bottom:4px}
-.sa-account-dropdown-email i{color:#E84533;flex-shrink:0}
-.sa-account-dropdown-logout{width:100%;text-align:left;background:none;border:none;font-family:inherit;font-size:13px;color:#c0392b;padding:9px 10px;border-radius:8px;cursor:pointer;display:flex;align-items:center;gap:8px}
+.sa-account-dropdown-email{font-size:12px;color:#5f646d;padding:8px 10px;display:flex;align-items:center;gap:7px;border-bottom:1px solid #eeeff1;margin-bottom:4px}
+.sa-account-dropdown-email i{color:#c93a2a;flex-shrink:0}
+.sa-account-dropdown-logout{width:100%;text-align:left;background:none;border:none;font-family:inherit;font-size:13px;color:#b42318;padding:9px 10px;border-radius:10px;cursor:pointer;display:flex;align-items:center;gap:8px}
 .sa-account-dropdown-logout:hover{background:#fff0ee}
 
 /* LAYOUT */
-.accord-page{max-width:900px;margin:0 auto;padding:3rem 40px 5rem}
+.accord-page{max-width:1160px;margin:0 auto;padding:3rem 40px 5rem}
 .accord-header{margin-bottom:2rem}
-.accord-header h1{font-size:23.5px;font-weight:700;letter-spacing:-0.5px;margin-bottom:6px;display:flex;align-items:center;gap:12px}
-.accord-header h1 i{color:#E84533}
-.accord-header p{font-size:14px;color:#777;line-height:1.6}
+.accord-header h1{font-size:24px;font-weight:700;letter-spacing:-0.5px;margin-bottom:6px;display:flex;align-items:center;gap:12px}
+.accord-header h1 i{color:#c93a2a}
+.accord-header p{font-size:14px;color:#5f646d;line-height:1.6}
 
 /* ÉTAPES */
-.accord-steps{display:flex;align-items:center;gap:0;margin-bottom:2.5rem;background:white;border:1px solid #e8e8e8;border-radius:14px;padding:4px;overflow:hidden}
-.accord-step-btn{flex:1;display:flex;align-items:center;justify-content:center;gap:8px;padding:11px 8px;border-radius:10px;border:none;background:none;cursor:pointer;font-family:inherit;font-size:13.5px;font-weight:600;color:#888;transition:all .15s;white-space:nowrap}
-.accord-step-btn.active{background:#E84533;color:white}
-.accord-step-btn.done{color:#1a8c4e}
+.accord-steps{display:flex;align-items:center;gap:0;margin-bottom:2.5rem;background:white;border:1px solid #e6e7ea;border-radius:16px;padding:4px;overflow:hidden}
+.accord-step-btn{flex:1;display:flex;align-items:center;justify-content:center;gap:8px;padding:11px 8px;border-radius:10px;border:none;background:none;cursor:pointer;font-family:inherit;font-size:13px;font-weight:600;color:#5f646d;transition:all .15s;white-space:nowrap}
+.accord-step-btn.active{background:#D93B29;color:white}
+.accord-step-btn.done{color:#15803d}
 .accord-step-btn i{font-size:14px}
-.accord-step-sep{width:1px;height:28px;background:#f0f0f0;flex-shrink:0}
+.accord-step-sep{width:1px;height:28px;background:#eeeff1;flex-shrink:0}
 
 /* SECTIONS */
-.accord-section{background:white;border:1px solid #e8e8e8;border-radius:18px;padding:1.8rem 2rem;margin-bottom:1.2rem;display:none}
+.accord-section{background:white;border:1px solid #e6e7ea;border-radius:16px;padding:1.8rem 2rem;margin-bottom:1.2rem;display:none}
 .accord-section.active{display:block}
-.accord-section-title{font-size:11.5px;font-weight:700;color:#999;text-transform:uppercase;letter-spacing:.05em;margin-bottom:1.2rem;display:flex;align-items:center;gap:7px;padding-bottom:10px;border-bottom:1px solid #f5f5f5}
-.accord-section-title i{color:#E84533;font-size:14px}
+.accord-section-title{font-size:12px;font-weight:700;color:#5f646d;text-transform:uppercase;letter-spacing:.05em;margin-bottom:1.2rem;display:flex;align-items:center;gap:7px;padding-bottom:10px;border-bottom:1px solid #eeeff1}
+.accord-section-title i{color:#c93a2a;font-size:14px}
 
 /* FORMULAIRE */
 .accord-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
 .afield{margin-bottom:14px}
-.afield label{display:block;font-size:12.5px;font-weight:600;color:#333;margin-bottom:5px}
-.afield input,.afield select,.afield textarea{width:100%;padding:10px 12px;border:1px solid #e0e0e0;border-radius:9px;font-size:14px;font-family:inherit;color:#111;outline:none;transition:border-color .15s}
+.afield label{display:block;font-size:13px;font-weight:600;color:#3a3e46;margin-bottom:5px}
+.afield input,.afield select,.afield textarea{width:100%;padding:10px 12px;border:1px solid #e6e7ea;border-radius:10px;font-size:14px;font-family:inherit;color:#16181d;outline:none;transition:border-color .15s}
 .afield input:focus,.afield select:focus,.afield textarea:focus{border-color:#E84533}
 .afield textarea{min-height:80px;resize:vertical}
-.afield-note{font-size:11.5px;color:#bbb;margin-top:4px}
+.afield-note{font-size:12px;color:#5f646d;margin-top:4px}
 
 /* PRIX / COMMISSION */
-.prix-box{background:linear-gradient(135deg,#fff5f3,#ffe9e5);border:1px solid #ffd4cb;border-radius:14px;padding:1.5rem 1.8rem;margin-bottom:1.5rem}
-.prix-box-title{font-size:12px;font-weight:700;color:#E84533;text-transform:uppercase;letter-spacing:.05em;margin-bottom:10px}
-.prix-main{font-size:27px;font-weight:700;color:#111;letter-spacing:-1px;margin-bottom:4px}
-.prix-comm{font-size:14px;color:#555;display:flex;align-items:center;gap:6px}
-.prix-comm strong{color:#E84533}
-.comm-box{background:linear-gradient(135deg,#0c1622,#1c2e44);border-radius:14px;padding:1.4rem 1.8rem;color:white;margin-bottom:1.5rem}
-.comm-box-title{font-size:11px;font-weight:700;color:rgba(255,255,255,.45);text-transform:uppercase;letter-spacing:.05em;margin-bottom:10px}
+.prix-box{background:linear-gradient(135deg,#fff5f3,#ffe9e5);border:1px solid #ffd4cb;border-radius:16px;padding:1.5rem 1.8rem;margin-bottom:1.5rem}
+.prix-box-title{font-size:12px;font-weight:700;color:#c93a2a;text-transform:uppercase;letter-spacing:.05em;margin-bottom:10px}
+.prix-main{font-size:28px;font-weight:700;color:#16181d;letter-spacing:-1px;margin-bottom:4px}
+.prix-comm{font-size:14px;color:#3a3e46;display:flex;align-items:center;gap:6px}
+.prix-comm strong{color:#c93a2a}
+.comm-box{background:linear-gradient(135deg,#0c1622,#1c2e44);border-radius:16px;padding:1.4rem 1.8rem;color:white;margin-bottom:1.5rem}
+.comm-box-title{font-size:12px;font-weight:700;color:rgba(255,255,255,.68);text-transform:uppercase;letter-spacing:.05em;margin-bottom:10px}
 .comm-rows{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .comm-row-item{background:rgba(255,255,255,.07);border-radius:10px;padding:12px 14px}
-.comm-row-label{font-size:11.5px;color:rgba(255,255,255,.45);margin-bottom:4px}
-.comm-row-val{font-size:15.5px;font-weight:700;color:white}
+.comm-row-label{font-size:12px;color:rgba(255,255,255,.68);margin-bottom:4px}
+.comm-row-val{font-size:15px;font-weight:700;color:white}
 .comm-row-val.accent{color:#ff7a68}
 
 /* NAVIGATION ÉTAPES */
-.accord-nav{display:flex;justify-content:space-between;align-items:center;margin-top:1.5rem;padding-top:1.2rem;border-top:1px solid #f5f5f5}
-.accord-btn-prev{background:none;border:1.5px solid #ddd;color:#555;font-size:13.5px;font-weight:600;padding:11px 20px;border-radius:9px;cursor:pointer;font-family:inherit;display:flex;align-items:center;gap:7px}
-.accord-btn-next{background:#E84533;border:none;color:white;font-size:13.5px;font-weight:700;padding:11px 24px;border-radius:9px;cursor:pointer;font-family:inherit;display:flex;align-items:center;gap:7px}
+.accord-nav{display:flex;justify-content:space-between;align-items:center;margin-top:1.5rem;padding-top:1.2rem;border-top:1px solid #eeeff1}
+.accord-btn-prev{background:none;border:1.5px solid #e6e7ea;color:#3a3e46;font-size:13px;font-weight:600;padding:11px 20px;border-radius:10px;cursor:pointer;font-family:inherit;display:flex;align-items:center;gap:7px}
+.accord-btn-next{background:#D93B29;border:none;color:white;font-size:13px;font-weight:700;padding:11px 24px;border-radius:10px;cursor:pointer;font-family:inherit;display:flex;align-items:center;gap:7px}
 .accord-btn-next:hover{background:#c93a2a}
 .accord-btn-next:disabled{opacity:.45;cursor:not-allowed}
 
 /* DOCUMENT FINAL */
-.doc-preview{border:2px solid #e8e8e8;border-radius:16px;overflow:hidden;background:white;margin-bottom:1.5rem}
+.doc-preview{border:2px solid #e6e7ea;border-radius:16px;overflow:hidden;background:white;margin-bottom:1.5rem}
 .doc-preview-header{background:linear-gradient(135deg,#0c1622,#1c2e44);padding:1.8rem 2.2rem;display:flex;align-items:center;justify-content:space-between}
 .doc-logo{display:flex;align-items:center;gap:10px}
-.doc-logo-box{background:#E84533;border-radius:7px;width:34px;height:34px;display:flex;align-items:center;justify-content:center}
-.doc-logo-box i{color:white;font-size:15.5px}
-.doc-brand{font-size:15.5px;font-weight:700;color:white}
+.doc-logo-box{background:#E84533;border-radius:6px;width:34px;height:34px;display:flex;align-items:center;justify-content:center}
+.doc-logo-box i{color:white;font-size:15px}
+.doc-brand{font-size:15px;font-weight:700;color:white}
 .doc-brand span{color:#ff7a68}
 .doc-title-right{text-align:right}
-.doc-title-right p{font-size:12px;color:rgba(255,255,255,.5)}
+.doc-title-right p{font-size:12px;color:rgba(255,255,255,.68)}
 .doc-title-right strong{font-size:14px;color:white;font-weight:700}
 .doc-body{padding:2rem 2.2rem}
 .doc-section{margin-bottom:1.6rem}
-.doc-section-label{font-size:10.5px;font-weight:700;color:#E84533;text-transform:uppercase;letter-spacing:.08em;margin-bottom:10px;padding-bottom:6px;border-bottom:2px solid #fff0ee}
-.doc-row{display:flex;justify-content:space-between;align-items:flex-start;padding:5px 0;font-size:13.5px;border-bottom:1px solid #f7f7f7}
+.doc-section-label{font-size:12px;font-weight:700;color:#c93a2a;text-transform:uppercase;letter-spacing:.08em;margin-bottom:10px;padding-bottom:6px;border-bottom:2px solid #fff0ee}
+.doc-row{display:flex;justify-content:space-between;align-items:flex-start;padding:5px 0;font-size:13px;border-bottom:1px solid #f7f7f7}
 .doc-row:last-child{border-bottom:none}
-.doc-row-key{color:#888;font-weight:500;flex-shrink:0;min-width:140px}
-.doc-row-val{color:#111;font-weight:600;text-align:right}
-.doc-highlight{background:linear-gradient(135deg,#fff5f3,#ffe9e5);border-radius:12px;padding:1.2rem 1.5rem;margin-top:1rem;display:flex;align-items:center;justify-content:space-between}
-.doc-highlight-label{font-size:13px;color:#E84533;font-weight:600}
-.doc-highlight-val{font-size:19px;font-weight:700;color:#E84533;letter-spacing:-0.5px}
-.doc-commission{background:linear-gradient(135deg,#0c1622,#1c2e44);border-radius:12px;padding:1.2rem 1.5rem;margin-top:10px;display:flex;align-items:center;justify-content:space-between}
+.doc-row-key{color:#5f646d;font-weight:500;flex-shrink:0;min-width:140px}
+.doc-row-val{color:#16181d;font-weight:600;text-align:right}
+.doc-highlight{background:linear-gradient(135deg,#fff5f3,#ffe9e5);border-radius:10px;padding:1.2rem 1.5rem;margin-top:1rem;display:flex;align-items:center;justify-content:space-between}
+.doc-highlight-label{font-size:13px;color:#c93a2a;font-weight:600}
+.doc-highlight-val{font-size:20px;font-weight:700;color:#c93a2a;letter-spacing:-0.5px}
+.doc-commission{background:linear-gradient(135deg,#0c1622,#1c2e44);border-radius:10px;padding:1.2rem 1.5rem;margin-top:10px;display:flex;align-items:center;justify-content:space-between}
 .doc-commission-label{font-size:13px;color:rgba(255,255,255,.6);font-weight:500}
 .doc-commission-val{font-size:15px;font-weight:700;color:#ff7a68}
-.doc-footer{background:#f8f8f8;padding:1.2rem 2.2rem;display:flex;align-items:center;justify-content:space-between;font-size:12px;color:#aaa}
-.doc-footer strong{color:#777}
+.doc-footer{background:#f6f7f9;padding:1.2rem 2.2rem;display:flex;align-items:center;justify-content:space-between;font-size:12px;color:#5f646d}
+.doc-footer strong{color:#5f646d}
 
 /* Actions */
 .accord-actions{display:flex;gap:12px;flex-wrap:wrap}
-.accord-action-btn{display:flex;align-items:center;gap:8px;padding:13px 22px;border-radius:11px;font-size:14px;font-weight:700;cursor:pointer;font-family:inherit;border:none;transition:all .15s}
+.accord-action-btn{display:flex;align-items:center;gap:8px;padding:13px 22px;border-radius:10px;font-size:14px;font-weight:700;cursor:pointer;font-family:inherit;border:none;transition:all .15s}
 .accord-action-btn.print{background:#0c1622;color:white}
 .accord-action-btn.print:hover{background:#1c2e44}
-.accord-action-btn.share{background:#fff0ee;color:#E84533;border:1.5px solid #ffd4cb}
+.accord-action-btn.share{background:#fff0ee;color:#c93a2a;border:1.5px solid #ffd4cb}
 .accord-action-btn.share:hover{background:#ffe2dd}
-.accord-action-btn.commission{background:#E84533;color:white}
+.accord-action-btn.commission{background:#D93B29;color:white}
 .accord-action-btn.commission:hover{background:#c93a2a}
 
 /* Payment info */
-.payment-box{background:white;border:1px solid #e8e8e8;border-radius:16px;padding:1.6rem 1.8rem}
+.payment-box{background:white;border:1px solid #e6e7ea;border-radius:16px;padding:1.6rem 1.8rem}
 .payment-box h3{font-size:15px;font-weight:700;margin-bottom:4px;display:flex;align-items:center;gap:9px}
-.payment-box h3 i{color:#E84533}
-.payment-box p{font-size:13.5px;color:#777;margin-bottom:1.2rem;line-height:1.6}
-.payment-method{display:flex;align-items:center;gap:14px;background:#f8f8f8;border-radius:11px;padding:14px 16px;margin-bottom:10px}
-.payment-method i{font-size:19px;color:#E84533;flex-shrink:0}
-.payment-method-title{font-size:14px;font-weight:700;color:#111;margin-bottom:2px}
-.payment-method-sub{font-size:12.5px;color:#888}
-.iban-box{background:#f0f0f0;border-radius:8px;padding:10px 14px;font-family:monospace;font-size:13px;color:#333;margin-top:8px;letter-spacing:.5px;display:flex;align-items:center;justify-content:space-between}
-.iban-copy{background:#E84533;color:white;border:none;border-radius:6px;padding:5px 10px;font-size:11px;font-weight:700;cursor:pointer;font-family:inherit}
+.payment-box h3 i{color:#c93a2a}
+.payment-box p{font-size:13px;color:#5f646d;margin-bottom:1.2rem;line-height:1.6}
+.payment-method{display:flex;align-items:center;gap:14px;background:#f6f7f9;border-radius:10px;padding:14px 16px;margin-bottom:10px}
+.payment-method i{font-size:20px;color:#c93a2a;flex-shrink:0}
+.payment-method-title{font-size:14px;font-weight:700;color:#16181d;margin-bottom:2px}
+.payment-method-sub{font-size:13px;color:#5f646d}
+.iban-box{background:#eeeff1;border-radius:10px;padding:10px 14px;font-family:monospace;font-size:13px;color:#3a3e46;margin-top:8px;letter-spacing:.5px;display:flex;align-items:center;justify-content:space-between}
+.iban-copy{background:#D93B29;color:white;border:none;border-radius:6px;padding:5px 10px;font-size:12px;font-weight:700;cursor:pointer;font-family:inherit}
 
 @media print {
   .sa-nav-wrapper,.accord-steps,.accord-section:not(.active),.accord-nav,.accord-actions,.payment-box{display:none!important}
@@ -196,7 +196,7 @@ body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Ar
 <div class="accord-page">
   <div class="accord-header">
     <h1><i class="ti ti-file-certificate"></i> Accord de vente / location</h1>
-    <p>Formalisez votre transaction en quelques étapes. Ce document constitue une preuve écrite de l'accord entre les deux parties et déclenche la commission SansAgents de <strong>1% du prix de vente final</strong> — <strong id="headerLaunchNote" style="display:none;color:#1a8c4e">sauf si votre annonce a été publiée pendant l'offre de lancement (0% de commission)</strong>.</p>
+    <p>Formalisez votre transaction en quelques étapes. Ce document constitue une preuve écrite de l'accord entre les deux parties et déclenche la commission SansAgents de <strong>1% du prix de vente final</strong> — <strong id="headerLaunchNote" style="display:none;color:#15803d">sauf si votre annonce a été publiée pendant l'offre de lancement (0% de commission)</strong>.</p>
   </div>
 
   <!-- Étapes -->
@@ -304,7 +304,7 @@ body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Ar
 
     <div class="afield" style="margin-bottom:1.5rem">
       <label>Prix de vente final signé (€) — montant réel de la transaction</label>
-      <input type="number" id="f_prix" placeholder="350000" oninput="updateCommission()" style="font-size:19px;font-weight:700;padding:14px 16px">
+      <input type="number" id="f_prix" placeholder="350000" oninput="updateCommission()" style="font-size:20px;font-weight:700;padding:14px 16px">
       <div class="afield-note">C'est ce montant — et non le prix affiché dans l'annonce — qui sert de base au calcul de la commission SansAgents.</div>
     </div>
 
@@ -329,7 +329,7 @@ body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Ar
       <input type="date" id="f_date_signature">
     </div>
     <div class="afield">
-      <label>Conditions particulières <span style="color:#bbb;font-weight:400">(facultatif)</span></label>
+      <label>Conditions particulières <span style="color:#5f646d;font-weight:400">(facultatif)</span></label>
       <textarea id="f_conditions" placeholder="Ex : vente sous condition d'obtention d'un prêt immobilier, mobilier inclus, travaux à la charge de l'acheteur..."></textarea>
     </div>
     <div class="accord-nav">
@@ -354,7 +354,7 @@ body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Ar
         </div>
       </div>
       <div class="doc-body">
-        <div id="doc_type_banner" style="background:#fff0ee;border-radius:10px;padding:10px 14px;margin-bottom:1.4rem;font-size:13.5px;color:#E84533;font-weight:600;display:flex;align-items:center;gap:8px">
+        <div id="doc_type_banner" style="background:#fff0ee;border-radius:10px;padding:10px 14px;margin-bottom:1.4rem;font-size:13px;color:#c93a2a;font-weight:600;display:flex;align-items:center;gap:8px">
           <i class="ti ti-file-certificate"></i> <span id="doc_type_label">ACCORD DE VENTE ENTRE PARTICULIERS</span>
         </div>
 
@@ -396,8 +396,8 @@ body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Ar
           </div>
         </div>
 
-        <div style="background:#f8f8f8;border-radius:10px;padding:14px 16px;font-size:12.5px;color:#888;line-height:1.6;margin-top:1rem">
-          <strong style="color:#555">Clause SansAgents :</strong> <span id="doc_clause_text">Les deux parties reconnaissent avoir utilisé la plateforme SansAgents.fr pour cette transaction et s'engagent au paiement de la commission de 1% du prix de vente final signé à SansAgents, conformément aux Conditions Générales d'Utilisation acceptées lors de la publication de l'annonce.</span>
+        <div style="background:#f6f7f9;border-radius:10px;padding:14px 16px;font-size:13px;color:#5f646d;line-height:1.6;margin-top:1rem">
+          <strong style="color:#3a3e46">Clause SansAgents :</strong> <span id="doc_clause_text">Les deux parties reconnaissent avoir utilisé la plateforme SansAgents.fr pour cette transaction et s'engagent au paiement de la commission de 1% du prix de vente final signé à SansAgents, conformément aux Conditions Générales d'Utilisation acceptées lors de la publication de l'annonce.</span>
         </div>
       </div>
       <div class="doc-footer">
@@ -436,7 +436,7 @@ body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Ar
 
     <div class="accord-nav" style="border-top:none;padding-top:0">
       <button class="accord-btn-prev" onclick="goToStep(4)"><i class="ti ti-arrow-left"></i> Modifier</button>
-      <span style="font-size:13px;color:#aaa">Document prêt — imprimez-le et conservez-en un exemplaire signé.</span>
+      <span style="font-size:13px;color:#5f646d">Document prêt — imprimez-le et conservez-en un exemplaire signé.</span>
     </div>
   </div>
 </div>
@@ -488,7 +488,7 @@ function updateCommission() {
     const comm = free ? 0 : Math.round(prix * 0.01);
     const agence = Math.round(prix * 0.03);
     document.getElementById('prixAffiche').textContent = fmtEur(prix);
-    document.getElementById('commAffiche').innerHTML = free ? 'Offerte <span style="color:#1a8c4e">(lancement)</span>' : fmtEur(comm);
+    document.getElementById('commAffiche').innerHTML = free ? 'Offerte <span style="color:#15803d">(lancement)</span>' : fmtEur(comm);
     document.getElementById('commAfficheSuffix').textContent = free ? '' : '(1% du prix final)';
     document.getElementById('cd_prix').textContent = fmtEur(prix);
     document.getElementById('cd_taux').textContent = free ? '0 %' : '1 %';

@@ -28,96 +28,96 @@ gtag('consent', 'default', {'analytics_storage': (localStorage.getItem('sa_conse
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.19.0/dist/tabler-icons.min.css" media="print" onload="this.media='all'"><noscript><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.19.0/dist/tabler-icons.min.css"></noscript>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.121.0/dist/umd/supabase.js" integrity="sha384-8iyj9fdzaHyaEbnrpV+/XO7DfQDpyCLUCXjvf8ZUSCdo2V6Tl2aFEkgp+PKsaN+p" crossorigin="anonymous"></script>
 <script src="sa-config.js"></script>
-<script src="sa-shared.js?v=61"></script>
+<script src="sa-shared.js?v=62"></script>
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
-body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;color:#111;background:#fff}
+body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;color:#16181d;background:#fff}
 
-.sa-nav-wrapper{background:white;border-bottom:1px solid #efefef;position:sticky;top:0;z-index:100}
+.sa-nav-wrapper{background:white;border-bottom:1px solid #eeeff1;position:sticky;top:0;z-index:100}
 .sa-nav{max-width:1560px;margin:0 auto;padding:0 40px;display:flex;align-items:center;height:64px;gap:0}
 .sa-nav-left{display:flex;align-items:center;gap:10px;flex-shrink:0;cursor:pointer}
-.sa-logo{background:#E84533;border-radius:8px;width:36px;height:36px;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.sa-logo{background:#E84533;border-radius:10px;width:36px;height:36px;display:flex;align-items:center;justify-content:center;flex-shrink:0}
 .sa-logo i{color:white;font-size:16px}
-.sa-brand{font-size:17px;font-weight:700;color:#111;letter-spacing:-0.3px}
+.sa-brand{font-size:17px;font-weight:700;color:#16181d;letter-spacing:-0.3px}
 .sa-brand span{color:#E84533}
 .sa-nav-links{display:flex;align-items:center;gap:4px;margin-left:auto}
-.sa-nav-link{font-size:13.5px;color:#555;padding:8px 14px;border-radius:8px;cursor:pointer;border:none;background:none;font-family:inherit}
-.sa-nav-link:hover{background:#f7f7f7;color:#111}
-.sa-nav-link.active{color:#E84533;background:#fff0ee}
+.sa-nav-link{font-size:13px;color:#3a3e46;padding:8px 14px;border-radius:10px;cursor:pointer;border:none;background:none;font-family:inherit}
+.sa-nav-link:hover{background:#f6f7f9;color:#16181d}
+.sa-nav-link.active{color:#c93a2a;background:#fff0ee}
 .sa-nav-actions{display:flex;align-items:center;gap:4px;margin-left:16px}
-.sa-nav-cta{font-size:13.5px;color:white;background:#E84533;padding:9px 18px;border-radius:8px;cursor:pointer;font-weight:600;border:none;font-family:inherit;display:flex;align-items:center;gap:6px;flex-shrink:0}
+.sa-nav-cta{font-size:13px;color:white;background:#D93B29;padding:9px 18px;border-radius:10px;cursor:pointer;font-weight:600;border:none;font-family:inherit;display:flex;align-items:center;gap:6px;flex-shrink:0}
 .sa-nav-cta:hover{background:#c93a2a}
 .sa-nav-divider{width:1px;height:32px;background:#e5e5e5;margin:0 6px;flex-shrink:0}
-.sa-nav-icon-btn{display:flex;flex-direction:column;align-items:center;gap:2px;background:none;border:none;cursor:pointer;padding:5px 9px;border-radius:8px;color:#444;font-family:inherit}
-.sa-nav-icon-btn:hover{background:#f5f5f5;color:#111}
+.sa-nav-icon-btn{display:flex;flex-direction:column;align-items:center;gap:2px;background:none;border:none;cursor:pointer;padding:5px 9px;border-radius:10px;color:#3a3e46;font-family:inherit}
+.sa-nav-icon-btn:hover{background:#f6f7f9;color:#16181d}
 .sa-nav-icon-btn i{font-size:17px}
-.sa-nav-icon-label{font-size:10.5px;font-weight:500;white-space:nowrap}
+.sa-nav-icon-label{font-size:12px;font-weight:500;white-space:nowrap}
 .sa-nav-account-wrap{position:relative}
-.sa-nav-avatar{width:19px;height:19px;border-radius:50%;background:#E84533;color:white;font-size:10.5px;font-weight:700;display:flex;align-items:center;justify-content:center;margin:0 auto}
-.sa-nav-icon-wrap{position:relative;display:inline-flex}.sa-nav-badge{position:absolute;top:-9px;right:-10px;background:#E84533;color:white;font-size:9px;font-weight:700;min-width:16px;height:16px;border-radius:8px;display:none;align-items:center;justify-content:center;box-sizing:border-box;padding:1px 4px 2px}
-.sa-account-dropdown{display:none;position:absolute;top:calc(100% + 8px);right:0;background:white;border:1px solid #e8e8e8;border-radius:12px;box-shadow:0 12px 32px rgba(0,0,0,0.12);min-width:220px;padding:8px;z-index:200}
+.sa-nav-avatar{width:19px;height:19px;border-radius:50%;background:#D93B29;color:white;font-size:12px;font-weight:700;display:flex;align-items:center;justify-content:center;margin:0 auto}
+.sa-nav-icon-wrap{position:relative;display:inline-flex}.sa-nav-badge{position:absolute;top:-9px;right:-10px;background:#D93B29;color:white;font-size:10px;font-weight:700;min-width:16px;height:16px;border-radius:10px;display:none;align-items:center;justify-content:center;box-sizing:border-box;padding:1px 4px 2px}
+.sa-account-dropdown{display:none;position:absolute;top:calc(100% + 8px);right:0;background:white;border:1px solid #e6e7ea;border-radius:10px;box-shadow:0 12px 32px rgba(0,0,0,0.12);min-width:220px;padding:8px;z-index:200}
 .sa-account-dropdown.show{display:block}
-.sa-account-dropdown-email{font-size:12px;color:#888;padding:8px 10px;display:flex;align-items:center;gap:7px;border-bottom:1px solid #f0f0f0;margin-bottom:4px;word-break:break-all}
-.sa-account-dropdown-email i{color:#E84533;flex-shrink:0}
-.sa-account-dropdown-logout{width:100%;text-align:left;background:none;border:none;font-family:inherit;font-size:13px;color:#c0392b;padding:9px 10px;border-radius:8px;cursor:pointer;display:flex;align-items:center;gap:8px}
+.sa-account-dropdown-email{font-size:12px;color:#5f646d;padding:8px 10px;display:flex;align-items:center;gap:7px;border-bottom:1px solid #eeeff1;margin-bottom:4px;word-break:break-all}
+.sa-account-dropdown-email i{color:#c93a2a;flex-shrink:0}
+.sa-account-dropdown-logout{width:100%;text-align:left;background:none;border:none;font-family:inherit;font-size:13px;color:#b42318;padding:9px 10px;border-radius:10px;cursor:pointer;display:flex;align-items:center;gap:8px}
 .sa-account-dropdown-logout:hover{background:#fff0ee}
 
-.sa-detail-wrap{max-width:1020px;margin:0 auto;padding:1.5rem 40px 4rem}
-.sa-back-link{display:inline-flex;align-items:center;gap:6px;font-size:13px;color:#888;cursor:pointer;margin-bottom:1.1rem;font-weight:500}
-.sa-back-link:hover{color:#E84533}
+.sa-detail-wrap{max-width:1560px;margin:0 auto;padding:1.5rem 40px 4rem}
+.sa-back-link{display:inline-flex;align-items:center;gap:6px;font-size:13px;color:#5f646d;cursor:pointer;margin-bottom:1.1rem;font-weight:500}
+.sa-back-link:hover{color:#c93a2a}
 
 .sa-detail-grid{display:grid;grid-template-columns:1fr 320px;gap:32px;align-items:start}
 
 .sa-pro-banner{display:flex;gap:18px;align-items:flex-start;margin-bottom:1.6rem;position:relative}
 .sa-pro-detail-fav{position:absolute;top:0;right:0;background:rgba(255,255,255,0.92);border:none;border-radius:50%;width:40px;height:40px;display:flex;align-items:center;justify-content:center;cursor:pointer;box-shadow:0 1px 4px rgba(0,0,0,0.15)}
-.sa-pro-detail-fav i{font-size:15px;color:#ccc}
-.sa-pro-detail-fav:hover i,.sa-pro-detail-fav.active i{color:#E84533}
-.sa-pro-avatar{width:72px;height:72px;border-radius:18px;display:flex;align-items:center;justify-content:center;font-size:25px;color:white;flex-shrink:0}
-.sa-pro-name{font-size:19px;font-weight:700;letter-spacing:-0.4px;color:#111;display:flex;align-items:center;gap:9px;flex-wrap:wrap}
-.sa-pro-job{font-size:14px;color:#E84533;font-weight:600;margin-top:2px}
-.sa-pro-meta-row{display:flex;align-items:center;gap:16px;margin-top:8px;font-size:12.5px;color:#888;flex-wrap:wrap}
+.sa-pro-detail-fav i{font-size:15px;color:#b9bdc5}
+.sa-pro-detail-fav:hover i,.sa-pro-detail-fav.active i{color:#c93a2a}
+.sa-pro-avatar{width:72px;height:72px;border-radius:16px;display:flex;align-items:center;justify-content:center;font-size:24px;color:white;flex-shrink:0}
+.sa-pro-name{font-size:20px;font-weight:700;letter-spacing:-0.4px;color:#16181d;display:flex;align-items:center;gap:9px;flex-wrap:wrap}
+.sa-pro-job{font-size:14px;color:#c93a2a;font-weight:600;margin-top:2px}
+.sa-pro-meta-row{display:flex;align-items:center;gap:16px;margin-top:8px;font-size:13px;color:#5f646d;flex-wrap:wrap}
 .sa-pro-meta-row span{display:flex;align-items:center;gap:5px}
-.sa-pro-meta-row .stars{color:#444;font-weight:600}
+.sa-pro-meta-row .stars{color:#3a3e46;font-weight:600}
 .sa-pro-meta-row .stars i{color:#f5a623}
-.sa-pro-badge{font-size:10px;font-weight:700;padding:2px 8px;border-radius:5px;text-transform:uppercase;letter-spacing:.03em}
-.sa-pro-badge.verified{color:#1a8c4e;background:#e9f7ef}
-.sa-pro-badge.new{color:#1e6abf;background:#eaf1fb}
-.sa-pro-badge.demo{color:#888;background:#f0f0f0}
+.sa-pro-badge{font-size:11px;font-weight:700;padding:2px 8px;border-radius:6px;text-transform:uppercase;letter-spacing:.03em}
+.sa-pro-badge.verified{color:#15803d;background:#eaf7ef}
+.sa-pro-badge.new{color:#1d4ed8;background:#eaf1fb}
+.sa-pro-badge.demo{color:#5f646d;background:#eeeff1}
 
 .sa-section{margin-top:1.7rem}
-.sa-section-title{font-size:14px;font-weight:700;color:#111;margin-bottom:10px;display:flex;align-items:center;gap:7px}
-.sa-section-title i{color:#E84533}
-.sa-pro-longdesc{font-size:13.5px;color:#444;line-height:1.75}
+.sa-section-title{font-size:14px;font-weight:700;color:#16181d;margin-bottom:10px;display:flex;align-items:center;gap:7px}
+.sa-section-title i{color:#c93a2a}
+.sa-pro-longdesc{font-size:13px;color:#3a3e46;line-height:1.75}
 
 .sa-service-list{display:flex;flex-direction:column;gap:8px}
-.sa-service-item{display:flex;align-items:flex-start;gap:9px;font-size:13.5px;color:#333;padding:9px 13px;background:#fafafa;border-radius:10px}
-.sa-service-item i{color:#1a8c4e;margin-top:1px;flex-shrink:0}
+.sa-service-item{display:flex;align-items:flex-start;gap:9px;font-size:13px;color:#3a3e46;padding:9px 13px;background:#f6f7f9;border-radius:10px}
+.sa-service-item i{color:#15803d;margin-top:1px;flex-shrink:0}
 
-.sa-zone-card{display:flex;align-items:center;gap:14px;border:1px solid #e8e8e8;border-radius:14px;padding:1rem 1.2rem}
-.sa-zone-card-icon{width:42px;height:42px;border-radius:10px;background:#fff0ee;color:#E84533;display:flex;align-items:center;justify-content:center;font-size:17px;flex-shrink:0}
-.sa-zone-card-text{font-size:13px;color:#555;line-height:1.5}
-.sa-zone-card-text strong{color:#111}
+.sa-zone-card{display:flex;align-items:center;gap:14px;border:1px solid #e6e7ea;border-radius:16px;padding:1rem 1.2rem}
+.sa-zone-card-icon{width:42px;height:42px;border-radius:10px;background:#fff0ee;color:#c93a2a;display:flex;align-items:center;justify-content:center;font-size:17px;flex-shrink:0}
+.sa-zone-card-text{font-size:13px;color:#3a3e46;line-height:1.5}
+.sa-zone-card-text strong{color:#16181d}
 
 /* contact card */
-.sa-contact-card{border:1px solid #e8e8e8;border-radius:18px;padding:1.4rem;position:sticky;top:88px}
-.sa-contact-coords-row{font-size:13.5px;color:#333;display:flex;align-items:center;gap:9px;padding:8px 0}
-.sa-contact-coords-row i{color:#E84533;width:16px}
-.sa-contact-coords-row a{color:#333;text-decoration:none}
-.sa-contact-coords-row a:hover{color:#E84533}
-.sa-quote-btn{width:100%;margin-top:8px;background:#E84533;color:white;border:none;padding:11px;border-radius:10px;font-size:13.5px;font-weight:600;cursor:pointer;font-family:inherit;display:flex;align-items:center;justify-content:center;gap:7px;text-decoration:none}
+.sa-contact-card{border:1px solid #e6e7ea;border-radius:16px;padding:1.4rem;position:sticky;top:88px}
+.sa-contact-coords-row{font-size:13px;color:#3a3e46;display:flex;align-items:center;gap:9px;padding:8px 0}
+.sa-contact-coords-row i{color:#c93a2a;width:16px}
+.sa-contact-coords-row a{color:#3a3e46;text-decoration:none}
+.sa-contact-coords-row a:hover{color:#c93a2a}
+.sa-quote-btn{width:100%;margin-top:8px;background:#D93B29;color:white;border:none;padding:11px;border-radius:10px;font-size:13px;font-weight:600;cursor:pointer;font-family:inherit;display:flex;align-items:center;justify-content:center;gap:7px;text-decoration:none}
 .sa-quote-btn:hover{background:#c93a2a}
-.sa-claim-btn{width:100%;margin-top:10px;background:#fff;border:1.5px solid #f5c1ba;color:#c93a2a;padding:10px;border-radius:10px;font-size:13px;font-weight:600;cursor:pointer;font-family:inherit;display:flex;align-items:center;justify-content:center;gap:7px;transition:background .15s,color .15s,border-color .15s}
-.sa-claim-btn:hover{background:#E84533;color:#fff;border-color:#E84533}
-.sa-contact-note{font-size:11px;color:#aaa;line-height:1.55;margin-top:10px;display:flex;gap:6px}
-.sa-contact-note i{color:#bbb;flex-shrink:0;margin-top:1px}
+.sa-claim-btn{width:100%;margin-top:10px;background:#fff;border:1.5px solid #ffd8d3;color:#c93a2a;padding:10px;border-radius:10px;font-size:13px;font-weight:600;cursor:pointer;font-family:inherit;display:flex;align-items:center;justify-content:center;gap:7px;transition:background .15s,color .15s,border-color .15s}
+.sa-claim-btn:hover{background:#D93B29;color:#fff;border-color:#E84533}
+.sa-contact-note{font-size:12px;color:#5f646d;line-height:1.55;margin-top:10px;display:flex;gap:6px}
+.sa-contact-note i{color:#5f646d;flex-shrink:0;margin-top:1px}
 .sa-pro-contact-form{margin-top:10px;display:flex;flex-direction:column;gap:8px}
-.sa-pro-contact-form input,.sa-pro-contact-form textarea{border:1px solid #e0e0e0;border-radius:9px;padding:9px 12px;font-size:13px;font-family:inherit;color:#111;outline:none}
+.sa-pro-contact-form input,.sa-pro-contact-form textarea{border:1px solid #e6e7ea;border-radius:10px;padding:9px 12px;font-size:13px;font-family:inherit;color:#16181d;outline:none}
 .sa-pro-contact-form input:focus,.sa-pro-contact-form textarea:focus{border-color:#E84533}
 .sa-pro-contact-form textarea{resize:vertical;min-height:64px}
 
-.sa-not-found{text-align:center;padding:5rem 1rem;color:#999}
+.sa-not-found{text-align:center;padding:5rem 1rem;color:#5f646d}
 .sa-not-found i{font-size:34px;color:#f0c9c0;margin-bottom:16px;display:block}
-.sa-not-found button{margin-top:14px;background:#E84533;color:white;border:none;padding:11px 24px;border-radius:9px;font-size:13.5px;font-weight:600;cursor:pointer;font-family:inherit}
+.sa-not-found button{margin-top:14px;background:#D93B29;color:white;border:none;padding:11px 24px;border-radius:10px;font-size:13px;font-weight:600;cursor:pointer;font-family:inherit}
 
 @media(max-width:900px){
   .sa-nav{padding:0 24px}
@@ -126,14 +126,14 @@ body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Ar
   .sa-detail-grid{grid-template-columns:1fr}
   .sa-contact-card{position:static}
 }
-.sa-cashback-box{background:#fff8f7;border:1px solid #ffd8d3;border-radius:14px;padding:14px 16px;margin-bottom:1rem}
+.sa-cashback-box{background:#fff8f7;border:1px solid #ffd8d3;border-radius:16px;padding:14px 16px;margin-bottom:1rem}
 .sa-cashback-head{display:flex;align-items:center;gap:10px;margin-bottom:8px}
-.sa-cashback-icon{width:32px;height:32px;border-radius:9px;background:#ffe4df;color:#E84533;display:flex;align-items:center;justify-content:center;font-size:14px;flex-shrink:0}
-.sa-cashback-title{font-size:13.5px;font-weight:700;color:#111;line-height:1.35}
-.sa-cashback-title strong{color:#E84533}
-.sa-cashback-desc{font-size:12px;color:#888;line-height:1.55}
+.sa-cashback-icon{width:32px;height:32px;border-radius:10px;background:#ffe4df;color:#c93a2a;display:flex;align-items:center;justify-content:center;font-size:14px;flex-shrink:0}
+.sa-cashback-title{font-size:13px;font-weight:700;color:#16181d;line-height:1.35}
+.sa-cashback-title strong{color:#c93a2a}
+.sa-cashback-desc{font-size:12px;color:#5f646d;line-height:1.55}
 </style>
-<link rel="stylesheet" href="sa-mobile.css?v=5">
+<link rel="stylesheet" href="sa-mobile.css?v=6">
 <link rel="stylesheet" href="/sa-type.css?v=1">
 </head>
 <body>
@@ -211,8 +211,8 @@ function render() {
           <div>
             <div class="sa-pro-name">
               ${SA.escapeHtml(p.name)}
-              ${p.verified && p.siret ? '<span class="sa-pro-badge verified" title="Le SIRET de ce professionnel a ete verifie manuellement par l\'equipe SansAgents"><i class="ti ti-check" style="font-size:9px"></i> Vérifié</span>' : ''}
-              ${p.isUserPro ? '<span class="sa-pro-badge new"><i class="ti ti-sparkles" style="font-size:9px"></i> Nouveau</span>' : ''}
+              ${p.verified && p.siret ? '<span class="sa-pro-badge verified" title="Le SIRET de ce professionnel a ete verifie manuellement par l\'equipe SansAgents"><i class="ti ti-check" style="font-size:10px"></i> Vérifié</span>' : ''}
+              ${p.isUserPro ? '<span class="sa-pro-badge new"><i class="ti ti-sparkles" style="font-size:10px"></i> Nouveau</span>' : ''}
               ${SA.isDemoPro(p.id) ? '<span class="sa-pro-badge demo">Démo</span>' : ''}
             </div>
             <div class="sa-pro-job">${SA.escapeHtml(p.job)}</div>
@@ -221,7 +221,7 @@ function render() {
               <span><i class="ti ti-map-pin"></i> ${SA.escapeHtml(p.city)}</span>
               ${p.googleRating ? `<span><i class="ti ti-brand-google" style="font-size:12px"></i> ${p.googleRating.toFixed(1)} sur Google</span>` : ''}
               <a href="${SA.proGoogleMapsUrl(p)}" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;gap:5px;color:inherit;text-decoration:underline"><i class="ti ti-external-link" style="font-size:12px"></i> Voir sur Google</a>
-              ${p.website ? `<a href="${SA.proWebsiteUrl(p)}" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;gap:5px;color:#E84533;font-weight:600;text-decoration:underline"><i class="ti ti-world" style="font-size:12px"></i> Site internet</a>` : ''}
+              ${p.website ? `<a href="${SA.proWebsiteUrl(p)}" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;gap:5px;color:#c93a2a;font-weight:600;text-decoration:underline"><i class="ti ti-world" style="font-size:12px"></i> Site internet</a>` : ''}
             </div>
           </div>
         </div>
@@ -251,18 +251,16 @@ function render() {
         <div class="sa-section">
           <div class="sa-section-title"><i class="ti ti-shield-check"></i> Identité vérifiable</div>
           <div class="sa-zone-card">
-            <div class="sa-zone-card-icon" style="background:#e9f7ef;color:#1a8c4e"><i class="ti ti-building-bank"></i></div>
-            <div class="sa-zone-card-text">SIRET <strong>${SA.escapeHtml(p.siret)}</strong><br><span style="font-size:11.5px;color:#999">Vous pouvez vérifier ce numéro sur annuaire-entreprises.data.gouv.fr</span></div>
+            <div class="sa-zone-card-icon" style="background:#eaf7ef;color:#15803d"><i class="ti ti-building-bank"></i></div>
+            <div class="sa-zone-card-text">SIRET <strong>${SA.escapeHtml(p.siret)}</strong><br><span style="font-size:12px;color:#5f646d">Vous pouvez vérifier ce numéro sur annuaire-entreprises.data.gouv.fr</span></div>
           </div>
         </div>` : ''}
 
-        <div class="sa-section" style="border-top:1px solid #eee;padding-top:1.5rem">
-          <div class="sa-section-title"><i class="ti ti-star"></i> Vous avez travaillé avec ce professionnel ?</div>
-          <p style="font-size:13px;color:#888;line-height:1.5;margin-bottom:12px">Partagez votre expérience pour aider la communauté SansAgents.</p>
-          <button class="sa-quote-btn" onclick="window.location.href='avis?type=pro&id=${p.id}&name=${SA.urlArg(p.name)}'"><i class="ti ti-star"></i> Laisser un avis</button>
+        <div class="sa-section" style="border-top:1px solid #eeeff1;padding-top:1.5rem">
+          <div id="noterIci"></div>
         </div>
 
-        <div class="sa-section" style="border-top:1px solid #eee;padding-top:1.5rem">
+        <div class="sa-section" style="border-top:1px solid #eeeff1;padding-top:1.5rem">
           <div class="sa-section-title"><i class="ti ti-messages"></i> Avis de la communauté SansAgents</div>
           <div id="avisSummary"></div>
           <div id="avisList"></div>
@@ -285,17 +283,18 @@ function render() {
             <input type="text" id="pcName-${p.id}" placeholder="Votre nom">
             <input type="email" id="pcEmail-${p.id}" placeholder="Votre email" value="${SA.getUser() ? SA.escapeHtml(SA.getUser().email || '') : ''}">
             <textarea id="pcMsg-${p.id}" rows="3" placeholder="Décrivez votre besoin"></textarea>
-            ${SA.isCommissionExempt(p.job) ? '' : '<p style="font-size:12px;color:#777;line-height:1.5;margin:0">Nous vous écrirons une fois, dans 30 jours, pour savoir si vous avez signé.</p>'}
+            ${SA.isCommissionExempt(p.job) ? '' : '<p style="font-size:12px;color:#5f646d;line-height:1.5;margin:0">Nous vous écrirons une fois, dans 30 jours, pour savoir si vous avez signé.</p>'}
             <button class="sa-quote-btn" onclick="sendProContact('${p.id}')"><i class="ti ti-check"></i> Envoyer la demande</button>
           </div>
-          <a href="aide-signaler?type=pro&target=${p.id}&name=${SA.urlArg(p.name)}" target="_blank" style="margin-top:10px;width:100%;box-sizing:border-box;display:flex;align-items:center;justify-content:center;text-align:center;gap:6px;background:#fff5f4;border:1px solid #ffd8d3;border-radius:9px;padding:9px 12px;font-size:12px;font-weight:600;color:#E84533;text-decoration:none"><i class="ti ti-flag"></i> Profil suspect ou agence déguisée ? Signalez-le</a>
+          <a href="aide-signaler?type=pro&target=${p.id}&name=${SA.urlArg(p.name)}" target="_blank" style="margin-top:10px;width:100%;box-sizing:border-box;display:flex;align-items:center;justify-content:center;text-align:center;gap:6px;background:#fff5f4;border:1px solid #ffd8d3;border-radius:10px;padding:9px 12px;font-size:12px;font-weight:600;color:#c93a2a;text-decoration:none"><i class="ti ti-flag"></i> Profil suspect ou agence déguisée ? Signalez-le</a>
           ${SA.isCommissionExempt(p.job) ? '' : `<button class="sa-claim-btn" onclick="window.location.href='reclamer-commission?pro=${p.id}&name=${SA.urlArg(p.name)}'"><i class="ti ti-receipt"></i> J'ai signé : récupérer ma part</button>`}
-        ` : `<p style="font-size:12.5px;color:#aaa;line-height:1.6">Profil de démonstration — aucune coordonnée réelle n'est associée à ce professionnel.</p>`}
+        ` : `<p style="font-size:13px;color:#5f646d;line-height:1.6">Profil de démonstration — aucune coordonnée réelle n'est associée à ce professionnel.</p>`}
         <div class="sa-contact-note"><i class="ti ti-info-circle"></i> Les coordonnées des professionnels sont publiques : à la différence des annonces entre particuliers, l'annuaire est conçu pour être contacté directement.</div>
       </div>
     </div>`;
 
   loadAvisSection('pro', p.id);
+  SA.noterIci(document.getElementById('noterIci'), [{ type: 'pro', cible: p.id, titre: 'Vous avez travaillé avec ce professionnel ? Notez-le' }]);
 }
 
 function toggleProContactForm(id) {
@@ -362,31 +361,31 @@ function loadAvisSection(type, targetId) {
     if (type === 'pro') injectReviewSchema(SA.getProById(targetId), reviews);
     if (!reviews.length) {
       summary.innerHTML = '';
-      list.innerHTML = '<p style="font-size:13px;color:#888;line-height:1.5">Aucun avis pour le moment. Soyez le premier à en laisser un !</p>';
+      list.innerHTML = '<p style="font-size:13px;color:#5f646d;line-height:1.5">Aucun avis pour le moment. Soyez le premier à en laisser un !</p>';
       return;
     }
     var avg = reviews.reduce(function(s, r) { return s + r.note; }, 0) / reviews.length;
     var summaryStars = '';
     for (var i = 1; i <= 5; i++) summaryStars += '<i class="ti ti-star-filled" style="color:' + (i <= Math.round(avg) ? '#f59e0b' : '#ddd') + '"></i>';
     summary.innerHTML = '<div style="display:flex;align-items:center;gap:14px;margin-bottom:6px">' +
-      '<div style="font-size:27px;font-weight:800;color:#111">' + avg.toFixed(1) + '</div>' +
-      '<div><div style="font-size:14px;letter-spacing:1px">' + summaryStars + '</div><div style="font-size:12px;color:#888;margin-top:2px">' + reviews.length + ' avis</div></div>' +
+      '<div style="font-size:28px;font-weight:800;color:#16181d">' + avg.toFixed(1) + '</div>' +
+      '<div><div style="font-size:14px;letter-spacing:1px">' + summaryStars + '</div><div style="font-size:12px;color:#5f646d;margin-top:2px">' + reviews.length + ' avis</div></div>' +
     '</div>';
     list.innerHTML = reviews.map(function(r) {
       var initial = (r.auteur || 'A').charAt(0).toUpperCase();
       var stars = '';
       for (var i = 1; i <= 5; i++) stars += '<i class="ti ti-star-filled" style="font-size:12px;color:' + (i <= r.note ? '#f59e0b' : '#ddd') + '"></i>';
       var when = SA.timeAgo(r.created_at);
-      return '<div style="border-top:1px solid #f2f2f2;padding:14px 0">' +
+      return '<div style="border-top:1px solid #eeeff1;padding:14px 0">' +
         '<div style="display:flex;align-items:center;gap:10px;margin-bottom:6px">' +
-          '<div style="width:32px;height:32px;border-radius:50%;background:#fff0ee;color:#E84533;font-weight:700;display:flex;align-items:center;justify-content:center;font-size:13px;flex-shrink:0">' + initial + '</div>' +
+          '<div style="width:32px;height:32px;border-radius:50%;background:#fff0ee;color:#c93a2a;font-weight:700;display:flex;align-items:center;justify-content:center;font-size:13px;flex-shrink:0">' + initial + '</div>' +
           '<div style="flex:1;min-width:0">' +
-            '<div style="font-size:13px;font-weight:700;color:#111">' + SA.escapeHtml(r.auteur || 'Anonyme') + (r.role ? ' <span style="font-weight:500;color:#888;font-size:11.5px">· ' + SA.escapeHtml(r.role) + '</span>' : '') + '</div>' +
-            '<div style="font-size:11px;margin-top:1px">' + stars + '</div>' +
+            '<div style="font-size:13px;font-weight:700;color:#16181d">' + SA.escapeHtml(r.auteur || 'Anonyme') + (r.role ? ' <span style="font-weight:500;color:#5f646d;font-size:12px">· ' + SA.escapeHtml(r.role) + '</span>' : '') + '</div>' +
+            '<div style="font-size:12px;margin-top:1px">' + stars + '</div>' +
           '</div>' +
-          (when ? '<div style="font-size:11px;color:#aaa;flex-shrink:0">' + when + '</div>' : '') +
+          (when ? '<div style="font-size:12px;color:#5f646d;flex-shrink:0">' + when + '</div>' : '') +
         '</div>' +
-        '<p style="font-size:13px;color:#444;line-height:1.55;margin:0">' + SA.escapeHtml(r.commentaire) + '</p>' +
+        '<p style="font-size:13px;color:#3a3e46;line-height:1.55;margin:0">' + SA.escapeHtml(r.commentaire) + '</p>' +
       '</div>';
     }).join('');
   });

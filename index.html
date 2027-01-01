@@ -36,40 +36,40 @@ gtag('consent', 'default', {'analytics_storage': (localStorage.getItem('sa_conse
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.19.0/dist/tabler-icons.min.css" media="print" onload="this.media='all'"><noscript><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.19.0/dist/tabler-icons.min.css"></noscript>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.121.0/dist/umd/supabase.js" integrity="sha384-8iyj9fdzaHyaEbnrpV+/XO7DfQDpyCLUCXjvf8ZUSCdo2V6Tl2aFEkgp+PKsaN+p" crossorigin="anonymous"></script>
 <script src="sa-config.js"></script>
-<script src="sa-shared.js?v=61"></script>
+<script src="sa-shared.js?v=62"></script>
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
-body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;color:#111;background:#fff}
+body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;color:#16181d;background:#fff}
 
 /* ── NAV ── */
-.sa-nav-wrapper{background:white;border-bottom:1px solid #efefef;position:sticky;top:0;z-index:100}
+.sa-nav-wrapper{background:white;border-bottom:1px solid #eeeff1;position:sticky;top:0;z-index:100}
 .sa-nav{max-width:1560px;margin:0 auto;padding:0 40px;display:flex;align-items:center;height:64px;gap:0}
 .sa-nav-left{display:flex;align-items:center;gap:10px;flex-shrink:0}
-.sa-logo{background:#E84533;border-radius:8px;width:36px;height:36px;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.sa-logo{background:#E84533;border-radius:10px;width:36px;height:36px;display:flex;align-items:center;justify-content:center;flex-shrink:0}
 .sa-logo i{color:white;font-size:16px}
-.sa-brand{font-size:17px;font-weight:700;color:#111;letter-spacing:-0.3px}
+.sa-brand{font-size:17px;font-weight:700;color:#16181d;letter-spacing:-0.3px}
 .sa-brand span{color:#E84533}
 .sa-nav-links{display:flex;align-items:center;gap:4px;margin-left:auto}
-.sa-nav-link{font-size:13.5px;color:#555;padding:8px 14px;border-radius:8px;cursor:pointer;border:none;background:none;font-family:inherit}
-.sa-nav-link.pro-highlight{color:#E84533;background:#fff0ee}
+.sa-nav-link{font-size:13px;color:#3a3e46;padding:8px 14px;border-radius:10px;cursor:pointer;border:none;background:none;font-family:inherit}
+.sa-nav-link.pro-highlight{color:#c93a2a;background:#fff0ee}
 .sa-nav-link.pro-highlight:hover{background:#ffe2dd}
-.sa-nav-link:hover{background:#f7f7f7;color:#111}
+.sa-nav-link:hover{background:#f6f7f9;color:#16181d}
 .sa-nav-actions{display:flex;align-items:center;gap:4px;margin-left:16px}
-.sa-nav-cta{font-size:13.5px;color:white;background:#E84533;padding:9px 18px;border-radius:8px;cursor:pointer;font-weight:600;border:none;font-family:inherit;display:flex;align-items:center;gap:6px;flex-shrink:0}
+.sa-nav-cta{font-size:13px;color:white;background:#D93B29;padding:9px 18px;border-radius:10px;cursor:pointer;font-weight:600;border:none;font-family:inherit;display:flex;align-items:center;gap:6px;flex-shrink:0}
 .sa-nav-cta:hover{background:#c93a2a}
 .sa-nav-divider{width:1px;height:32px;background:#e5e5e5;margin:0 6px;flex-shrink:0}
-.sa-nav-icon-btn{display:flex;flex-direction:column;align-items:center;gap:2px;background:none;border:none;cursor:pointer;padding:5px 9px;border-radius:8px;color:#444;font-family:inherit}
-.sa-nav-icon-btn:hover{background:#f5f5f5;color:#111}
+.sa-nav-icon-btn{display:flex;flex-direction:column;align-items:center;gap:2px;background:none;border:none;cursor:pointer;padding:5px 9px;border-radius:10px;color:#3a3e46;font-family:inherit}
+.sa-nav-icon-btn:hover{background:#f6f7f9;color:#16181d}
 .sa-nav-icon-btn i{font-size:17px}
-.sa-nav-icon-label{font-size:10.5px;font-weight:500;white-space:nowrap}
+.sa-nav-icon-label{font-size:12px;font-weight:500;white-space:nowrap}
 .sa-nav-account-wrap{position:relative}
-.sa-nav-avatar{width:19px;height:19px;border-radius:50%;background:#E84533;color:white;font-size:10.5px;font-weight:700;display:flex;align-items:center;justify-content:center;margin:0 auto}
-.sa-nav-icon-wrap{position:relative;display:inline-flex}.sa-nav-badge{position:absolute;top:-9px;right:-10px;background:#E84533;color:white;font-size:9px;font-weight:700;min-width:16px;height:16px;border-radius:8px;display:none;align-items:center;justify-content:center;box-sizing:border-box;padding:1px 4px 2px}
-.sa-account-dropdown{display:none;position:absolute;top:calc(100% + 8px);right:0;background:white;border:1px solid #e8e8e8;border-radius:12px;box-shadow:0 12px 32px rgba(0,0,0,0.12);min-width:220px;padding:8px;z-index:200}
+.sa-nav-avatar{width:19px;height:19px;border-radius:50%;background:#D93B29;color:white;font-size:12px;font-weight:700;display:flex;align-items:center;justify-content:center;margin:0 auto}
+.sa-nav-icon-wrap{position:relative;display:inline-flex}.sa-nav-badge{position:absolute;top:-9px;right:-10px;background:#D93B29;color:white;font-size:10px;font-weight:700;min-width:16px;height:16px;border-radius:10px;display:none;align-items:center;justify-content:center;box-sizing:border-box;padding:1px 4px 2px}
+.sa-account-dropdown{display:none;position:absolute;top:calc(100% + 8px);right:0;background:white;border:1px solid #e6e7ea;border-radius:10px;box-shadow:0 12px 32px rgba(0,0,0,0.12);min-width:220px;padding:8px;z-index:200}
 .sa-account-dropdown.show{display:block}
-.sa-account-dropdown-email{font-size:13.5px;color:#5f646d;padding:8px 10px;display:flex;align-items:center;gap:7px;border-bottom:1px solid #f0f0f0;margin-bottom:4px;word-break:break-all}
-.sa-account-dropdown-email i{color:#E84533;flex-shrink:0}
-.sa-account-dropdown-logout{width:100%;text-align:left;background:none;border:none;font-family:inherit;font-size:13.5px;color:#c0392b;padding:9px 10px;border-radius:8px;cursor:pointer;display:flex;align-items:center;gap:8px}
+.sa-account-dropdown-email{font-size:13px;color:#5f646d;padding:8px 10px;display:flex;align-items:center;gap:7px;border-bottom:1px solid #eeeff1;margin-bottom:4px;word-break:break-all}
+.sa-account-dropdown-email i{color:#c93a2a;flex-shrink:0}
+.sa-account-dropdown-logout{width:100%;text-align:left;background:none;border:none;font-family:inherit;font-size:13px;color:#b42318;padding:9px 10px;border-radius:10px;cursor:pointer;display:flex;align-items:center;gap:8px}
 .sa-account-dropdown-logout:hover{background:#fff0ee}
 
 /* ── HERO — skyline silhouette background, clearly real-estate ── */
@@ -102,7 +102,7 @@ body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Ar
 .sa-hero-badge{
   display:inline-flex;align-items:center;gap:9px;
   background:rgba(255,255,255,0.12);
-  color:white;font-size:13.5px;font-weight:600;
+  color:white;font-size:13px;font-weight:600;
   padding:7px 16px 7px 12px;
   border-radius:999px;margin-bottom:1.4rem;
   border:1px solid rgba(255,255,255,0.25);
@@ -111,20 +111,20 @@ body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Ar
 }
 .sa-hero-badge-dot{
   width:8px;height:8px;border-radius:50%;
-  background:#E84533;flex-shrink:0;
+  background:#D93B29;flex-shrink:0;
   box-shadow:0 0 8px rgba(232,69,51,0.8)
 }
 /* bandeau d'offre de lancement — bande pleine largeur au-dessus du header,
    pour une phrase complète (une pastille dans le hero coupait le texte
    de façon peu lisible) */
 .sa-announce-bar{
-  background:#E84533;color:white;text-align:center;
-  font-size:13.5px;font-weight:600;
+  background:#D93B29;color:white;text-align:center;
+  font-size:13px;font-weight:600;
   padding:9px 20px;line-height:1.4
 }
-.sa-announce-bar i{margin-right:7px;font-size:14.5px;vertical-align:-1px}
+.sa-announce-bar i{margin-right:7px;font-size:14px;vertical-align:-1px}
 .sa-announce-bar strong{font-weight:800}
-.sa-hero h1{font-size:40px;font-weight:700;line-height:1.15;letter-spacing:-1.5px;margin-bottom:1rem;color:white}
+.sa-hero h1{font-size:42px;font-weight:700;line-height:1.15;letter-spacing:-1.5px;margin-bottom:1rem;color:white}
 .sa-hero h1 span{color:#ff7a68}
 .sa-hero-left p{font-size:16px;color:rgba(255,255,255,0.6);line-height:1.65;margin-bottom:2rem}
 
@@ -133,38 +133,38 @@ body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Ar
 .sa-hero-stat{
   background:rgba(255,255,255,0.07);
   border:1px solid rgba(255,255,255,0.12);
-  border-radius:14px;padding:16px 18px;
+  border-radius:16px;padding:16px 18px;
   backdrop-filter:blur(6px)
 }
-.sa-hero-stat-num{font-size:18px;font-weight:700;color:white;line-height:1.25;margin-bottom:4px;white-space:nowrap}
+.sa-hero-stat-num{font-size:20px;font-weight:700;color:white;line-height:1.25;margin-bottom:4px;white-space:nowrap}
 .sa-hero-stat-num em{font-style:normal;color:#ff7a68}
-.sa-hero-stat-label{font-size:13.5px;color:rgba(255,255,255,0.45);line-height:1.4}
+.sa-hero-stat-label{font-size:13px;color:rgba(255,255,255,.68);line-height:1.4}
 
 /* CTA cards */
 .sa-cta-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}
 .sa-cta-card{border-radius:16px;padding:1.6rem 1.5rem;cursor:pointer;transition:all .15s;text-align:left}
-.sa-cta-card.primary{background:#E84533;border:1px solid #E84533}
+.sa-cta-card.primary{background:#D93B29;border:1px solid #E84533}
 .sa-cta-card.primary:hover{background:#d03d2c}
 .sa-cta-card.secondary{background:rgba(255,255,255,0.07);border:1px solid rgba(255,255,255,0.13);backdrop-filter:blur(8px)}
 .sa-cta-card.secondary:hover{background:rgba(255,255,255,0.12)}
-.sa-cta-icon{width:42px;height:42px;border-radius:11px;display:flex;align-items:center;justify-content:center;margin-bottom:18px}
+.sa-cta-icon{width:42px;height:42px;border-radius:10px;display:flex;align-items:center;justify-content:center;margin-bottom:18px}
 .sa-cta-card.primary .sa-cta-icon{background:rgba(255,255,255,0.2)}
 .sa-cta-card.secondary .sa-cta-icon{background:rgba(255,255,255,0.1)}
-.sa-cta-icon i{color:white;font-size:17.5px}
-.sa-cta-title{font-size:15.5px;font-weight:600;margin-bottom:5px;color:white}
+.sa-cta-icon i{color:white;font-size:17px}
+.sa-cta-title{font-size:15px;font-weight:600;margin-bottom:5px;color:white}
 .sa-cta-desc{font-size:14px;line-height:1.55;color:rgba(255,255,255,0.65)}
 .sa-cta-arrow{margin-top:14px;display:flex;align-items:center;gap:5px;font-size:14px;font-weight:500;color:rgba(255,255,255,0.85)}
 
 /* ── TRUST BAR ── */
-.sa-trust-bar{background:#f8f8f8;border-bottom:1px solid #ededed}
+.sa-trust-bar{background:#f6f7f9;border-bottom:1px solid #eeeff1}
 .sa-trust-bar-inner{max-width:1560px;margin:0 auto;padding:0 40px;display:flex;align-items:stretch}
-.sa-trust-item{display:flex;align-items:center;gap:11px;padding:14px 24px;flex:1;border-right:1px solid #e8e8e8}
+.sa-trust-item{display:flex;align-items:center;gap:11px;padding:14px 24px;flex:1;border-right:1px solid #e6e7ea}
 .sa-trust-item:first-child{padding-left:0}
 .sa-trust-item:last-child{border-right:none;padding-right:0}
-.sa-trust-icon{width:36px;height:36px;border-radius:9px;background:#fff0ee;display:flex;align-items:center;justify-content:center;flex-shrink:0}
-.sa-trust-icon i{color:#E84533;font-size:16px}
+.sa-trust-icon{width:36px;height:36px;border-radius:10px;background:#fff0ee;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.sa-trust-icon i{color:#c93a2a;font-size:16px}
 .sa-trust-text{display:flex;flex-direction:column;gap:1px}
-.sa-trust-title{font-size:13.5px;font-weight:600;color:#111;line-height:1.2}
+.sa-trust-title{font-size:13px;font-weight:600;color:#16181d;line-height:1.2}
 .sa-trust-sub{font-size:13px;color:#5f646d;line-height:1.3}
 
 /* ── COMPTEUR PUBLIC (annonces vendues / louées) ──
@@ -179,7 +179,7 @@ body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Ar
 .sa-counter-wrap{max-width:820px;margin:40px auto;padding:0 20px}
 .sa-counter-banner{
   background:linear-gradient(135deg,#1c2e44,#0c1622);
-  border-radius:20px;padding:1.7rem 2rem;
+  border-radius:16px;padding:1.7rem 2rem;
   display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:24px;
   box-shadow:0 16px 36px rgba(15,25,35,0.16);
   border:1px solid rgba(255,255,255,0.06);
@@ -188,16 +188,16 @@ body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Ar
 .sa-counter-banner.single{display:flex;justify-content:center}
 .sa-counter-eyebrow{
   position:absolute;top:-13px;left:50%;transform:translateX(-50%);
-  background:#E84533;color:white;font-size:13px;font-weight:700;
+  background:#D93B29;color:white;font-size:13px;font-weight:700;
   text-transform:uppercase;letter-spacing:.08em;padding:5px 16px;border-radius:999px;
   white-space:nowrap;box-shadow:0 4px 12px rgba(232,69,51,0.35)
 }
 .sa-counter-item{display:flex;flex-direction:column;align-items:center;gap:10px;justify-self:center;text-align:center}
 .sa-counter-item-top{display:flex;align-items:center;gap:14px}
-.sa-counter-icon{width:48px;height:48px;border-radius:13px;background:rgba(232,69,51,0.18);border:1px solid rgba(232,69,51,0.3);display:flex;align-items:center;justify-content:center;flex-shrink:0}
-.sa-counter-icon i{color:#ff7a68;font-size:18px}
-.sa-counter-num{font-size:27px;font-weight:700;color:white;letter-spacing:-0.7px;line-height:1;font-variant-numeric:tabular-nums}
-.sa-counter-label{font-size:13.5px;color:rgba(255,255,255,0.68);line-height:1.35;max-width:210px}
+.sa-counter-icon{width:48px;height:48px;border-radius:16px;background:rgba(232,69,51,0.18);border:1px solid rgba(232,69,51,0.3);display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.sa-counter-icon i{color:#ff7a68;font-size:20px}
+.sa-counter-num{font-size:28px;font-weight:700;color:white;letter-spacing:-0.7px;line-height:1;font-variant-numeric:tabular-nums}
+.sa-counter-label{font-size:13px;color:rgba(255,255,255,0.68);line-height:1.35;max-width:210px}
 .sa-counter-sep{width:1px;align-self:stretch;background:rgba(255,255,255,0.1)}
 @media (max-width:640px){
   .sa-counter-banner{grid-template-columns:1fr;gap:20px;padding:1.5rem 1.4rem;justify-items:center}
@@ -211,41 +211,41 @@ body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Ar
 /* ── SEARCH BAR ── */
 .sa-search-wrapper{max-width:1560px;margin:0 auto;padding:2.5rem 40px 0}
 /* custom select styling */
-.sa-search-box{display:flex;background:white;border:2px solid #e2e2e2;border-radius:13px;overflow:hidden;transition:border-color .15s;box-shadow:0 2px 12px rgba(0,0,0,0.05)}
+.sa-search-box{display:flex;background:white;border:2px solid #e6e7ea;border-radius:16px;overflow:hidden;transition:border-color .15s;box-shadow:0 2px 12px rgba(0,0,0,0.05)}
 .sa-search-box:focus-within{border-color:#E84533;box-shadow:0 2px 16px rgba(232,69,51,0.1)}
-.sa-search-select-wrap{position:relative;border-right:1px solid #ebebeb;flex-shrink:0}
+.sa-search-select-wrap{position:relative;border-right:1px solid #e6e7ea;flex-shrink:0}
 .sa-search-select-wrap::after{content:'\ea99';font-family:'tabler-icons';position:absolute;right:12px;top:50%;transform:translateY(-50%);font-size:15px;color:#5f646d;pointer-events:none}
 .sa-search-select{
   -webkit-appearance:none;appearance:none;
   border:none;padding:13px 36px 13px 16px;
-  font-size:14px;color:#333;cursor:pointer;
+  font-size:14px;color:#3a3e46;cursor:pointer;
   outline:none;font-family:inherit;background:white;
   min-width:140px;font-weight:600
 }
-.sa-search-input{border:none;flex:1;padding:13px 16px;font-size:14px;outline:none;color:#111;font-family:inherit}
-.sa-search-input::placeholder{color:#767b84}
-.sa-search-btn{background:#E84533;color:white;border:none;padding:0 26px;font-size:14px;font-weight:600;cursor:pointer;font-family:inherit;display:flex;align-items:center;gap:7px}
+.sa-search-input{border:none;flex:1;padding:13px 16px;font-size:14px;outline:none;color:#16181d;font-family:inherit}
+.sa-search-input::placeholder{color:#5f646d}
+.sa-search-btn{background:#D93B29;color:white;border:none;padding:0 26px;font-size:14px;font-weight:600;cursor:pointer;font-family:inherit;display:flex;align-items:center;gap:7px}
 .sa-search-btn:hover{background:#c93a2a}
 .sa-search-tags{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap;align-items:center}
-.sa-search-tags-label{font-size:13.5px;color:#767b84;margin-right:2px}
-.sa-search-tag{font-size:13.5px;color:#666;background:#f5f5f5;border:1px solid #ebebeb;padding:4px 13px;border-radius:999px;cursor:pointer;transition:all .12s}
-.sa-search-tag:hover,.sa-search-tag.active{background:#fff0ee;color:#E84533;border-color:#ffc9c3}
+.sa-search-tags-label{font-size:13px;color:#5f646d;margin-right:2px}
+.sa-search-tag{font-size:13px;color:#5f646d;background:#f6f7f9;border:1px solid #e6e7ea;padding:4px 13px;border-radius:999px;cursor:pointer;transition:all .12s}
+.sa-search-tag:hover,.sa-search-tag.active{background:#fff0ee;color:#c93a2a;border-color:#ffc9c3}
 
 /* ── LAYOUT SHARED ── */
 .sa-home{max-width:1560px;margin:0 auto;padding:0 40px}
-.sa-section{padding:2.5rem 0;border-top:1px solid #efefef}
+.sa-section{padding:2.5rem 0;border-top:1px solid #eeeff1}
 .sa-section:first-child{border-top:none}
-.sa-section-title{font-size:22px;font-weight:700;text-align:center;margin-bottom:7px;letter-spacing:-0.5px}
-.sa-section-sub{font-size:15px;color:#777;text-align:center;margin-bottom:2.25rem;max-width:600px;margin-left:auto;margin-right:auto;line-height:1.6}
-.sa-source-note{font-size:13px;color:#767b84;text-align:center;margin-top:1.25rem;line-height:1.6}
+.sa-section-title{font-size:24px;font-weight:700;text-align:center;margin-bottom:7px;letter-spacing:-0.5px}
+.sa-section-sub{font-size:15px;color:#5f646d;text-align:center;margin-bottom:2.25rem;max-width:600px;margin-left:auto;margin-right:auto;line-height:1.6}
+.sa-source-note{font-size:13px;color:#5f646d;text-align:center;margin-top:1.25rem;line-height:1.6}
 
 /* ── FULL-WIDTH SECTION WRAPPERS ── */
 .sa-full-wrap{padding-top:0.5px;padding-bottom:0.5px}
 /* "Comment ça marche" — subtle linen/warm-white, floor plan feel */
 .sa-bg-howitworks{
-  background:#fbf9f7;
-  border-top:1px solid #efefef;
-  border-bottom:1px solid #efefef;
+  background:#f6f7f9;
+  border-top:1px solid #eeeff1;
+  border-bottom:1px solid #eeeff1;
   position:relative;overflow:hidden
 }
 .sa-bg-howitworks::before{
@@ -264,89 +264,89 @@ body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Ar
 }
 
 /* "Annonces récentes" — clean white, no tint */
-.sa-bg-listings{background:#fff;border-top:1px solid #efefef;border-bottom:1px solid #efefef}
+.sa-bg-listings{background:#fff;border-top:1px solid #eeeff1;border-bottom:1px solid #eeeff1}
 
 /* ── SAVINGS ── */
 .sa-savings-layout{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:start}
 .sa-compare{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:14px}
-.sa-compare-card{border-radius:14px;padding:1.5rem;border:1px solid #e5e5e5}
-.sa-compare-card.bad{background:#fafafa}
+.sa-compare-card{border-radius:16px;padding:1.5rem;border:1px solid #e6e7ea}
+.sa-compare-card.bad{background:#f6f7f9}
 .sa-compare-card.good{background:#fff5f4;border-color:#E84533}
 .sa-compare-label{font-size:13px;font-weight:700;text-transform:uppercase;letter-spacing:.07em;margin-bottom:10px}
-.sa-compare-card.bad .sa-compare-label{color:#767b84}
-.sa-compare-card.good .sa-compare-label{color:#E84533}
+.sa-compare-card.bad .sa-compare-label{color:#5f646d}
+.sa-compare-card.good .sa-compare-label{color:#c93a2a}
 .sa-compare-big{font-size:28px;font-weight:700;margin-bottom:4px;letter-spacing:-1px}
 .sa-compare-card.bad .sa-compare-big{color:#5f646d;text-decoration:line-through;text-decoration-color:#bbb}
-.sa-compare-card.good .sa-compare-big{color:#E84533}
+.sa-compare-card.good .sa-compare-big{color:#c93a2a}
 .sa-compare-detail{font-size:14px;color:#5f646d;line-height:1.5}
-.sa-savings-banner{background:linear-gradient(135deg,#0c1622,#1c2e44);border-radius:14px;padding:1.75rem 1.75rem;text-align:center;position:relative;overflow:hidden}
+.sa-savings-banner{background:linear-gradient(135deg,#0c1622,#1c2e44);border-radius:16px;padding:1.75rem 1.75rem;text-align:center;position:relative;overflow:hidden}
 .sa-savings-banner::before{content:'';position:absolute;top:-40px;right:-40px;width:140px;height:140px;background:radial-gradient(circle,rgba(232,100,51,0.18) 0%,transparent 70%)}
-.sa-savings-banner .label{font-size:13.5px;color:rgba(255,255,255,0.55);margin-bottom:6px;font-weight:500;position:relative}
-.sa-savings-banner .amount{font-size:31px;font-weight:700;color:white;letter-spacing:-1px;position:relative}
+.sa-savings-banner .label{font-size:13px;color:rgba(255,255,255,.68);margin-bottom:6px;font-weight:500;position:relative}
+.sa-savings-banner .amount{font-size:34px;font-weight:700;color:white;letter-spacing:-1px;position:relative}
 .sa-savings-banner .amount span{color:#7ef5b0;font-size:34px}
 
 /* simulator table */
-.sa-table-wrap{background:white;border:1.5px solid #e8e8e8;border-radius:16px;overflow:hidden;box-shadow:0 2px 12px rgba(0,0,0,0.04)}
-.sa-table-header{padding:16px 18px 0;display:flex;align-items:center;gap:7px;font-size:14px;font-weight:700;color:#111}
-.sa-table-header i{color:#E84533;font-size:15.5px}
-.sa-price-table{width:100%;border-collapse:collapse;font-size:13.5px;margin-top:12px}
-.sa-price-table th{text-align:left;font-size:13px;font-weight:700;text-transform:uppercase;letter-spacing:.05em;color:#767b84;padding:10px 16px;border-bottom:1px solid #ebebeb}
+.sa-table-wrap{background:white;border:1.5px solid #e6e7ea;border-radius:16px;overflow:hidden;box-shadow:0 2px 12px rgba(0,0,0,0.04)}
+.sa-table-header{padding:16px 18px 0;display:flex;align-items:center;gap:7px;font-size:14px;font-weight:700;color:#16181d}
+.sa-table-header i{color:#c93a2a;font-size:15px}
+.sa-price-table{width:100%;border-collapse:collapse;font-size:13px;margin-top:12px}
+.sa-price-table th{text-align:left;font-size:13px;font-weight:700;text-transform:uppercase;letter-spacing:.05em;color:#5f646d;padding:10px 16px;border-bottom:1px solid #e6e7ea}
 .sa-price-table th:not(:first-child){text-align:right}
-.sa-price-table td{padding:11px 16px;border-bottom:1px solid #f2f2f2;color:#333}
+.sa-price-table td{padding:11px 16px;border-bottom:1px solid #eeeff1;color:#3a3e46}
 .sa-price-table td:not(:first-child){text-align:right;font-weight:500}
-.sa-price-table .row-highlight td{color:#E84533;font-weight:700;background:#fff5f3}
+.sa-price-table .row-highlight td{color:#c93a2a;font-weight:700;background:#fff5f3}
 /* interactive row — red-tinted to stand out, on-brand instead of yellow. Enlarged for visibility */
 .sa-price-table .row-custom td{border-bottom:none;background:#fff3f1;border-top:3px solid #E84533;padding-top:18px;padding-bottom:18px}
 .sa-price-table .row-custom td:first-child{position:relative}
-.sa-row-custom-tag{display:inline-flex;align-items:center;gap:5px;font-size:13px;font-weight:700;color:white;text-transform:uppercase;letter-spacing:.04em;background:#E84533;padding:4px 10px;border-radius:6px;margin-right:10px;vertical-align:middle;box-shadow:0 2px 6px rgba(232,69,51,0.3)}
-.sa-price-input{border:none;background:transparent;font-size:15.5px;font-family:inherit;color:#111;width:120px;outline:none;font-weight:700;padding:0}
+.sa-row-custom-tag{display:inline-flex;align-items:center;gap:5px;font-size:13px;font-weight:700;color:white;text-transform:uppercase;letter-spacing:.04em;background:#D93B29;padding:4px 10px;border-radius:6px;margin-right:10px;vertical-align:middle;box-shadow:0 2px 6px rgba(232,69,51,0.3)}
+.sa-price-input{border:none;background:transparent;font-size:15px;font-family:inherit;color:#16181d;width:120px;outline:none;font-weight:700;padding:0}
 .sa-price-input::placeholder{color:#d49a92;font-weight:500;font-size:14px}
-td.td-agence-custom{color:#E84533 !important;font-weight:700 !important;font-size:14.5px !important}
-td.td-gain-custom{color:#1a8c4e !important;font-weight:700 !important;font-size:14.5px !important}
+td.td-agence-custom{color:#c93a2a !important;font-weight:700 !important;font-size:14px !important}
+td.td-gain-custom{color:#15803d !important;font-weight:700 !important;font-size:14px !important}
 
 /* ── HOW IT WORKS ── */
 .sa-howitworks-grid{display:grid;grid-template-columns:1fr 1fr;gap:48px;max-width:1100px;margin:0 auto;align-items:start}
 .sa-steps{display:flex;flex-direction:column}
 .sa-step{display:flex;gap:14px;padding:15px 0;border-bottom:1px solid #ede8e0}
 .sa-step:last-child{border-bottom:none}
-.sa-step-num{width:32px;height:32px;border-radius:50%;background:#fff0ee;color:#E84533;display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:700;flex-shrink:0;border:1px solid #ffd6d0}
+.sa-step-num{width:32px;height:32px;border-radius:50%;background:#fff0ee;color:#c93a2a;display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:700;flex-shrink:0;border:1px solid #ffd6d0}
 .sa-step-text{padding-top:3px}
-.sa-step-title{font-size:14.5px;font-weight:600;color:#111;margin-bottom:3px}
-.sa-step-desc{font-size:14px;color:#777;line-height:1.55}
+.sa-step-title{font-size:14px;font-weight:600;color:#16181d;margin-bottom:3px}
+.sa-step-desc{font-size:14px;color:#5f646d;line-height:1.55}
 .sa-tabs{display:flex;gap:8px;justify-content:center;margin-bottom:2rem}
-.sa-tab{font-size:13.5px;font-weight:500;padding:8px 20px;border-radius:999px;cursor:pointer;border:1px solid #e0d8d0;color:#555;background:white;font-family:inherit}
-.sa-tab.active{background:#E84533;border-color:#E84533;color:white}
+.sa-tab{font-size:13px;font-weight:500;padding:8px 20px;border-radius:999px;cursor:pointer;border:1px solid #e0d8d0;color:#3a3e46;background:white;font-family:inherit}
+.sa-tab.active{background:#D93B29;border-color:#E84533;color:white}
 .sa-tab-content{display:none}
 .sa-tab-content.active{display:block}
 /* doc tags — white bg with stronger border so they pop on linen */
-.sa-doc-inline{background:white;border-radius:14px;padding:1.4rem 1.6rem;border:1px solid #e0d8d0;box-shadow:0 2px 10px rgba(0,0,0,0.05)}
-.sa-doc-inline-title{font-size:13.5px;font-weight:600;color:#111;margin-bottom:12px;display:flex;align-items:center;gap:7px}
-.sa-doc-inline-title i{color:#E84533;font-size:15.5px}
+.sa-doc-inline{background:white;border-radius:16px;padding:1.4rem 1.6rem;border:1px solid #e0d8d0;box-shadow:0 2px 10px rgba(0,0,0,0.05)}
+.sa-doc-inline-title{font-size:13px;font-weight:600;color:#16181d;margin-bottom:12px;display:flex;align-items:center;gap:7px}
+.sa-doc-inline-title i{color:#c93a2a;font-size:15px}
 .sa-doc-tags{display:flex;flex-wrap:wrap;gap:7px;margin-bottom:12px}
 /* tags now: white bg, red border, red text — clearly visible */
-.sa-doc-tag{background:#fff5f4;border:1px solid #ffc5bd;border-radius:7px;padding:6px 12px;font-size:13.5px;color:#c0392b;font-weight:500}
+.sa-doc-tag{background:#fff5f4;border:1px solid #ffd8d3;border-radius:6px;padding:6px 12px;font-size:13px;color:#b42318;font-weight:500}
 .sa-doc-reassure{font-size:13px;color:#5f646d;line-height:1.55;display:flex;gap:6px;align-items:flex-start;border-top:1px solid #f0ebe4;padding-top:11px}
-.sa-doc-reassure i{color:#E84533;font-size:14.5px;flex-shrink:0;margin-top:1px}
+.sa-doc-reassure i{color:#c93a2a;font-size:14px;flex-shrink:0;margin-top:1px}
 
 /* ── SAFETY ── */
 .sa-safety-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
-.sa-safety-card{border:1px solid #f0c9c0;border-left:4px solid #E84533;border-radius:12px;padding:1.5rem;background:#fffaf9;transition:all .15s}
+.sa-safety-card{border:1px solid #f0c9c0;border-left:4px solid #E84533;border-radius:10px;padding:1.5rem;background:#fffaf9;transition:all .15s}
 .sa-safety-card:hover{box-shadow:0 6px 20px rgba(232,69,51,0.1);transform:translateY(-2px)}
-.sa-safety-card i{font-size:19px;color:#E84533;margin-bottom:12px;display:block}
-.sa-safety-card-title{font-size:14px;font-weight:700;color:#111;margin-bottom:5px}
-.sa-safety-card-desc{font-size:13.5px;color:#777;line-height:1.6}
-.sa-safety-cta{display:inline-flex;align-items:center;gap:5px;font-size:13px;font-weight:700;color:#E84533;border:1.5px solid #E84533;padding:5px 12px;border-radius:999px;margin-top:12px;transition:background .15s;line-height:1}
+.sa-safety-card i{font-size:20px;color:#c93a2a;margin-bottom:12px;display:block}
+.sa-safety-card-title{font-size:14px;font-weight:700;color:#16181d;margin-bottom:5px}
+.sa-safety-card-desc{font-size:13px;color:#5f646d;line-height:1.6}
+.sa-safety-cta{display:inline-flex;align-items:center;gap:5px;font-size:13px;font-weight:700;color:#c93a2a;border:1.5px solid #E84533;padding:5px 12px;border-radius:999px;margin-top:12px;transition:background .15s;line-height:1}
 .sa-safety-cta i{line-height:1;display:inline-flex;align-items:center;margin:0}
 .sa-safety-card:hover .sa-safety-cta{background:#fff5f4}
 /* section wrapper — alert-style framing so importance reads immediately */
 .sa-safety-banner{
   display:flex;align-items:center;gap:14px;
   background:linear-gradient(135deg,#1c2e44,#0c1622);
-  border-radius:14px;padding:1.1rem 1.5rem;margin-bottom:1.75rem
+  border-radius:16px;padding:1.1rem 1.5rem;margin-bottom:1.75rem
 }
-.sa-safety-banner-icon{width:44px;height:44px;border-radius:11px;background:rgba(232,69,51,0.18);display:flex;align-items:center;justify-content:center;flex-shrink:0;border:1px solid rgba(232,69,51,0.3)}
-.sa-safety-banner-icon i{color:#ff7a68;font-size:18px}
-.sa-safety-banner-text{font-size:13.5px;color:rgba(255,255,255,0.7);line-height:1.5}
+.sa-safety-banner-icon{width:44px;height:44px;border-radius:10px;background:rgba(232,69,51,0.18);display:flex;align-items:center;justify-content:center;flex-shrink:0;border:1px solid rgba(232,69,51,0.3)}
+.sa-safety-banner-icon i{color:#ff7a68;font-size:20px}
+.sa-safety-banner-text{font-size:13px;color:rgba(255,255,255,0.7);line-height:1.5}
 .sa-safety-banner-text strong{color:white;font-weight:700}
 
 /* ── LISTINGS — mêmes cartes que la page Annonces, en carrousel (comme les
@@ -354,43 +354,43 @@ td.td-gain-custom{color:#1a8c4e !important;font-weight:700 !important;font-size:
 .sa-listings{display:flex;gap:18px;overflow-x:auto;padding:4px 0 6px;scroll-snap-type:x mandatory;cursor:grab;scrollbar-width:none;-ms-overflow-style:none}
 .sa-listings::-webkit-scrollbar{display:none}
 .sa-listings.dragging{cursor:grabbing;scroll-snap-type:none;user-select:none}
-.sa-card{flex:0 0 auto;width:330px;scroll-snap-align:start;border:1px solid #e8e8e8;border-radius:16px;overflow:hidden;cursor:pointer;transition:border-color .15s,box-shadow .15s,transform .15s;background:white}
+.sa-card{flex:0 0 auto;width:330px;scroll-snap-align:start;border:1px solid #e6e7ea;border-radius:16px;overflow:hidden;cursor:pointer;transition:border-color .15s,box-shadow .15s,transform .15s;background:white}
 .sa-card:hover{border-color:#E84533;box-shadow:0 8px 28px rgba(232,69,51,0.1);transform:translateY(-2px)}
-.sa-card-photos{position:relative;display:flex;gap:3px;flex-shrink:0;background:#eee;height:170px}
+.sa-card-photos{position:relative;display:flex;gap:3px;flex-shrink:0;background:#eeeff1;height:170px}
 .sa-card-photo-main{flex:1 1 66%;position:relative;background-size:cover;background-position:center;display:flex;align-items:center;justify-content:center;overflow:hidden}
 .sa-card-photo-solo{flex:1 1 100%}
 .sa-card-photo-side{flex:1 1 34%;display:flex;flex-direction:column;gap:3px}
 .sa-card-photo-side .thumb{flex:1;background-size:cover;background-position:center;background-color:#dfdfdf;min-height:0}
-.sa-card-noimg{font-size:25px;color:rgba(255,255,255,0.42)}
+.sa-card-noimg{font-size:24px;color:rgba(255,255,255,0.42)}
 .sa-card-badge{position:absolute;top:9px;left:9px;color:#fff;font-size:13px;font-weight:700;padding:4px 10px;border-radius:6px;z-index:2}
-.sa-card-badge.vente{background:#E84533}
+.sa-card-badge.vente{background:#D93B29}
 .sa-card-badge.location{background:#1e6abf}
 .sa-card-fav{position:absolute;top:9px;right:9px;background:rgba(255,255,255,0.92);border:none;border-radius:50%;width:31px;height:31px;display:flex;align-items:center;justify-content:center;cursor:pointer;z-index:2;box-shadow:0 1px 4px rgba(0,0,0,0.15)}
-.sa-card-fav i{font-size:15px;color:#767b84}
-.sa-card-fav:hover i,.sa-card-fav.active i{color:#E84533}
+.sa-card-fav i{font-size:15px;color:#5f646d}
+.sa-card-fav:hover i,.sa-card-fav.active i{color:#c93a2a}
 .sa-card-chiprow{position:absolute;bottom:9px;left:9px;display:flex;gap:5px;z-index:2}
-.sa-card-chip{font-size:13px;font-weight:700;color:#fff;padding:3px 8px;border-radius:5px;display:flex;align-items:center;gap:3px}
-.sa-card-chip.new{background:#1a8c4e}
-.sa-card-chip.boost{background:#E84533}
+.sa-card-chip{font-size:13px;font-weight:700;color:#fff;padding:3px 8px;border-radius:6px;display:flex;align-items:center;gap:3px}
+.sa-card-chip.new{background:#15803d}
+.sa-card-chip.boost{background:#D93B29}
 .sa-card-count{position:absolute;bottom:9px;right:9px;background:rgba(15,20,25,0.62);color:#fff;font-size:13px;font-weight:600;padding:3px 9px;border-radius:6px;display:flex;align-items:center;gap:4px;z-index:2}
 .sa-card-body{padding:13px 16px}
 .sa-card-pricerow{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
-.sa-card-price{font-size:16px;font-weight:700;color:#111;letter-spacing:-0.3px}
+.sa-card-price{font-size:16px;font-weight:700;color:#16181d;letter-spacing:-0.3px}
 .sa-card-pricem2{font-size:13px;color:#5f646d;font-weight:500}
-.sa-card-demo-tag{font-size:13px;font-weight:700;color:#5f646d;background:#f0f0f0;padding:2px 7px;border-radius:5px;text-transform:uppercase;letter-spacing:.03em}
-.sa-card-typeline{font-size:14px;color:#666;margin:3px 0 8px;font-weight:500}
-.sa-card-meta{display:flex;gap:11px;flex-wrap:wrap;font-size:13.5px;color:#555;margin-bottom:7px}
+.sa-card-demo-tag{font-size:13px;font-weight:700;color:#5f646d;background:#eeeff1;padding:2px 7px;border-radius:6px;text-transform:uppercase;letter-spacing:.03em}
+.sa-card-typeline{font-size:14px;color:#5f646d;margin:3px 0 8px;font-weight:500}
+.sa-card-meta{display:flex;gap:11px;flex-wrap:wrap;font-size:13px;color:#3a3e46;margin-bottom:7px}
 .sa-card-meta span{display:flex;align-items:center;gap:4px}
-.sa-card-meta i{color:#767b84;font-size:13.5px}
-.sa-card-address{font-size:13.5px;color:#5f646d;display:flex;align-items:center;gap:5px}
-.sa-card-address i{color:#E84533;font-size:13.5px;flex-shrink:0}
-.sa-card-foot{display:flex;align-items:center;justify-content:space-between;margin-top:11px;padding-top:10px;border-top:1px solid #f2f2f2;font-size:13px;color:#5f646d}
-.sa-card-seller{display:flex;align-items:center;gap:7px;color:#555;font-weight:600;min-width:0}
-.sa-card-seller-avatar{width:20px;height:20px;border-radius:50%;background:#fff0ee;color:#E84533;font-size:13px;font-weight:700;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.sa-card-meta i{color:#5f646d;font-size:13px}
+.sa-card-address{font-size:13px;color:#5f646d;display:flex;align-items:center;gap:5px}
+.sa-card-address i{color:#c93a2a;font-size:13px;flex-shrink:0}
+.sa-card-foot{display:flex;align-items:center;justify-content:space-between;margin-top:11px;padding-top:10px;border-top:1px solid #eeeff1;font-size:13px;color:#5f646d}
+.sa-card-seller{display:flex;align-items:center;gap:7px;color:#3a3e46;font-weight:600;min-width:0}
+.sa-card-seller-avatar{width:20px;height:20px;border-radius:50%;background:#fff0ee;color:#c93a2a;font-size:13px;font-weight:700;display:flex;align-items:center;justify-content:center;flex-shrink:0}
 .sa-card-date{display:flex;align-items:center;gap:4px;color:#5f646d;flex-shrink:0}
-.sa-card-date i{font-size:13.5px}
+.sa-card-date i{font-size:13px}
 .sa-listings-cta{text-align:center;margin-top:1.5rem}
-.sa-listings-link{font-size:14px;color:#E84533;font-weight:600;cursor:pointer;display:inline-flex;align-items:center;gap:5px;background:none;border:1.5px solid #E84533;font-family:inherit;padding:9px 22px;border-radius:999px}
+.sa-listings-link{font-size:14px;color:#c93a2a;font-weight:600;cursor:pointer;display:inline-flex;align-items:center;gap:5px;background:none;border:1.5px solid #E84533;font-family:inherit;padding:9px 22px;border-radius:999px}
 .sa-listings-link:hover{background:#fff5f4}
 
 /* ── PROS PREVIEW ── */
@@ -399,82 +399,82 @@ td.td-gain-custom{color:#1a8c4e !important;font-weight:700 !important;font-size:
 .sa-pros-grid{display:flex;gap:18px;overflow-x:auto;padding:4px 0 6px;scroll-snap-type:x mandatory;cursor:grab;scrollbar-width:none;-ms-overflow-style:none}
 .sa-pros-grid::-webkit-scrollbar{display:none}
 .sa-pros-grid.dragging{cursor:grabbing;scroll-snap-type:none;user-select:none}
-.sa-pro-card{flex:0 0 auto;width:240px;scroll-snap-align:start;border:1px solid #e8e8e8;border-radius:16px;padding:1.4rem 1.3rem;background:white;cursor:pointer;transition:border-color .15s,box-shadow .15s,transform .15s;text-align:center}
+.sa-pro-card{flex:0 0 auto;width:240px;scroll-snap-align:start;border:1px solid #e6e7ea;border-radius:16px;padding:1.4rem 1.3rem;background:white;cursor:pointer;transition:border-color .15s,box-shadow .15s,transform .15s;text-align:center}
 .sa-pro-card:hover{border-color:#E84533;box-shadow:0 6px 24px rgba(232,69,51,0.1);transform:translateY(-2px)}
-.sa-pro-avatar{width:54px;height:54px;border-radius:50%;margin:0 auto 12px;display:flex;align-items:center;justify-content:center;font-size:19px;color:white}
-.sa-pro-name{font-size:14px;font-weight:600;color:#111;margin-bottom:2px}
-.sa-pro-demo-badge{font-size:13px;font-weight:700;color:#5f646d;background:#f0f0f0;padding:2px 6px;border-radius:5px;text-transform:uppercase;letter-spacing:.03em;margin-left:4px;vertical-align:middle}
-.sa-pro-job{font-size:13px;color:#E84533;font-weight:600;margin-bottom:8px}
+.sa-pro-avatar{width:54px;height:54px;border-radius:50%;margin:0 auto 12px;display:flex;align-items:center;justify-content:center;font-size:20px;color:white}
+.sa-pro-name{font-size:14px;font-weight:600;color:#16181d;margin-bottom:2px}
+.sa-pro-demo-badge{font-size:13px;font-weight:700;color:#5f646d;background:#eeeff1;padding:2px 6px;border-radius:6px;text-transform:uppercase;letter-spacing:.03em;margin-left:4px;vertical-align:middle}
+.sa-pro-job{font-size:13px;color:#c93a2a;font-weight:600;margin-bottom:8px}
 .sa-pro-rating{display:flex;align-items:center;justify-content:center;gap:4px;font-size:13px;color:#5f646d;margin-bottom:6px}
-.sa-pro-rating i{color:#f5a623;font-size:13.5px}
+.sa-pro-rating i{color:#f5a623;font-size:13px}
 .sa-pro-loc{font-size:13px;color:#5f646d;display:flex;align-items:center;justify-content:center;gap:3px}
 .sa-pros-banner{
-  margin-top:2rem;border-radius:18px;padding:1.75rem 2rem;
+  margin-top:2rem;border-radius:16px;padding:1.75rem 2rem;
   background:linear-gradient(135deg,#1c2e44,#0c1622);
   display:grid;grid-template-columns:1fr auto auto;align-items:center;gap:28px
 }
-.sa-pros-banner-text h4{font-size:15.5px;font-weight:700;color:white;margin-bottom:6px}
-.sa-pros-banner-text p{font-size:14px;color:rgba(255,255,255,0.55);line-height:1.6}
+.sa-pros-banner-text h4{font-size:15px;font-weight:700;color:white;margin-bottom:6px}
+.sa-pros-banner-text p{font-size:14px;color:rgba(255,255,255,.68);line-height:1.6}
 .sa-pros-discount{
   display:flex;align-items:center;gap:16px;
   background:linear-gradient(135deg,#ff5c46,#d63b28);
-  border-radius:14px;padding:14px 24px;
+  border-radius:16px;padding:14px 24px;
   box-shadow:0 10px 28px rgba(232,69,51,0.4)
 }
 .sa-pros-discount-pct{flex-shrink:0;display:flex;flex-direction:column;align-items:flex-start}
 .sa-pros-discount-pct-num{font-weight:800;color:#fff;line-height:1;letter-spacing:-1px;font-size:28px;font-variant-numeric:tabular-nums}
-.sa-pros-discount-pct-num sup{font-size:15.5px;font-weight:700;margin-left:1px}
+.sa-pros-discount-pct-num sup{font-size:15px;font-weight:700;margin-left:1px}
 .sa-pros-discount-pct-label{font-size:13px;font-weight:700;color:rgba(255,255,255,0.85);text-transform:uppercase;letter-spacing:.05em;margin-top:2px}
 .sa-pros-discount-divider{width:1px;align-self:stretch;background:rgba(255,255,255,0.28);flex-shrink:0}
-.sa-pros-discount-text{font-size:13.5px;color:rgba(255,255,255,0.85);line-height:1.5;max-width:250px}
-.sa-pros-banner button{background:#fff;color:#E84533;border:1.5px solid #E84533;padding:11.5px 26px;border-radius:999px;font-size:14px;font-weight:700;cursor:pointer;font-family:inherit;white-space:nowrap;flex-shrink:0}
+.sa-pros-discount-text{font-size:13px;color:rgba(255,255,255,0.85);line-height:1.5;max-width:250px}
+.sa-pros-banner button{background:#fff;color:#c93a2a;border:1.5px solid #E84533;padding:11.5px 26px;border-radius:999px;font-size:14px;font-weight:700;cursor:pointer;font-family:inherit;white-space:nowrap;flex-shrink:0}
 .sa-pros-banner button:hover{background:#fff5f4}
 
 /* ── FAQ ── */
 .sa-faq{column-count:2;column-gap:40px}
-.sa-faq-item{border-bottom:1px solid #f0f0f0;padding:14px 0;break-inside:avoid}
+.sa-faq-item{border-bottom:1px solid #eeeff1;padding:14px 0;break-inside:avoid}
 .sa-faq-item:last-child{border-bottom:none}
-.sa-faq-q{display:flex;justify-content:space-between;align-items:center;cursor:pointer;font-size:14.5px;font-weight:500;color:#111}
-.sa-faq-q i{font-size:15.5px;color:#767b84;transition:transform .2s;flex-shrink:0;margin-left:10px}
-.sa-faq-q.open i{transform:rotate(180deg);color:#E84533}
-.sa-faq-a{font-size:14px;color:#777;line-height:1.65;margin-top:8px;display:none}
+.sa-faq-q{display:flex;justify-content:space-between;align-items:center;cursor:pointer;font-size:14px;font-weight:500;color:#16181d}
+.sa-faq-q i{font-size:15px;color:#5f646d;transition:transform .2s;flex-shrink:0;margin-left:10px}
+.sa-faq-q.open i{transform:rotate(180deg);color:#c93a2a}
+.sa-faq-a{font-size:14px;color:#5f646d;line-height:1.65;margin-top:8px;display:none}
 .sa-faq-a.open{display:block}
 
 /* ── FINAL CTA — real estate visual, matches hero skyline ── */
 .sa-final-cta-wrap{
-  border-radius:22px;overflow:hidden;position:relative;
+  border-radius:16px;overflow:hidden;position:relative;
   background:linear-gradient(150deg,#0c1622 0%,#1c2e44 60%,#0d2235 100%);
   padding:4rem 2rem;text-align:center
 }
 .sa-final-cta-skyline{position:absolute;bottom:0;left:0;right:0;width:100%;height:auto;pointer-events:none;z-index:0}
-.sa-final-cta-wrap h3{font-size:20.5px;font-weight:700;margin-bottom:9px;letter-spacing:-0.4px;color:white;position:relative;z-index:1}
-.sa-final-cta-wrap p{font-size:15px;color:rgba(255,255,255,0.5);margin-bottom:1.5rem;position:relative;z-index:1}
-.sa-final-cta-wrap button{background:#E84533;color:white;border:none;padding:13px 30px;border-radius:10px;font-size:15px;font-weight:600;cursor:pointer;font-family:inherit;position:relative;z-index:1}
+.sa-final-cta-wrap h3{font-size:20px;font-weight:700;margin-bottom:9px;letter-spacing:-0.4px;color:white;position:relative;z-index:1}
+.sa-final-cta-wrap p{font-size:15px;color:rgba(255,255,255,.68);margin-bottom:1.5rem;position:relative;z-index:1}
+.sa-final-cta-wrap button{background:#D93B29;color:white;border:none;padding:13px 30px;border-radius:10px;font-size:15px;font-weight:600;cursor:pointer;font-family:inherit;position:relative;z-index:1}
 .sa-final-cta-wrap button:hover{background:#c93a2a}
 .sa-statement{text-align:center;padding:3.2rem 0;max-width:640px;margin:0 auto}
-.sa-statement-eyebrow{font-size:13px;font-weight:700;color:#E84533;text-transform:uppercase;letter-spacing:.1em;margin-bottom:14px}
-.sa-statement h3{font-size:25px;font-weight:800;letter-spacing:-0.6px;color:#111;line-height:1.25;margin-bottom:10px}
+.sa-statement-eyebrow{font-size:13px;font-weight:700;color:#c93a2a;text-transform:uppercase;letter-spacing:.1em;margin-bottom:14px}
+.sa-statement h3{font-size:24px;font-weight:800;letter-spacing:-0.6px;color:#16181d;line-height:1.25;margin-bottom:10px}
 .sa-statement p{font-size:15px;color:#5f646d;line-height:1.6}
 
 /* ── FOOTER ── */
-.sa-footer-grid{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:32px;padding:2.5rem 0 2rem;border-top:1px solid #efefef}
-.sa-footer-col h4{font-size:13px;font-weight:700;color:#111;margin-bottom:12px;text-transform:uppercase;letter-spacing:.06em}
-.sa-footer-col a{display:block;font-size:14px;color:#999;text-decoration:none;margin-bottom:9px;cursor:pointer;background:none;border:none;font-family:inherit;padding:0;text-align:left}
-.sa-footer-col a:hover{color:#E84533}
+.sa-footer-grid{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:32px;padding:2.5rem 0 2rem;border-top:1px solid #eeeff1}
+.sa-footer-col h4{font-size:13px;font-weight:700;color:#16181d;margin-bottom:12px;text-transform:uppercase;letter-spacing:.06em}
+.sa-footer-col a{display:block;font-size:14px;color:#5f646d;text-decoration:none;margin-bottom:9px;cursor:pointer;background:none;border:none;font-family:inherit;padding:0;text-align:left}
+.sa-footer-col a:hover{color:#c93a2a}
 .sa-footer-brand{display:flex;align-items:center;gap:8px;margin-bottom:10px}
-.sa-footer-tagline{font-size:13.5px;color:#bbb;line-height:1.6;max-width:220px}
-.sa-footer-bottom{text-align:center;padding:1.25rem 0;font-size:13px;color:#ccc;border-top:1px solid #f5f5f5}
+.sa-footer-tagline{font-size:13px;color:#5f646d;line-height:1.6;max-width:220px}
+.sa-footer-bottom{text-align:center;padding:1.25rem 0;font-size:13px;color:#b9bdc5;border-top:1px solid #eeeff1}
 
 @media(max-width:980px){
   .sa-nav{padding:0 24px}
   .sa-nav-icon-btn .sa-nav-icon-label{display:none}
   .sa-hero{grid-template-columns:1fr;gap:36px;padding:3rem 24px 5rem;text-align:center}
-  .sa-hero h1{font-size:29px}
+  .sa-hero h1{font-size:28px}
   .sa-hero-stats{grid-template-columns:1fr}
   .sa-search-wrapper{padding:2rem 24px 0}
   .sa-home{padding:0 24px}
   .sa-trust-bar-inner{flex-wrap:wrap;padding:0 24px}
-  .sa-trust-item{flex:0 0 50%;border-right:none;border-bottom:1px solid #ebebeb;padding:10px 0}
+  .sa-trust-item{flex:0 0 50%;border-right:none;border-bottom:1px solid #e6e7ea;padding:10px 0}
   .sa-savings-layout,.sa-howitworks-grid{grid-template-columns:1fr}
   .sa-listings{grid-template-columns:1fr 1fr}
   .sa-safety-grid{grid-template-columns:1fr 1fr}
@@ -486,14 +486,14 @@ td.td-gain-custom{color:#1a8c4e !important;font-weight:700 !important;font-size:
 }
 @media(max-width:640px){
   .sa-home{padding:0 16px}
-  .sa-hero h1{font-size:23.5px}
+  .sa-hero h1{font-size:24px}
   .sa-cta-grid,.sa-compare,.sa-safety-grid,.sa-listings{grid-template-columns:1fr}
   .sa-search-box{flex-direction:column}
-  .sa-search-select-wrap{border-right:none;border-bottom:1px solid #ebebeb}
+  .sa-search-select-wrap{border-right:none;border-bottom:1px solid #e6e7ea}
   .sa-search-btn{padding:12px;justify-content:center}
 }
 </style>
-<link rel="stylesheet" href="sa-mobile.css?v=5">
+<link rel="stylesheet" href="sa-mobile.css?v=6">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -905,7 +905,7 @@ td.td-gain-custom{color:#1a8c4e !important;font-weight:700 !important;font-size:
   <div class="sa-faq">
     <div class="sa-faq-item"><div class="sa-faq-q" onclick="toggleFaq(this)">Comment fonctionne SansAgents concrètement ? <i class="ti ti-chevron-down"></i></div><div class="sa-faq-a">Vous déposez une annonce en 7 étapes (type de bien, caractéristiques, photos, prix, documents, contact, récapitulatif), et les acheteurs ou locataires intéressés vous contactent directement, sans intermédiaire. Vous gérez vous-même les visites, la négociation et la conclusion de la transaction.</div></div>
     <div class="sa-faq-item"><div class="sa-faq-q" onclick="toggleFaq(this)">Les agences peuvent-elles publier sur SansAgents ? <i class="ti ti-chevron-down"></i></div><div class="sa-faq-a">Non. Seuls les particuliers non professionnels peuvent publier une annonce. Toute annonce d'agence est supprimée et peut faire l'objet de poursuites judiciaires conformément aux CGU.</div></div>
-    <div class="sa-faq-item"><div class="sa-faq-q" onclick="toggleFaq(this)">Comment estimer le prix de vente de mon bien ? <i class="ti ti-chevron-down"></i></div><div class="sa-faq-a">Croisez les ventes récentes de votre secteur (DVF Étalab, notaires de France) avec des biens comparables, puis ajustez selon l'état de votre bien. <a href="estimer-son-bien" style="color:#E84533;font-weight:600">Voir la méthode complète et les outils gratuits</a>.</div></div>
+    <div class="sa-faq-item"><div class="sa-faq-q" onclick="toggleFaq(this)">Comment estimer le prix de vente de mon bien ? <i class="ti ti-chevron-down"></i></div><div class="sa-faq-a">Croisez les ventes récentes de votre secteur (DVF Étalab, notaires de France) avec des biens comparables, puis ajustez selon l'état de votre bien. <a href="estimer-son-bien" style="color:#c93a2a;font-weight:600">Voir la méthode complète et les outils gratuits</a>.</div></div>
     <div class="sa-faq-item"><div class="sa-faq-q" onclick="toggleFaq(this)">Combien ça coûte exactement ? <i class="ti ti-chevron-down"></i></div><div class="sa-faq-a" id="faqCostAnswer">La publication est toujours gratuite. En cas de vente conclue, SansAgents perçoit 1% du prix de vente. Aucune commission pour une location, quelle que soit sa durée.</div></div>
     <div class="sa-faq-item"><div class="sa-faq-q" onclick="toggleFaq(this)">Quand dois-je payer la commission ? <i class="ti ti-chevron-down"></i></div><div class="sa-faq-a">Uniquement au moment où la vente est effectivement conclue chez le notaire, jamais avant. Si votre bien ne se vend pas, vous ne payez rien.</div></div>
     <div class="sa-faq-item"><div class="sa-faq-q" onclick="toggleFaq(this)">Comment savoir quels documents sont obligatoires ? <i class="ti ti-chevron-down"></i></div><div class="sa-faq-a">La plateforme génère automatiquement la liste exacte des documents requis selon le type de bien, la transaction et le bail, avec une explication en clair pour chaque document.</div></div>
@@ -968,55 +968,55 @@ td.td-gain-custom{color:#1a8c4e !important;font-weight:700 !important;font-size:
 </div><!-- close sa-home -->
 
 <!-- ── FOOTER ── -->
-<footer style="background:#111;color:#aaa;padding:0">
+<footer style="background:#111;color:#a9aeb7;padding:0">
   <div style="max-width:1560px;margin:0 auto;padding:36px 40px 24px">
     <div style="display:flex;align-items:center;gap:10px;margin-bottom:14px">
-      <div style="background:#E84533;border-radius:8px;width:32px;height:32px;display:flex;align-items:center;justify-content:center;flex-shrink:0">
-        <i class="ti ti-key" style="color:white;font-size:15.5px"></i>
+      <div style="background:#D93B29;border-radius:10px;width:32px;height:32px;display:flex;align-items:center;justify-content:center;flex-shrink:0">
+        <i class="ti ti-key" style="color:white;font-size:15px"></i>
       </div>
-      <div style="font-size:16px;font-weight:700;color:white;letter-spacing:-0.3px">Sans<span style="color:#E84533">Agents</span></div>
+      <div style="font-size:16px;font-weight:700;color:white;letter-spacing:-0.3px">Sans<span style="color:#ff7a68">Agents</span></div>
     </div>
-    <p style="font-size:14px;line-height:1.6;color:#5f646d;margin-bottom:28px;max-width:340px">L'immobilier entre particuliers — vendez, achetez ou louez sans agence et sans frais cachés.</p>
+    <p style="font-size:14px;line-height:1.6;color:#a9aeb7;margin-bottom:28px;max-width:340px">L'immobilier entre particuliers — vendez, achetez ou louez sans agence et sans frais cachés.</p>
     <div style="display:grid;grid-template-columns:repeat(5,1fr);gap:24px 16px;margin-bottom:28px">
       <div>
         <div style="font-size:13px;font-weight:700;color:white;text-transform:uppercase;letter-spacing:0.6px;margin-bottom:12px">Annonces</div>
-        <a onclick="window.location.href='annonces?transaction=vente'" style="display:block;font-size:14px;color:#5f646d;text-decoration:none;margin-bottom:8px;cursor:pointer">Acheter</a>
-        <a onclick="window.location.href='annonces?transaction=location'" style="display:block;font-size:14px;color:#5f646d;text-decoration:none;margin-bottom:8px;cursor:pointer">Louer</a>
-        <a onclick="window.location.href='guides?type=acheteur'" style="display:block;font-size:14px;color:#5f646d;text-decoration:none;margin-bottom:8px;cursor:pointer">Guide acheteur</a>
-        <a onclick="window.location.href='acheteur'" style="display:block;font-size:14px;color:#5f646d;text-decoration:none;cursor:pointer">Documents acheteur</a>
+        <a onclick="window.location.href='annonces?transaction=vente'" style="display:block;font-size:14px;color:#a9aeb7;text-decoration:none;margin-bottom:8px;cursor:pointer">Acheter</a>
+        <a onclick="window.location.href='annonces?transaction=location'" style="display:block;font-size:14px;color:#a9aeb7;text-decoration:none;margin-bottom:8px;cursor:pointer">Louer</a>
+        <a onclick="window.location.href='guides?type=acheteur'" style="display:block;font-size:14px;color:#a9aeb7;text-decoration:none;margin-bottom:8px;cursor:pointer">Guide acheteur</a>
+        <a onclick="window.location.href='acheteur'" style="display:block;font-size:14px;color:#a9aeb7;text-decoration:none;cursor:pointer">Documents acheteur</a>
       </div>
       <div>
         <div style="font-size:13px;font-weight:700;color:white;text-transform:uppercase;letter-spacing:0.6px;margin-bottom:12px">Propriétaires</div>
-        <a onclick="window.location.href='guides?type=vendeur'" style="display:block;font-size:14px;color:#5f646d;text-decoration:none;margin-bottom:8px;cursor:pointer">Guide vendeur</a>
-        <a onclick="window.location.href='guides?type=loueur'" style="display:block;font-size:14px;color:#5f646d;text-decoration:none;margin-bottom:8px;cursor:pointer">Guide loueur</a>
-        <a onclick="window.location.href='estimer-son-bien'" style="display:block;font-size:14px;color:#5f646d;text-decoration:none;margin-bottom:8px;cursor:pointer">Estimer son bien</a>
-        <a href="dpe-2027" style="display:block;font-size:14px;color:#5f646d;text-decoration:none;margin-bottom:8px;cursor:pointer">DPE 2027 : nouvelle étiquette</a>
-        <a onclick="window.location.href='vendeur'" style="display:block;font-size:14px;color:#5f646d;text-decoration:none;margin-bottom:8px;cursor:pointer">Documents vendeur</a>
-        <a onclick="window.location.href='deposer'" style="display:block;font-size:14px;color:#5f646d;text-decoration:none;cursor:pointer">Déposer une annonce</a>
+        <a onclick="window.location.href='guides?type=vendeur'" style="display:block;font-size:14px;color:#a9aeb7;text-decoration:none;margin-bottom:8px;cursor:pointer">Guide vendeur</a>
+        <a onclick="window.location.href='guides?type=loueur'" style="display:block;font-size:14px;color:#a9aeb7;text-decoration:none;margin-bottom:8px;cursor:pointer">Guide loueur</a>
+        <a onclick="window.location.href='estimer-son-bien'" style="display:block;font-size:14px;color:#a9aeb7;text-decoration:none;margin-bottom:8px;cursor:pointer">Estimer son bien</a>
+        <a href="dpe-2027" style="display:block;font-size:14px;color:#a9aeb7;text-decoration:none;margin-bottom:8px;cursor:pointer">DPE 2027 : nouvelle étiquette</a>
+        <a onclick="window.location.href='vendeur'" style="display:block;font-size:14px;color:#a9aeb7;text-decoration:none;margin-bottom:8px;cursor:pointer">Documents vendeur</a>
+        <a onclick="window.location.href='deposer'" style="display:block;font-size:14px;color:#a9aeb7;text-decoration:none;cursor:pointer">Déposer une annonce</a>
       </div>
       <div>
         <div style="font-size:13px;font-weight:700;color:white;text-transform:uppercase;letter-spacing:0.6px;margin-bottom:12px">Professionnels</div>
-        <a onclick="window.location.href='professionnels'" style="display:block;font-size:14px;color:#5f646d;text-decoration:none;margin-bottom:8px;cursor:pointer">Trouver un pro</a>
-        <a onclick="window.location.href='professionnels#rejoindre'" style="display:block;font-size:14px;color:#5f646d;text-decoration:none;cursor:pointer">Rejoindre le réseau</a>
+        <a onclick="window.location.href='professionnels'" style="display:block;font-size:14px;color:#a9aeb7;text-decoration:none;margin-bottom:8px;cursor:pointer">Trouver un pro</a>
+        <a onclick="window.location.href='professionnels#rejoindre'" style="display:block;font-size:14px;color:#a9aeb7;text-decoration:none;cursor:pointer">Rejoindre le réseau</a>
       </div>
       <div>
         <div style="font-size:13px;font-weight:700;color:white;text-transform:uppercase;letter-spacing:0.6px;margin-bottom:12px">Mon compte</div>
-        <a onclick="window.location.href='profil'" style="display:block;font-size:14px;color:#5f646d;text-decoration:none;margin-bottom:8px;cursor:pointer">Mon profil</a>
-        <a onclick="window.location.href='messages'" style="display:block;font-size:14px;color:#5f646d;text-decoration:none;margin-bottom:8px;cursor:pointer">Messages</a>
-        <a onclick="window.location.href='mes-annonces'" style="display:block;font-size:14px;color:#5f646d;text-decoration:none;margin-bottom:8px;cursor:pointer">Mes annonces</a>
-        <a onclick="window.location.href='favoris'" style="display:block;font-size:14px;color:#5f646d;text-decoration:none;margin-bottom:8px;cursor:pointer">Mes favoris</a>
-        <a onclick="window.location.href='documents'" style="display:block;font-size:14px;color:#5f646d;text-decoration:none;cursor:pointer">Mes documents</a>
+        <a onclick="window.location.href='profil'" style="display:block;font-size:14px;color:#a9aeb7;text-decoration:none;margin-bottom:8px;cursor:pointer">Mon profil</a>
+        <a onclick="window.location.href='messages'" style="display:block;font-size:14px;color:#a9aeb7;text-decoration:none;margin-bottom:8px;cursor:pointer">Messages</a>
+        <a onclick="window.location.href='mes-annonces'" style="display:block;font-size:14px;color:#a9aeb7;text-decoration:none;margin-bottom:8px;cursor:pointer">Mes annonces</a>
+        <a onclick="window.location.href='favoris'" style="display:block;font-size:14px;color:#a9aeb7;text-decoration:none;margin-bottom:8px;cursor:pointer">Mes favoris</a>
+        <a onclick="window.location.href='documents'" style="display:block;font-size:14px;color:#a9aeb7;text-decoration:none;cursor:pointer">Mes documents</a>
       </div>
       <div>
         <div style="font-size:13px;font-weight:700;color:white;text-transform:uppercase;letter-spacing:0.6px;margin-bottom:12px">Légal</div>
-        <a onclick="window.location.href='a-propos'" style="display:block;font-size:14px;color:#5f646d;text-decoration:none;margin-bottom:8px;cursor:pointer">À propos</a>
-        <a onclick="window.location.href='cgu'" style="display:block;font-size:14px;color:#5f646d;text-decoration:none;margin-bottom:8px;cursor:pointer">CGU</a>
-        <a onclick="window.location.href='confidentialite'" style="display:block;font-size:14px;color:#5f646d;text-decoration:none;margin-bottom:8px;cursor:pointer">Confidentialité</a>
-        <a onclick="window.location.href='mentions-legales'" style="display:block;font-size:14px;color:#5f646d;text-decoration:none;margin-bottom:8px;cursor:pointer">Mentions légales</a>
-        <a onclick="window.location.href='contact'" style="display:block;font-size:14px;color:#5f646d;text-decoration:none;cursor:pointer">Contact</a>
+        <a onclick="window.location.href='a-propos'" style="display:block;font-size:14px;color:#a9aeb7;text-decoration:none;margin-bottom:8px;cursor:pointer">À propos</a>
+        <a onclick="window.location.href='cgu'" style="display:block;font-size:14px;color:#a9aeb7;text-decoration:none;margin-bottom:8px;cursor:pointer">CGU</a>
+        <a onclick="window.location.href='confidentialite'" style="display:block;font-size:14px;color:#a9aeb7;text-decoration:none;margin-bottom:8px;cursor:pointer">Confidentialité</a>
+        <a onclick="window.location.href='mentions-legales'" style="display:block;font-size:14px;color:#a9aeb7;text-decoration:none;margin-bottom:8px;cursor:pointer">Mentions légales</a>
+        <a onclick="window.location.href='contact'" style="display:block;font-size:14px;color:#a9aeb7;text-decoration:none;cursor:pointer">Contact</a>
       </div>
     </div>
-    <div style="border-top:1px solid #2a2a2a;padding-top:16px;font-size:13px;color:#555">© 2026 SansAgents — L'immobilier entre particuliers</div>
+    <div style="border-top:1px solid #2a2a2a;padding-top:16px;font-size:13px;color:#a9aeb7">© 2026 SansAgents — L'immobilier entre particuliers</div>
   </div>
 </footer>
 
@@ -1142,7 +1142,7 @@ function renderHomeListings(listings) {
     })
     .slice(0, 6);
   if (!recent.length) {
-    el.innerHTML = '<p style="color:#5f646d;font-size:14.5px;grid-column:1/-1;text-align:center;padding:2rem 0">Aucune annonce pour le moment.</p>';
+    el.innerHTML = '<p style="color:#5f646d;font-size:14px;grid-column:1/-1;text-align:center;padding:2rem 0">Aucune annonce pour le moment.</p>';
     return;
   }
   const cards = [];

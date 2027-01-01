@@ -8,14 +8,14 @@
 <link rel="icon" type="image/svg+xml" href="../favicon.svg">
 <meta name="theme-color" content="#E84533">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.19.0/dist/tabler-icons.min.css" media="print" onload="this.media='all'"><noscript><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.19.0/dist/tabler-icons.min.css"></noscript>
-<link rel="stylesheet" href="m.css?v=3">
+<link rel="stylesheet" href="m.css?v=4">
 <style>
 .savings-banner {
   background: linear-gradient(135deg, #0c1622, #1c2e44);
-  border-radius: 12px; padding: 16px; margin-top: 12px; text-align: center;
+  border-radius: 10px; padding: 16px; margin-top: 12px; text-align: center;
 }
-.savings-banner .lbl { font-size: 13px; color: rgba(255,255,255,0.55); margin-bottom: 6px; }
-.savings-banner .amt { font-size: 20.5px; font-weight: 800; color: white; letter-spacing: -0.5px; }
+.savings-banner .lbl { font-size: 13px; color:rgba(255,255,255,.68); margin-bottom: 6px; }
+.savings-banner .amt { font-size: 20px; font-weight: 800; color: white; letter-spacing: -0.5px; }
 .savings-banner .amt em { color: #4ade80; font-style: normal; }
 
 /* Même carte "Nos chiffres" que la version ordinateur : dégradé bleu
@@ -33,22 +33,22 @@
 .m-counter-bar.single { display: flex; justify-content: center; }
 .m-counter-eyebrow {
   position: absolute; top: -10px; left: 50%; transform: translateX(-50%);
-  background: var(--red); color: white; font-size: 11px; font-weight: 700;
+  background: var(--red); color: white; font-size: 12px; font-weight: 700;
   text-transform: uppercase; letter-spacing: .07em; padding: 4px 12px; border-radius: 999px;
   white-space: nowrap; box-shadow: 0 3px 10px rgba(232,69,51,0.35);
 }
 .m-counter-item { display: flex; flex-direction: column; align-items: center; gap: 8px; justify-self: center; text-align: center; }
 .m-counter-item-top { display: flex; align-items: center; gap: 10px; }
-.m-counter-icon { width: 38px; height: 38px; border-radius: 11px; background: rgba(232,69,51,0.18); border: 1px solid rgba(232,69,51,0.3); display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+.m-counter-icon { width: 38px; height: 38px; border-radius: 10px; background: rgba(232,69,51,0.18); border: 1px solid rgba(232,69,51,0.3); display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
 .m-counter-icon i { font-size: 16px; color: #ff7a68; }
-.m-counter-num { font-size: 21.5px; font-weight: 700; color: white; line-height: 1; letter-spacing: -0.3px; font-variant-numeric: tabular-nums; }
+.m-counter-num { font-size: 24px; font-weight: 700; color: white; line-height: 1; letter-spacing: -0.3px; font-variant-numeric: tabular-nums; }
 .m-counter-label { font-size: 13px; color: rgba(255,255,255,0.68); line-height: 1.3; max-width: 150px; }
 .m-counter-sep { width: 1px; align-self: stretch; background: rgba(255,255,255,0.1); }
 
-.m-offert-badge { display: inline-flex; align-items: center; background: rgba(74,222,128,0.15); color: #4ade80; font-size: 11.5px; font-weight: 700; padding: 2px 8px; border-radius: 999px; vertical-align: middle; margin-left: 5px; text-transform: uppercase; letter-spacing: .03em; }
+.m-offert-badge { display: inline-flex; align-items: center; background: rgba(74,222,128,0.15); color: #4ade80; font-size: 12px; font-weight: 700; padding: 2px 8px; border-radius: 999px; vertical-align: middle; margin-left: 5px; text-transform: uppercase; letter-spacing: .03em; }
 
-.m-announce-bar { background: var(--red); color: white; text-align: center; font-size: 13.5px; font-weight: 600; padding: 9px 14px; line-height: 1.4; }
-.m-announce-bar i { margin-right: 6px; font-size: 14.5px; vertical-align: -1px; }
+.m-announce-bar { background: var(--red); color: white; text-align: center; font-size: 13px; font-weight: 600; padding: 9px 14px; line-height: 1.4; }
+.m-announce-bar i { margin-right: 6px; font-size: 14px; vertical-align: -1px; }
 .m-announce-bar strong { font-weight: 800; }
 
 .m-section-header { display: flex; align-items: baseline; justify-content: space-between; margin-bottom: 14px; }
@@ -58,11 +58,11 @@
 .m-faq-item { border-bottom: 1px solid var(--border); }
 .m-faq-q {
   display: flex; justify-content: space-between; align-items: center;
-  padding: 14px 0; cursor: pointer; font-size: 14.5px; font-weight: 600; color: var(--text);
+  padding: 14px 0; cursor: pointer; font-size: 14px; font-weight: 600; color: var(--text);
   gap: 10px;
 }
-.m-faq-q i { font-size: 16px; color:#767b84; transition: transform .2s; flex-shrink: 0; }
-.m-faq-q.open i { transform: rotate(180deg); color: var(--red); }
+.m-faq-q i { font-size: 16px; color:#5f646d; transition: transform .2s; flex-shrink: 0; }
+.m-faq-q.open i { transform: rotate(180deg); color:var(--red-dark,#c93a2a); }
 .m-faq-a { font-size: 14px; color: var(--text2); line-height: 1.65; padding-bottom: 14px; display: none; }
 .m-faq-a.open { display: block; }
 
@@ -71,78 +71,78 @@
   background: #fffaf9; border: 1px solid #f0c9c0; border-left: 4px solid var(--red);
   border-radius: 10px; padding: 14px; margin-bottom: 10px;
 }
-.m-safety-card-stacked i { font-size: 18.5px; color: var(--red); flex-shrink: 0; margin-top: 1px; }
-.m-safety-card-stacked-title { font-size: 14.5px; font-weight: 700; color: var(--text); margin-bottom: 4px; }
-.m-safety-card-stacked-desc { font-size: 13.5px; color: var(--text2); line-height: 1.6; }
-.m-safety-cta { display: inline-flex; align-items: center; gap: 5px; font-size: 12.5px; font-weight: 700; color: var(--red); border: 1.5px solid var(--red); padding: 5px 12px; border-radius: 999px; margin-top: 10px; line-height: 1; }
+.m-safety-card-stacked i { font-size: 20px; color:var(--red-dark,#c93a2a); flex-shrink: 0; margin-top: 1px; }
+.m-safety-card-stacked-title { font-size: 14px; font-weight: 700; color: var(--text); margin-bottom: 4px; }
+.m-safety-card-stacked-desc { font-size: 13px; color: var(--text2); line-height: 1.6; }
+.m-safety-cta { display: inline-flex; align-items: center; gap: 5px; font-size: 13px; font-weight: 700; color:var(--red-dark,#c93a2a); border: 1.5px solid var(--red); padding: 5px 12px; border-radius: 999px; margin-top: 10px; line-height: 1; }
 .m-safety-cta i { line-height: 1; display: inline-flex; align-items: center; }
 
 .m-safety-alert {
   display: flex; align-items: flex-start; gap: 12px;
   background: linear-gradient(135deg, #1c2e44, #0c1622);
-  border-radius: 12px; padding: 14px 16px; margin-bottom: 18px;
+  border-radius: 10px; padding: 14px 16px; margin-bottom: 18px;
 }
 .m-safety-alert-icon { width: 40px; height: 40px; border-radius: 10px; background: rgba(232,69,51,0.18); border: 1px solid rgba(232,69,51,0.3); display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
-.m-safety-alert-icon i { color: #ff7a68; font-size: 18.5px; }
+.m-safety-alert-icon i { color: #ff7a68; font-size: 20px; }
 .m-safety-alert-text { font-size: 14px; color: rgba(255,255,255,0.7); line-height: 1.5; }
 .m-safety-alert-text strong { color: white; }
 
 .m-promo-banner {
   display: flex; align-items: center; gap: 12px;
   background: linear-gradient(135deg, #1c2e44, #0c1622);
-  border-radius: 12px; padding: 14px 16px; margin: 14px 0;
+  border-radius: 10px; padding: 14px 16px; margin: 14px 0;
 }
 .m-promo-code-box {
   display: flex; align-items: center; gap: 10px;
   background: rgba(232,69,51,0.15); border: 1px solid rgba(232,69,51,0.3);
   border-radius: 10px; padding: 10px 14px; flex-shrink: 0;
 }
-.m-promo-code-box i { color: #ff7a68; font-size: 16.5px; flex-shrink: 0; }
+.m-promo-code-box i { color: #ff7a68; font-size: 17px; flex-shrink: 0; }
 .m-promo-code-text strong { color: #ff9a8c; font-size: 15px; font-weight: 800; display: block; margin-bottom: 2px; }
-.m-promo-code-text span { font-size: 12.5px; color: rgba(255,255,255,0.6); line-height: 1.4; display: block; }
+.m-promo-code-text span { font-size: 13px; color: rgba(255,255,255,0.6); line-height: 1.4; display: block; }
 
 .m-pro-card-home {
-  flex-shrink: 0; width: 58vw; max-width: 225px; border: 1px solid var(--border); border-radius: 14px;
+  flex-shrink: 0; width: 58vw; max-width: 225px; border: 1px solid var(--border); border-radius: 16px;
   padding: 16px 12px; background: white; cursor: pointer; text-align: center;
 }
-.m-pro-card-home:active { background: #fafafa; }
-.m-pro-card-avatar { width: 50px; height: 50px; border-radius: 50%; margin: 0 auto 10px; display: flex; align-items: center; justify-content: center; font-size: 18.5px; color: white; font-weight: 700; }
-.m-pro-card-name { font-size: 14.5px; font-weight: 700; color: var(--text); margin-bottom: 2px; }
-.m-pro-card-job { font-size: 12.5px; color: var(--red); font-weight: 600; margin-bottom: 6px; }
-.m-pro-card-rating { font-size: 12.5px; color:#5f646d; display: flex; align-items: center; justify-content: center; gap: 3px; margin-bottom: 4px; }
-.m-pro-card-rating i { color: #f5a623; font-size: 13.5px; }
-.m-pro-card-loc { font-size: 12.5px; color:#5f646d; display: flex; align-items: center; justify-content: center; gap: 3px; }
+.m-pro-card-home:active { background: #f6f7f9; }
+.m-pro-card-avatar { width: 50px; height: 50px; border-radius: 50%; margin: 0 auto 10px; display: flex; align-items: center; justify-content: center; font-size: 20px; color: white; font-weight: 700; }
+.m-pro-card-name { font-size: 14px; font-weight: 700; color: var(--text); margin-bottom: 2px; }
+.m-pro-card-job { font-size: 13px; color:var(--red-dark,#c93a2a); font-weight: 600; margin-bottom: 6px; }
+.m-pro-card-rating { font-size: 13px; color:#5f646d; display: flex; align-items: center; justify-content: center; gap: 3px; margin-bottom: 4px; }
+.m-pro-card-rating i { color: #f5a623; font-size: 13px; }
+.m-pro-card-loc { font-size: 13px; color:#5f646d; display: flex; align-items: center; justify-content: center; gap: 3px; }
 
 .m-cta-section {
   background: linear-gradient(135deg, #E84533 0%, #c0271a 100%);
   padding: 44px var(--pad) 52px; text-align: center;
 }
-.m-cta-section h3 { font-size: 20.5px; font-weight: 800; color: white; letter-spacing: -0.5px; margin-bottom: 10px; line-height: 1.3; }
-.m-cta-section p { font-size: 14.5px; color: rgba(255,255,255,0.82); margin-bottom: 22px; line-height: 1.55; }
+.m-cta-section h3 { font-size: 20px; font-weight: 800; color: white; letter-spacing: -0.5px; margin-bottom: 10px; line-height: 1.3; }
+.m-cta-section p { font-size: 14px; color: rgba(255,255,255,0.82); margin-bottom: 22px; line-height: 1.55; }
 
 /* Cartes "annonces récentes" : même visuel que la page Annonces (vendeur + ancienneté) */
 .m-home-listing-card { width: 78vw; max-width: 280px; }
-.m-home-listing-foot { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin: 10px 12px 12px; padding-top: 10px; border-top: 1px solid var(--bg); font-size: 12.5px; color: var(--text3); }
+.m-home-listing-foot { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin: 10px 12px 12px; padding-top: 10px; border-top: 1px solid var(--bg); font-size: 13px; color: var(--text3); }
 .m-home-listing-seller { display: flex; align-items: center; gap: 6px; color: var(--text2); font-weight: 600; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.m-home-listing-seller-avatar { width: 18px; height: 18px; border-radius: 50%; background: var(--red-light); color: var(--red); font-size: 10.5px; font-weight: 700; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+.m-home-listing-seller-avatar { width: 18px; height: 18px; border-radius: 50%; background: var(--red-light); color:var(--red-dark,#c93a2a); font-size: 12px; font-weight: 700; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
 .m-home-listing-date { display: flex; align-items: center; gap: 4px; flex-shrink: 0; }
-.m-home-listing-date i { font-size: 12.5px; }
+.m-home-listing-date i { font-size: 13px; }
 
 /* Footer */
 .m-ftr{background:linear-gradient(180deg,#0c1117 0%,#090c11 100%);color:#8a94a3}
 .m-ftr-top{padding:28px var(--pad) 22px;display:flex;align-items:center;gap:12px}
-.m-ftr-logo{width:34px;height:34px;background:var(--red);border-radius:9px;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.m-ftr-logo{width:34px;height:34px;background:var(--red);border-radius:10px;display:flex;align-items:center;justify-content:center;flex-shrink:0}
 .m-ftr-logo i{color:white;font-size:15px}
 .m-ftr-brand{font-size:16px;font-weight:800;color:white;letter-spacing:-.3px}
-.m-ftr-brand span{color:var(--red)}
+.m-ftr-brand span{color:var(--red-dark,#c93a2a)}
 .m-ftr-tagline{font-size:13px;color:#5a6474;margin-top:2px}
 .m-ftr-cols{padding:6px var(--pad) 20px;border-top:1px solid rgba(255,255,255,.06);display:grid;grid-template-columns:1fr 1fr;gap:24px 16px}
-.m-ftr-col-title{display:flex;align-items:center;gap:7px;font-size:12.5px;font-weight:700;color:#fff;text-transform:uppercase;letter-spacing:.06em;margin-bottom:8px}
-.m-ftr-col-title i{color:var(--red);font-size:14.5px}
-.m-ftr-cols a{display:block;font-size:14.5px;color:#8a94a3;text-decoration:none;padding:7px 0}
+.m-ftr-col-title{display:flex;align-items:center;gap:7px;font-size:13px;font-weight:700;color:#fff;text-transform:uppercase;letter-spacing:.06em;margin-bottom:8px}
+.m-ftr-col-title i{color:var(--red-dark,#c93a2a);font-size:14px}
+.m-ftr-cols a{display:block;font-size:14px;color:#8a94a3;text-decoration:none;padding:7px 0}
 .m-ftr-cols a:active{color:white}
 .m-ftr-legal{padding:18px var(--pad);border-top:1px solid rgba(255,255,255,.06);display:grid;grid-template-columns:1fr 1fr;gap:8px}
-.m-ftr-legal a{font-size:13.5px;color:#8a94a3;text-decoration:none;padding:9px 12px;background:rgba(255,255,255,.05);border-radius:9px;text-align:center}
+.m-ftr-legal a{font-size:13px;color:#8a94a3;text-decoration:none;padding:9px 12px;background:rgba(255,255,255,.05);border-radius:10px;text-align:center}
 .m-ftr-legal a:active{background:rgba(255,255,255,.1);color:#fff}
 .m-ftr-legal a:last-child:nth-child(odd){grid-column:1/-1}
 .m-ftr-bottom{padding:16px var(--pad) 24px;text-align:center;font-size:13px;color:#4a5568;border-top:1px solid rgba(255,255,255,.05)}
@@ -264,12 +264,12 @@
     <button class="m-search-btn" onclick="goSearch()"><i class="ti ti-search"></i> Rechercher</button>
   </div>
   <div style="display:flex;gap:6px;overflow-x:auto;margin-top:10px;scrollbar-width:none;padding-bottom:2px">
-    <span style="font-size:12.5px;color:var(--text3);flex-shrink:0;line-height:28px">Populaire :</span>
-    <button onclick="quickSearch('Paris')" style="flex-shrink:0;padding:4px 12px;border:1.5px solid var(--border);border-radius:999px;font-size:13.5px;font-weight:600;color:var(--text2);background:white;font-family:inherit">Paris</button>
-    <button onclick="quickSearch('Lyon')" style="flex-shrink:0;padding:4px 12px;border:1.5px solid var(--border);border-radius:999px;font-size:13.5px;font-weight:600;color:var(--text2);background:white;font-family:inherit">Lyon</button>
-    <button onclick="quickSearch('Bordeaux')" style="flex-shrink:0;padding:4px 12px;border:1.5px solid var(--border);border-radius:999px;font-size:13.5px;font-weight:600;color:var(--text2);background:white;font-family:inherit">Bordeaux</button>
-    <button onclick="quickSearch('Marseille')" style="flex-shrink:0;padding:4px 12px;border:1.5px solid var(--border);border-radius:999px;font-size:13.5px;font-weight:600;color:var(--text2);background:white;font-family:inherit">Marseille</button>
-    <button onclick="quickSearch('Nantes')" style="flex-shrink:0;padding:4px 12px;border:1.5px solid var(--border);border-radius:999px;font-size:13.5px;font-weight:600;color:var(--text2);background:white;font-family:inherit">Nantes</button>
+    <span style="font-size:13px;color:var(--text3);flex-shrink:0;line-height:28px">Populaire :</span>
+    <button onclick="quickSearch('Paris')" style="flex-shrink:0;padding:4px 12px;border:1.5px solid var(--border);border-radius:999px;font-size:13px;font-weight:600;color:var(--text2);background:white;font-family:inherit">Paris</button>
+    <button onclick="quickSearch('Lyon')" style="flex-shrink:0;padding:4px 12px;border:1.5px solid var(--border);border-radius:999px;font-size:13px;font-weight:600;color:var(--text2);background:white;font-family:inherit">Lyon</button>
+    <button onclick="quickSearch('Bordeaux')" style="flex-shrink:0;padding:4px 12px;border:1.5px solid var(--border);border-radius:999px;font-size:13px;font-weight:600;color:var(--text2);background:white;font-family:inherit">Bordeaux</button>
+    <button onclick="quickSearch('Marseille')" style="flex-shrink:0;padding:4px 12px;border:1.5px solid var(--border);border-radius:999px;font-size:13px;font-weight:600;color:var(--text2);background:white;font-family:inherit">Marseille</button>
+    <button onclick="quickSearch('Nantes')" style="flex-shrink:0;padding:4px 12px;border:1.5px solid var(--border);border-radius:999px;font-size:13px;font-weight:600;color:var(--text2);background:white;font-family:inherit">Nantes</button>
   </div>
 </div>
 
@@ -323,55 +323,55 @@
   </div>
   <!-- Table -->
   <!-- Table comparative redesignée -->
-  <div style="margin-top:16px;border:1px solid var(--border);border-radius:12px;overflow:hidden;background:white">
-    <div style="padding:10px 14px;display:flex;align-items:center;gap:6px;font-size:14px;font-weight:700;color:#111;border-bottom:1px solid var(--border);background:#fafafa">
-      <i class="ti ti-calculator" style="color:var(--red)"></i> Calculez vos économies
+  <div style="margin-top:16px;border:1px solid var(--border);border-radius:10px;overflow:hidden;background:white">
+    <div style="padding:10px 14px;display:flex;align-items:center;gap:6px;font-size:14px;font-weight:700;color:#16181d;border-bottom:1px solid var(--border);background:#f6f7f9">
+      <i class="ti ti-calculator" style="color:var(--red-dark,#c93a2a)"></i> Calculez vos économies
     </div>
     <!-- En-têtes -->
     <div style="display:grid;grid-template-columns:2fr 1.1fr 1.1fr 1.1fr;background:#0c1622;padding:8px 14px;gap:4px">
-      <div style="font-size:11.5px;font-weight:700;color:rgba(255,255,255,0.5);text-transform:uppercase;letter-spacing:0.5px">Prix de vente</div>
-      <div style="font-size:11.5px;font-weight:700;color:#ff7a68;text-transform:uppercase;letter-spacing:0.5px;text-align:center">Agence 5%</div>
-      <div style="font-size:11.5px;font-weight:700;color:rgba(255,255,255,0.5);text-transform:uppercase;letter-spacing:0.5px;text-align:center" id="mTableSaHeader">SansAgents</div>
-      <div style="font-size:11.5px;font-weight:700;color:#4ade80;text-transform:uppercase;letter-spacing:0.5px;text-align:center">Gain</div>
+      <div style="font-size:12px;font-weight:700;color:rgba(255,255,255,.68);text-transform:uppercase;letter-spacing:0.5px">Prix de vente</div>
+      <div style="font-size:12px;font-weight:700;color:#ff7a68;text-transform:uppercase;letter-spacing:0.5px;text-align:center">Agence 5%</div>
+      <div style="font-size:12px;font-weight:700;color:rgba(255,255,255,.68);text-transform:uppercase;letter-spacing:0.5px;text-align:center" id="mTableSaHeader">SansAgents</div>
+      <div style="font-size:12px;font-weight:700;color:#4ade80;text-transform:uppercase;letter-spacing:0.5px;text-align:center">Gain</div>
     </div>
     <!-- Lignes -->
     <div style="display:grid;grid-template-columns:2fr 1.1fr 1.1fr 1.1fr;padding:10px 14px;gap:4px;border-bottom:1px solid var(--bg);align-items:center">
-      <div style="font-size:14.5px;font-weight:600;color:#111">180 000 €</div>
-      <div style="font-size:13.5px;color:#c0392b;text-align:center;font-weight:600">9 000 €</div>
-      <div style="font-size:13.5px;color:#666;text-align:center" id="mSa180">1 800 €</div>
-      <div style="font-size:13.5px;color:#1a8c4e;text-align:center;font-weight:700" id="mGain180">7 200 €</div>
+      <div style="font-size:14px;font-weight:600;color:#16181d">180 000 €</div>
+      <div style="font-size:13px;color:#b42318;text-align:center;font-weight:600">9 000 €</div>
+      <div style="font-size:13px;color:#5f646d;text-align:center" id="mSa180">1 800 €</div>
+      <div style="font-size:13px;color:#15803d;text-align:center;font-weight:700" id="mGain180">7 200 €</div>
     </div>
     <div style="display:grid;grid-template-columns:2fr 1.1fr 1.1fr 1.1fr;padding:10px 14px;gap:4px;border-bottom:1px solid var(--bg);align-items:center">
-      <div style="font-size:14.5px;font-weight:700;color:#111">250 000 €<br><span style="font-size:11.5px;color:var(--red);font-weight:600">Exemple type</span></div>
-      <div style="font-size:13.5px;color:#c0392b;text-align:center;font-weight:600">12 500 €</div>
-      <div style="font-size:13.5px;color:#666;text-align:center" id="mSa250">2 500 €</div>
-      <div style="font-size:13.5px;color:#1a8c4e;text-align:center;font-weight:700" id="mGain250">10 000 €</div>
+      <div style="font-size:14px;font-weight:700;color:#16181d">250 000 €<br><span style="font-size:12px;color:var(--red-dark,#c93a2a);font-weight:600">Exemple type</span></div>
+      <div style="font-size:13px;color:#b42318;text-align:center;font-weight:600">12 500 €</div>
+      <div style="font-size:13px;color:#5f646d;text-align:center" id="mSa250">2 500 €</div>
+      <div style="font-size:13px;color:#15803d;text-align:center;font-weight:700" id="mGain250">10 000 €</div>
     </div>
     <div style="display:grid;grid-template-columns:2fr 1.1fr 1.1fr 1.1fr;padding:10px 14px;gap:4px;border-bottom:1px solid var(--bg);align-items:center">
-      <div style="font-size:14.5px;font-weight:600;color:#111">350 000 €</div>
-      <div style="font-size:13.5px;color:#c0392b;text-align:center;font-weight:600">17 500 €</div>
-      <div style="font-size:13.5px;color:#666;text-align:center" id="mSa350">3 500 €</div>
-      <div style="font-size:13.5px;color:#1a8c4e;text-align:center;font-weight:700" id="mGain350">14 000 €</div>
+      <div style="font-size:14px;font-weight:600;color:#16181d">350 000 €</div>
+      <div style="font-size:13px;color:#b42318;text-align:center;font-weight:600">17 500 €</div>
+      <div style="font-size:13px;color:#5f646d;text-align:center" id="mSa350">3 500 €</div>
+      <div style="font-size:13px;color:#15803d;text-align:center;font-weight:700" id="mGain350">14 000 €</div>
     </div>
     <div style="display:grid;grid-template-columns:2fr 1.1fr 1.1fr 1.1fr;padding:10px 14px;gap:4px;border-bottom:1px solid var(--border);align-items:center">
-      <div style="font-size:14.5px;font-weight:600;color:#111">500 000 €</div>
-      <div style="font-size:13.5px;color:#c0392b;text-align:center;font-weight:600">25 000 €</div>
-      <div style="font-size:13.5px;color:#666;text-align:center" id="mSa500">5 000 €</div>
-      <div style="font-size:13.5px;color:#1a8c4e;text-align:center;font-weight:700" id="mGain500">20 000 €</div>
+      <div style="font-size:14px;font-weight:600;color:#16181d">500 000 €</div>
+      <div style="font-size:13px;color:#b42318;text-align:center;font-weight:600">25 000 €</div>
+      <div style="font-size:13px;color:#5f646d;text-align:center" id="mSa500">5 000 €</div>
+      <div style="font-size:13px;color:#15803d;text-align:center;font-weight:700" id="mGain500">20 000 €</div>
     </div>
     <!-- Ligne personnalisée -->
     <div style="display:grid;grid-template-columns:2fr 1.1fr 1.1fr 1.1fr;padding:10px 14px;gap:4px;align-items:center;background:#fff5f4">
       <div>
-        <div style="display:inline-flex;align-items:center;gap:4px;font-size:11.5px;font-weight:700;color:white;background:var(--red);padding:3px 7px;border-radius:5px;margin-bottom:5px">
+        <div style="display:inline-flex;align-items:center;gap:4px;font-size:12px;font-weight:700;color:white;background:var(--red);padding:3px 7px;border-radius:6px;margin-bottom:5px">
           <i class="ti ti-calculator"></i> Votre prix
         </div>
         <input type="text" id="customPrice" placeholder="Votre montant…"
-          style="border:none;background:transparent;font-size:14.5px;font-family:inherit;color:#111;width:100%;outline:none;font-weight:700;display:block"
+          style="border:none;background:transparent;font-size:14px;font-family:inherit;color:#16181d;width:100%;outline:none;font-weight:700;display:block"
           oninput="calcCustom(this.value)">
       </div>
-      <div id="cAgence" style="font-size:13.5px;color:#c0392b;text-align:center;font-weight:600">—</div>
-      <div id="cSA" style="font-size:13.5px;color:#666;text-align:center">—</div>
-      <div id="cGain" style="font-size:13.5px;color:#1a8c4e;text-align:center;font-weight:700">—</div>
+      <div id="cAgence" style="font-size:13px;color:#b42318;text-align:center;font-weight:600">—</div>
+      <div id="cSA" style="font-size:13px;color:#5f646d;text-align:center">—</div>
+      <div id="cGain" style="font-size:13px;color:#15803d;text-align:center;font-weight:700">—</div>
     </div>
   </div>
   <p class="m-savings-source">Commission agence : moyenne nationale ~5% (réseaux traditionnels, 2025). Publication gratuite, aucune commission sur les locations.</p>
@@ -392,21 +392,21 @@
     <div class="m-step"><div class="m-step-num">4</div><div><div class="m-step-title">Préparez vos documents obligatoires</div><div class="m-step-desc">La liste exacte s'affiche automatiquement selon votre situation.</div></div></div>
     <div class="m-step"><div class="m-step-num">5</div><div><div class="m-step-title">Recevez des contacts directs et concluez</div><div class="m-step-desc">Aucun intermédiaire. Vous gérez les visites et la négociation vous-même.</div></div></div>
     <div style="background:white;border:1px solid var(--border);border-radius:10px;padding:14px;margin-top:14px">
-      <div style="font-size:13.5px;font-weight:700;color:var(--text2);margin-bottom:10px;display:flex;align-items:center;gap:6px"><i class="ti ti-clipboard-check" style="color:var(--red)"></i> Exemple — appartement en copropriété, vendu</div>
+      <div style="font-size:13px;font-weight:700;color:var(--text2);margin-bottom:10px;display:flex;align-items:center;gap:6px"><i class="ti ti-clipboard-check" style="color:var(--red-dark,#c93a2a)"></i> Exemple — appartement en copropriété, vendu</div>
       <div style="display:flex;flex-wrap:wrap;gap:6px">
-        <span style="background:#fff5f4;border:1px solid #ffc5bd;border-radius:6px;padding:4px 9px;font-size:12.5px;color:#c0392b;font-weight:500">Pièce d'identité</span>
-        <span style="background:#fff5f4;border:1px solid #ffc5bd;border-radius:6px;padding:4px 9px;font-size:12.5px;color:#c0392b;font-weight:500">Titre de propriété</span>
-        <span style="background:#fff5f4;border:1px solid #ffc5bd;border-radius:6px;padding:4px 9px;font-size:12.5px;color:#c0392b;font-weight:500">DPE</span>
-        <span style="background:#fff5f4;border:1px solid #ffc5bd;border-radius:6px;padding:4px 9px;font-size:12.5px;color:#c0392b;font-weight:500">Loi Carrez</span>
-        <span style="background:#fff5f4;border:1px solid #ffc5bd;border-radius:6px;padding:4px 9px;font-size:12.5px;color:#c0392b;font-weight:500">Règlement copropriété</span>
-        <span style="background:#fff5f4;border:1px solid #ffc5bd;border-radius:6px;padding:4px 9px;font-size:12.5px;color:#c0392b;font-weight:500">PV des 3 AG</span>
-        <span style="background:#fff5f4;border:1px solid #ffc5bd;border-radius:6px;padding:4px 9px;font-size:12.5px;color:#c0392b;font-weight:500">Pré-état daté</span>
-        <span style="background:#fff5f4;border:1px solid #ffc5bd;border-radius:6px;padding:4px 9px;font-size:12.5px;color:#c0392b;font-weight:500">Taxe foncière</span>
+        <span style="background:#fff5f4;border:1px solid #ffd8d3;border-radius:6px;padding:4px 9px;font-size:13px;color:#b42318;font-weight:500">Pièce d'identité</span>
+        <span style="background:#fff5f4;border:1px solid #ffd8d3;border-radius:6px;padding:4px 9px;font-size:13px;color:#b42318;font-weight:500">Titre de propriété</span>
+        <span style="background:#fff5f4;border:1px solid #ffd8d3;border-radius:6px;padding:4px 9px;font-size:13px;color:#b42318;font-weight:500">DPE</span>
+        <span style="background:#fff5f4;border:1px solid #ffd8d3;border-radius:6px;padding:4px 9px;font-size:13px;color:#b42318;font-weight:500">Loi Carrez</span>
+        <span style="background:#fff5f4;border:1px solid #ffd8d3;border-radius:6px;padding:4px 9px;font-size:13px;color:#b42318;font-weight:500">Règlement copropriété</span>
+        <span style="background:#fff5f4;border:1px solid #ffd8d3;border-radius:6px;padding:4px 9px;font-size:13px;color:#b42318;font-weight:500">PV des 3 AG</span>
+        <span style="background:#fff5f4;border:1px solid #ffd8d3;border-radius:6px;padding:4px 9px;font-size:13px;color:#b42318;font-weight:500">Pré-état daté</span>
+        <span style="background:#fff5f4;border:1px solid #ffd8d3;border-radius:6px;padding:4px 9px;font-size:13px;color:#b42318;font-weight:500">Taxe foncière</span>
       </div>
-      <div style="font-size:12.5px;color:#5f646d;line-height:1.55;display:flex;gap:6px;align-items:flex-start;border-top:1px solid var(--bg);margin-top:10px;padding-top:10px"><i class="ti ti-bulb" style="color:var(--red);font-size:14.5px;flex-shrink:0;margin-top:1px"></i> Chaque document est expliqué en clair dans le formulaire de dépôt d'annonce.</div>
+      <div style="font-size:13px;color:#5f646d;line-height:1.55;display:flex;gap:6px;align-items:flex-start;border-top:1px solid var(--bg);margin-top:10px;padding-top:10px"><i class="ti ti-bulb" style="color:var(--red-dark,#c93a2a);font-size:14px;flex-shrink:0;margin-top:1px"></i> Chaque document est expliqué en clair dans le formulaire de dépôt d'annonce.</div>
     </div>
-    <button onclick="window.top.location='/guide-vendeur'" style="margin-top:14px;width:100%;padding:12px;background:white;border:1.5px solid #e0e0e4;border-radius:11px;font-size:14.5px;font-weight:700;color:#111;cursor:pointer;font-family:inherit;display:flex;align-items:center;justify-content:center;gap:8px">
-      <i class="ti ti-book-2" style="color:var(--red)"></i> Consulter le guide complet du vendeur
+    <button onclick="window.top.location='/guide-vendeur'" style="margin-top:14px;width:100%;padding:12px;background:white;border:1.5px solid #e0e0e4;border-radius:10px;font-size:14px;font-weight:700;color:#16181d;cursor:pointer;font-family:inherit;display:flex;align-items:center;justify-content:center;gap:8px">
+      <i class="ti ti-book-2" style="color:var(--red-dark,#c93a2a)"></i> Consulter le guide complet du vendeur
       <i class="ti ti-arrow-right" style="color:#5f646d;margin-left:auto"></i>
     </button>
   </div>
@@ -441,7 +441,7 @@
     </div>
     <div class="m-carousel-item m-safety-card-stacked" style="width:72vw;max-width:260px;flex-shrink:0;margin-bottom:0;margin-right:16px;cursor:pointer" onclick="window.top.location='/aide-signaler'">
       <i class="ti ti-flag"></i>
-      <div><div class="m-safety-card-stacked-title">Signalez les comportements suspects</div><div class="m-safety-card-stacked-desc">Toute annonce ou profil suspect peut être signalé en un clic.</div><div class="m-safety-cta">Signaler un abus <i class="ti ti-arrow-right" style="font-size:11.5px"></i></div></div>
+      <div><div class="m-safety-card-stacked-title">Signalez les comportements suspects</div><div class="m-safety-card-stacked-desc">Toute annonce ou profil suspect peut être signalé en un clic.</div><div class="m-safety-cta">Signaler un abus <i class="ti ti-arrow-right" style="font-size:12px"></i></div></div>
     </div>
   </div>
 </div>
@@ -455,18 +455,18 @@
   </div>
   <div id="invitePros"></div>
   <!-- Promo banner -->
-  <div id="prosBanner" style="background:linear-gradient(135deg,#1c2e44,#0c1622);border-radius:12px;padding:16px;margin-top:16px">
-    <div style="font-size:14.5px;font-weight:700;color:white;margin-bottom:6px">Un grand projet immobilier ou des travaux à prévoir ?</div>
-    <div style="font-size:13.5px;color:rgba(255,255,255,0.55);line-height:1.5;margin-bottom:14px">Consultez les fiches, comparez les avis et trouvez le bon professionnel selon votre ville et votre besoin.</div>
-    <div style="display:flex;align-items:center;gap:14px;background:linear-gradient(135deg,#ff5c46,#d63b28);border-radius:12px;padding:14px 18px;margin-bottom:14px;box-shadow:0 8px 20px rgba(232,69,51,0.4)">
+  <div id="prosBanner" style="background:linear-gradient(135deg,#1c2e44,#0c1622);border-radius:10px;padding:16px;margin-top:16px">
+    <div style="font-size:14px;font-weight:700;color:white;margin-bottom:6px">Un grand projet immobilier ou des travaux à prévoir ?</div>
+    <div style="font-size:13px;color:rgba(255,255,255,.68);line-height:1.5;margin-bottom:14px">Consultez les fiches, comparez les avis et trouvez le bon professionnel selon votre ville et votre besoin.</div>
+    <div style="display:flex;align-items:center;gap:14px;background:linear-gradient(135deg,#ff5c46,#d63b28);border-radius:10px;padding:14px 18px;margin-bottom:14px;box-shadow:0 8px 20px rgba(232,69,51,0.4)">
       <div style="flex-shrink:0;display:flex;flex-direction:column;align-items:flex-start">
         <div style="font-weight:800;color:#fff;line-height:1;letter-spacing:-1px;font-size:28px">1,5<sup style="font-size:15px;font-weight:700">%</sup></div>
-        <div style="font-size:11px;font-weight:700;color:rgba(255,255,255,0.85);text-transform:uppercase;letter-spacing:.05em;margin-top:2px">Reversés</div>
+        <div style="font-size:12px;font-weight:700;color:rgba(255,255,255,0.85);text-transform:uppercase;letter-spacing:.05em;margin-top:2px">Reversés</div>
       </div>
       <div style="width:1px;align-self:stretch;background:rgba(255,255,255,0.28);flex-shrink:0"></div>
-      <div style="font-size:12.5px;color:rgba(255,255,255,0.85);line-height:1.45">du contrat pour vous, dès 3 000 € et jusqu'à 750 €, une fois la commission réglée par le professionnel. Hors notaires et diagnostiqueurs.</div>
+      <div style="font-size:13px;color:rgba(255,255,255,0.85);line-height:1.45">du contrat pour vous, dès 3 000 € et jusqu'à 750 €, une fois la commission réglée par le professionnel. Hors notaires et diagnostiqueurs.</div>
     </div>
-    <button class="m-btn m-btn-full" style="background:#fff;color:#E84533;border:1.5px solid #E84533" onclick="window.top.location='/professionnels'">
+    <button class="m-btn m-btn-full" style="background:#fff;color:#c93a2a;border:1.5px solid #E84533" onclick="window.top.location='/professionnels'">
       <i class="ti ti-arrow-right"></i> Voir l'annuaire
     </button>
   </div>
@@ -476,10 +476,10 @@
 <div style="background:var(--bg);border-top:1px solid var(--border);border-bottom:1px solid var(--border);padding:44px var(--pad)">
   <div class="m-section-title" style="margin-bottom:6px">Questions fréquentes</div>
   <div class="m-section-sub" style="margin-bottom:20px">Tout ce que vous devez savoir avant de vous lancer.</div>
-  <div style="background:white;border-radius:12px;padding:0 var(--pad)">
+  <div style="background:white;border-radius:10px;padding:0 var(--pad)">
     <div class="m-faq-item"><div class="m-faq-q" onclick="toggleFaq(this)">Comment fonctionne SansAgents concrètement ? <i class="ti ti-chevron-down"></i></div><div class="m-faq-a">Vous déposez une annonce en 7 étapes (type de bien, caractéristiques, photos, prix, documents, contact, récapitulatif), et les acheteurs ou locataires intéressés vous contactent directement, sans intermédiaire. Vous gérez vous-même les visites, la négociation et la conclusion de la transaction.</div></div>
     <div class="m-faq-item"><div class="m-faq-q" onclick="toggleFaq(this)">Les agences peuvent-elles publier sur SansAgents ? <i class="ti ti-chevron-down"></i></div><div class="m-faq-a">Non. Seuls les particuliers non professionnels peuvent publier une annonce. Toute annonce d'agence est supprimée et peut faire l'objet de poursuites judiciaires conformément aux CGU.</div></div>
-    <div class="m-faq-item"><div class="m-faq-q" onclick="toggleFaq(this)">Comment estimer le prix de vente de mon bien ? <i class="ti ti-chevron-down"></i></div><div class="m-faq-a">Croisez les ventes récentes de votre secteur (DVF Étalab, notaires de France) avec des biens comparables, puis ajustez selon l'état de votre bien. <a href="/estimer-son-bien" style="color:var(--red);font-weight:600">Voir la méthode complète et les outils gratuits</a>.</div></div>
+    <div class="m-faq-item"><div class="m-faq-q" onclick="toggleFaq(this)">Comment estimer le prix de vente de mon bien ? <i class="ti ti-chevron-down"></i></div><div class="m-faq-a">Croisez les ventes récentes de votre secteur (DVF Étalab, notaires de France) avec des biens comparables, puis ajustez selon l'état de votre bien. <a href="/estimer-son-bien" style="color:var(--red-dark,#c93a2a);font-weight:600">Voir la méthode complète et les outils gratuits</a>.</div></div>
     <div class="m-faq-item"><div class="m-faq-q" onclick="toggleFaq(this)">Combien ça coûte exactement ? <i class="ti ti-chevron-down"></i></div><div class="m-faq-a" id="mFaqCostAnswer">La publication est toujours gratuite. En cas de vente conclue, SansAgents perçoit 1% du prix de vente. Aucune commission pour une location, quelle que soit sa durée.</div></div>
     <div class="m-faq-item"><div class="m-faq-q" onclick="toggleFaq(this)">Quand dois-je payer la commission ? <i class="ti ti-chevron-down"></i></div><div class="m-faq-a">Uniquement au moment où la vente est effectivement conclue chez le notaire, jamais avant. Si votre bien ne se vend pas, vous ne payez rien.</div></div>
     <div class="m-faq-item"><div class="m-faq-q" onclick="toggleFaq(this)">Comment savoir quels documents sont obligatoires ? <i class="ti ti-chevron-down"></i></div><div class="m-faq-a">La plateforme génère automatiquement la liste exacte des documents requis selon le type de bien, la transaction et le bail, avec une explication en clair pour chaque document.</div></div>
@@ -493,10 +493,10 @@
 <div class="m-cta-section">
   <h3>Prêt à vendre ou louer sans agence ?</h3>
   <p>Publication gratuite, sans engagement. Aucune commission pendant l'offre de lancement, et jamais sur une location.</p>
-  <button onclick="window.top.location='/deposer'" style="margin-bottom:12px;width:100%;padding:14px;background:white;color:#0f172a;border:none;border-radius:12px;font-size:15px;font-weight:800;cursor:pointer;font-family:inherit;display:flex;align-items:center;justify-content:center;gap:8px;box-shadow:0 2px 12px rgba(0,0,0,0.15)">
+  <button onclick="window.top.location='/deposer'" style="margin-bottom:12px;width:100%;padding:14px;background:white;color:#16181d;border:none;border-radius:10px;font-size:15px;font-weight:800;cursor:pointer;font-family:inherit;display:flex;align-items:center;justify-content:center;gap:8px;box-shadow:0 2px 12px rgba(0,0,0,0.15)">
     <i class="ti ti-home-plus"></i> Déposer mon annonce gratuitement
   </button>
-  <button onclick="window.top.location='/annonces'" style="width:100%;padding:13px;background:#0f172a;color:white;border:none;border-radius:12px;font-size:15px;font-weight:700;cursor:pointer;font-family:inherit;display:flex;align-items:center;justify-content:center;gap:8px;box-shadow:0 2px 8px rgba(0,0,0,0.3)">
+  <button onclick="window.top.location='/annonces'" style="width:100%;padding:13px;background:#0f172a;color:white;border:none;border-radius:10px;font-size:15px;font-weight:700;cursor:pointer;font-family:inherit;display:flex;align-items:center;justify-content:center;gap:8px;box-shadow:0 2px 8px rgba(0,0,0,0.3)">
     <i class="ti ti-search"></i> Explorer les annonces
   </button>
 </div>
@@ -570,7 +570,7 @@
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.121.0/dist/umd/supabase.js" integrity="sha384-8iyj9fdzaHyaEbnrpV+/XO7DfQDpyCLUCXjvf8ZUSCdo2V6Tl2aFEkgp+PKsaN+p" crossorigin="anonymous"></script>
 <script src="../sa-config.js"></script>
-<script src="../sa-shared.js?v=61"></script>
+<script src="../sa-shared.js?v=62"></script>
 <script>
 // ── Navigation menu ──────────────────────────────────────────
 function toggleMenu() {
@@ -650,9 +650,9 @@ function calcCustom(raw) {
   var agence = Math.round(price * 0.05);
   var sa = Math.round(price * M_RATE);
   var gain = agence - sa;
-  agCell.innerHTML = '<strong style="color:var(--red)">' + fmt(agence) + '</strong>';
+  agCell.innerHTML = '<strong style="color:var(--red-dark,#c93a2a)">' + fmt(agence) + '</strong>';
   saCell.innerHTML = M_RATE === 0 ? '0 € <span class="m-offert-badge">offert</span>' : fmt(sa);
-  gainCell.innerHTML = '<strong style="color:#1a8c4e">' + fmt(gain) + '</strong>';
+  gainCell.innerHTML = '<strong style="color:#15803d">' + fmt(gain) + '</strong>';
   document.getElementById('customPrice').value = price.toLocaleString('fr-FR');
   bannerLabel.textContent = 'Sur une vente à ' + fmt(price) + ', vous gagnez';
   bannerAmt.innerHTML = '<em>' + fmt(gain) + '</em> de plus dans votre poche';
@@ -685,7 +685,7 @@ function renderListings(listings) {
     })
     .slice(0, 6);
   if (!recent.length) {
-    el.innerHTML = '<p style="color:var(--text3);font-size:14.5px;padding:10px 0">Aucune annonce pour le moment.</p>';
+    el.innerHTML = '<p style="color:var(--text3);font-size:14px;padding:10px 0">Aucune annonce pour le moment.</p>';
     return;
   }
   var GRADIENTS = {
@@ -723,7 +723,7 @@ function renderListings(listings) {
           '<span class="m-listing-badge ' + badge + '">' + badgeLabel + '</span>' +
         '</div>' +
         '<div class="m-listing-body">' +
-          '<div class="m-listing-price" style="color:#111">' + price + (prixM2 ? '<span style="font-size:11.5px;font-weight:500;color:#5f646d;margin-left:5px">' + prixM2 + '</span>' : '') + (SA.isFeatured(l) ? ' <span class="m-boost-tag"><i class="ti ti-bolt"></i> En avant</span>' : '') + (SA.isDemoListing(l.id) ? ' <span class="m-demo-tag">Démo</span>' : '') + '</div>' +
+          '<div class="m-listing-price" style="color:#16181d">' + price + (prixM2 ? '<span style="font-size:12px;font-weight:500;color:#5f646d;margin-left:5px">' + prixM2 + '</span>' : '') + (SA.isFeatured(l) ? ' <span class="m-boost-tag"><i class="ti ti-bolt"></i> En avant</span>' : '') + (SA.isDemoListing(l.id) ? ' <span class="m-demo-tag">Démo</span>' : '') + '</div>' +
           '<div class="m-listing-title">' + title + '</div>' +
           '<div class="m-listing-meta">' +
             (l.surface ? '<span><i class="ti ti-ruler-2"></i> ' + l.surface + ' m²</span>' : '') +
