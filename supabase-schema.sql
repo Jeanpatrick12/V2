@@ -589,6 +589,8 @@ CREATE POLICY "pro_contacts_select_admin" ON public.pro_contacts FOR SELECT
   USING (EXISTS (SELECT 1 FROM public.profiles WHERE id = auth.uid() AND role = 'admin'));
 
 -- ── RÉCLAMATIONS DE COMMISSION (cashback client sur devis pro signé) ──
+-- ATTENTION : règles remplacées le 2027-01-01 (3%, rien sous 3 000 €, 1 500 €
+-- maximum, plus de reversement) par supabase/migrations/2027-01-01-commission-3.sql.
 -- Ajoutée le 2026-09-05. Remplace le code SANSAGENTS5 (-5% instantané) :
 -- le professionnel paie désormais 13% du contrat signé, dont 5% sont
 -- reversés au particulier qui en fait la demande avec facture + preuve de

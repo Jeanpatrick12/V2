@@ -1191,7 +1191,7 @@
   }
 
   /* ── Annuaire professionnels ─────────────────────────────────────── */
-  // Les professionnels suspendus (commission de 13% impayée, voir
+  // Les professionnels suspendus (commission impayée, voir
   // enforce-pro-commissions) restent en base mais disparaissent de
   // l'annuaire public — getAllProsAdmin() ci-dessous les garde visibles
   // pour que l'admin puisse les gérer/réactiver.
@@ -1334,78 +1334,39 @@
     return counts;
   }
 
-  /* ── Réclamations de commission (cashback client) ──────────────────
-     Remplace le code SANSAGENTS5 : le professionnel paie toujours 13% du
-     contrat signé. Le reversement au particulier est un pourcentage (pas
-     de palier a montant fixe) pour ne jamais depasser ce que le
-     professionnel doit — 5%/8% restent tous les deux sous les 13% percus,
-     donc SansAgents reste beneficiaire a n'importe quelle taille de
-     contrat. Sous COMMISSION_MIN_CONTRACT, la reclamation est simplement
-     refusee : sur un tres petit contrat, le montant en jeu ne justifie
-     pas le temps de verification du dossier. Pas de plafond en haut :
-     un contrat elevé genere une grosse commission pour SansAgents, donc
-     un reversement plus genereux (bascule a 8% a partir de 10 000€) reste
-     largement benef pour SansAgents tout en remerciant vraiment le
-     client d'avoir apporte une grosse affaire. */
-  const COMMISSION_PRO_RATE          = 0.13;
-  const COMMISSION_MIN_CONTRACT      = 80;
-  const COMMISSION_CLIENT_RATE       = 0.05;
-  const COMMISSION_CLIENT_RATE_BONUS = 0.08;
-  const COMMISSION_BONUS_THRESHOLD   = 10000;
-  // Délai laissé au professionnel pour régler sa commission de 13% après
-  // validation de la réclamation du client (voir enforce-pro-commissions).
+  /* ── Contrats signés avec un professionnel ─────────────────────────
+     Le professionnel paie 3% du contrat signé, rien en dessous de 3 000 €,
+     1 500 € au maximum. Le particulier peut signaler le contrat ; il ne paie
+     rien et ne reçoit rien (le reversement de 5%/8% a été supprimé le
+     2027-01-01). Mêmes règles dans guard_commission_claims côté base. */
+  const COMMISSION_PRO_RATE     = 0.03;
+  const COMMISSION_PRO_MAX      = 1500;
+  const COMMISSION_MIN_CONTRACT = 3000;
+  // Délai laissé au professionnel pour régler sa commission après
+  // vérification du signalement (voir enforce-pro-commissions).
   const COMMISSION_PRO_PAYMENT_GRACE_DAYS = 15;
 
-  // Validation IBAN par la cle MOD-97 standard (norme ISO 7064) — repere une
-  // faute de frappe (chiffre manquant, inverse...) avant meme d'enregistrer
-  // la reclamation, plutot que de decouvrir l'erreur au moment du virement.
-  // Le calcul se fait par blocs pour rester dans les entiers surs de JS,
-  // un IBAN complet convertit en chiffres depassant largement 2^53.
-  function isValidIban(iban) {
-    if (!iban) return false;
-    const s = String(iban).replace(/\s+/g, "").toUpperCase();
-    if (!/^[A-Z]{2}[0-9]{2}[A-Z0-9]{11,30}$/.test(s)) return false;
-    const rearranged = s.slice(4) + s.slice(0, 4);
-    const numeric = rearranged.replace(/[A-Z]/g, (c) => (c.charCodeAt(0) - 55).toString());
-    let remainder = numeric;
-    while (remainder.length > 9) {
-      const block = remainder.slice(0, 9);
-      remainder = (parseInt(block, 10) % 97).toString() + remainder.slice(block.length);
-    }
-    return parseInt(remainder, 10) % 97 === 1;
-  }
-
-  function computeCommissionReward(contractAmount) {
+  function computeProCommission(contractAmount) {
     const amount = Number(contractAmount) || 0;
     if (amount < COMMISSION_MIN_CONTRACT) return 0;
-    const rate = amount >= COMMISSION_BONUS_THRESHOLD ? COMMISSION_CLIENT_RATE_BONUS : COMMISSION_CLIENT_RATE;
-    return Math.round(amount * rate * 100) / 100;
-  }
-  function computeProCommission(contractAmount) {
-    return Math.round((Number(contractAmount) || 0) * COMMISSION_PRO_RATE * 100) / 100;
+    return Math.min(COMMISSION_PRO_MAX, Math.round(amount * COMMISSION_PRO_RATE * 100) / 100);
   }
 
   async function submitCommissionClaim(payload) {
     if (!_cache.user) throw new Error("auth-required");
     const amount = Number(payload.contractAmount);
     if (!amount || amount < COMMISSION_MIN_CONTRACT) throw new Error("montant-invalide");
-    if (!payload.invoiceFile || !payload.paymentProofFile) throw new Error("fichiers-manquants");
-    if (!payload.iban || !payload.ibanHolder) throw new Error("iban-manquant");
-    if (!isValidIban(payload.iban)) throw new Error("iban-invalide");
+    if (!payload.invoiceFile) throw new Error("fichiers-manquants");
 
     const invoicePath = await _uploadClaimFile(payload.invoiceFile, "facture");
-    const proofPath   = await _uploadClaimFile(payload.paymentProofFile, "virement");
 
     const row = {
       pro_id: String(payload.proId || ""),
       claimant_id: _cache.user.id,
       contract_amount: amount,
-      reward_amount: computeCommissionReward(amount),
+      reward_amount: 0,
       pro_commission_amount: computeProCommission(amount),
-      invoice_path: invoicePath,
-      payment_proof_path: proofPath,
-      iban: payload.iban.trim(),
-      iban_holder_name: payload.ibanHolder.trim()
+      invoice_path: invoicePath
     };
     const { error } = await _sb.from("commission_claims").insert(row);
     if (error) throw error;
@@ -1968,9 +1929,9 @@
     // Pros
     getAllPros, getAllProsAdmin, getProById, getUserPros, addPro, setProVerified, setProGoogleRating, proGoogleMapsUrl, proWebsiteUrl, submitReview, getReviews, getReviewsForListing, timeAgo, submitReport, isDemoListing, isDemoPro,
     submitProContact, getProContactCountsAdmin,
-    computeCommissionReward, computeProCommission, submitCommissionClaim, getAllCommissionClaimsAdmin, getCommissionClaimFileUrl, updateCommissionClaimStatus, confirmProCommissionReceived,
+    computeProCommission, submitCommissionClaim, getAllCommissionClaimsAdmin, getCommissionClaimFileUrl, updateCommissionClaimStatus, confirmProCommissionReceived,
     getProCommissionDebtsAdmin, suspendProAdmin, reactivateProAdmin,
-    COMMISSION_MIN_CONTRACT, COMMISSION_BONUS_THRESHOLD, isValidIban,
+    COMMISSION_MIN_CONTRACT,
     getAllAvisAdmin, updateAvisStatus, getAllSignalementsAdmin, updateSignalementStatus,
     // Documents
     saveDoc, getDocs, deleteDoc,
