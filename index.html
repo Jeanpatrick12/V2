@@ -43,7 +43,7 @@ body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Ar
 
 /* ── NAV ── */
 .sa-nav-wrapper{background:white;border-bottom:1px solid #efefef;position:sticky;top:0;z-index:100}
-.sa-nav{max-width:1240px;margin:0 auto;padding:0 40px;display:flex;align-items:center;height:64px;gap:0}
+.sa-nav{max-width:1560px;margin:0 auto;padding:0 40px;display:flex;align-items:center;height:64px;gap:0}
 .sa-nav-left{display:flex;align-items:center;gap:10px;flex-shrink:0}
 .sa-logo{background:#E84533;border-radius:8px;width:36px;height:36px;display:flex;align-items:center;justify-content:center;flex-shrink:0}
 .sa-logo i{color:white;font-size:18px}
@@ -96,7 +96,7 @@ body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Ar
   height:60px;background:white;
   clip-path:ellipse(55% 100% at 50% 100%)
 }
-.sa-hero{max-width:1240px;margin:0 auto;padding:3.5rem 40px 5.5rem;display:grid;grid-template-columns:1fr 1.15fr;gap:56px;align-items:center;position:relative;z-index:1}
+.sa-hero{max-width:1560px;margin:0 auto;padding:3.5rem 40px 5.5rem;display:grid;grid-template-columns:1fr 1.15fr;gap:56px;align-items:center;position:relative;z-index:1}
 
 /* badge — high-contrast white pill with left accent bar */
 .sa-hero-badge{
@@ -157,7 +157,7 @@ body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Ar
 
 /* ── TRUST BAR ── */
 .sa-trust-bar{background:#f8f8f8;border-bottom:1px solid #ededed}
-.sa-trust-bar-inner{max-width:1240px;margin:0 auto;padding:0 40px;display:flex;align-items:stretch}
+.sa-trust-bar-inner{max-width:1560px;margin:0 auto;padding:0 40px;display:flex;align-items:stretch}
 .sa-trust-item{display:flex;align-items:center;gap:11px;padding:14px 24px;flex:1;border-right:1px solid #e8e8e8}
 .sa-trust-item:first-child{padding-left:0}
 .sa-trust-item:last-child{border-right:none;padding-right:0}
@@ -209,7 +209,7 @@ body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Ar
 .sa-offert-badge{display:inline-flex;align-items:center;background:rgba(74,222,128,0.15);color:#4ade80;font-size:11px;font-weight:700;padding:3px 10px;border-radius:999px;vertical-align:middle;margin-left:6px;text-transform:uppercase;letter-spacing:.03em}
 
 /* ── SEARCH BAR ── */
-.sa-search-wrapper{max-width:1240px;margin:0 auto;padding:2.5rem 40px 0}
+.sa-search-wrapper{max-width:1560px;margin:0 auto;padding:2.5rem 40px 0}
 /* custom select styling */
 .sa-search-box{display:flex;background:white;border:2px solid #e2e2e2;border-radius:13px;overflow:hidden;transition:border-color .15s;box-shadow:0 2px 12px rgba(0,0,0,0.05)}
 .sa-search-box:focus-within{border-color:#E84533;box-shadow:0 2px 16px rgba(232,69,51,0.1)}
@@ -232,7 +232,7 @@ body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Ar
 .sa-search-tag:hover,.sa-search-tag.active{background:#fff0ee;color:#E84533;border-color:#ffc9c3}
 
 /* ── LAYOUT SHARED ── */
-.sa-home{max-width:1240px;margin:0 auto;padding:0 40px}
+.sa-home{max-width:1560px;margin:0 auto;padding:0 40px}
 .sa-section{padding:3rem 0;border-top:1px solid #efefef}
 .sa-section:first-child{border-top:none}
 .sa-section-title{font-size:26px;font-weight:700;text-align:center;margin-bottom:7px;letter-spacing:-0.5px}
@@ -877,7 +877,7 @@ td.td-gain-custom{color:#1a8c4e !important;font-weight:700 !important;font-size:
 <!-- ── PROS PREVIEW ── -->
 <div class="sa-section">
   <p class="sa-section-title">Besoin d'un professionnel ?</p>
-  <p class="sa-section-sub">Notaires, diagnostiqueurs, artisans… des professionnels de confiance à portée de main, avec une réduction exclusive pour les utilisateurs de SansAgents.</p>
+  <p class="sa-section-sub">Notaires, diagnostiqueurs, artisans… trouvez un professionnel près de chez vous.</p>
   <div class="sa-pros-grid">
     <div class="sa-pro-card" onclick="window.location.href='/pro/'+SA.proSlug(SA.getProById('pr1'))">
       <div class="sa-pro-avatar" style="background:#2563eb"><i class="ti ti-stamp"></i></div>
@@ -929,11 +929,11 @@ td.td-gain-custom{color:#1a8c4e !important;font-weight:700 !important;font-size:
     </div>
     <div class="sa-pros-discount">
       <div class="sa-pros-discount-pct">
-        <div class="sa-pros-discount-pct-num">5<sup>%</sup></div>
+        <div class="sa-pros-discount-pct-num">1,5<sup>%</sup></div>
         <div class="sa-pros-discount-pct-label">Reversés</div>
       </div>
       <div class="sa-pros-discount-divider"></div>
-      <div class="sa-pros-discount-text">Après signature d'un devis avec un professionnel de l'annuaire, facture à l'appui : versé dès réception de son règlement.</div>
+      <div class="sa-pros-discount-text">du contrat pour vous, dès 3 000 € et jusqu'à 750 €, une fois la commission réglée par le professionnel. Hors notaires et diagnostiqueurs.</div>
     </div>
     <button onclick="window.open('professionnels','_blank')">Voir l'annuaire <i class="ti ti-arrow-right"></i></button>
   </div>
@@ -1020,7 +1020,7 @@ td.td-gain-custom{color:#1a8c4e !important;font-weight:700 !important;font-size:
 
 <!-- ── FOOTER ── -->
 <footer style="background:#111;color:#aaa;padding:0">
-  <div style="max-width:1240px;margin:0 auto;padding:36px 40px 24px">
+  <div style="max-width:1560px;margin:0 auto;padding:36px 40px 24px">
     <div style="display:flex;align-items:center;gap:10px;margin-bottom:14px">
       <div style="background:#E84533;border-radius:8px;width:32px;height:32px;display:flex;align-items:center;justify-content:center;flex-shrink:0">
         <i class="ti ti-key" style="color:white;font-size:16px"></i>

@@ -40,7 +40,7 @@ body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Ar
 
 /* ── NAV (identique aux autres pages) ── */
 .sa-nav-wrapper{background:white;border-bottom:1px solid #efefef;position:sticky;top:0;z-index:1310}
-.sa-nav{max-width:1240px;margin:0 auto;padding:0 40px;display:flex;align-items:center;height:64px;gap:0}
+.sa-nav{max-width:1560px;margin:0 auto;padding:0 40px;display:flex;align-items:center;height:64px;gap:0}
 .sa-nav-left{display:flex;align-items:center;gap:10px;flex-shrink:0;cursor:pointer}
 .sa-logo{background:#E84533;border-radius:8px;width:36px;height:36px;display:flex;align-items:center;justify-content:center;flex-shrink:0}
 .sa-logo i{color:white;font-size:18px}
@@ -71,7 +71,7 @@ body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Ar
 /* ── HEADER ── */
 .sa-an-header{background:radial-gradient(circle at 14% 22%,rgba(232,69,51,0.24),transparent 42%),radial-gradient(circle at 88% 78%,rgba(30,106,191,0.16),transparent 48%),linear-gradient(165deg,#0d1117 0%,#161f2b 55%,#1c2630 100%);position:relative;overflow:hidden;padding:2.4rem 40px 2rem}
 .sa-an-header::after{content:'';position:absolute;inset:0;background-image:radial-gradient(circle,rgba(255,255,255,0.045) 1px,transparent 1px);background-size:22px 22px;pointer-events:none}
-.sa-an-header-inner{max-width:1240px;margin:0 auto;position:relative;z-index:1}
+.sa-an-header-inner{max-width:1480px;margin:0 auto;position:relative;z-index:1}
 .sa-an-header h1{font-size:30px;font-weight:700;color:white;letter-spacing:-1px;margin-bottom:6px}
 .sa-an-header h1 span{color:#ff7a68}
 .sa-an-header p{font-size:14px;color:rgba(255,255,255,0.55);max-width:560px;line-height:1.6}
@@ -94,7 +94,7 @@ body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Ar
 
 /* ── BARRE DE FILTRES (façon SeLoger) ── */
 .sa-filterbar-wrapper{background:white;border-bottom:1px solid #ebebeb;position:sticky;top:64px;z-index:1300;box-shadow:0 1px 0 rgba(0,0,0,0.02)}
-.sa-filterbar{max-width:1240px;margin:0 auto;padding:13px 40px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.sa-filterbar{max-width:1560px;margin:0 auto;padding:13px 40px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
 .sa-pillgroup{position:relative;z-index:401}
 .sa-pill{display:flex;align-items:center;gap:7px;border:1.5px solid #e7e7e7;border-radius:999px;padding:10px 16px;font-size:13px;font-weight:600;color:#333;cursor:pointer;background:#fff;white-space:nowrap;font-family:inherit;transition:border-color .12s,box-shadow .12s;box-shadow:0 1px 2px rgba(15,20,25,0.03)}
 .sa-pill:hover{box-shadow:0 3px 10px rgba(15,20,25,0.07)}
@@ -183,7 +183,7 @@ body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Ar
 .sa-pp-overlay.show{display:block}
 
 /* ── LAYOUT RESULTATS ── */
-.sa-an-body{max-width:1240px;margin:0 auto;padding:1rem 40px 4rem}
+.sa-an-body{max-width:1560px;margin:0 auto;padding:1rem 40px 4rem}
 body.sa-map-active .sa-an-body{padding-bottom:0}
 .sa-results-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:1rem;gap:16px;flex-wrap:wrap}
 .sa-results-count{font-size:14px;color:#666}
@@ -336,6 +336,9 @@ body.sa-map-active .sa-an-body{padding-bottom:0}
   .sa-map-listcol{display:none}
 }
 
+@media(min-width:1400px){
+  .sa-listings.view-grid3{grid-template-columns:repeat(4,1fr)}
+}
 @media(max-width:980px){
   .sa-nav{padding:0 24px}
   .sa-nav-icon-btn .sa-nav-icon-label{display:none}
