@@ -1352,8 +1352,15 @@
     return Math.min(COMMISSION_PRO_MAX, Math.round(amount * COMMISSION_PRO_RATE * 100) / 100);
   }
 
+  // Notaires et diagnostiqueurs ne peuvent pas rémunérer un intermédiaire
+  // (art. L271-6 et R271-3 du CCH pour les diagnostics) : jamais de commission.
+  // Même règle dans guard_commission_claims côté base.
+  function isCommissionExempt(job) { return /nota(ire|rial)|diagnosti/i.test(job || ""); }
+
   async function submitCommissionClaim(payload) {
     if (!_cache.user) throw new Error("auth-required");
+    const pro = getProById(String(payload.proId || ""));
+    if (pro && isCommissionExempt(pro.job)) throw new Error("pro-exempte");
     const amount = Number(payload.contractAmount);
     if (!amount || amount < COMMISSION_MIN_CONTRACT) throw new Error("montant-invalide");
     if (!payload.invoiceFile) throw new Error("fichiers-manquants");
@@ -1929,7 +1936,7 @@
     // Pros
     getAllPros, getAllProsAdmin, getProById, getUserPros, addPro, setProVerified, setProGoogleRating, proGoogleMapsUrl, proWebsiteUrl, submitReview, getReviews, getReviewsForListing, timeAgo, submitReport, isDemoListing, isDemoPro,
     submitProContact, getProContactCountsAdmin,
-    computeProCommission, submitCommissionClaim, getAllCommissionClaimsAdmin, getCommissionClaimFileUrl, updateCommissionClaimStatus, confirmProCommissionReceived,
+    computeProCommission, isCommissionExempt, submitCommissionClaim, getAllCommissionClaimsAdmin, getCommissionClaimFileUrl, updateCommissionClaimStatus, confirmProCommissionReceived,
     getProCommissionDebtsAdmin, suspendProAdmin, reactivateProAdmin,
     COMMISSION_MIN_CONTRACT,
     getAllAvisAdmin, updateAvisStatus, getAllSignalementsAdmin, updateSignalementStatus,
