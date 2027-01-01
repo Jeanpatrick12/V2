@@ -134,7 +134,7 @@ document.addEventListener('DOMContentLoaded',function(){setTimeout(_updateMenuAu
 </div>
 
 <!-- RESULTS BAR -->
-<div style="padding:8px var(--pad);display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--border);background:white">
+<div id="resultsBar" style="padding:8px var(--pad);display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--border);background:white">
   <span style="font-size:13px;color:var(--text2)"><strong id="proCount">0</strong> professionnel<span id="proPlural"></span></span>
   <span style="font-size:11px;color:var(--text3);display:flex;align-items:center;gap:4px">
     <span style="display:inline-flex;align-items:center;gap:3px;background:#ecfdf5;color:#065f46;font-size:10px;font-weight:700;padding:2px 7px;border-radius:5px"><i class="ti ti-check" style="font-size:10px"></i> Vérifié</span>
@@ -291,7 +291,7 @@ document.addEventListener('DOMContentLoaded',function(){setTimeout(_updateMenuAu
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.121.0/dist/umd/supabase.js" integrity="sha384-8iyj9fdzaHyaEbnrpV+/XO7DfQDpyCLUCXjvf8ZUSCdo2V6Tl2aFEkgp+PKsaN+p" crossorigin="anonymous"></script>
 <script src="../sa-config.js"></script>
-<script src="../sa-shared.js?v=59"></script>
+<script src="../sa-shared.js?v=60"></script>
 <script>
 var filters = { cat: '', ville: '', note: 0 };
 var allPros = [];
@@ -356,7 +356,7 @@ function applyFilters() {
     var job = getJob(p).toLowerCase();
     var name = (p.name || p.nom || '').toLowerCase();
     if(filters.cat && job.toLowerCase().indexOf(filters.cat.toLowerCase()) === -1) return false;
-    if(filters.ville && (p.ville || '').toLowerCase().indexOf(filters.ville.toLowerCase()) === -1) return false;
+    if(filters.ville && (p.ville || p.city || '').toLowerCase().indexOf(filters.ville.toLowerCase()) === -1) return false;
     if(filters.note && (p.rating || 0) < filters.note) return false;
     if(q && name.indexOf(q) === -1 && job.indexOf(q) === -1) return false;
     return true;
@@ -369,6 +369,12 @@ function applyFilters() {
 
 function renderPros(pros) {
   var el = document.getElementById('proList');
+  if(!allPros || !allPros.length){
+    el.innerHTML = '<div id="invitePros" style="padding:16px var(--pad)"></div>';
+    SA.inviterPros(document.getElementById('invitePros'));
+    document.getElementById('resultsBar').style.display = 'none';
+    return;
+  }
   if(!pros.length){
     el.innerHTML = '<div class="m-empty"><i class="ti ti-user-off"></i><h3>Aucun professionnel</h3><p>Modifiez vos critères.</p></div>';
     return;
@@ -377,9 +383,9 @@ function renderPros(pros) {
     var color = COLORS[i % COLORS.length];
     var init = (p.name || p.nom || 'P').charAt(0).toUpperCase();
     var job = getJob(p);
-    var rating = p.rating ? (Math.round(p.rating * 10) / 10) : 5;
+    var rating = p.reviews > 0 ? (Math.round(p.rating * 10) / 10) : 0;
     var starsHtml = '<i class="ti ti-star-filled"></i>'.repeat(Math.round(rating)) + '<i class="ti ti-star" style="color:#ddd"></i>'.repeat(5 - Math.round(rating));
-    var desc = p.description || p.desc || 'Professionnel certifié, disponible pour vous accompagner dans votre projet immobilier.';
+    var desc = p.description || p.desc || 'Ce professionnel n\'a pas encore ajouté de présentation.';
     var ville = p.ville || p.city || '';
     return '<div class="m-pro-card" onclick="seePro(\'' + p.id + '\')">' +
       '<div class="m-pro-card-head">' +
@@ -389,7 +395,7 @@ function renderPros(pros) {
           '<div class="m-pro-job">' + job + '</div>' +
         '</div>' +
         '<div class="m-pro-head-right">' +
-          '<div class="m-pro-stars">' + starsHtml + ' <span>' + rating.toFixed(1) + '</span></div>' +
+          '<div class="m-pro-stars">' + (rating ? starsHtml + ' <span>' + rating.toFixed(1) + '</span>' : '<span>Pas encore d\'avis</span>') + '</div>' +
           (p.verified && p.siret ? '<span class="m-pro-badge"><i class="ti ti-check" style="font-size:9px"></i> Vérifié</span>' : '') +
         '</div>' +
       '</div>' +
@@ -422,7 +428,7 @@ function seePro(id) {
 }
 
 function filterVilles(q) {
-  var villes = allPros.map(function(p){ return p.ville; }).filter(Boolean)
+  var villes = allPros.map(function(p){ return p.ville || p.city; }).filter(Boolean)
     .filter(function(v, i, arr){ return arr.indexOf(v) === i; });
   var filtered = q ? villes.filter(function(v){ return v.toLowerCase().indexOf(q.toLowerCase()) !== -1; }) : villes;
   document.getElementById('villeList').innerHTML = filtered.slice(0, 8).map(function(v){
@@ -440,18 +446,6 @@ SA.init().then(function(){
 
   if(SA.getAllPros) {
     allPros = SA.getAllPros();
-  }
-  if(!allPros || !allPros.length) {
-    allPros = [
-      {id:'p1',name:'Maître Lefebvre',metier:'Notaire',rating:4.9,verified:true,ville:'Lyon',transactions:142,description:'Notaire expérimenté, spécialisé dans les transactions immobilières entre particuliers.'},
-      {id:'p2',name:'Jean Martin',metier:'Diagnostiqueur DPE',rating:5.0,verified:true,ville:'Lyon',transactions:89,description:'Diagnostics immobiliers certifiés : DPE, amiante, plomb, électricité et plus.'},
-      {id:'p3',name:'Sophie Blanc',metier:'Courtière',rating:4.8,verified:true,ville:'Bordeaux',transactions:67,description:'Courtière en crédit immobilier, je négocie pour vous les meilleures conditions de financement.'},
-      {id:'p4',name:'Thomas Rey',metier:'Notaire',rating:5.0,verified:false,ville:'Nantes',transactions:201,description:'Notaire généraliste avec 15 ans d\'expérience, disponible 6j/7.'},
-      {id:'p5',name:'Claire Morin',metier:'Architecte',rating:4.6,verified:true,ville:'Marseille',transactions:34,description:'Architecte DPLG, accompagnement pour vos projets de rénovation et extension.'},
-      {id:'p6',name:'Karim Benali',metier:'Électricien',rating:4.8,verified:true,ville:'Bordeaux',transactions:0,description:'Électricien certifié RGE, installations et mises aux normes pour particuliers.'},
-      {id:'p7',name:'Thomas Petit',metier:'Carreleur',rating:4.7,verified:true,ville:'Lille',transactions:0,description:'Carreleur professionnel, 10 ans d\'expérience, spécialiste des grands formats.'},
-      {id:'p8',name:'Marc Durand',metier:'Diagnostiqueur DPE',rating:5.0,verified:true,ville:'Nice',transactions:112,description:'Diagnostics certifiés avec remise du rapport sous 48h.'},
-    ];
   }
   applyFilters();
   filterVilles('');
