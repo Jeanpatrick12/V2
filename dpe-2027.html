@@ -265,7 +265,7 @@ button{font-family:inherit;cursor:pointer}
   .v-stats-grid{grid-template-columns:1fr 1fr}
 }
 
-.d-wrap{max-width:1008px;margin:0 auto;padding:0 24px}
+.d-wrap{max-width:1560px;margin:0 auto;padding:0 40px}.d-two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0 56px;align-items:start}@media(max-width:960px){.d-two{grid-template-columns:1fr}}
 .d-hero{background:linear-gradient(135deg,#0f1923,#1b2b3f);color:#fff;padding:48px 0 96px;text-align:center}
 .d-hero h1{font-size:34px;line-height:1.15;letter-spacing:-.8px;font-weight:800;margin:0 0 14px;text-wrap:balance}
 .d-hero p{font-size:15px;line-height:1.6;color:#c9d3de;max-width:600px;margin:0 auto}
@@ -314,6 +314,7 @@ button{font-family:inherit;cursor:pointer}
 </style>
 <link rel="stylesheet" href="sa-mobile.css?v=6">
 <link rel="stylesheet" href="/sa-type.css?v=1">
+<link rel="stylesheet" href="/sa-page.css?v=1">
 </head>
 <body>
 
@@ -328,7 +329,7 @@ button{font-family:inherit;cursor:pointer}
       <button class="sa-nav-link" onclick="window.location.href='/'">Accueil</button>
       <button class="sa-nav-link" onclick="window.location.href='guides'">Guides</button>
       <button class="sa-nav-link" onclick="window.location.href='annonces'">Annonces</button>
-      <button class="sa-nav-link pro-highlight" onclick="window.open('professionnels','_blank')">Professionnels</button>
+      <button class="sa-nav-link pro-highlight" onclick="window.location.href='professionnels'">Professionnels</button>
     </div>
     <div class="sa-nav-actions">
       <button class="sa-nav-cta" onclick="window.location.href='deposer'"><i class="ti ti-plus"></i> Déposer une annonce</button>
@@ -383,6 +384,8 @@ button{font-family:inherit;cursor:pointer}
   <div id="out" aria-live="polite"></div>
 </section>
 
+<div class="d-two" style="padding-bottom:72px">
+<div>
 <section class="d-sec">
   <h2>Ce qui change depuis le 1er janvier 2027</h2>
   <p>Le DPE ne note pas directement ce que vous consommez. Il convertit chaque énergie en « énergie primaire ». Pour le gaz, le fioul ou le bois, 1 kWh compte pour 1. L'électricité est multipliée par un coefficient, qui vient de baisser.</p>
@@ -390,17 +393,16 @@ button{font-family:inherit;cursor:pointer}
   <tr><td>Avant 2026</td><td>2,3</td><td>414 kWh/m², classe F</td></tr><tr><td>2026</td><td>1,9</td><td>342 kWh/m², classe F</td></tr><tr><td><strong>Depuis 2027</strong></td><td><strong>1,7</strong></td><td><strong>306 kWh/m², classe E</strong></td></tr></tbody></table>
   <p>Les seuils des classes, eux, ne bougent pas. Et la note finale reste la moins bonne des deux : énergie et gaz à effet de serre. C'est pourquoi un logement au gaz ne change presque jamais.</p>
 </section>
-
 <section class="d-sec">
   <h2>Comment utiliser la nouvelle étiquette</h2>
   <p>Téléchargez l'attestation officielle sur <a href="https://observatoire-dpe-audit.ademe.fr/" target="_blank" rel="noopener">l'Observatoire DPE-Audit de l'Ademe</a> avec votre numéro de DPE. Elle est gratuite, remplace l'étiquette de votre DPE et sert pour une vente comme pour une location. Joignez-la à votre annonce et à votre dossier de vente.</p>
 </section>
-
+</div>
+<div>
 <section class="d-sec d-faq">
   <h2>Questions fréquentes</h2>
-  <details><summary>Mon DPE change-t-il automatiquement de classe en 2027 ?</summary><p>Non. Votre ancien DPE reste valable tel quel. Pour utiliser la nouvelle étiquette, il faut télécharger l'attestation officielle et gratuite sur le site de l'Ademe avec votre numéro de DPE. Elle remplace l'étiquette et garde la même date de fin de validité.</p></details><details><summary>Faut-il refaire son DPE en 2027 ?</summary><p>Non, pas pour ce changement. Un DPE réalisé depuis le 1er juillet 2021 et encore valable suffit : l'attestation est gratuite et se télécharge sans faire revenir un diagnostiqueur.</p></details><details><summary>Mon étiquette peut-elle baisser ?</summary><p>Non. Le ministère précise qu'aucun logement ne verra son étiquette se dégrader avec ce changement.</p></details><details><summary>Quels logements gagnent une classe ?</summary><p>Surtout ceux chauffés à l'électricité. Un logement au gaz ou au fioul ne change presque jamais, car ces énergies comptaient déjà pour 1 et que les émissions de gaz à effet de serre pèsent aussi dans la note.</p></details><details><summary>Où trouver mon numéro de DPE ?</summary><p>En haut à droite de la première page du rapport. Il compte 13 caractères, par exemple 2349E0122045A. Sans le rapport, cherchez par adresse.</p></details><details><summary>Ce calcul est-il officiel ?</summary><p>Non, c'est une estimation. Elle utilise les données publiques de l'Ademe et les seuils réglementaires. Sur près de 15 000 DPE réels testés, notre calcul a retrouvé l'étiquette officielle de 2026 dans plus de 99 % des cas. Seule l'attestation de l'Ademe fait foi.</p></details>
+  <details><summary>Mon DPE change-t-il automatiquement de classe en 2027 ?</summary><p>Non. Votre ancien DPE reste valable tel quel. Pour utiliser la nouvelle étiquette, il faut télécharger l'attestation officielle et gratuite sur le site de l'Ademe avec votre numéro de DPE. Elle remplace l'étiquette et garde la même date de fin de validité.</p></details><details><summary>Faut-il refaire son DPE en 2027 ?</summary><p>Non, pas pour ce changement. Un DPE réalisé depuis le 1er juillet 2021 et encore valable suffit : l'attestation est gratuite et se télécharge sans faire revenir un diagnostiqueur.</p></details><details><summary>Mon étiquette peut-elle baisser ?</summary><p>Non. Le ministère précise qu'aucun logement ne verra son étiquette se dégrader avec ce changement.</p></details><details><summary>Quels logements gagnent une classe ?</summary><p>Surtout ceux chauffés à l'électricité. Un logement au gaz ou au fioul ne change presque jamais, car ces énergies comptaient déjà pour 1 et que les émissions de gaz à effet de serre pèsent aussi dans la note.</p></details><details><summary>Où trouver mon numéro de DPE ?</summary><p>En haut à droite de la première page du rapport. Il compte 13 caractères, par exemple 2349E0122045A. Sans le rapport, cherchez par adresse.</p></details><details><summary>Ce calcul est-il officiel ?</summary><p>Non, c'est une estimation. Elle utilise les données publiques de l'Ademe et les seuils réglementaires. Sur près de 15 000 DPE réels testés, notre calcul a retrouvé l'étiquette officielle de 2026 dans plus de 99 % des cas. Seule l'attestation de l'Ademe fait foi.</p></details>
 </section>
-
 <section class="d-sec">
   <div class="d-card" style="background:#fff5f4;border-color:#ffd4cb;box-shadow:none">
     <h2 style="font-size:20px">Vous vendez ou louez ?</h2>
@@ -408,15 +410,16 @@ button{font-family:inherit;cursor:pointer}
     <div class="d-acts"><a class="d-btn" href="deposer">Déposer une annonce</a><a class="d-btn alt" href="guide-vendeur">Lire le guide vendeur</a></div>
   </div>
 </section>
-
-<section class="d-sec d-src" style="padding-bottom:64px">
+<section class="d-sec d-src" style="padding-top:20px">
   <p class="d-fine">Sources : <a href="https://rt-re-batiment.developpement-durable.gouv.fr/faq-dpe-modification-du-facteur-de-conversion-en-a1021.html" target="_blank" rel="noopener">ministère chargé du Logement</a>, <a href="https://www.legifrance.gouv.fr/jorf/id/JORFTEXT000054747079" target="_blank" rel="noopener">arrêté du 19 août 2026</a>, <a href="https://data.ademe.fr/datasets/dpe03existant" target="_blank" rel="noopener">base des DPE de l'Ademe</a>. Page mise à jour le 1er janvier 2027. France métropolitaine uniquement.</p>
 </section>
+</div>
+</div>
 </main>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.121.0/dist/umd/supabase.js" integrity="sha384-8iyj9fdzaHyaEbnrpV+/XO7DfQDpyCLUCXjvf8ZUSCdo2V6Tl2aFEkgp+PKsaN+p" crossorigin="anonymous"></script>
 <script src="sa-config.js"></script>
-<script src="sa-shared.js?v=64"></script>
+<script src="sa-shared.js?v=65"></script>
 <script src="sa-dpe.js?v=1"></script>
 <script>
 SA.init().then(function() { SA.mountNavAuth(); });

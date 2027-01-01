@@ -18,11 +18,11 @@ gtag('consent', 'default', {'analytics_storage': (localStorage.getItem('sa_conse
 <meta property="og:image" content="https://sansagents.fr/favicon.svg">
 <meta name="theme-color" content="#E84533">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>SansAgents — Politique de confidentialité</title>
+<title>Politique de confidentialité | SansAgents</title>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.19.0/dist/tabler-icons.min.css" media="print" onload="this.media='all'"><noscript><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.19.0/dist/tabler-icons.min.css"></noscript>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.121.0/dist/umd/supabase.js" integrity="sha384-8iyj9fdzaHyaEbnrpV+/XO7DfQDpyCLUCXjvf8ZUSCdo2V6Tl2aFEkgp+PKsaN+p" crossorigin="anonymous"></script>
 <script src="sa-config.js"></script>
-<script src="sa-shared.js?v=64"></script>
+<script src="sa-shared.js?v=65"></script>
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
 body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;color:#16181d;background:#fff;line-height:1.65}
@@ -56,36 +56,64 @@ body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Ar
 </style>
 <link rel="stylesheet" href="sa-mobile.css?v=6">
 <link rel="stylesheet" href="/sa-type.css?v=1">
+<link rel="stylesheet" href="/sa-page.css?v=1">
 </head>
-<body>
-<div class="sa-legal-top">
-  <div class="sa-logo" onclick="window.location.href='./'"><i class="ti ti-key"></i></div>
-  <div class="sa-brand" onclick="window.location.href='./'">Sans<span>Agents</span></div>
-  <a class="sa-legal-back" onclick="window.location.href='./'"><i class="ti ti-arrow-left"></i> Retour à l'accueil</a>
+<body class="pg-nav">
+<!-- NAV -->
+<div class="sa-nav-wrapper">
+  <nav class="sa-nav">
+    <div class="sa-nav-left" onclick="window.location.href='/'">
+      <div class="sa-logo"><i class="ti ti-key"></i></div>
+      <div class="sa-brand">Sans<span>Agents</span></div>
+    </div>
+    <div class="sa-nav-links">
+      <button class="sa-nav-link" onclick="window.location.href='/'">Accueil</button>
+      <button class="sa-nav-link" onclick="window.location.href='guides'">Guides</button>
+      <button class="sa-nav-link" onclick="window.location.href='annonces'">Annonces</button>
+      <button class="sa-nav-link pro-highlight" onclick="window.location.href='professionnels'">Professionnels</button>
+    </div>
+    <div class="sa-nav-actions">
+      <button class="sa-nav-cta" onclick="window.location.href='deposer'"><i class="ti ti-plus"></i> Déposer une annonce</button>
+      <div class="sa-nav-divider"></div>
+      <button class="sa-nav-icon-btn" style="position:relative" onclick="window.location.href='recherches'"><span class="sa-nav-icon-wrap"><i class="ti ti-search"></i><span class="sa-nav-badge" data-nav-search-badge></span></span><span class="sa-nav-icon-label">Mes recherches</span></button>
+      <button class="sa-nav-icon-btn" style="position:relative" onclick="window.location.href='favoris'"><span class="sa-nav-icon-wrap"><i class="ti ti-heart"></i><span class="sa-nav-badge" data-nav-fav-badge></span></span><span class="sa-nav-icon-label">Favoris</span></button>
+      <button class="sa-nav-icon-btn" style="position:relative" onclick="window.location.href='messages'"><span class="sa-nav-icon-wrap"><i class="ti ti-message-2"></i><span class="sa-nav-badge" data-nav-msg-badge></span></span><span class="sa-nav-icon-label">Messages</span></button>
+      <div class="sa-nav-account-wrap" data-nav-account>
+        <button class="sa-nav-icon-btn"><i class="ti ti-user"></i><span class="sa-nav-icon-label">Se connecter</span></button>
+        <div class="sa-account-dropdown"></div>
+      </div>
+    </div>
+  </nav>
 </div>
 
-<div class="sa-legal-wrap">
+<div class="sa-legal-wrap pg">
+<div class="pg-head">
   <h1>Politique de confidentialité</h1>
   <div class="sa-legal-updated">Dernière mise à jour : juin 2026</div>
-
-  <div class="sa-legal-toc">
-    <h4>Sommaire</h4>
-    <a href="#responsable">1. Responsable du traitement</a>
-    <a href="#donnees">2. Données collectées</a>
-    <a href="#finalites">3. Finalités et base légale</a>
-    <a href="#destinataires">4. Destinataires des données</a>
-    <a href="#duree">5. Durée de conservation</a>
-    <a href="#droits">6. Vos droits</a>
-    <a href="#securite">7. Sécurité</a>
-    <a href="#transferts">8. Transferts hors Union européenne</a>
-    <a href="#cookies">9. Cookies</a>
-    <a href="#contact">10. Contact et réclamation</a>
-  </div>
-
-  <h2 id="responsable">1. Responsable du traitement</h2>
+</div>
+<div class="lg">
+<nav class="lg-toc" aria-label="Sommaire"><b>Sommaire</b>
+<a href="confidentialite#responsable">1. Responsable du traitement</a>
+<a href="confidentialite#donnees">2. Données collectées</a>
+<a href="confidentialite#finalites">3. Finalités et base légale</a>
+<a href="confidentialite#destinataires">4. Destinataires des données</a>
+<a href="confidentialite#duree">5. Durée de conservation</a>
+<a href="confidentialite#droits">6. Vos droits</a>
+<a href="confidentialite#securite">7. Sécurité</a>
+<a href="confidentialite#transferts">8. Transferts hors Union européenne</a>
+<a href="confidentialite#cookies">9. Cookies</a>
+<a href="confidentialite#contact">10. Contact et réclamation</a>
+</nav>
+<div>
+<section class="lg-row" id="responsable">
+<h2>1. Responsable du traitement</h2>
+<div>
   <p>SansAgents, éditeur du site (voir <a href="mentions-legales" style="color:#c93a2a;font-weight:600">Mentions légales</a>), est responsable du traitement des données personnelles collectées via la plateforme, au sens du Règlement Général sur la Protection des Données (RGPD).</p>
-
-  <h2 id="donnees">2. Données collectées</h2>
+</div>
+</section>
+<section class="lg-row" id="donnees">
+<h2>2. Données collectées</h2>
+<div>
   <table class="sa-table">
     <tr><th>Catégorie</th><th>Exemples</th></tr>
     <tr><td>Identité et contact</td><td>Prénom, nom, e-mail, numéro de téléphone</td></tr>
@@ -96,24 +124,36 @@ body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Ar
     <tr><td>Données professionnelles (annuaire)</td><td>SIRET, zone d'intervention, avis clients</td></tr>
     <tr><td>Avis</td><td>Note, commentaire, prénom si vous le donnez. Votre compte et votre e-mail sont liés à l'avis pour limiter à un avis par membre ; seule l'équipe SansAgents les voit</td></tr>
   </table>
-
-  <h2 id="finalites">3. Finalités et base légale</h2>
+</div>
+</section>
+<section class="lg-row" id="finalites">
+<h2>3. Finalités et base légale</h2>
+<div>
   <ul>
     <li><strong>Exécution du contrat :</strong> création de compte, publication d'annonces, mise en relation, messagerie.</li>
     <li><strong>Intérêt légitime :</strong> prévention de la fraude, lutte contre les annonces non conformes (agences), amélioration du service, rappel unique 30 jours après une demande de devis pour savoir si un contrat a été signé (vous pouvez vous y opposer en nous écrivant).</li>
     <li><strong>Obligation légale :</strong> conservation de certaines données à des fins comptables ou en cas de réquisition judiciaire.</li>
     <li><strong>Consentement :</strong> cookies non essentiels et communications marketing (voir notre <a href="cookies" style="color:#c93a2a;font-weight:600">Politique de cookies</a>).</li>
   </ul>
-
-  <h2 id="destinataires">4. Destinataires des données</h2>
+</div>
+</section>
+<section class="lg-row" id="destinataires">
+<h2>4. Destinataires des données</h2>
+<div>
   <p>Les données sont accessibles aux équipes de SansAgents habilitées et, le cas échéant, à nos sous-traitants techniques (hébergement, envoi d'e-mails) dans la stricte limite de leurs missions. Les coordonnées d'un annonceur ne sont communiquées à un tiers que si l'annonceur choisit explicitement de les partager dans une conversation donnée. SansAgents ne vend ni ne loue les données personnelles de ses utilisateurs à des tiers.</p>
 
   <p>Pour afficher les cartes, les lieux à proximité et le calcul DPE, votre navigateur interroge directement des services externes : Geoapify et l'IGN (cartes), l'Éducation nationale (écoles) et l'Ademe (DPE). Ils reçoivent votre adresse IP et la zone affichée, l'adresse recherchée ou le numéro de DPE saisi. SansAgents n'enregistre ni cette adresse ni ce numéro. Si vous saisissez une adresse pour calculer un trajet, elle est envoyée à l'IGN pour ce calcul et gardée uniquement sur votre appareil. Vous pouvez la retirer à tout moment.</p>
-
-  <h2 id="duree">5. Durée de conservation</h2>
+</div>
+</section>
+<section class="lg-row" id="duree">
+<h2>5. Durée de conservation</h2>
+<div>
   <p>Les données de compte sont conservées pendant toute la durée d'utilisation du service, puis archivées pendant la durée nécessaire au respect de nos obligations légales (notamment comptables) avant suppression ou anonymisation. Les annonces supprimées ou marquées vendues/louées sont conservées 12 mois à des fins statistiques avant suppression définitive.</p>
-
-  <h2 id="droits">6. Vos droits</h2>
+</div>
+</section>
+<section class="lg-row" id="droits">
+<h2>6. Vos droits</h2>
+<div>
   <p>Conformément au RGPD, vous disposez des droits suivants sur vos données personnelles :</p>
   <ul>
     <li>droit d'accès et de rectification ;</li>
@@ -123,25 +163,36 @@ body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Ar
     <li>droit à la portabilité des données.</li>
   </ul>
   <p>Vous pouvez exercer ces droits directement depuis votre espace personnel ou en écrivant à <strong>contact@sansagents.fr</strong>, en justifiant de votre identité. Nous nous engageons à répondre dans un délai d'un mois.</p>
-
-  <h2 id="securite">7. Sécurité</h2>
+</div>
+</section>
+<section class="lg-row" id="securite">
+<h2>7. Sécurité</h2>
+<div>
   <p>SansAgents met en œuvre les mesures techniques et organisationnelles appropriées pour protéger vos données contre tout accès non autorisé, perte ou altération (chiffrement des échanges, accès restreint, hébergement sécurisé).</p>
-
-  <h2 id="transferts">8. Transferts hors Union européenne</h2>
+</div>
+</section>
+<section class="lg-row" id="transferts">
+<h2>8. Transferts hors Union européenne</h2>
+<div>
   <p>Lorsque certains prestataires techniques sont situés hors de l'Union européenne, SansAgents s'assure qu'un cadre juridique approprié (clauses contractuelles types de la Commission européenne notamment) garantit un niveau de protection équivalent à celui du RGPD.</p>
-
-  <h2 id="cookies">9. Cookies</h2>
+</div>
+</section>
+<section class="lg-row" id="cookies">
+<h2>9. Cookies</h2>
+<div>
   <p>Le détail des cookies utilisés sur la Plateforme est disponible dans notre <a href="cookies" style="color:#c93a2a;font-weight:600">Politique de cookies</a>.</p>
-
-  <h2 id="contact">10. Contact et réclamation</h2>
+</div>
+</section>
+<section class="lg-row" id="contact">
+<h2>10. Contact et réclamation</h2>
+<div>
   <p>Pour toute question relative à vos données personnelles : <strong>contact@sansagents.fr</strong>. Vous disposez également du droit d'introduire une réclamation auprès de la CNIL (<a href="https://www.cnil.fr" style="color:#c93a2a;font-weight:600">www.cnil.fr</a>) si vous estimez que vos droits ne sont pas respectés.</p>
 </div>
-
-<div class="sa-legal-foot">
-  <a onclick="window.location.href='cgu'">CGU</a>
-  <a onclick="window.location.href='confidentialite'">Confidentialité</a>
-  <a onclick="window.location.href='cookies'">Cookies</a>
-  <a onclick="window.location.href='mentions-legales'">Mentions légales</a>
+</section>
 </div>
+</div>
+</div>
+
+<script>SA.init().then(function(){ SA.mountNavAuth(); });</script>
 </body>
 </html>

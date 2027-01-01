@@ -29,13 +29,15 @@ Une clé blanche sur un carré rouge arrondi, suivie de **Sans** (encre) et **Ag
 
 ## Le texte
 
-Une seule police : **Figtree**. Texte courant à 15 px, secondaire à 14, aides à 13, étiquettes à 12. Les champs restent à 16 px sur téléphone : en dessous, l'iPhone zoome tout seul. Une ligne de lecture ne dépasse pas 780 px.
+Une seule police : **Figtree**. Texte courant à 15 px, secondaire à 14, aides à 13, étiquettes à 12. Les champs restent à 16 px sur téléphone : en dessous, l'iPhone zoome tout seul. Une ligne de lecture ne dépasse pas 860 px.
 
 ## La mise en page
 
 - L'en-tête et le contenu partagent les **mêmes bords** : 1560 px, 40 px de marge. Sur téléphone : 16 à 18 px.
 - Une page large se remplit avec des colonnes, jamais en étirant le texte.
-- Un formulaire seul s'arrête à 1160 px. Avec une colonne d'aide à côté, il prend toute la largeur. Les textes longs s'arrêtent à 780 px.
+- **Une seule largeur sur toutes les pages** (`sa-page.css`). Un formulaire a une colonne d'aide à côté. Un texte long a son sommaire à gauche et ses titres à côté du texte. Des cartes se rangent par trois. Jamais de colonne étroite seule au milieu.
+- Le menu et le pied de page sont les mêmes partout. Le pied de page est écrit une seule fois, dans `sa-shared.js`.
+- On parle d'abord de ce que la personne garde (« 12 500 € gardés »), ensuite de la preuve, puis d'une seule action.
 - Sur téléphone, tout passe sur une colonne et chaque bouton fait au moins 44 px de haut.
 
 ## Les formes

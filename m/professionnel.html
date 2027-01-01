@@ -3,7 +3,7 @@
 <head><!--sa_mguard--><script>if(window.self===window.top&&location.pathname.indexOf("/m/")===0){var _f=location.pathname.replace(/^\/m\//,"").replace(/\.html$/,"");var _map={vendre:"guide-vendeur",professionnel:"pro",index:""};var _t=_map.hasOwnProperty(_f)?_map[_f]:_f;location.replace("/"+_t+location.search);}</script><base target="_top">
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-<title>Professionnel — SansAgents</title>
+<title>Professionnel | SansAgents</title>
 <link rel="icon" type="image/svg+xml" href="../favicon.svg">
 <meta name="theme-color" content="#E84533">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.19.0/dist/tabler-icons.min.css" media="print" onload="this.media='all'"><noscript><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.19.0/dist/tabler-icons.min.css"></noscript>
@@ -124,7 +124,7 @@
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.121.0/dist/umd/supabase.js" integrity="sha384-8iyj9fdzaHyaEbnrpV+/XO7DfQDpyCLUCXjvf8ZUSCdo2V6Tl2aFEkgp+PKsaN+p" crossorigin="anonymous"></script>
 <script src="../sa-config.js"></script>
-<script src="../sa-shared.js?v=64"></script>
+<script src="../sa-shared.js?v=65"></script>
 <script>
 var COLORS = ['#E84533','#2563eb','#16a34a','#9333ea','#ea580c','#0891b2'];
 var currentPro = null;
@@ -255,7 +255,7 @@ function renderPro(p) {
       '<button onclick="sendProContact()" style="width:100%;background:var(--red);color:white;border:none;border-radius:10px;padding:13px;font-size:14px;font-weight:700;font-family:inherit;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:8px"><i class="ti ti-check"></i> Envoyer la demande</button>' +
     '</div>' +
     (SA.isCommissionExempt(p.job) ? '' : '<button onclick="window.top.location=\'/reclamer-commission?pro='+p.id+'&name='+SA.urlArg(p.name||'')+'\'" style="width:100%;margin-top:8px;background:#fff;color:#c93a2a;border:1.5px solid #ffd8d3;border-radius:10px;padding:12px;font-size:13px;font-weight:700;font-family:inherit;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:7px"><i class="ti ti-receipt"></i> J\'ai signé : récupérer ma part</button>') +
-    '<div style="font-size:12px;color:var(--text3);text-align:center;margin-top:8px;line-height:1.5">Les coordonnées des professionnels sont publiques — l\'annuaire est conçu pour être contacté directement.</div>' +
+    '<div style="font-size:12px;color:var(--text3);text-align:center;margin-top:8px;line-height:1.5">Vous pouvez appeler ou écrire directement à ce professionnel.</div>' +
   '</div>';
 
   // ── À propos ────────────────────────────────────────────
@@ -293,9 +293,9 @@ function renderPro(p) {
     '<div id="noterIciM"></div>' +
   '</div>';
 
-  // ── Avis de la communauté ────────────────────────────────
+  // ── Avis des clients ────────────────────────────────
   html += '<div style="background:white;padding:20px var(--pad);border-top:1px solid var(--border)">' +
-    '<div style="font-size:15px;font-weight:700;color:var(--text);margin-bottom:12px"><i class="ti ti-messages" style="color:var(--red-dark,#c93a2a);margin-right:6px"></i>Avis de la communauté</div>' +
+    '<div style="font-size:15px;font-weight:700;color:var(--text);margin-bottom:12px"><i class="ti ti-messages" style="color:var(--red-dark,#c93a2a);margin-right:6px"></i>Avis des clients</div>' +
     '<div id="avisSummary"></div>' +
     '<div id="avisList"></div>' +
   '</div>';

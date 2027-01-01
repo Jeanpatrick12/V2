@@ -1945,6 +1945,32 @@
     });
   });
 
+  /* ── Pied de page commun (ordinateur et pages sans version téléphone) ── */
+  function mountFooter() {
+    if (window !== window.top || /^\/m\//.test(location.pathname)) return;
+    if (!document.querySelector('link[href*="sa-page.css"]') || document.querySelector("footer.sf")) return;
+    if (document.querySelector('iframe[src^="/m/"]')) return;
+    var page = location.pathname.replace(/^\//, "").replace(/\.html$/, "");
+    if (/^(admin|deposer|deposer-gate|connexion|reset-password|messages)$/.test(page)) return;
+    var cols = [
+      ["Acheter ou louer", [["Annonces à vendre", "annonces?transaction=vente"], ["Annonces à louer", "annonces?transaction=location"], ["Guide acheteur", "guide-acheteur"], ["Documents acheteur", "acheteur"]]],
+      ["Propriétaires", [["Déposer une annonce", "deposer"], ["Guide vendeur", "guide-vendeur"], ["Guide bailleur", "guide-loueur"], ["Estimer son bien", "estimer-son-bien"], ["DPE 2027", "dpe-2027"], ["Documents obligatoires", "aide-documents"]]],
+      ["Professionnels", [["Trouver un pro", "professionnels"], ["Inscrire mon activité", "inscription-pro"]]],
+      ["Mon compte", [["Mes annonces", "mes-annonces"], ["Messages", "messages"], ["Favoris", "favoris"], ["Mes recherches", "recherches"], ["Mes documents", "documents"], ["Mon profil", "profil"]]],
+      ["SansAgents", [["À propos", "a-propos"], ["Contact", "contact"], ["Signaler un abus", "aide-signaler"], ["CGU", "cgu"], ["Confidentialité", "confidentialite"], ["Cookies", "cookies"], ["Mentions légales", "mentions-legales"]]]
+    ];
+    var f = document.createElement("footer");
+    f.className = "sf";
+    f.innerHTML = '<div class="sf-in"><div class="sf-top"><div><a class="sf-brand" href="/"><i class="ti ti-key"></i><b>Sans<span>Agents</span></b></a>' +
+      "<p>Vendre, louer ou acheter entre particuliers. L'argent de l'agence reste dans votre poche.</p></div>" +
+      cols.map(function(c) {
+        return "<div><h4>" + c[0] + "</h4><ul>" + c[1].map(function(l) { return '<li><a href="/' + l[1] + '">' + l[0] + "</a></li>"; }).join("") + "</ul></div>";
+      }).join("") +
+      '</div><div class="sf-end">© 2027 SansAgents</div></div>';
+    document.body.appendChild(f);
+  }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", mountFooter); else mountFooter();
+
   /* ── Navigation mobile (bottom tab bar + hamburger droit) ──────── */
   function initMobileNav() {
     if (window.innerWidth > 768) return;

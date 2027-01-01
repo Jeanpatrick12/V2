@@ -18,11 +18,11 @@ gtag('consent', 'default', {'analytics_storage': (localStorage.getItem('sa_conse
 <meta property="og:image" content="https://sansagents.fr/favicon.svg">
 <meta name="theme-color" content="#E84533">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>SansAgents — Mentions légales</title>
+<title>Mentions légales | SansAgents</title>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.19.0/dist/tabler-icons.min.css" media="print" onload="this.media='all'"><noscript><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.19.0/dist/tabler-icons.min.css"></noscript>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.121.0/dist/umd/supabase.js" integrity="sha384-8iyj9fdzaHyaEbnrpV+/XO7DfQDpyCLUCXjvf8ZUSCdo2V6Tl2aFEkgp+PKsaN+p" crossorigin="anonymous"></script>
 <script src="sa-config.js"></script>
-<script src="sa-shared.js?v=64"></script>
+<script src="sa-shared.js?v=65"></script>
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
 body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;color:#16181d;background:#fff;line-height:1.65}
@@ -54,19 +54,54 @@ body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Ar
 </style>
 <link rel="stylesheet" href="sa-mobile.css?v=6">
 <link rel="stylesheet" href="/sa-type.css?v=1">
+<link rel="stylesheet" href="/sa-page.css?v=1">
 </head>
-<body>
-<div class="sa-legal-top">
-  <div class="sa-logo" onclick="window.location.href='./'"><i class="ti ti-key"></i></div>
-  <div class="sa-brand" onclick="window.location.href='./'">Sans<span>Agents</span></div>
-  <a class="sa-legal-back" onclick="window.location.href='./'"><i class="ti ti-arrow-left"></i> Retour à l'accueil</a>
+<body class="pg-nav">
+<!-- NAV -->
+<div class="sa-nav-wrapper">
+  <nav class="sa-nav">
+    <div class="sa-nav-left" onclick="window.location.href='/'">
+      <div class="sa-logo"><i class="ti ti-key"></i></div>
+      <div class="sa-brand">Sans<span>Agents</span></div>
+    </div>
+    <div class="sa-nav-links">
+      <button class="sa-nav-link" onclick="window.location.href='/'">Accueil</button>
+      <button class="sa-nav-link" onclick="window.location.href='guides'">Guides</button>
+      <button class="sa-nav-link" onclick="window.location.href='annonces'">Annonces</button>
+      <button class="sa-nav-link pro-highlight" onclick="window.location.href='professionnels'">Professionnels</button>
+    </div>
+    <div class="sa-nav-actions">
+      <button class="sa-nav-cta" onclick="window.location.href='deposer'"><i class="ti ti-plus"></i> Déposer une annonce</button>
+      <div class="sa-nav-divider"></div>
+      <button class="sa-nav-icon-btn" style="position:relative" onclick="window.location.href='recherches'"><span class="sa-nav-icon-wrap"><i class="ti ti-search"></i><span class="sa-nav-badge" data-nav-search-badge></span></span><span class="sa-nav-icon-label">Mes recherches</span></button>
+      <button class="sa-nav-icon-btn" style="position:relative" onclick="window.location.href='favoris'"><span class="sa-nav-icon-wrap"><i class="ti ti-heart"></i><span class="sa-nav-badge" data-nav-fav-badge></span></span><span class="sa-nav-icon-label">Favoris</span></button>
+      <button class="sa-nav-icon-btn" style="position:relative" onclick="window.location.href='messages'"><span class="sa-nav-icon-wrap"><i class="ti ti-message-2"></i><span class="sa-nav-badge" data-nav-msg-badge></span></span><span class="sa-nav-icon-label">Messages</span></button>
+      <div class="sa-nav-account-wrap" data-nav-account>
+        <button class="sa-nav-icon-btn"><i class="ti ti-user"></i><span class="sa-nav-icon-label">Se connecter</span></button>
+        <div class="sa-account-dropdown"></div>
+      </div>
+    </div>
+  </nav>
 </div>
 
-<div class="sa-legal-wrap">
+<div class="sa-legal-wrap pg">
+<div class="pg-head">
   <h1>Mentions légales</h1>
   <div class="sa-legal-updated">Dernière mise à jour : juin 2026</div>
-
-  <h2>Éditeur du site</h2>
+</div>
+<div class="lg">
+<nav class="lg-toc" aria-label="Sommaire"><b>Sommaire</b>
+<a href="mentions-legales#s1">Éditeur du site</a>
+<a href="mentions-legales#s2">Hébergement</a>
+<a href="mentions-legales#s3">Propriété intellectuelle</a>
+<a href="mentions-legales#s4">Données personnelles</a>
+<a href="mentions-legales#s5">Médiation de la consommation</a>
+<a href="mentions-legales#s6">Crédits</a>
+</nav>
+<div>
+<section class="lg-row" id="s1">
+<h2>Éditeur du site</h2>
+<div>
   <div class="sa-mlbox">
     <dl>
       <dt>Nom du site</dt><dd>SansAgents — sansagents.fr</dd>
@@ -76,29 +111,43 @@ body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Ar
       <dt>Contact</dt><dd>contact@sansagents.fr</dd>
     </dl>
   </div>
-
-  <h2>Hébergement</h2>
+</div>
+</section>
+<section class="lg-row" id="s2">
+<h2>Hébergement</h2>
+<div>
   <p>Le site SansAgents est hébergé par : <strong>GitHub, Inc.</strong> (service GitHub Pages), 88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, États-Unis — <a href="https://www.github.com" style="color:#c93a2a;font-weight:600">github.com</a>.</p>
   <p>Les données applicatives (comptes, annonces, messages) sont hébergées par <strong>Supabase, Inc.</strong> — <a href="https://supabase.com" style="color:#c93a2a;font-weight:600">supabase.com</a>.</p>
-
-  <h2>Propriété intellectuelle</h2>
+</div>
+</section>
+<section class="lg-row" id="s3">
+<h2>Propriété intellectuelle</h2>
+<div>
   <p>L'ensemble des éléments présents sur le site SansAgents (textes, graphismes, logo, icônes, structure) est protégé par le droit d'auteur et le droit des marques. Toute reproduction, représentation ou diffusion, totale ou partielle, sans autorisation préalable est interdite et constitue une contrefaçon sanctionnée par les articles L.335-2 et suivants du Code de la propriété intellectuelle.</p>
-
-  <h2>Données personnelles</h2>
+</div>
+</section>
+<section class="lg-row" id="s4">
+<h2>Données personnelles</h2>
+<div>
   <p>Le traitement des données personnelles des utilisateurs est détaillé dans notre <a href="confidentialite" style="color:#c93a2a;font-weight:600">Politique de confidentialité</a>.</p>
-
-  <h2>Médiation de la consommation</h2>
+</div>
+</section>
+<section class="lg-row" id="s5">
+<h2>Médiation de la consommation</h2>
+<div>
   <p>Conformément à l'article L.616-1 du Code de la consommation, tout consommateur a le droit de recourir gratuitement à un médiateur de la consommation en vue de la résolution amiable d'un litige. Le médiateur de la consommation sera désigné lors de la structuration juridique de la plateforme ; dans l'attente, toute réclamation peut être adressée à contact@sansagents.fr.</p>
-
-  <h2>Crédits</h2>
+</div>
+</section>
+<section class="lg-row" id="s6">
+<h2>Crédits</h2>
+<div>
   <p>Icônes fournies par Tabler Icons (licence MIT).</p>
 </div>
-
-<div class="sa-legal-foot">
-  <a onclick="window.location.href='cgu'">CGU</a>
-  <a onclick="window.location.href='confidentialite'">Confidentialité</a>
-  <a onclick="window.location.href='cookies'">Cookies</a>
-  <a onclick="window.location.href='mentions-legales'">Mentions légales</a>
+</section>
 </div>
+</div>
+</div>
+
+<script>SA.init().then(function(){ SA.mountNavAuth(); });</script>
 </body>
 </html>

@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="robots" content="noindex,follow">
 <meta name="viewport" content="width=device-width, initial-scale=1.0"><!--sa_mloader--><script>(function(){if(window.innerWidth>768||localStorage.sa_force_desktop||/[?&]desktop=1/.test(location.search))return;document.documentElement.style.visibility="hidden";document.addEventListener("DOMContentLoaded",function(){document.body.innerHTML="";document.body.style.margin="0";document.body.style.overflow="hidden";var f=document.createElement("iframe");f.src="/m/documents.html"+location.search;f.style.cssText="position:fixed;top:0;left:0;width:100%;height:100%;border:0;background:#fff";f.onload=function(){try{document.title=f.contentDocument.title}catch(e){}document.documentElement.style.visibility=""};f.setAttribute("scrolling","yes");document.body.appendChild(f);});})();</script>
-<title>Mes documents — SansAgents</title>
+<title>Mes documents | SansAgents</title>
 <link rel="icon" type="image/svg+xml" href="favicon.svg">
 <meta name="theme-color" content="#E84533">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.19.0/dist/tabler-icons.min.css" media="print" onload="this.media='all'"><noscript><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.19.0/dist/tabler-icons.min.css"></noscript>
@@ -92,26 +92,44 @@ body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;b
 @media(max-width:768px){.page-header{padding:32px 18px 28px}.page-body{padding:24px 18px}}
 </style>
 <link rel="stylesheet" href="/sa-type.css?v=1">
+<link rel="stylesheet" href="/sa-page.css?v=1">
 </head>
-<body>
+<body class="pg-nav">
 
-<div data-nav-account style="display:none"></div>
+<div class="sa-nav-wrapper">
+  <nav class="sa-nav">
+    <div class="sa-nav-left" onclick="window.location.href='/'">
+      <div class="sa-logo"><i class="ti ti-key"></i></div>
+      <div class="sa-brand">Sans<span>Agents</span></div>
+    </div>
+    <div class="sa-nav-links">
+      <button class="sa-nav-link" onclick="window.location.href='/'">Accueil</button>
+      <button class="sa-nav-link" onclick="window.location.href='guides'">Guides</button>
+      <button class="sa-nav-link" onclick="window.location.href='annonces'">Annonces</button>
+      <button class="sa-nav-link pro-highlight" onclick="window.location.href='professionnels'">Professionnels</button>
+    </div>
+    <div class="sa-nav-actions">
+      <button class="sa-nav-cta" onclick="window.location.href='deposer'"><i class="ti ti-plus"></i> Déposer une annonce</button>
+      <div class="sa-nav-divider"></div>
+      <button class="sa-nav-icon-btn" style="position:relative" onclick="window.location.href='recherches'"><span class="sa-nav-icon-wrap"><i class="ti ti-search"></i><span class="sa-nav-badge" data-nav-search-badge></span></span><span class="sa-nav-icon-label">Mes recherches</span></button>
+      <button class="sa-nav-icon-btn" style="position:relative" onclick="window.location.href='favoris'"><span class="sa-nav-icon-wrap"><i class="ti ti-heart"></i><span class="sa-nav-badge" data-nav-fav-badge></span></span><span class="sa-nav-icon-label">Favoris</span></button>
+      <button class="sa-nav-icon-btn" style="position:relative" onclick="window.location.href='messages'"><span class="sa-nav-icon-wrap"><i class="ti ti-message-2"></i><span class="sa-nav-badge" data-nav-msg-badge></span></span><span class="sa-nav-icon-label">Messages</span></button>
+      <div class="sa-nav-account-wrap" data-nav-account>
+        <button class="sa-nav-icon-btn"><i class="ti ti-user"></i><span class="sa-nav-icon-label">Se connecter</span></button>
+        <div class="sa-account-dropdown"></div>
+      </div>
+    </div>
+  </nav>
+</div>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.121.0/dist/umd/supabase.js" integrity="sha384-8iyj9fdzaHyaEbnrpV+/XO7DfQDpyCLUCXjvf8ZUSCdo2V6Tl2aFEkgp+PKsaN+p" crossorigin="anonymous"></script>
 <script src="sa-config.js"></script>
-<script src="sa-shared.js?v=64"></script>
+<script src="sa-shared.js?v=65"></script>
 
 <div class="page-header">
   <div class="page-header-inner">
-    <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:24px">
-      <a href="./" style="display:flex;align-items:center;gap:10px;text-decoration:none">
-        <div style="width:44px;height:44px;background:#D93B29;border-radius:10px;display:flex;align-items:center;justify-content:center;box-shadow:0 4px 12px rgba(232,69,51,.35)"><i class="ti ti-key" style="color:white;font-size:20px"></i></div>
-        <span style="font-size:17px;font-weight:800;color:white;letter-spacing:-.3px">Sans<span style="color:#ff7a68">Agents</span></span>
-      </a>
-      <a href="./" style="font-size:13px;color:rgba(255,255,255,.68);text-decoration:none;display:flex;align-items:center;gap:5px"><i class="ti ti-arrow-left" style="font-size:14px"></i> Accueil</a>
-    </div>
     <div class="page-header-badge"><i class="ti ti-files"></i> Mes documents</div>
     <h1>Vos documents</h1>
-    <p>Retrouvez tous vos documents de vente et d'achat — ouvrez, modifiez, signez, imprimez.</p>
+    <p>Vos documents de vente et d'achat, à modifier ou à imprimer.</p>
   </div>
 </div>
 
@@ -159,7 +177,7 @@ function docCard(d,i,prefix,fns){
     +'<div class="doc-card-actions">'
     +'<button class="doc-btn-open" onclick="'+fns.open+'('+i+')"><i class="ti ti-eye"></i> Ouvrir</button>'
     +'<button class="doc-btn-print" onclick="'+fns.open+'('+i+')" title="Télécharger en PDF"><i class="ti ti-printer"></i> PDF</button>'
-    +'<button class="doc-btn-print" onclick="'+fns.edit+'('+i+')" title="Modifier le document" style="color:#7c3aed;border-color:#e9d5ff;background:#faf5ff"><i class="ti ti-pencil"></i></button>'
+    +'<button class="doc-btn-print" onclick="'+fns.edit+'('+i+')" title="Modifier le document" style="color:#3a3e46;border-color:#cfd2d8;background:#fff"><i class="ti ti-pencil"></i></button>'
     +'<button class="doc-btn-del" onclick="'+fns.del+'('+i+')" title="Supprimer"><i class="ti ti-trash"></i></button>'
     +'</div>'
     +'</div>';
@@ -340,5 +358,6 @@ function deleteDoc(idx){
 
 SA.init().then(loadDocs).catch(loadDocs);
 </script>
+<script>SA.init().then(function(){ SA.mountNavAuth(); });</script>
 </body>
 </html>

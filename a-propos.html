@@ -11,7 +11,7 @@ gtag('consent', 'default', {'analytics_storage': (localStorage.getItem('sa_conse
   gtag('config', 'G-RWT8PG68M3');
 </script>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0"><title>À propos — SansAgents</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"><title>À propos : pourquoi SansAgents existe</title>
 <meta name="description" content="Qui est derrière SansAgents, pourquoi le site existe, comment il fonctionne et comment il gagne sa vie. Un site indépendant, géré par une seule personne.">
 <link rel="canonical" href="https://sansagents.fr/a-propos">
 <meta property="og:type" content="website">
@@ -79,16 +79,16 @@ button{font-family:inherit;cursor:pointer}
 
 .v-hero{background:linear-gradient(135deg,#0c1622 0%,#152233 60%,#1c2e44 100%);padding:72px 40px 80px;position:relative;overflow:hidden}
 .v-hero::after{content:'';position:absolute;right:-120px;top:-80px;width:520px;height:520px;border-radius:50%;background:radial-gradient(circle,rgba(232,69,51,.12) 0%,transparent 70%);pointer-events:none}
-.v-hero-inner{max-width:1080px;margin:0 auto;position:relative;text-align:center}
+.v-hero-inner{max-width:1480px;margin:0 auto;position:relative;text-align:center}
 .v-hero-badge{display:inline-flex;align-items:center;gap:7px;background:rgba(255,122,104,.12);border:1px solid rgba(255,122,104,.3);border-radius:999px;padding:6px 14px;font-size:12px;font-weight:700;color:#ff7a68;letter-spacing:.05em;margin-bottom:22px}
 .v-hero h1{font-size:34px;font-weight:700;color:white;line-height:1.15;letter-spacing:-.6px;margin-bottom:16px}
 .v-hero h1 em{color:#ff7a68;font-style:normal}
 .v-hero-sub{font-size:14px;color:rgba(255,255,255,.68);line-height:1.75;max-width:600px;margin:0 auto}
 
-.v-content{max-width:1160px;margin:0 auto;padding:48px 40px 0}
+.v-content{max-width:1560px;margin:0 auto;padding:56px 40px 40px}
 .v-content h2{font-size:20px;font-weight:800;margin:0 0 10px;letter-spacing:-.3px}
 .v-content p{font-size:14px;color:#3a3e46;line-height:1.75;margin-bottom:14px;max-width:70ch}
-.v-section{margin-bottom:40px}
+.v-section{margin-bottom:56px}.v-section>h2{font-size:24px;margin-bottom:18px}.v-section .pg-split p{font-size:15px;max-width:none}.v-pillar p,.v-value-desc{font-size:14px!important}.v-pillar h3,.v-value-title{font-size:15px;line-height:1.35}.v-trust-box{font-size:15px;background:#fff}
 
 .v-pillars{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:18px 0 8px}
 .v-pillar{background:white;border:1.5px solid #e6e7ea;border-radius:16px;padding:20px}
@@ -122,6 +122,7 @@ button{font-family:inherit;cursor:pointer}
 </style>
 <link rel="stylesheet" href="sa-mobile.css?v=6">
 <link rel="stylesheet" href="/sa-type.css?v=1">
+<link rel="stylesheet" href="/sa-page.css?v=1">
 </head>
 <body>
 
@@ -136,7 +137,7 @@ button{font-family:inherit;cursor:pointer}
       <button class="sa-nav-link" onclick="window.location.href='/'">Accueil</button>
       <button class="sa-nav-link" onclick="window.location.href='guides'">Guides</button>
       <button class="sa-nav-link" onclick="window.location.href='annonces'">Annonces</button>
-      <button class="sa-nav-link pro-highlight" onclick="window.open('professionnels','_blank')">Professionnels</button>
+      <button class="sa-nav-link pro-highlight" onclick="window.location.href='professionnels'">Professionnels</button>
     </div>
     <div class="sa-nav-actions">
       <button class="sa-nav-cta" onclick="window.location.href='deposer'"><i class="ti ti-plus"></i> Déposer une annonce</button>
@@ -163,10 +164,24 @@ button{font-family:inherit;cursor:pointer}
 
 <div class="v-content">
   <div class="v-section">
-    <h2>Le problème</h2>
-    <p>Sur une maison vendue 250 000 €, une agence qui prend 5 % touche 12 500 €. Pour beaucoup de familles, c'est plusieurs mois de salaire.</p>
+    <div class="pg-split even" style="align-items:center">
+    <div>
+    <h2 style="font-size:24px;margin-bottom:18px">Le problème</h2>
+    <p>Sur une maison vendue 250 000 €, une agence qui prend 5 % touche 12 500 €. Pour beaucoup de familles, c'est plusieurs mois de salaire.</p>
     <p>Une agence fait un vrai travail, et elle reste un bon choix si vous manquez de temps ou si vous ne voulez pas gérer les visites. Mais rien n'oblige à passer par elle. La loi vous permet de vendre ou de louer vous-même, et pour une vente, c'est le notaire qui vérifie et signe l'acte.</p>
     <p>Ce qui manque souvent, ce n'est pas le droit de le faire. C'est un endroit simple pour publier, une méthode claire et les bons documents. SansAgents rassemble les trois.</p>
+    </div>
+    <div class="pg-card dark" style="padding:32px">
+      <h3 style="font-size:17px">Une maison vendue 250 000 €</h3>
+      <table class="pg-sum">
+        <tr><td>Une agence qui prend 5 %</td><td>12 500 €</td></tr>
+        <tr><td>SansAgents, annonce publiée avant le 1er juin 2028</td><td>0 €</td></tr>
+        <tr><td>SansAgents, annonce publiée ensuite (1 %)</td><td>2 500 €</td></tr>
+        <tr class="big"><td>Ce que le vendeur garde aujourd'hui</td><td>12 500 €</td></tr>
+      </table>
+      <p style="font-size:13px">Exemple de calcul. Chaque agence fixe ses honoraires : comparez avec les vôtres.</p>
+    </div>
+    </div>
   </div>
 
   <!-- HISTOIRE DU FONDATEUR : à écrire avec ses mots, jamais à inventer. -->
@@ -194,6 +209,7 @@ button{font-family:inherit;cursor:pointer}
 
   <div class="v-section">
     <h2>Comment SansAgents gagne sa vie</h2>
+    <div class="pg-grid3">
     <div class="v-value-row">
       <div class="v-value-ico"><i class="ti ti-home-dollar"></i></div>
       <div>
@@ -212,13 +228,15 @@ button{font-family:inherit;cursor:pointer}
       <div class="v-value-ico"><i class="ti ti-tools"></i></div>
       <div>
         <div class="v-value-title">Avec les professionnels</div>
-        <div class="v-value-desc">Un artisan ou un autre professionnel trouvé sur le site paie 3 % sur un contrat d'au moins 3 000 €, avec un maximum de 1 500 €. La moitié vous est reversée. Notaires et diagnostiqueurs ne paient rien.</div>
+        <div class="v-value-desc">Un artisan ou un autre professionnel trouvé sur le site paie 3 % sur un contrat d'au moins 3 000 €, avec un maximum de 1 500 €. La moitié vous est reversée. Notaires et diagnostiqueurs ne paient rien.</div>
       </div>
+    </div>
     </div>
   </div>
 
   <div class="v-section">
     <h2>Ce que SansAgents ne fait pas</h2>
+    <div class="pg-grid3">
     <div class="v-value-row">
       <div class="v-value-ico"><i class="ti ti-building-store"></i></div>
       <div>
@@ -239,6 +257,7 @@ button{font-family:inherit;cursor:pointer}
         <div class="v-value-title">Ce n'est pas infaillible</div>
         <div class="v-value-desc">Une annonce vous semble fausse ? Signalez-la depuis sa page : chaque signalement est lu.</div>
       </div>
+    </div>
     </div>
   </div>
 
@@ -267,7 +286,7 @@ button{font-family:inherit;cursor:pointer}
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.121.0/dist/umd/supabase.js" integrity="sha384-8iyj9fdzaHyaEbnrpV+/XO7DfQDpyCLUCXjvf8ZUSCdo2V6Tl2aFEkgp+PKsaN+p" crossorigin="anonymous"></script>
 <script src="sa-config.js"></script>
-<script src="sa-shared.js?v=64"></script>
+<script src="sa-shared.js?v=65"></script>
 <script>
 SA.init().then(function() { SA.mountNavAuth(); });
 // Le bloc « Soutenir le projet » n'apparaît que si un lien est renseigné dans sa-config.js

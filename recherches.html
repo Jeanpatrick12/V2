@@ -18,11 +18,11 @@ gtag('consent', 'default', {'analytics_storage': (localStorage.getItem('sa_conse
 <meta property="og:image" content="https://sansagents.fr/favicon.svg">
 <meta name="theme-color" content="#E84533">
 <meta name="viewport" content="width=device-width, initial-scale=1.0"><!--sa_mloader--><script>(function(){if(window.innerWidth>768||localStorage.sa_force_desktop||/[?&]desktop=1/.test(location.search))return;document.documentElement.style.visibility="hidden";document.addEventListener("DOMContentLoaded",function(){document.body.innerHTML="";document.body.style.margin="0";document.body.style.overflow="hidden";var f=document.createElement("iframe");f.src="/m/recherches.html"+location.search;f.style.cssText="position:fixed;top:0;left:0;width:100%;height:100%;border:0;background:#fff";f.onload=function(){try{document.title=f.contentDocument.title}catch(e){}document.documentElement.style.visibility=""};f.setAttribute("scrolling","yes");document.body.appendChild(f);});})();</script>
-<title>SansAgents — Mes recherches</title>
+<title>Mes recherches | SansAgents</title>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.19.0/dist/tabler-icons.min.css" media="print" onload="this.media='all'"><noscript><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.19.0/dist/tabler-icons.min.css"></noscript>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.121.0/dist/umd/supabase.js" integrity="sha384-8iyj9fdzaHyaEbnrpV+/XO7DfQDpyCLUCXjvf8ZUSCdo2V6Tl2aFEkgp+PKsaN+p" crossorigin="anonymous"></script>
 <script src="sa-config.js"></script>
-<script src="sa-shared.js?v=64"></script>
+<script src="sa-shared.js?v=65"></script>
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
 body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;color:#16181d;background:#fff}
@@ -102,6 +102,7 @@ body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Ar
 </style>
 <link rel="stylesheet" href="sa-mobile.css?v=6">
 <link rel="stylesheet" href="/sa-type.css?v=1">
+<link rel="stylesheet" href="/sa-page.css?v=1">
 </head>
 <body>
 
@@ -109,7 +110,7 @@ body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Ar
   <div class="sa-auth-gate-card">
     <i class="ti ti-lock"></i>
     <h2>Connectez-vous pour voir vos recherches</h2>
-    <p>Enregistrez vos critères de recherche depuis la page Annonces et retrouvez-les ici, avec des alertes par email dès qu'une nouvelle annonce correspond.</p>
+    <p>Gardez vos critères ici et recevez un email dès qu'une annonce correspond.</p>
     <button onclick="window.location.href='connexion?redirect=' + encodeURIComponent('recherches')">Se connecter ou créer un compte</button>
   </div>
 </div>
@@ -124,7 +125,7 @@ body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Ar
       <button class="sa-nav-link" onclick="window.location.href='./'">Accueil</button>
       <button class="sa-nav-link" onclick="window.location.href='guides'">Guides</button>
       <button class="sa-nav-link" onclick="window.location.href='annonces'">Annonces</button>
-      <button class="sa-nav-link" onclick="window.open('professionnels','_blank')">Professionnels</button>
+      <button class="sa-nav-link pro-highlight" onclick="window.location.href='professionnels'">Professionnels</button>
     </div>
     <div class="sa-nav-actions">
       <button class="sa-nav-cta" onclick="window.open('deposer','_blank')">
@@ -156,7 +157,7 @@ body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Ar
 
 <div class="sa-page-header">
   <h1><i class="ti ti-search"></i> Mes recherches</h1>
-  <p>Retrouvez vos critères enregistrés et relancez-les en un clic.</p>
+  <p>Vos critères enregistrés. Nous vous écrivons quand une annonce correspond.</p>
 </div>
 
 <div class="sa-page-body">
@@ -164,7 +165,7 @@ body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Ar
   <div class="sa-empty" id="searchEmpty" style="display:none">
     <i class="ti ti-search"></i>
     <h3>Aucune recherche enregistrée</h3>
-    <p>Depuis la page Annonces, filtrez selon vos critères puis cliquez sur « Enregistrer cette recherche ».</p>
+    <p>Depuis la page Annonces, filtrez selon vos critères puis cliquez sur « Sauvegarder la recherche ».</p>
     <button onclick="window.location.href='annonces'">Lancer une recherche</button>
   </div>
 </div>

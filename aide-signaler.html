@@ -18,11 +18,11 @@ gtag('consent', 'default', {'analytics_storage': (localStorage.getItem('sa_conse
 <meta property="og:image" content="https://sansagents.fr/favicon.svg">
 <meta name="theme-color" content="#E84533">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>SansAgents — Signaler un abus</title>
+<title>Signaler un abus | SansAgents</title>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.19.0/dist/tabler-icons.min.css" media="print" onload="this.media='all'"><noscript><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.19.0/dist/tabler-icons.min.css"></noscript>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.121.0/dist/umd/supabase.js" integrity="sha384-8iyj9fdzaHyaEbnrpV+/XO7DfQDpyCLUCXjvf8ZUSCdo2V6Tl2aFEkgp+PKsaN+p" crossorigin="anonymous"></script>
 <script src="sa-config.js"></script>
-<script src="sa-shared.js?v=64"></script>
+<script src="sa-shared.js?v=65"></script>
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
 body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;color:#16181d;background:#fff;line-height:1.65}
@@ -56,20 +56,47 @@ body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Ar
 .sa-report-login button{background:#D93B29;color:#fff;border:none;padding:11px 24px;border-radius:10px;font-size:13px;font-weight:700;cursor:pointer;font-family:inherit}
 .sa-report-login button:hover{background:#c93a2a}
 @media(max-width:600px){.sa-legal-top{padding:16px 20px}}
+.sa-report-form,.sa-report-login{margin-top:0;padding:28px}.sa-legal-wrap h2{font-size:17px}.sa-legal-wrap h2:first-child{margin-top:0}.sa-legal-wrap p,.sa-legal-wrap ul{font-size:15px;line-height:1.7}
 </style>
 <link rel="stylesheet" href="sa-mobile.css?v=6">
 <link rel="stylesheet" href="/sa-type.css?v=1">
+<link rel="stylesheet" href="/sa-page.css?v=1">
 </head>
-<body>
-<div class="sa-legal-top">
-  <div class="sa-logo" onclick="window.location.href='./'"><i class="ti ti-key"></i></div>
-  <div class="sa-brand" onclick="window.location.href='./'">Sans<span>Agents</span></div>
-  <a class="sa-legal-back" onclick="window.location.href='./'"><i class="ti ti-arrow-left"></i> Retour à l'accueil</a>
+<body class="pg-nav">
+<!-- NAV -->
+<div class="sa-nav-wrapper">
+  <nav class="sa-nav">
+    <div class="sa-nav-left" onclick="window.location.href='/'">
+      <div class="sa-logo"><i class="ti ti-key"></i></div>
+      <div class="sa-brand">Sans<span>Agents</span></div>
+    </div>
+    <div class="sa-nav-links">
+      <button class="sa-nav-link" onclick="window.location.href='/'">Accueil</button>
+      <button class="sa-nav-link" onclick="window.location.href='guides'">Guides</button>
+      <button class="sa-nav-link" onclick="window.location.href='annonces'">Annonces</button>
+      <button class="sa-nav-link pro-highlight" onclick="window.location.href='professionnels'">Professionnels</button>
+    </div>
+    <div class="sa-nav-actions">
+      <button class="sa-nav-cta" onclick="window.location.href='deposer'"><i class="ti ti-plus"></i> Déposer une annonce</button>
+      <div class="sa-nav-divider"></div>
+      <button class="sa-nav-icon-btn" style="position:relative" onclick="window.location.href='recherches'"><span class="sa-nav-icon-wrap"><i class="ti ti-search"></i><span class="sa-nav-badge" data-nav-search-badge></span></span><span class="sa-nav-icon-label">Mes recherches</span></button>
+      <button class="sa-nav-icon-btn" style="position:relative" onclick="window.location.href='favoris'"><span class="sa-nav-icon-wrap"><i class="ti ti-heart"></i><span class="sa-nav-badge" data-nav-fav-badge></span></span><span class="sa-nav-icon-label">Favoris</span></button>
+      <button class="sa-nav-icon-btn" style="position:relative" onclick="window.location.href='messages'"><span class="sa-nav-icon-wrap"><i class="ti ti-message-2"></i><span class="sa-nav-badge" data-nav-msg-badge></span></span><span class="sa-nav-icon-label">Messages</span></button>
+      <div class="sa-nav-account-wrap" data-nav-account>
+        <button class="sa-nav-icon-btn"><i class="ti ti-user"></i><span class="sa-nav-icon-label">Se connecter</span></button>
+        <div class="sa-account-dropdown"></div>
+      </div>
+    </div>
+  </nav>
 </div>
 
-<div class="sa-legal-wrap">
+<div class="sa-legal-wrap pg">
+  <div class="pg-head">
   <h1 id="repTitle"><i class="ti ti-flag"></i> Signaler un abus</h1>
-  <p class="sa-legal-sub" id="repSub">SansAgents est réservé aux particuliers. Si une annonce vous semble publiée par une agence, ou si un profil professionnel vous semble suspect, merci de nous le signaler — c'est ce qui permet de garder la plateforme fiable pour tout le monde.</p>
+  <p class="sa-legal-sub" id="repSub">Une agence déguisée, une annonce fausse, un professionnel suspect ? Dites-le-nous en une minute. Chaque signalement est lu.</p>
+  </div>
+  <div class="pg-split even">
+  <div>
 
   <h2 id="repHintTitle">Comment repérer un abus ?</h2>
   <ul id="repHintList">
@@ -80,8 +107,10 @@ body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Ar
   </ul>
 
   <h2>Que se passe-t-il après votre signalement ?</h2>
-  <p>Notre équipe vérifie chaque signalement sous 48h. Si le signalement est confirmé, l'annonce ou le profil concerné est retiré immédiatement et le compte associé est suspendu, conformément à nos <a href="cgu" style="color:#c93a2a;font-weight:600">CGU</a>.</p>
+  <p>Nous lisons chaque signalement, en général sous 48 h. S'il est fondé, nous retirons l'annonce ou le profil et nous pouvons suspendre le compte, comme le prévoient les <a href="cgu" style="color:#c93a2a;font-weight:600">CGU</a>.</p>
 
+  </div>
+  <div>
   <div class="sa-report-login" id="repLoginGate" style="display:none">
     <p>Pour éviter les signalements abusifs anonymes, connectez-vous avant d'envoyer un signalement.</p>
     <button onclick="window.location.href='connexion?redirect=' + encodeURIComponent(window.location.pathname + window.location.search)">Se connecter</button>
@@ -107,17 +136,12 @@ body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Ar
   <div id="repSuccess" style="display:none;text-align:center;padding:2.5rem 0 1rem">
     <div style="width:64px;height:64px;border-radius:50%;background:#eaf7ef;border:2px solid #bfe5cd;display:flex;align-items:center;justify-content:center;margin:0 auto 18px;font-size:24px;color:#15803d"><i class="ti ti-check"></i></div>
     <h2 style="font-size:17px;font-weight:800;color:#16181d;margin-bottom:8px">Signalement envoyé</h2>
-    <p style="font-size:13px;color:#5f646d">Merci, notre équipe l'examinera sous 48h.</p>
+    <p style="font-size:13px;color:#5f646d">Merci. Nous le lirons, en général sous 48 h.</p>
+  </div>
+  </div>
   </div>
 </div>
 
-<div class="sa-legal-foot">
-  <a onclick="window.location.href='cgu'">CGU</a>
-  <a onclick="window.location.href='confidentialite'">Confidentialité</a>
-  <a onclick="window.location.href='cookies'">Cookies</a>
-  <a onclick="window.location.href='mentions-legales'">Mentions légales</a>
-  <a onclick="window.location.href='aide-documents'">Documents obligatoires</a>
-</div>
 
 <script>
 var params = new URLSearchParams(window.location.search);
@@ -153,6 +177,7 @@ if (repTarget) {
 }
 
 SA.init().then(function(){
+  SA.mountNavAuth();
   if (!SA.getUser()) {
     document.getElementById('repFormZone').style.display = 'none';
     document.getElementById('repLoginGate').style.display = 'block';

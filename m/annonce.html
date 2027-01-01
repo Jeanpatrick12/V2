@@ -3,7 +3,7 @@
 <head><!--sa_mguard--><script>if(window.self===window.top&&location.pathname.indexOf("/m/")===0){var _f=location.pathname.replace(/^\/m\//,"").replace(/\.html$/,"");var _map={vendre:"guide-vendeur",professionnel:"pro",index:""};var _t=_map.hasOwnProperty(_f)?_map[_f]:_f;location.replace("/"+_t+location.search);}</script><base target="_top">
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-<title>Annonce — SansAgents</title>
+<title>Annonce | SansAgents</title>
 <link rel="icon" type="image/svg+xml" href="../favicon.svg">
 <meta name="theme-color" content="#E84533">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.19.0/dist/tabler-icons.min.css" media="print" onload="this.media='all'"><noscript><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.19.0/dist/tabler-icons.min.css"></noscript>
@@ -171,8 +171,9 @@
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.121.0/dist/umd/supabase.js" integrity="sha384-8iyj9fdzaHyaEbnrpV+/XO7DfQDpyCLUCXjvf8ZUSCdo2V6Tl2aFEkgp+PKsaN+p" crossorigin="anonymous"></script>
 <script src="../sa-config.js"></script>
-<script src="../sa-shared.js?v=64"></script>
+<script src="../sa-shared.js?v=65"></script>
 <script src="../sa-poi.js?v=6"></script>
+<script src="../sa-photos.js?v=1"></script>
 <script>
 var listingId = new URLSearchParams(window.location.search).get('id');
 var photos = [];
@@ -484,7 +485,7 @@ function render(l) {
       (!isLoc && l.price ? (function(){
         var gratuit = SA.isLaunchFree(l.publishedAt || l.createdAt);
         var commission = gratuit ? 0 : Math.round(l.price * 0.01);
-        var notaire = Math.round(l.price * 0.075);
+        var notaire = Math.round(l.price * 0.08);
         var total = l.price + notaire;
         function prRow(label, val, bold) {
           return '<div style="display:flex;justify-content:space-between;align-items:center;padding:8px 0;border-bottom:1px solid var(--bg);font-size:14px' + (bold ? ';font-weight:700;color:var(--text)' : ';color:var(--text2)') + '">' +
@@ -496,7 +497,7 @@ function render(l) {
             prRow('Prix affiché', fmt(l.price), false) +
             prRow(gratuit ? 'Commission SansAgents (offre de lancement)' : 'Commission SansAgents (1 %)', gratuit ? '0 €' : fmt(commission), false) +
             '<div style="display:flex;justify-content:space-between;align-items:flex-start;padding:8px 0;border-bottom:1px solid var(--bg);font-size:14px;color:var(--text2)">' +
-              '<span>Frais de notaire<br><span style="font-size:13px;color:var(--text3)">Estimation ~7,5 % (achat ancien)</span></span>' +
+              '<span>Frais de notaire<br><span style="font-size:13px;color:var(--text3)">Estimation environ 8 % (logement ancien)</span></span>' +
               '<span style="font-weight:600">~' + notaire.toLocaleString('fr-FR') + ' €</span>' +
             '</div>' +
             '<div style="display:flex;justify-content:space-between;align-items:center;padding:10px 0;font-size:15px;font-weight:800;color:var(--text)">' +
@@ -897,7 +898,7 @@ function updateOfferSim() {
   if(!amount || amount <= 0) { result.innerHTML = ''; return; }
   var gratuit = window.__annonceGratuite;
   var commission = gratuit ? 0 : Math.round(amount * 0.01);
-  var notaire = Math.round(amount * 0.075);
+  var notaire = Math.round(amount * 0.08);
   var total = amount + notaire;
   var savings = _simListingPrice > 0 ? (_simListingPrice - amount) : 0;
   var savingsPct = _simListingPrice > 0 ? Math.round(savings / _simListingPrice * 100) : 0;
@@ -907,7 +908,7 @@ function updateOfferSim() {
         '<span>Prix du bien</span><span style="font-weight:600;color:var(--text)">' + amount.toLocaleString('fr-FR') + ' €</span>' +
       '</div>' +
       '<div style="display:flex;justify-content:space-between;align-items:center;padding:10px 0;border-bottom:1px solid var(--border);color:var(--text2)">' +
-        '<span style="flex:1;padding-right:12px">Frais de notaire estimés (~7,5%)</span><span style="font-weight:600;color:var(--text);white-space:nowrap">~' + notaire.toLocaleString('fr-FR') + ' €</span>' +
+        '<span style="flex:1;padding-right:12px">Frais de notaire estimés (environ 8 %)</span><span style="font-weight:600;color:var(--text);white-space:nowrap">~' + notaire.toLocaleString('fr-FR') + ' €</span>' +
       '</div>' +
       '<div style="display:flex;justify-content:space-between;align-items:center;padding:10px 0;border-bottom:1px solid var(--border);color:var(--text3);font-size:13px">' +
         '<span style="flex:1;padding-right:12px">Commission SansAgents' + (gratuit ? '' : '<br>(1%, à la charge du vendeur)') + '</span><span style="font-weight:600;white-space:nowrap">' + commission.toLocaleString('fr-FR') + ' €</span>' +
@@ -929,6 +930,9 @@ window.addEventListener('pageshow', function(){ document.body.style.overflow = '
   var g = document.getElementById('gallery'), _sx = 0;
   g.addEventListener('touchstart', function(e){ _sx = e.touches[0].clientX; }, {passive:true});
   g.addEventListener('touchend', function(e){ var dx = e.changedTouches[0].clientX - _sx; if(Math.abs(dx) > 40) stepGallery(dx < 0 ? 1 : -1); }, {passive:true});
+  document.getElementById('galleryBg').addEventListener('click', function(){
+    if (photos.length) SAPhotos.open(photos, photoIdx, function(i){ photoIdx = i; stepGallery(0); });
+  });
 })();
 
 SA.init().then(function(){

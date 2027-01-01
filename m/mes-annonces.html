@@ -3,7 +3,7 @@
 <head><!--sa_mguard--><script>if(window.self===window.top&&location.pathname.indexOf("/m/")===0){var _f=location.pathname.replace(/^\/m\//,"").replace(/\.html$/,"");var _map={vendre:"guide-vendeur",professionnel:"pro",index:""};var _t=_map.hasOwnProperty(_f)?_map[_f]:_f;location.replace("/"+_t+location.search);}</script><base target="_top">
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-<title>Mes annonces — SansAgents</title>
+<title>Mes annonces | SansAgents</title>
 <link rel="icon" type="image/svg+xml" href="../favicon.svg">
 <meta name="theme-color" content="#E84533">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.19.0/dist/tabler-icons.min.css" media="print" onload="this.media='all'"><noscript><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.19.0/dist/tabler-icons.min.css"></noscript>
@@ -164,7 +164,7 @@ body.em-open .m-bottom-nav{display:none!important}
 <div id="myContent" style="display:none">
   <div style="padding:16px var(--pad) 0">
     <h1 style="font-size:20px;font-weight:800;color:var(--text);letter-spacing:-.3px;margin-bottom:4px;display:flex;align-items:center;gap:8px"><i class="ti ti-home" style="color:var(--red-dark,#c93a2a)"></i> Mes annonces</h1>
-    <p style="font-size:13px;color:var(--text2);line-height:1.55">Modifiez tout — prix, photos, description, caractéristiques — ou signalez une vente/location conclue.</p>
+    <p style="font-size:13px;color:var(--text2);line-height:1.55">Changez le prix, les photos ou le texte quand vous voulez. Vendu ou loué ? Indiquez-le ici.</p>
   </div>
   <div class="m-my-stats">
     <div class="m-my-stat c1">
@@ -177,7 +177,7 @@ body.em-open .m-bottom-nav{display:none!important}
     </div>
     <div class="m-my-stat c3">
       <div class="m-my-stat-icon"><i class="ti ti-coin"></i></div>
-      <div style="min-width:0"><div id="statValue" class="m-my-stat-value">0 €</div><div class="m-my-stat-label">Valeur totale en ligne</div></div>
+      <div style="min-width:0"><div id="statValue" class="m-my-stat-value">0 €</div><div class="m-my-stat-label">Valeur totale en ligne</div></div>
     </div>
     <div class="m-my-stat c4">
       <div class="m-my-stat-icon"><i class="ti ti-message-circle"></i></div>
@@ -202,7 +202,7 @@ body.em-open .m-bottom-nav{display:none!important}
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.121.0/dist/umd/supabase.js" integrity="sha384-8iyj9fdzaHyaEbnrpV+/XO7DfQDpyCLUCXjvf8ZUSCdo2V6Tl2aFEkgp+PKsaN+p" crossorigin="anonymous"></script>
 <script src="../sa-config.js"></script>
-<script src="../sa-shared.js?v=64"></script>
+<script src="../sa-shared.js?v=65"></script>
 <script>
 SA.init().then(function(){
   var u = SA.getUser();
@@ -367,27 +367,27 @@ function markSold(id, transaction){
         <div class="m-boost-dur" data-days="7" onclick="pickBoostDuration(7)">
           <div class="m-boost-dur-radio"></div>
           <div class="m-boost-dur-days">7 jours</div>
-          <div class="m-boost-dur-price">9 €</div>
-          <div class="m-boost-dur-sub">1,29 €/jour</div>
+          <div class="m-boost-dur-price">9 €</div>
+          <div class="m-boost-dur-sub">1,29 €/jour</div>
         </div>
         <div class="m-boost-dur" data-days="30" onclick="pickBoostDuration(30)">
           <span class="m-boost-dur-tag">Meilleure offre</span>
           <div class="m-boost-dur-radio"></div>
           <div class="m-boost-dur-days">30 jours</div>
-          <div class="m-boost-dur-price">19 €</div>
-          <div class="m-boost-dur-sub">0,63 €/jour</div>
+          <div class="m-boost-dur-price">19 €</div>
+          <div class="m-boost-dur-sub">0,63 €/jour</div>
         </div>
       </div>
       <div class="m-boost-step-label"><span>2</span> Réglez par virement bancaire</div>
       <div class="m-boost-pay-card">
-        <div class="m-boost-pay-row"><span>Montant à régler</span><strong id="mBoostAmount">9 €</strong></div>
+        <div class="m-boost-pay-row"><span>Montant à régler</span><strong id="mBoostAmount">9 €</strong></div>
         <div class="m-boost-pay-row"><span>Référence à indiquer</span><strong id="mBoostRef" style="font-family:monospace"></strong></div>
         <div class="m-iban-box"><span id="mBoostIban"></span><button class="m-iban-copy" onclick="copyBoostIban()">Copier</button></div>
       </div>
       <div style="padding:0 var(--pad)">
         <button class="m-my-btn success" style="width:100%;margin-top:4px" onclick="confirmBoostPaid()"><i class="ti ti-circle-check"></i> J'ai effectué le virement</button>
       </div>
-      <p style="font-size:12px;color:#5f646d;padding:10px var(--pad) 0;margin:0">Activée sous 24h ouvrées après vérification de la réception du virement — vous recevrez un email de confirmation.</p>
+      <p style="font-size:12px;color:#5f646d;padding:10px var(--pad) 0;margin:0">Activée dès réception du virement, en général sous 24 h ouvrées. Vous recevrez un email.</p>
     </div>
   </div>
 </div>

@@ -3,7 +3,7 @@
 <head><!--sa_mguard--><script>if(window.self===window.top&&location.pathname.indexOf("/m/")===0){var _f=location.pathname.replace(/^\/m\//,"").replace(/\.html$/,"");var _map={vendre:"guide-vendeur",professionnel:"pro",index:""};var _t=_map.hasOwnProperty(_f)?_map[_f]:_f;location.replace("/"+_t+location.search);}</script><base target="_top">
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-<title>Annonces — SansAgents</title>
+<title>Annonces | SansAgents</title>
 <link rel="icon" type="image/svg+xml" href="../favicon.svg">
 <meta name="theme-color" content="#E84533">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.19.0/dist/tabler-icons.min.css" media="print" onload="this.media='all'"><noscript><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.19.0/dist/tabler-icons.min.css"></noscript>
@@ -221,7 +221,7 @@
 
 <!-- BANDEAU OFFRE DE LANCEMENT -->
 <div class="m-announce-bar" id="mAnnounceBar" style="display:none">
-  <i class="ti ti-rocket"></i>0% de commission — offre de lancement
+  <i class="ti ti-rocket"></i>0% de commission jusqu'au 1er juin 2028
 </div>
 
 <!-- TOP NAV -->
@@ -269,7 +269,7 @@ document.addEventListener('DOMContentLoaded',function(){setTimeout(_updateMenuAu
 <!-- HEADER -->
 <div class="m-an-header">
   <h1>Toutes les <span style="color:#ff7a68">annonces</span></h1>
-  <p>Maisons, appartements, studios et lofts proposés directement par leurs propriétaires, partout en France. Aucune agence, aucun intermédiaire.</p>
+  <p>Chaque annonce vient du propriétaire : vous lui écrivez directement, sans honoraires d'agence.</p>
 </div>
 
 <!-- COMPTEUR PUBLIC -->
@@ -522,7 +522,7 @@ document.addEventListener('DOMContentLoaded',function(){setTimeout(_updateMenuAu
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.121.0/dist/umd/supabase.js" integrity="sha384-8iyj9fdzaHyaEbnrpV+/XO7DfQDpyCLUCXjvf8ZUSCdo2V6Tl2aFEkgp+PKsaN+p" crossorigin="anonymous"></script>
 <script src="../sa-config.js"></script>
-<script src="../sa-shared.js?v=64"></script>
+<script src="../sa-shared.js?v=65"></script>
 <script src="../sa-poi.js?v=6"></script>
 <script>
 var filters = { transaction: '', type: '', ville: '', rayon: 0, budgetMin: '', budgetMax: '', piecesMin: '', piecesMax: '', chambresMin: '', chambresMax: '', surfaceMin: '', surfaceMax: '', dpe: [], ges: [], motsCles: '' };
@@ -676,7 +676,7 @@ function saveCurrentSearchM() {
     piecesMax: filters.piecesMax ? parseFloat(filters.piecesMax) : null
   };
   SA.addSavedSearch(criteria).then(function(){
-    SA.toast('Recherche enregistrée — vous serez alerté(e) par email des nouvelles annonces correspondantes', 'ti-bookmark-filled');
+    SA.toast('Recherche enregistrée — nous vous écrirons dès qu\'un bien correspond', 'ti-bookmark-filled');
   }).catch(function(err){
     if (err && err.message === 'duplicate-search') {
       SA.toast('Cette recherche est déjà enregistrée', 'ti-info-circle');
@@ -947,7 +947,7 @@ function listCardPhotoNav(id, dir) {
 function renderListings(listings) {
   var el = document.getElementById('listingsContainer');
   if(!listings.length){
-    el.innerHTML = '<div class="m-empty"><i class="ti ti-building-off"></i><h3>Aucune annonce trouvée</h3><p>Modifiez vos critères de recherche pour voir plus de résultats.</p></div>';
+    el.innerHTML = '<div class="m-empty"><i class="ti ti-building-off"></i><h3>Aucune annonce trouvée</h3><p>Élargissez la zone, ou enregistrez la recherche : nous vous écrirons dès qu\'un bien correspond.</p></div>';
     return;
   }
   var cards = [];

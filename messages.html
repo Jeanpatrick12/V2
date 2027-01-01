@@ -18,11 +18,11 @@ gtag('consent', 'default', {'analytics_storage': (localStorage.getItem('sa_conse
 <meta property="og:image" content="https://sansagents.fr/favicon.svg">
 <meta name="theme-color" content="#E84533">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>SansAgents — Messages</title>
+<title>Messages | SansAgents</title>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.19.0/dist/tabler-icons.min.css" media="print" onload="this.media='all'"><noscript><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.19.0/dist/tabler-icons.min.css"></noscript>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.121.0/dist/umd/supabase.js" integrity="sha384-8iyj9fdzaHyaEbnrpV+/XO7DfQDpyCLUCXjvf8ZUSCdo2V6Tl2aFEkgp+PKsaN+p" crossorigin="anonymous"></script>
 <script src="sa-config.js"></script>
-<script src="sa-shared.js?v=64"></script>
+<script src="sa-shared.js?v=65"></script>
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
 body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;color:#16181d;background:#fff}
@@ -170,6 +170,7 @@ body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Ar
 </style>
 <link rel="stylesheet" href="sa-mobile.css?v=6">
 <link rel="stylesheet" href="/sa-type.css?v=1">
+<link rel="stylesheet" href="/sa-page.css?v=1">
 </head>
 <body>
 
@@ -183,7 +184,7 @@ body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Ar
       <button class="sa-nav-link" onclick="window.location.href='./'">Accueil</button>
       <button class="sa-nav-link" onclick="window.location.href='guides'">Guides</button>
       <button class="sa-nav-link" onclick="window.location.href='annonces'">Annonces</button>
-      <button class="sa-nav-link" onclick="window.open('professionnels','_blank')">Professionnels</button>
+      <button class="sa-nav-link pro-highlight" onclick="window.location.href='professionnels'">Professionnels</button>
     </div>
     <div class="sa-nav-actions">
       <button class="sa-nav-cta" onclick="window.open('deposer','_blank')">
@@ -244,7 +245,7 @@ function render() {
       <div class="sa-locked">
         <i class="ti ti-lock"></i>
         <h3>Connectez-vous pour voir vos messages</h3>
-        <p>Les échanges liés à vos annonces (questions, demandes de visite, propositions) apparaissent ici une fois connecté.</p>
+        <p>Questions, visites, offres : tous vos échanges sont ici.</p>
         <button onclick="window.location.href='connexion?redirect=messages'">Se connecter</button>
       </div>`;
     return;
@@ -255,7 +256,7 @@ function render() {
       <div class="sa-empty" style="border:1px solid #eeeff1;border-radius:16px">
         <i class="ti ti-message-2"></i>
         <h3>Aucun message pour le moment</h3>
-        <p>Cliquez sur « Contacter l'annonceur » depuis la fiche d'un bien pour démarrer une conversation — elle apparaîtra ici.</p>
+        <p>Écrivez au propriétaire depuis une annonce : la conversation apparaîtra ici.</p>
         <button onclick="window.location.href='annonces'">Voir les annonces</button>
       </div>`;
     return;

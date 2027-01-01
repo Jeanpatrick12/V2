@@ -3,7 +3,7 @@
 <head><!--sa_mguard--><script>if(window.self===window.top&&location.pathname.indexOf("/m/")===0){var _f=location.pathname.replace(/^\/m\//,"").replace(/\.html$/,"");var _map={vendre:"guide-vendeur",professionnel:"pro",index:""};var _t=_map.hasOwnProperty(_f)?_map[_f]:_f;location.replace("/"+_t+location.search);}</script><base target="_top">
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-<title>SansAgents : vendre, louer ou acheter entre particuliers, sans agence</title>
+<title>Vendre, louer ou acheter entre particuliers, sans frais d'agence | SansAgents</title>
 <meta name="description" content="Site d'annonces immobilières réservé aux particuliers. Publiez gratuitement, échangez en direct avec le propriétaire, l'acheteur ou le locataire. 0 % de commission pour toute annonce publiée avant le 1er juin 2028.">
 <link rel="icon" type="image/svg+xml" href="../favicon.svg">
 <meta name="theme-color" content="#E84533">
@@ -196,21 +196,21 @@
 <!-- ─── HERO ───────────────────────────────────────────────── -->
 <div class="m-hero">
   <div class="m-hero-badge"><div class="m-hero-dot"></div> Site d'annonces réservé aux particuliers</div>
-  <h1 style="text-wrap:balance">Vendez, louez ou achetez un logement <span>sans passer par une agence</span></h1>
-  <p class="m-hero-sub" id="mHeroSub">Le propriétaire publie son annonce gratuitement. L'acheteur ou le locataire le contacte directement. Commission : <strong>0 %</strong> pour toute annonce de vente publiée avant le 1er juin 2028, 1 % ensuite. Jamais rien sur une location.</p>
+  <h1 style="text-wrap:balance">Vendez, louez ou achetez un logement <span>sans frais d'agence</span></h1>
+  <p class="m-hero-sub" id="mHeroSub">Entre particuliers, en direct. Le propriétaire publie gratuitement, l'acheteur ou le locataire lui écrit, et <strong>l'argent de l'agence reste dans votre poche</strong>.</p>
   <!-- Stats carousel -->
   <div class="m-carousel" style="margin: 0 -16px; padding: 0 16px;">
     <div class="m-stat-pill m-carousel-item">
-      <div class="m-stat-num"><em>12 500 €</em><br>d'économie</div>
-      <div class="m-stat-label">exemple : vente à 250 000 €, face à une agence à 5 %</div>
+      <div class="m-stat-label" style="margin:0 0 4px;font-weight:600">Vous vendez</div><div class="m-stat-num"><em id="mHeroVente">10 000 €</em> gardés</div>
+      <div class="m-stat-label">pour une vente à 250 000 €, face à une agence à 5 %</div>
     </div>
     <div class="m-stat-pill m-carousel-item">
-      <div class="m-stat-num" id="mHeroStatComm">Commission <em>à 1%</em></div>
-      <div class="m-stat-label" id="mHeroStatCommLabel">du prix, seulement si la vente se fait</div>
+      <div class="m-stat-label" style="margin:0 0 4px;font-weight:600">Vous louez</div><div class="m-stat-num"><em>0 €</em> à payer</div>
+      <div class="m-stat-label">ni pour publier, ni quand le bail est signé</div>
     </div>
     <div class="m-stat-pill m-carousel-item" style="margin-right:16px">
-      <div class="m-stat-num">Publication <em>gratuite</em></div>
-      <div class="m-stat-label">pour une vente comme pour une location</div>
+      <div class="m-stat-label" style="margin:0 0 4px;font-weight:600">Vous cherchez</div><div class="m-stat-num"><em>0 €</em> d'honoraires</div>
+      <div class="m-stat-label">vous parlez directement au propriétaire</div>
     </div>
   </div>
   <!-- CTA buttons — below stats -->
@@ -306,18 +306,18 @@
   <div class="m-compare">
     <div class="m-compare-card bad">
       <div class="m-compare-label">Agence traditionnelle</div>
-      <div class="m-compare-big">12 500 €</div>
+      <div class="m-compare-big">12 500 €</div>
       <div class="m-compare-detail">Exemple : 5 % sur un bien à 250&nbsp;000&nbsp;€</div>
     </div>
     <div class="m-compare-card good">
       <div class="m-compare-label">Avec SansAgents</div>
-      <div class="m-compare-big" id="mCompareGoodBig">2 500 €</div>
+      <div class="m-compare-big" id="mCompareGoodBig">2 500 €</div>
       <div class="m-compare-detail" id="mCompareGoodDetail">1 % du prix, seulement si la vente se fait</div>
     </div>
   </div>
   <div class="savings-banner">
-    <div class="lbl" id="savingsBannerLabel">Sur une vente à 250 000 €, vous gardez</div>
-    <div class="amt" id="savingsAmt"><em>10 000 €</em> de plus dans votre poche</div>
+    <div class="lbl" id="savingsBannerLabel">Sur une vente à 250 000 €, vous gardez</div>
+    <div class="amt" id="savingsAmt"><em>10 000 €</em> de plus dans votre poche</div>
   </div>
   <!-- Table -->
   <!-- Table comparative redesignée -->
@@ -334,28 +334,28 @@
     </div>
     <!-- Lignes -->
     <div style="display:grid;grid-template-columns:2fr 1.1fr 1.1fr 1.1fr;padding:10px 14px;gap:4px;border-bottom:1px solid var(--bg);align-items:center">
-      <div style="font-size:14px;font-weight:600;color:#16181d">180 000 €</div>
-      <div style="font-size:13px;color:#b42318;text-align:center;font-weight:600">9 000 €</div>
-      <div style="font-size:13px;color:#5f646d;text-align:center" id="mSa180">1 800 €</div>
-      <div style="font-size:13px;color:#15803d;text-align:center;font-weight:700" id="mGain180">7 200 €</div>
+      <div style="font-size:14px;font-weight:600;color:#16181d">180 000 €</div>
+      <div style="font-size:13px;color:#b42318;text-align:center;font-weight:600">9 000 €</div>
+      <div style="font-size:13px;color:#5f646d;text-align:center" id="mSa180">1 800 €</div>
+      <div style="font-size:13px;color:#15803d;text-align:center;font-weight:700" id="mGain180">7 200 €</div>
     </div>
     <div style="display:grid;grid-template-columns:2fr 1.1fr 1.1fr 1.1fr;padding:10px 14px;gap:4px;border-bottom:1px solid var(--bg);align-items:center">
-      <div style="font-size:14px;font-weight:700;color:#16181d">250 000 €<br><span style="font-size:12px;color:var(--red-dark,#c93a2a);font-weight:600">Exemple type</span></div>
-      <div style="font-size:13px;color:#b42318;text-align:center;font-weight:600">12 500 €</div>
-      <div style="font-size:13px;color:#5f646d;text-align:center" id="mSa250">2 500 €</div>
-      <div style="font-size:13px;color:#15803d;text-align:center;font-weight:700" id="mGain250">10 000 €</div>
+      <div style="font-size:14px;font-weight:700;color:#16181d">250 000 €<br><span style="font-size:12px;color:var(--red-dark,#c93a2a);font-weight:600">Exemple type</span></div>
+      <div style="font-size:13px;color:#b42318;text-align:center;font-weight:600">12 500 €</div>
+      <div style="font-size:13px;color:#5f646d;text-align:center" id="mSa250">2 500 €</div>
+      <div style="font-size:13px;color:#15803d;text-align:center;font-weight:700" id="mGain250">10 000 €</div>
     </div>
     <div style="display:grid;grid-template-columns:2fr 1.1fr 1.1fr 1.1fr;padding:10px 14px;gap:4px;border-bottom:1px solid var(--bg);align-items:center">
-      <div style="font-size:14px;font-weight:600;color:#16181d">350 000 €</div>
-      <div style="font-size:13px;color:#b42318;text-align:center;font-weight:600">17 500 €</div>
-      <div style="font-size:13px;color:#5f646d;text-align:center" id="mSa350">3 500 €</div>
-      <div style="font-size:13px;color:#15803d;text-align:center;font-weight:700" id="mGain350">14 000 €</div>
+      <div style="font-size:14px;font-weight:600;color:#16181d">350 000 €</div>
+      <div style="font-size:13px;color:#b42318;text-align:center;font-weight:600">17 500 €</div>
+      <div style="font-size:13px;color:#5f646d;text-align:center" id="mSa350">3 500 €</div>
+      <div style="font-size:13px;color:#15803d;text-align:center;font-weight:700" id="mGain350">14 000 €</div>
     </div>
     <div style="display:grid;grid-template-columns:2fr 1.1fr 1.1fr 1.1fr;padding:10px 14px;gap:4px;border-bottom:1px solid var(--border);align-items:center">
-      <div style="font-size:14px;font-weight:600;color:#16181d">500 000 €</div>
-      <div style="font-size:13px;color:#b42318;text-align:center;font-weight:600">25 000 €</div>
-      <div style="font-size:13px;color:#5f646d;text-align:center" id="mSa500">5 000 €</div>
-      <div style="font-size:13px;color:#15803d;text-align:center;font-weight:700" id="mGain500">20 000 €</div>
+      <div style="font-size:14px;font-weight:600;color:#16181d">500 000 €</div>
+      <div style="font-size:13px;color:#b42318;text-align:center;font-weight:600">25 000 €</div>
+      <div style="font-size:13px;color:#5f646d;text-align:center" id="mSa500">5 000 €</div>
+      <div style="font-size:13px;color:#15803d;text-align:center;font-weight:700" id="mGain500">20 000 €</div>
     </div>
     <!-- Ligne personnalisée -->
     <div style="display:grid;grid-template-columns:2fr 1.1fr 1.1fr 1.1fr;padding:10px 14px;gap:4px;align-items:center;background:#fff5f4">
@@ -384,11 +384,11 @@
     <button class="m-tab-btn" id="tabA" onclick="switchTab('a')">Je cherche un bien</button>
   </div>
   <div id="contentV">
-    <div class="m-step"><div class="m-step-num">1</div><div><div class="m-step-title">Choisissez le type de bien et la transaction</div><div class="m-step-desc">Maison, appartement, studio ou loft — vente ou location, vide ou meublée.</div></div></div>
-    <div class="m-step"><div class="m-step-num">2</div><div><div class="m-step-title">Décrivez votre bien et ajoutez vos photos</div><div class="m-step-desc">Surface, équipements, DPE, adresse — puis vos photos et vidéos en quelques clics.</div></div></div>
-    <div class="m-step"><div class="m-step-num">3</div><div><div class="m-step-title">Fixez votre prix avec des outils fiables</div><div class="m-step-desc">Données DVF, Notaires de France et Castorus pour estimer au juste prix.</div></div></div>
-    <div class="m-step"><div class="m-step-num">4</div><div><div class="m-step-title">Préparez vos documents obligatoires</div><div class="m-step-desc">La liste exacte s'affiche automatiquement selon votre situation.</div></div></div>
-    <div class="m-step"><div class="m-step-num">5</div><div><div class="m-step-title">Recevez des contacts directs et concluez</div><div class="m-step-desc">Aucun intermédiaire. Vous gérez les visites et la négociation vous-même.</div></div></div>
+    <div class="m-step"><div class="m-step-num">1</div><div><div class="m-step-title">Choisissez le type de bien et la transaction</div><div class="m-step-desc">Maison, appartement, studio ou loft, à vendre ou à louer.</div></div></div>
+    <div class="m-step"><div class="m-step-num">2</div><div><div class="m-step-title">Décrivez votre bien et ajoutez vos photos</div><div class="m-step-desc">Surface, équipements, DPE, adresse, puis 3 à 16 photos.</div></div></div>
+    <div class="m-step"><div class="m-step-num">3</div><div><div class="m-step-title">Fixez votre prix</div><div class="m-step-desc">Comparez avec les ventes réelles de votre quartier, publiées par l'État et les notaires.</div></div></div>
+    <div class="m-step"><div class="m-step-num">4</div><div><div class="m-step-title">Préparez vos documents</div><div class="m-step-desc">Le formulaire affiche la liste qui correspond à votre bien.</div></div></div>
+    <div class="m-step"><div class="m-step-num">5</div><div><div class="m-step-title">Répondez, faites visiter, signez</div><div class="m-step-desc">Les messages arrivent dans votre espace. Vous décidez des visites et du prix.</div></div></div>
     <div style="background:white;border:1px solid var(--border);border-radius:10px;padding:14px;margin-top:14px">
       <div style="font-size:13px;font-weight:700;color:var(--text2);margin-bottom:10px;display:flex;align-items:center;gap:6px"><i class="ti ti-clipboard-check" style="color:var(--red-dark,#c93a2a)"></i> Exemple — appartement en copropriété, vendu</div>
       <div style="display:flex;flex-wrap:wrap;gap:6px">
@@ -409,9 +409,9 @@
     </button>
   </div>
   <div id="contentA" style="display:none">
-    <div class="m-step"><div class="m-step-num">1</div><div><div class="m-step-title">Recherchez selon vos critères</div><div class="m-step-desc">Ville, budget, surface, type de bien — toutes les annonces viennent de particuliers.</div></div></div>
+    <div class="m-step"><div class="m-step-num">1</div><div><div class="m-step-title">Recherchez selon vos critères</div><div class="m-step-desc">Ville, budget, surface, type de bien. Toutes les annonces viennent de particuliers.</div></div></div>
     <div class="m-step"><div class="m-step-num">2</div><div><div class="m-step-title">Contactez directement le propriétaire</div><div class="m-step-desc">Vous lui écrivez depuis l'annonce. Il n'y a pas d'honoraires d'agence à payer.</div></div></div>
-    <div class="m-step"><div class="m-step-num">3</div><div><div class="m-step-title">Visitez et négociez en toute transparence</div><div class="m-step-desc">Vous échangez directement avec la personne qui connaît vraiment le bien.</div></div></div>
+    <div class="m-step"><div class="m-step-num">3</div><div><div class="m-step-title">Visitez et discutez du prix</div><div class="m-step-desc">Avec la personne qui connaît vraiment le logement.</div></div></div>
     <div class="m-step"><div class="m-step-num">4</div><div><div class="m-step-title">Concluez votre achat ou votre location</div><div class="m-step-desc">Chez le notaire pour un achat, avec un bail écrit pour une location.</div></div></div>
   </div>
 </div>
@@ -422,7 +422,7 @@
   <div class="m-section-sub" style="margin-bottom:16px">Quelques réflexes simples évitent la plupart des arnaques.</div>
   <div class="m-safety-alert" style="margin: 0 0 16px">
     <div class="m-safety-alert-icon"><i class="ti ti-shield-exclamation"></i></div>
-    <div class="m-safety-alert-text"><strong>À lire avant tout échange :</strong> ces 4 règles simples vous protègent des arnaques les plus fréquentes entre particuliers.</div>
+    <div class="m-safety-alert-text"><strong>À lire avant tout échange :</strong> quatre règles contre les arnaques les plus fréquentes.</div>
   </div>
   <div class="m-carousel" style="margin:0 -16px;padding:0 16px">
     <div class="m-carousel-item m-safety-card-stacked" style="width:72vw;max-width:260px;flex-shrink:0;margin-bottom:0">
@@ -455,14 +455,14 @@
   <!-- Promo banner -->
   <div id="prosBanner" style="background:linear-gradient(135deg,#1c2e44,#0c1622);border-radius:10px;padding:16px;margin-top:16px">
     <div style="font-size:14px;font-weight:700;color:white;margin-bottom:6px">Un grand projet immobilier ou des travaux à prévoir ?</div>
-    <div style="font-size:13px;color:rgba(255,255,255,.68);line-height:1.5;margin-bottom:14px">Consultez les fiches, comparez les avis et trouvez le bon professionnel selon votre ville et votre besoin.</div>
+    <div style="font-size:13px;color:rgba(255,255,255,.68);line-height:1.5;margin-bottom:14px">Consultez les fiches et les avis, puis demandez un devis.</div>
     <div style="display:flex;align-items:center;gap:14px;background:linear-gradient(135deg,#ff5c46,#d63b28);border-radius:10px;padding:14px 18px;margin-bottom:14px;box-shadow:0 8px 20px rgba(232,69,51,0.4)">
       <div style="flex-shrink:0;display:flex;flex-direction:column;align-items:flex-start">
         <div style="font-weight:800;color:#fff;line-height:1;letter-spacing:-1px;font-size:28px">1,5<sup style="font-size:15px;font-weight:700">%</sup></div>
         <div style="font-size:12px;font-weight:700;color:rgba(255,255,255,0.85);text-transform:uppercase;letter-spacing:.05em;margin-top:2px">Reversés</div>
       </div>
       <div style="width:1px;align-self:stretch;background:rgba(255,255,255,0.28);flex-shrink:0"></div>
-      <div style="font-size:13px;color:rgba(255,255,255,0.85);line-height:1.45">du contrat pour vous, dès 3 000 € et jusqu'à 750 €, une fois la commission réglée par le professionnel. Hors notaires et diagnostiqueurs.</div>
+      <div style="font-size:13px;color:rgba(255,255,255,0.85);line-height:1.45">du contrat pour vous, dès 3 000 € et jusqu'à 750 €, une fois la commission réglée par le professionnel. Hors notaires et diagnostiqueurs.</div>
     </div>
     <button class="m-btn m-btn-full" style="background:#fff;color:#c93a2a;border:1.5px solid #E84533" onclick="window.top.location='/professionnels'">
       <i class="ti ti-arrow-right"></i> Voir l'annuaire
@@ -479,24 +479,24 @@
 <!-- ─── FAQ ───────────────────────────────────────────── -->
 <div style="background:var(--bg);border-top:1px solid var(--border);border-bottom:1px solid var(--border);padding:44px var(--pad)">
   <div class="m-section-title" style="margin-bottom:6px">Questions fréquentes</div>
-  <div class="m-section-sub" style="margin-bottom:20px">Tout ce que vous devez savoir avant de vous lancer.</div>
+  <div class="m-section-sub" style="margin-bottom:20px">Les réponses courtes aux questions que l'on se pose avant de commencer.</div>
   <div style="background:white;border-radius:10px;padding:0 var(--pad)">
-    <div class="m-faq-item"><div class="m-faq-q" onclick="toggleFaq(this)">Comment fonctionne SansAgents concrètement ? <i class="ti ti-chevron-down"></i></div><div class="m-faq-a">Vous déposez une annonce en 7 étapes (type de bien, caractéristiques, photos, prix, documents, contact, récapitulatif), et les acheteurs ou locataires intéressés vous contactent directement, sans intermédiaire. Vous gérez vous-même les visites, la négociation et la conclusion de la transaction.</div></div>
+    <div class="m-faq-item"><div class="m-faq-q" onclick="toggleFaq(this)">Comment fonctionne SansAgents concrètement ? <i class="ti ti-chevron-down"></i></div><div class="m-faq-a">Vous remplissez un formulaire en 7 étapes et votre annonce est en ligne. Les personnes intéressées vous écrivent sur le site. Vous organisez les visites et discutez du prix. Une vente se signe chez le notaire, une location avec un bail.</div></div>
     <div class="m-faq-item"><div class="m-faq-q" onclick="toggleFaq(this)">Les agences peuvent-elles publier sur SansAgents ? <i class="ti ti-chevron-down"></i></div><div class="m-faq-a">Non. Seuls les particuliers non professionnels peuvent publier une annonce. Toute annonce d'agence est supprimée.</div></div>
     <div class="m-faq-item"><div class="m-faq-q" onclick="toggleFaq(this)">Comment estimer le prix de vente de mon bien ? <i class="ti ti-chevron-down"></i></div><div class="m-faq-a">Croisez les ventes récentes de votre secteur (DVF Étalab, notaires de France) avec des biens comparables, puis ajustez selon l'état de votre bien. <a href="/estimer-son-bien" style="color:var(--red-dark,#c93a2a);font-weight:600">Voir la méthode complète et les outils gratuits</a>.</div></div>
     <div class="m-faq-item"><div class="m-faq-q" onclick="toggleFaq(this)">Combien ça coûte exactement ? <i class="ti ti-chevron-down"></i></div><div class="m-faq-a" id="mFaqCostAnswer">Publier est toujours gratuit. Pour une vente : 0 % de commission si l'annonce est publiée avant le 1er juin 2028, même si la vente a lieu après. Pour les annonces publiées ensuite : 1 % du prix, seulement si la vente se fait. Pour une location : rien. L'acheteur et le locataire ne paient jamais rien à SansAgents.</div></div>
     <div class="m-faq-item"><div class="m-faq-q" onclick="toggleFaq(this)">Quand dois-je payer la commission ? <i class="ti ti-chevron-down"></i></div><div class="m-faq-a">Après la signature de la vente chez le notaire, jamais avant. Si votre annonce a été publiée avant le 1er juin 2028, il n'y a rien à payer. Si votre bien ne se vend pas, non plus.</div></div>
-    <div class="m-faq-item"><div class="m-faq-q" onclick="toggleFaq(this)">Comment savoir quels documents sont obligatoires ? <i class="ti ti-chevron-down"></i></div><div class="m-faq-a">La plateforme génère automatiquement la liste exacte des documents requis selon le type de bien, la transaction et le bail, avec une explication en clair pour chaque document.</div></div>
-    <div class="m-faq-item"><div class="m-faq-q" onclick="toggleFaq(this)">Que se passe-t-il si mon logement est en zone tendue ? <i class="ti ti-chevron-down"></i></div><div class="m-faq-a">La plateforme vous alerte si l'encadrement des loyers s'applique à votre ville, pour que vous fixiez un loyer conforme à la loi avant publication.</div></div>
-    <div class="m-faq-item"><div class="m-faq-q" onclick="toggleFaq(this)">Suis-je accompagné sur le plan juridique ? <i class="ti ti-chevron-down"></i></div><div class="m-faq-a">SansAgents vous guide sur les obligations légales mais n'est pas un cabinet juridique. Pour la vente, l'acte est toujours signé chez un notaire, garant de la légalité.</div></div>
+    <div class="m-faq-item"><div class="m-faq-q" onclick="toggleFaq(this)">Comment savoir quels documents sont obligatoires ? <i class="ti ti-chevron-down"></i></div><div class="m-faq-a">Le formulaire affiche la liste adaptée à votre bien, à la vente ou à la location, et explique chaque document. Vous pouvez aussi lire la page <a href="aide-documents" style="color:#c93a2a;font-weight:600">Documents obligatoires</a>.</div></div>
+    <div class="m-faq-item"><div class="m-faq-q" onclick="toggleFaq(this)">Que se passe-t-il si mon logement est en zone tendue ? <i class="ti ti-chevron-down"></i></div><div class="m-faq-a">Entre deux locataires, la hausse du loyer est limitée. Dans certaines villes, un loyer maximum s'applique aussi. Le formulaire vous donne le lien officiel pour vérifier votre commune avant de publier.</div></div>
+    <div class="m-faq-item"><div class="m-faq-q" onclick="toggleFaq(this)">Suis-je accompagné sur le plan juridique ? <i class="ti ti-chevron-down"></i></div><div class="m-faq-a">Les guides expliquent vos obligations, avec leurs sources officielles. SansAgents n'est pas un cabinet juridique : pour votre cas précis, demandez à un notaire ou à l'ADIL (conseil gratuit). Pour la vente, l'acte est toujours signé chez un notaire, garant de la légalité.</div></div>
     <div class="m-faq-item" style="border-bottom:none"><div class="m-faq-q" onclick="toggleFaq(this)">Puis-je modifier ou retirer mon annonce après publication ? <i class="ti ti-chevron-down"></i></div><div class="m-faq-a">Oui, vous pouvez modifier le prix, les photos ou la description, et retirer votre annonce à tout moment depuis votre espace, sans frais.</div></div>
   </div>
 </div>
 
 <!-- ─── CTA FINAL ─────────────────────────────────────── -->
 <div class="m-cta-section">
-  <h3>Prêt à vendre ou louer sans agence ?</h3>
-  <p>Publication gratuite, sans engagement. Aucune commission pendant l'offre de lancement, et jamais sur une location.</p>
+  <h3>Gardez l'argent de l'agence</h3>
+  <p>Publier est gratuit, sans engagement. 0 % de commission pour toute annonce publiée avant le 1er juin 2028, et jamais rien sur une location.</p>
   <button onclick="window.top.location='/deposer'" style="margin-bottom:12px;width:100%;padding:14px;background:white;color:#16181d;border:none;border-radius:10px;font-size:15px;font-weight:800;cursor:pointer;font-family:inherit;display:flex;align-items:center;justify-content:center;gap:8px;box-shadow:0 2px 12px rgba(0,0,0,0.15)">
     <i class="ti ti-home-plus"></i> Déposer mon annonce gratuitement
   </button>
@@ -574,7 +574,7 @@
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.121.0/dist/umd/supabase.js" integrity="sha384-8iyj9fdzaHyaEbnrpV+/XO7DfQDpyCLUCXjvf8ZUSCdo2V6Tl2aFEkgp+PKsaN+p" crossorigin="anonymous"></script>
 <script src="../sa-config.js"></script>
-<script src="../sa-shared.js?v=64"></script>
+<script src="../sa-shared.js?v=65"></script>
 <script>
 // ── Navigation menu ──────────────────────────────────────────
 function toggleMenu() {
@@ -776,12 +776,11 @@ var M_RATE = SA.isLaunchFree() ? 0 : 0.01;
 function applyMobileLaunchMessaging() {
   document.getElementById('mAnnounceBar').style.display = 'block';
 
-  document.getElementById('mHeroStatComm').innerHTML = 'Commission <em style="color:#4ade80">à 0%</em>';
-  document.getElementById('mHeroStatCommLabel').textContent = 'pour toute annonce publiée avant le 1er juin 2028';
+  document.getElementById('mHeroVente').textContent = '12 500 €';
 
 
   document.getElementById('mSavingsSub').innerHTML =
-    'Chaque agence fixe ses honoraires librement. Voici le calcul avec une agence à 5 %, à titre d\'exemple. SansAgents prend <strong>0 %</strong> pour une annonce publiée avant le 1er juin 2028.';
+    'Chaque agence fixe ses honoraires librement. Voici le calcul avec une agence à 5 %, à titre d\'exemple. SansAgents prend <strong>0 %</strong> pour une annonce publiée avant le 1er juin 2028, puis 1 %, seulement si la vente se fait.';
 
   document.getElementById('mCompareGoodBig').innerHTML = '0 € <span class="m-offert-badge">offert</span>';
   document.getElementById('mCompareGoodDetail').textContent = 'Rien à payer pour une annonce publiée avant le 1er juin 2028, même si la vente a lieu après';

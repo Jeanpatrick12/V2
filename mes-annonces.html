@@ -18,11 +18,11 @@ gtag('consent', 'default', {'analytics_storage': (localStorage.getItem('sa_conse
 <meta property="og:image" content="https://sansagents.fr/favicon.svg">
 <meta name="theme-color" content="#E84533">
 <meta name="viewport" content="width=device-width, initial-scale=1.0"><!--sa_mloader--><script>(function(){if(window.innerWidth>768||localStorage.sa_force_desktop||/[?&]desktop=1/.test(location.search))return;document.documentElement.style.visibility="hidden";document.addEventListener("DOMContentLoaded",function(){document.body.innerHTML="";document.body.style.margin="0";document.body.style.overflow="hidden";var f=document.createElement("iframe");f.src="/m/mes-annonces.html"+location.search;f.style.cssText="position:fixed;top:0;left:0;width:100%;height:100%;border:0;background:#fff";f.onload=function(){try{document.title=f.contentDocument.title}catch(e){}document.documentElement.style.visibility=""};f.setAttribute("scrolling","yes");document.body.appendChild(f);});})();</script>
-<title>SansAgents — Mes annonces</title>
+<title>Mes annonces | SansAgents</title>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.19.0/dist/tabler-icons.min.css" media="print" onload="this.media='all'"><noscript><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.19.0/dist/tabler-icons.min.css"></noscript>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.121.0/dist/umd/supabase.js" integrity="sha384-8iyj9fdzaHyaEbnrpV+/XO7DfQDpyCLUCXjvf8ZUSCdo2V6Tl2aFEkgp+PKsaN+p" crossorigin="anonymous"></script>
 <script src="sa-config.js"></script>
-<script src="sa-shared.js?v=64"></script>
+<script src="sa-shared.js?v=65"></script>
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
 body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;color:#16181d;background:#fff}
@@ -254,6 +254,7 @@ body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Ar
 </style>
 <link rel="stylesheet" href="sa-mobile.css?v=6">
 <link rel="stylesheet" href="/sa-type.css?v=1">
+<link rel="stylesheet" href="/sa-page.css?v=1">
 </head>
 <body>
 
@@ -261,7 +262,7 @@ body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Ar
   <div class="sa-auth-gate-card">
     <i class="ti ti-lock"></i>
     <h2>Connectez-vous pour voir vos annonces</h2>
-    <p>Cette page permet de gérer les annonces publiées avec votre compte (prix, photos, caractéristiques, statut).</p>
+    <p>Modifiez vos annonces et répondez aux personnes intéressées.</p>
     <button onclick="window.location.href='connexion?redirect=' + encodeURIComponent('mes-annonces')">Se connecter ou créer un compte</button>
   </div>
 </div>
@@ -276,7 +277,7 @@ body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Ar
       <button class="sa-nav-link" onclick="window.location.href='./'">Accueil</button>
       <button class="sa-nav-link" onclick="window.location.href='guides'">Guides</button>
       <button class="sa-nav-link" onclick="window.location.href='annonces'">Annonces</button>
-      <button class="sa-nav-link" onclick="window.open('professionnels','_blank')">Professionnels</button>
+      <button class="sa-nav-link pro-highlight" onclick="window.location.href='professionnels'">Professionnels</button>
     </div>
     <div class="sa-nav-actions">
       <button class="sa-nav-cta" onclick="window.open('deposer','_blank')">
@@ -308,7 +309,7 @@ body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Ar
 
 <div class="sa-page-header">
   <h1><i class="ti ti-home"></i> Mes annonces</h1>
-  <p>Modifiez tout — prix, photos, description, caractéristiques — ou signalez une vente/location conclue.</p>
+  <p>Changez le prix, les photos ou le texte quand vous voulez. Vendu ou loué ? Indiquez-le ici.</p>
 </div>
 
 <div class="sa-stats-row" id="statsRow"></div>
@@ -318,7 +319,7 @@ body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Ar
   <div class="sa-empty" id="mempty" style="display:none">
     <i class="ti ti-home"></i>
     <h3>Vous n'avez pas encore d'annonce</h3>
-    <p>Déposez votre premier bien pour le voir apparaître ici.</p>
+    <p>Publier est gratuit et prend 8 à 12 minutes.</p>
     <button onclick="window.location.href='deposer'">Déposer une annonce</button>
   </div>
 </div>
@@ -365,15 +366,15 @@ body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Ar
         <div class="sa-boost-dur" data-days="7" onclick="pickBoostDuration(7)">
           <div class="sa-boost-dur-radio"></div>
           <div class="sa-boost-dur-days">7 jours</div>
-          <div class="sa-boost-dur-price">9 €</div>
-          <div class="sa-boost-dur-sub">1,29 €/jour</div>
+          <div class="sa-boost-dur-price">9 €</div>
+          <div class="sa-boost-dur-sub">1,29 €/jour</div>
         </div>
         <div class="sa-boost-dur" data-days="30" onclick="pickBoostDuration(30)">
           <span class="sa-boost-dur-tag">Meilleure offre</span>
           <div class="sa-boost-dur-radio"></div>
           <div class="sa-boost-dur-days">30 jours</div>
-          <div class="sa-boost-dur-price">19 €</div>
-          <div class="sa-boost-dur-sub">0,63 €/jour</div>
+          <div class="sa-boost-dur-price">19 €</div>
+          <div class="sa-boost-dur-sub">0,63 €/jour</div>
         </div>
       </div>
 
@@ -381,7 +382,7 @@ body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Ar
       <div class="sa-boost-pay-card">
         <div class="sa-boost-pay-row">
           <span>Montant à régler</span>
-          <strong id="boostAmount">9 €</strong>
+          <strong id="boostAmount">9 €</strong>
         </div>
         <div class="sa-boost-pay-row">
           <span>Référence à indiquer</span>
@@ -391,7 +392,7 @@ body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Ar
       </div>
 
       <button class="sa-mbtn success" style="width:100%;justify-content:center;margin-top:16px" onclick="confirmBoostPaid()"><i class="ti ti-circle-check"></i> J'ai effectué le virement</button>
-      <p class="sa-boost-footnote"><i class="ti ti-clock"></i> Activée sous 24h ouvrées après vérification de la réception du virement — vous recevrez un email de confirmation.</p>
+      <p class="sa-boost-footnote"><i class="ti ti-clock"></i> Activée dès réception du virement, en général sous 24 h ouvrées. Vous recevrez un email.</p>
     </div>
   </div>
 </div>

@@ -27,11 +27,11 @@ gtag('consent', 'default', {'analytics_storage': (localStorage.getItem('sa_conse
 <meta name="twitter:image" content="https://sansagents.fr/apple-touch-icon.png">
 <meta name="theme-color" content="#E84533">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>SansAgents — Contact</title>
+<title>Contact | SansAgents</title>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.19.0/dist/tabler-icons.min.css" media="print" onload="this.media='all'"><noscript><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.19.0/dist/tabler-icons.min.css"></noscript>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.121.0/dist/umd/supabase.js" integrity="sha384-8iyj9fdzaHyaEbnrpV+/XO7DfQDpyCLUCXjvf8ZUSCdo2V6Tl2aFEkgp+PKsaN+p" crossorigin="anonymous"></script>
 <script src="sa-config.js"></script>
-<script src="sa-shared.js?v=64"></script>
+<script src="sa-shared.js?v=65"></script>
 <link rel="stylesheet" href="sa-mobile.css?v=6">
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
@@ -102,36 +102,28 @@ body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Ar
 }
 </style>
 <link rel="stylesheet" href="/sa-type.css?v=1">
+<link rel="stylesheet" href="/sa-page.css?v=1">
 </head>
-<body>
+<body class="pg-nav">
 
 <div class="sa-nav-wrapper">
   <nav class="sa-nav">
-    <div class="sa-nav-left" onclick="window.location.href='./'">
+    <div class="sa-nav-left" onclick="window.location.href='/'">
       <div class="sa-logo"><i class="ti ti-key"></i></div>
       <div class="sa-brand">Sans<span>Agents</span></div>
     </div>
     <div class="sa-nav-links">
-      <button class="sa-nav-link" onclick="window.location.href='./'">Accueil</button>
+      <button class="sa-nav-link" onclick="window.location.href='/'">Accueil</button>
       <button class="sa-nav-link" onclick="window.location.href='guides'">Guides</button>
       <button class="sa-nav-link" onclick="window.location.href='annonces'">Annonces</button>
-      <button class="sa-nav-link" onclick="window.open('professionnels','_blank')">Professionnels</button>
+      <button class="sa-nav-link pro-highlight" onclick="window.location.href='professionnels'">Professionnels</button>
     </div>
     <div class="sa-nav-actions">
       <button class="sa-nav-cta" onclick="window.location.href='deposer'"><i class="ti ti-plus"></i> Déposer une annonce</button>
       <div class="sa-nav-divider"></div>
-      <button class="sa-nav-icon-btn" style="position:relative" onclick="window.location.href='recherches'">
-        <span class="sa-nav-icon-wrap"><i class="ti ti-search"></i><span class="sa-nav-badge" data-nav-search-badge></span></span>
-        <span class="sa-nav-icon-label">Mes recherches</span>
-      </button>
-      <button class="sa-nav-icon-btn" style="position:relative" onclick="window.location.href='favoris'">
-        <span class="sa-nav-icon-wrap"><i class="ti ti-heart"></i><span class="sa-nav-badge" data-nav-fav-badge></span></span>
-        <span class="sa-nav-icon-label">Favoris</span>
-      </button>
-      <button class="sa-nav-icon-btn" style="position:relative" onclick="window.location.href='messages'">
-        <span class="sa-nav-icon-wrap"><i class="ti ti-message-2"></i><span class="sa-nav-badge" data-nav-msg-badge></span></span>
-        <span class="sa-nav-icon-label">Messages</span>
-      </button>
+      <button class="sa-nav-icon-btn" style="position:relative" onclick="window.location.href='recherches'"><span class="sa-nav-icon-wrap"><i class="ti ti-search"></i><span class="sa-nav-badge" data-nav-search-badge></span></span><span class="sa-nav-icon-label">Mes recherches</span></button>
+      <button class="sa-nav-icon-btn" style="position:relative" onclick="window.location.href='favoris'"><span class="sa-nav-icon-wrap"><i class="ti ti-heart"></i><span class="sa-nav-badge" data-nav-fav-badge></span></span><span class="sa-nav-icon-label">Favoris</span></button>
+      <button class="sa-nav-icon-btn" style="position:relative" onclick="window.location.href='messages'"><span class="sa-nav-icon-wrap"><i class="ti ti-message-2"></i><span class="sa-nav-badge" data-nav-msg-badge></span></span><span class="sa-nav-icon-label">Messages</span></button>
       <div class="sa-nav-account-wrap" data-nav-account>
         <button class="sa-nav-icon-btn"><i class="ti ti-user"></i><span class="sa-nav-icon-label">Se connecter</span></button>
         <div class="sa-account-dropdown"></div>
@@ -140,34 +132,16 @@ body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Ar
   </nav>
 </div>
 
-<div class="contact-wrap">
-  <div class="contact-header">
-    <h1><i class="ti ti-mail"></i> Une question ? On vous répond vite.</h1>
-    <p>Un souci sur une annonce, une question technique, une remarque ? Écrivez-nous — notre équipe répond sous 24 à 48h. Pour découvrir SansAgents plus en détail, direction la page <a href="a-propos" style="color:#c93a2a;font-weight:600">À propos</a>.</p>
+<div class="contact-wrap pg">
+  <div class="contact-header pg-head">
+    <h1><i class="ti ti-mail"></i> Une question ? Écrivez-nous.</h1>
+    <p>Un problème sur une annonce, une question sur la commission, une idée : la personne qui gère le site lit et répond à chaque message.</p>
   </div>
 
-  <div class="contact-grid accord-grid">
-    <div class="contact-card">
-      <div class="contact-card-icon red"><i class="ti ti-mail-forward"></i></div>
-      <div>
-        <h3>Email</h3>
-        <p>Pour toute question générale ou demande d'assistance.</p>
-        <a href="mailto:contact@sansagents.fr"><i class="ti ti-send"></i> contact@sansagents.fr</a>
-      </div>
-    </div>
-    <div class="contact-card">
-      <div class="contact-card-icon dark"><i class="ti ti-clock"></i></div>
-      <div>
-        <h3>Délai de réponse</h3>
-        <p>Nous répondons généralement sous <strong>24 à 48h</strong> les jours ouvrés.</p>
-        <span style="font-size:13px;color:#5f646d">Lun – Ven, 9h – 18h</span>
-      </div>
-    </div>
-  </div>
-
+  <div class="pg-split">
   <div class="contact-form-wrap">
     <h2>Envoyer un message</h2>
-    <p>Remplissez le formulaire ci-dessous, nous vous répondrons par email.</p>
+    <p>Nous vous répondrons par email.</p>
     <form id="contactForm" onsubmit="submitContact(event)">
       <div class="cform-grid">
         <div class="cfield"><label>Prénom</label><input type="text" name="prenom" placeholder="Jean" required></div>
@@ -188,8 +162,14 @@ body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Ar
       </div>
       <div class="cfield"><label>Message</label><textarea name="message" placeholder="Décrivez votre demande en détail..." required></textarea></div>
       <button type="submit" class="cform-submit" id="cformBtn"><i class="ti ti-send"></i> Envoyer le message</button>
-      <div class="cform-success" id="cformSuccess"><i class="ti ti-circle-check"></i> Message envoyé ! Nous vous répondrons sous 24-48h.</div>
+      <div class="cform-success" id="cformSuccess"><i class="ti ti-circle-check"></i> Message envoyé. Vous aurez une réponse par email, en général sous 24 à 48 h.</div>
     </form>
+  </div>
+  <div class="pg-aside">
+    <div class="pg-card"><h3>Par email</h3><p><a href="mailto:contact@sansagents.fr">contact@sansagents.fr</a></p><p>Réponse en général sous 24 à 48 h, les jours ouvrés.</p></div>
+    <div class="pg-card"><h3>La réponse est peut-être déjà là</h3><ul><li><a href="aide-documents">Quels documents pour vendre ou louer ?</a></li><li><a href="./#faq">Combien coûte SansAgents ?</a></li><li><a href="guides">Les guides, étape par étape</a></li><li><a href="dpe-2027">Mon DPE a-t-il changé en 2027 ?</a></li><li><a href="aide-signaler">Signaler une agence ou une annonce</a></li></ul></div>
+    <div class="pg-card"><h3>Qui vous répond ?</h3><p>SansAgents est un site indépendant, géré par une seule personne. <a href="a-propos">Découvrir le projet</a></p></div>
+  </div>
   </div>
 </div>
 

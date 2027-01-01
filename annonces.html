@@ -27,12 +27,12 @@ gtag('consent', 'default', {'analytics_storage': (localStorage.getItem('sa_conse
 <meta name="twitter:image" content="https://sansagents.fr/apple-touch-icon.png">
 <meta name="theme-color" content="#E84533">
 <meta name="viewport" content="width=device-width, initial-scale=1.0"><!--sa_mloader--><script>(function(){if(window.innerWidth>768||localStorage.sa_force_desktop||/[?&]desktop=1/.test(location.search))return;document.documentElement.style.visibility="hidden";document.addEventListener("DOMContentLoaded",function(){document.body.innerHTML="";document.body.style.margin="0";document.body.style.overflow="hidden";var f=document.createElement("iframe");f.src="/m/annonces.html"+location.search;f.style.cssText="position:fixed;top:0;left:0;width:100%;height:100%;border:0;background:#fff";f.onload=function(){try{document.title=f.contentDocument.title}catch(e){}document.documentElement.style.visibility=""};f.setAttribute("scrolling","yes");document.body.appendChild(f);});})();</script>
-<title>SansAgents — Toutes les annonces</title>
+<title>Annonces immobilières de particuliers, sans frais d'agence | SansAgents</title>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.19.0/dist/tabler-icons.min.css" media="print" onload="this.media='all'"><noscript><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.19.0/dist/tabler-icons.min.css"></noscript>
 <!-- Leaflet est chargé à la demande (voir loadLeaflet()) uniquement quand la vue carte est ouverte -->
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.121.0/dist/umd/supabase.js" integrity="sha384-8iyj9fdzaHyaEbnrpV+/XO7DfQDpyCLUCXjvf8ZUSCdo2V6Tl2aFEkgp+PKsaN+p" crossorigin="anonymous"></script>
 <script src="sa-config.js"></script>
-<script src="sa-shared.js?v=64"></script>
+<script src="sa-shared.js?v=65"></script>
 <script src="sa-poi.js?v=6"></script>
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
@@ -360,6 +360,7 @@ body.sa-map-active .sa-an-body{padding-bottom:0}
 </style>
 <link rel="stylesheet" href="sa-mobile.css?v=6">
 <link rel="stylesheet" href="/sa-type.css?v=1">
+<link rel="stylesheet" href="/sa-page.css?v=1">
 </head>
 <body>
 
@@ -379,7 +380,7 @@ body.sa-map-active .sa-an-body{padding-bottom:0}
       <button class="sa-nav-link" onclick="window.location.href='./'">Accueil</button>
       <button class="sa-nav-link" onclick="window.location.href='guides'">Guides</button>
       <button class="sa-nav-link active">Annonces</button>
-      <button class="sa-nav-link" onclick="window.open('professionnels','_blank')">Professionnels</button>
+      <button class="sa-nav-link pro-highlight" onclick="window.location.href='professionnels'">Professionnels</button>
     </div>
     <div class="sa-nav-actions">
       <button class="sa-nav-cta" onclick="window.open('deposer','_blank')">
@@ -413,7 +414,7 @@ body.sa-map-active .sa-an-body{padding-bottom:0}
 <div class="sa-an-header">
   <div class="sa-an-header-inner">
     <h1>Toutes les <span>annonces</span></h1>
-    <p>Maisons, appartements, studios et lofts proposés directement par leurs propriétaires, partout en France. Aucune agence, aucun intermédiaire.</p>
+    <p>Maisons, appartements, studios et lofts. Chaque annonce vient du propriétaire : vous lui écrivez directement, sans honoraires d'agence.</p>
   </div>
 </div>
 
@@ -742,7 +743,7 @@ body.sa-map-active .sa-an-body{padding-bottom:0}
   <div id="scrollSentinel" style="height:1px"></div>
   <div class="sa-no-results" id="noResults" style="display:none">
     <i class="ti ti-mood-empty"></i>
-    Aucune annonce ne correspond à ces critères. Essayez d'élargir votre recherche.
+    Aucune annonce ne correspond pour l'instant. Élargissez la zone, ou sauvegardez la recherche : nous vous écrirons dès qu'un bien correspond.
     <br><button onclick="resetFilters()">Réinitialiser les filtres</button>
   </div>
   <div class="sa-map-view" id="mapViewContainer">
