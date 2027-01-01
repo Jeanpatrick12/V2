@@ -7,20 +7,20 @@
 <link rel="icon" type="image/svg+xml" href="../favicon.svg">
 <meta name="theme-color" content="#0c1622">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.19.0/dist/tabler-icons.min.css" media="print" onload="this.media='all'"><noscript><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.19.0/dist/tabler-icons.min.css"></noscript>
-<link rel="stylesheet" href="m.css?v=2">
+<link rel="stylesheet" href="m.css?v=3">
 <style>
 body { background: var(--bg); padding-bottom: calc(var(--bot-h) + 20px); overflow-x: hidden; }
 
 /* Hero */
 .vh-hero { background: linear-gradient(135deg,#0c1622 0%,#152233 70%,#1c2e44 100%); padding: 18px var(--pad) 20px; }
 .vh-badge { display: inline-flex; align-items: center; gap: 6px; background: rgba(255,122,104,.12); border: 1px solid rgba(255,122,104,.3); border-radius: 999px; padding: 4px 10px; font-size: 10.5px; font-weight: 700; color: #ff7a68; letter-spacing: .04em; margin-bottom: 10px; }
-.vh-hero h1 { font-size: 21px; font-weight: 700; color: white; line-height: 1.2; letter-spacing: -.3px; margin-bottom: 8px; }
+.vh-hero h1 { font-size: 19.5px; font-weight: 700; color: white; line-height: 1.2; letter-spacing: -.3px; margin-bottom: 8px; }
 .vh-hero h1 em { color: #ff7a68; font-style: normal; }
 .vh-hero p { font-size: 12.5px; color: rgba(255,255,255,.55); line-height: 1.6; margin-bottom: 14px; }
 .vh-stats { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 22px; }
 .vh-stat-card { background: rgba(255,255,255,.05); border: 1px solid rgba(255,255,255,.08); border-radius: 16px; padding: 18px 14px; position: relative; overflow: hidden; }
 .vh-sc-top { height: 3px; position: absolute; top: 0; left: 0; right: 0; }
-.vh-sc-val { font-size: 28px; font-weight: 900; line-height: 1; letter-spacing: -.5px; margin-bottom: 6px; }
+.vh-sc-val { font-size: 26px; font-weight: 900; line-height: 1; letter-spacing: -.5px; margin-bottom: 6px; }
 .vh-sc-lbl { font-size: 11px; color: rgba(255,255,255,.5); line-height: 1.4; }
 
 /* Step dots nav */
@@ -41,14 +41,14 @@ body { background: var(--bg); padding-bottom: calc(var(--bot-h) + 20px); overflo
 .vh-card.active { border-color: var(--red); box-shadow: 0 2px 16px rgba(232,69,51,.09); }
 .vh-card.done { border-color: #a7f3d0; }
 .vh-card-head { display: flex; align-items: center; gap: 12px; padding: 14px; cursor: pointer; }
-.vh-card-ico { width: 38px; height: 38px; border-radius: 10px; background: var(--bg); display: flex; align-items: center; justify-content: center; font-size: 17px; color: var(--text3); flex-shrink: 0; transition: all .2s; }
+.vh-card-ico { width: 38px; height: 38px; border-radius: 10px; background: var(--bg); display: flex; align-items: center; justify-content: center; font-size: 16px; color: var(--text3); flex-shrink: 0; transition: all .2s; }
 .vh-card.active .vh-card-ico { background: #fff5f3; color: #ff7a68; }
 .vh-card.done .vh-card-ico { background: #ecfdf5; color: #16a34a; }
 .vh-card-info { flex: 1; min-width: 0; }
 .vh-card-num { font-size: 10px; font-weight: 700; color: var(--text3); text-transform: uppercase; letter-spacing: .05em; }
 .vh-card.active .vh-card-num { color: #ff7a68; }
 .vh-card-title { font-size: 14px; font-weight: 800; color: var(--text); margin-top: 1px; }
-.vh-chevron { color: var(--text3); font-size: 18px; flex-shrink: 0; transition: transform .2s; }
+.vh-chevron { color: var(--text3); font-size: 16.5px; flex-shrink: 0; transition: transform .2s; }
 .vh-card.active .vh-chevron { transform: rotate(180deg); color: #ff7a68; }
 .vh-body { display: none; border-top: 1px solid var(--border); padding: 0 14px; }
 .vh-card.active .vh-body { display: block; }
@@ -88,7 +88,7 @@ body { background: var(--bg); padding-bottom: calc(var(--bot-h) + 20px); overflo
 .vh-doc { display: flex; align-items: center; gap: 12px; background: white; border: 1.5px solid var(--border); border-radius: 12px; padding: 13px 14px; margin-bottom: 8px; cursor: pointer; }
 .vh-doc:last-child { margin-bottom: 0; }
 .vh-doc:active { background: var(--bg); }
-.vh-doc-ico { width: 38px; height: 38px; border-radius: 9px; display: flex; align-items: center; justify-content: center; font-size: 17px; flex-shrink: 0; }
+.vh-doc-ico { width: 38px; height: 38px; border-radius: 9px; display: flex; align-items: center; justify-content: center; font-size: 16px; flex-shrink: 0; }
 .vh-doc-info { flex: 1; }
 .vh-doc-name { font-size: 13px; font-weight: 700; color: var(--text); }
 .vh-doc-desc { font-size: 11.5px; color: var(--text3); margin-top: 2px; }
@@ -96,7 +96,7 @@ body { background: var(--bg); padding-bottom: calc(var(--bot-h) + 20px); overflo
 /* Helper */
 .vh-helper { margin: 16px var(--pad) 0; background: white; border-radius: 14px; border: 1.5px solid var(--border); overflow: hidden; }
 .vh-helper-head { background: linear-gradient(135deg,#0c1622,#1c2e44); padding: 14px; display: flex; align-items: center; gap: 10px; }
-.vh-helper-head i { font-size: 20px; color: var(--red); }
+.vh-helper-head i { font-size: 18.5px; color: var(--red); }
 .vh-helper-head h3 { font-size: 13.5px; font-weight: 800; color: white; }
 .vh-helper-head p { font-size: 11px; color: rgba(255,255,255,.45); margin-top: 2px; }
 .vh-helper-body { padding: 14px; }
@@ -109,13 +109,13 @@ body { background: var(--bg); padding-bottom: calc(var(--bot-h) + 20px); overflo
 
 /* CTA bottom */
 .vh-cta { margin: 20px var(--pad) 0; background: linear-gradient(135deg,#0c1622,#1c2e44); border-radius: 14px; padding: 20px; text-align: center; }
-.vh-cta h3 { font-size: 16px; font-weight: 800; color: white; margin-bottom: 6px; }
+.vh-cta h3 { font-size: 15px; font-weight: 800; color: white; margin-bottom: 6px; }
 .vh-cta p { font-size: 12px; color: rgba(255,255,255,.5); margin-bottom: 14px; line-height: 1.5; }
 
 /* Capture visiteurs pas encore prêts (newsletter) */
 .m-lead-card { margin: 14px var(--pad); background: #fff5f4; border: 1px solid #ffd4cb; border-radius: 14px; padding: 18px 16px; text-align: center; }
 .m-lead-icon { width: 40px; height: 40px; border-radius: 11px; background: var(--red); display: flex; align-items: center; justify-content: center; margin: 0 auto 10px; }
-.m-lead-icon i { color: white; font-size: 18px; }
+.m-lead-icon i { color: white; font-size: 16.5px; }
 .m-lead-title { font-size: 14.5px; font-weight: 700; color: var(--text); margin-bottom: 4px; }
 .m-lead-sub { font-size: 11.5px; color: var(--text3); line-height: 1.5; margin-bottom: 13px; }
 .sa-lead-form { display: flex; flex-direction: column; gap: 8px; }
@@ -132,8 +132,8 @@ body { background: var(--bg); padding-bottom: calc(var(--bot-h) + 20px); overflo
 .vh-sheet { position: absolute; bottom: 0; left: 0; right: 0; background: white; border-radius: 20px 20px 0 0; max-height: 92vh; display: flex; flex-direction: column; }
 .vh-sheet-handle { width: 36px; height: 4px; background: var(--border); border-radius: 2px; margin: 12px auto 0; flex-shrink: 0; }
 .vh-sheet-head { display: flex; align-items: center; gap: 10px; padding: 14px var(--pad); border-bottom: 1px solid var(--border); flex-shrink: 0; }
-.vh-sheet-title { font-size: 16px; font-weight: 800; color: var(--text); flex: 1; }
-.vh-sheet-close { background: var(--bg); border: none; border-radius: 8px; width: 32px; height: 32px; display: flex; align-items: center; justify-content: center; cursor: pointer; color: var(--text2); font-size: 16px; }
+.vh-sheet-title { font-size: 15px; font-weight: 800; color: var(--text); flex: 1; }
+.vh-sheet-close { background: var(--bg); border: none; border-radius: 8px; width: 32px; height: 32px; display: flex; align-items: center; justify-content: center; cursor: pointer; color: var(--text2); font-size: 15px; }
 .vh-sheet-body { overflow-y: auto; padding: var(--pad); padding-bottom: 32px; }
 .vh-mfield { margin-bottom: 12px; }
 .vh-mgrid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
@@ -287,49 +287,49 @@ body { background: var(--bg); padding-bottom: calc(var(--bot-h) + 20px); overflo
             <div style="font-size:13px;font-weight:700;color:#111;display:flex;align-items:center;gap:6px;flex-wrap:wrap">DVF Étalab <span style="font-size:9px;font-weight:800;color:#16a34a;background:#f0fdf4;border:1px solid #a7f3d0;border-radius:4px;padding:2px 6px;letter-spacing:.05em">OFFICIEL</span></div>
             <div style="font-size:11.5px;color:#888;margin-top:2px">Toutes les ventes notariées réelles en France — données gouvernementales</div>
           </div>
-          <i class="ti ti-external-link" style="color:#E84533;font-size:16px;flex-shrink:0"></i>
+          <i class="ti ti-external-link" style="color:#E84533;font-size:15px;flex-shrink:0"></i>
         </a>
         <a href="https://www.immobilier.notaires.fr/fr/prix-immobilier" target="_blank" style="display:flex;align-items:center;gap:12px;padding:12px 14px;border-bottom:1px solid #eeeff2;text-decoration:none;color:inherit">
           <div style="flex:1;min-width:0">
             <div style="font-size:13px;font-weight:700;color:#111;display:flex;align-items:center;gap:6px;flex-wrap:wrap">Notaires de France <span style="font-size:9px;font-weight:800;color:#16a34a;background:#f0fdf4;border:1px solid #a7f3d0;border-radius:4px;padding:2px 6px;letter-spacing:.05em">OFFICIEL</span></div>
             <div style="font-size:11.5px;color:#888;margin-top:2px">Prix moyen au m² par ville — mis à jour chaque trimestre</div>
           </div>
-          <i class="ti ti-external-link" style="color:#E84533;font-size:16px;flex-shrink:0"></i>
+          <i class="ti ti-external-link" style="color:#E84533;font-size:15px;flex-shrink:0"></i>
         </a>
         <a href="https://immobilier.pappers.fr/" target="_blank" style="display:flex;align-items:center;gap:12px;padding:12px 14px;border-bottom:1px solid #eeeff2;text-decoration:none;color:inherit">
           <div style="flex:1;min-width:0">
             <div style="font-size:13px;font-weight:700;color:#111">Pappers Immobilier</div>
             <div style="font-size:11.5px;color:#888;margin-top:2px">Prix immobiliers très précis selon la localisation</div>
           </div>
-          <i class="ti ti-external-link" style="color:#E84533;font-size:16px;flex-shrink:0"></i>
+          <i class="ti ti-external-link" style="color:#E84533;font-size:15px;flex-shrink:0"></i>
         </a>
         <a href="https://www.castorus.com/" target="_blank" style="display:flex;align-items:center;gap:12px;padding:12px 14px;border-bottom:1px solid #eeeff2;text-decoration:none;color:inherit">
           <div style="flex:1;min-width:0">
             <div style="font-size:13px;font-weight:700;color:#111">Castorus</div>
             <div style="font-size:11.5px;color:#888;margin-top:2px">Historique des prix d'annonces dans votre ville et quartier</div>
           </div>
-          <i class="ti ti-external-link" style="color:#E84533;font-size:16px;flex-shrink:0"></i>
+          <i class="ti ti-external-link" style="color:#E84533;font-size:15px;flex-shrink:0"></i>
         </a>
         <a href="https://www.meilleursagents.com/prix-immobilier/" target="_blank" style="display:flex;align-items:center;gap:12px;padding:12px 14px;border-bottom:1px solid #eeeff2;text-decoration:none;color:inherit">
           <div style="flex:1;min-width:0">
             <div style="font-size:13px;font-weight:700;color:#111">MeilleursAgents</div>
             <div style="font-size:11.5px;color:#888;margin-top:2px">Estimation par adresse + évolution du marché local sur 5 ans</div>
           </div>
-          <i class="ti ti-external-link" style="color:#E84533;font-size:16px;flex-shrink:0"></i>
+          <i class="ti ti-external-link" style="color:#E84533;font-size:15px;flex-shrink:0"></i>
         </a>
         <a href="https://www.pap.fr/" target="_blank" style="display:flex;align-items:center;gap:12px;padding:12px 14px;text-decoration:none;color:inherit">
           <div style="flex:1;min-width:0">
             <div style="font-size:13px;font-weight:700;color:#111">PAP Estimation</div>
             <div style="font-size:11.5px;color:#888;margin-top:2px">Estimateur entre particuliers — comparatif des annonces similaires actives</div>
           </div>
-          <i class="ti ti-external-link" style="color:#E84533;font-size:16px;flex-shrink:0"></i>
+          <i class="ti ti-external-link" style="color:#E84533;font-size:15px;flex-shrink:0"></i>
         </a>
       </div>
       <div style="margin:14px 0 4px;font-size:11px;font-weight:700;color:#aaa;text-transform:uppercase;letter-spacing:.07em">Document à remplir</div>
       <div onclick="openDoc('prix')" style="display:flex;align-items:center;gap:12px;padding:12px 14px;background:#f8f9fb;border:1.5px solid #e8e8eb;border-radius:10px;cursor:pointer">
-        <div style="width:36px;height:36px;border-radius:9px;background:#f0f7ff;display:flex;align-items:center;justify-content:center;flex-shrink:0"><i class="ti ti-table" style="color:#3b82f6;font-size:16px"></i></div>
+        <div style="width:36px;height:36px;border-radius:9px;background:#f0f7ff;display:flex;align-items:center;justify-content:center;flex-shrink:0"><i class="ti ti-table" style="color:#3b82f6;font-size:15px"></i></div>
         <div style="flex:1"><div style="font-size:13px;font-weight:700;color:#111">Fiche d'estimation de prix</div><div style="font-size:11.5px;color:#888;margin-top:2px">Calculez votre prix cible et votre prix plancher</div></div>
-        <i class="ti ti-chevron-right" style="color:#ccc;font-size:16px;flex-shrink:0"></i>
+        <i class="ti ti-chevron-right" style="color:#ccc;font-size:15px;flex-shrink:0"></i>
       </div>
       <div class="vh-actions"></div>
     </div>
@@ -349,7 +349,7 @@ body { background: var(--bg); padding-bottom: calc(var(--bot-h) + 20px); overflo
       <div class="vh-tip" style="margin:0 14px 14px;background:#f0fdf4;border-color:#bbf7d0;color:#166534"><i class="ti ti-circle-check" style="color:#16a34a"></i><span><strong>Pas de panique.</strong> Vous n'avez pas besoin de tout réunir avant de publier. Il faut le DPE dès l'annonce et, s'il est obligatoire, l'audit énergétique dès la première visite. Le reste n'est exigible qu'à la signature du compromis.</span></div>
 
       <!-- Catégorie 1 -->
-      <div style="margin:0 14px 6px;background:#1e293b;border-left:4px solid #E84533;border-radius:9px;padding:9px 13px;display:flex;align-items:center;gap:10px;cursor:pointer" onclick="toggleSec('sec-vh-identite',this)"><i class="ti ti-shield-check" style="color:#ff7a68;font-size:16px;flex-shrink:0"></i><div style="flex:1"><div style="margin-bottom:6px"><span style="background:#E84533;color:white;font-size:9.5px;font-weight:800;padding:2px 7px;border-radius:20px;letter-spacing:.06em;text-transform:uppercase">Obligatoires</span></div><div style="font-size:12px;font-weight:700;color:white">Identité et propriété</div></div><i class="ti ti-chevron-right sec-chev" style="color:rgba(255,255,255,.4);font-size:14px;flex-shrink:0;transition:transform .25s;transform:rotate(90deg)"></i></div>
+      <div style="margin:0 14px 6px;background:#1e293b;border-left:4px solid #E84533;border-radius:9px;padding:9px 13px;display:flex;align-items:center;gap:10px;cursor:pointer" onclick="toggleSec('sec-vh-identite',this)"><i class="ti ti-shield-check" style="color:#ff7a68;font-size:15px;flex-shrink:0"></i><div style="flex:1"><div style="margin-bottom:6px"><span style="background:#E84533;color:white;font-size:9.5px;font-weight:800;padding:2px 7px;border-radius:20px;letter-spacing:.06em;text-transform:uppercase">Obligatoires</span></div><div style="font-size:12px;font-weight:700;color:white">Identité et propriété</div></div><i class="ti ti-chevron-right sec-chev" style="color:rgba(255,255,255,.4);font-size:14px;flex-shrink:0;transition:transform .25s;transform:rotate(90deg)"></i></div>
       <div id="sec-vh-identite"><div class="vh-checks" style="padding:0 14px 10px">
         <div class="vh-check" onclick="tc(this)" style="padding:10px 0">
           <div class="vh-check-box"></div>
@@ -364,7 +364,7 @@ body { background: var(--bg); padding-bottom: calc(var(--bot-h) + 20px); overflo
       </div></div>
 
       <!-- Catégorie 2 -->
-      <div style="margin:0 14px 6px;background:#1e293b;border-left:4px solid #E84533;border-radius:9px;padding:9px 13px;display:flex;align-items:center;gap:10px;cursor:pointer" onclick="toggleSec('sec-vh-ddt',this)"><i class="ti ti-certificate" style="color:#ff7a68;font-size:16px;flex-shrink:0"></i><div style="flex:1"><div style="margin-bottom:6px"><span style="background:#E84533;color:white;font-size:9.5px;font-weight:800;padding:2px 7px;border-radius:20px;letter-spacing:.06em;text-transform:uppercase">Obligatoires</span></div><div style="font-size:12px;font-weight:700;color:white">Diagnostics techniques (DDT)</div></div><i class="ti ti-chevron-right sec-chev" style="color:rgba(255,255,255,.4);font-size:14px;flex-shrink:0;transition:transform .25s;transform:rotate(90deg)"></i></div>
+      <div style="margin:0 14px 6px;background:#1e293b;border-left:4px solid #E84533;border-radius:9px;padding:9px 13px;display:flex;align-items:center;gap:10px;cursor:pointer" onclick="toggleSec('sec-vh-ddt',this)"><i class="ti ti-certificate" style="color:#ff7a68;font-size:15px;flex-shrink:0"></i><div style="flex:1"><div style="margin-bottom:6px"><span style="background:#E84533;color:white;font-size:9.5px;font-weight:800;padding:2px 7px;border-radius:20px;letter-spacing:.06em;text-transform:uppercase">Obligatoires</span></div><div style="font-size:12px;font-weight:700;color:white">Diagnostics techniques (DDT)</div></div><i class="ti ti-chevron-right sec-chev" style="color:rgba(255,255,255,.4);font-size:14px;flex-shrink:0;transition:transform .25s;transform:rotate(90deg)"></i></div>
       <div id="sec-vh-ddt"><div style="margin:0 14px 6px;background:#f1f5f9;border:1px solid #e2e8f0;border-radius:9px;padding:9px 12px;font-size:11.5px;color:#475569;line-height:1.5"><i class="ti ti-clock" style="font-size:13px;vertical-align:middle;margin-right:4px;color:#94a3b8"></i>Ces diagnostics sont établis par un <strong style="color:#1e293b">diagnostiqueur certifié</strong>. Prévoyez 2 à 3 semaines pour les obtenir.</div>
       <div class="vh-checks" style="padding:0 14px 10px">
         <div class="vh-check" onclick="tc(this)" style="padding:9px 0">
@@ -420,7 +420,7 @@ body { background: var(--bg); padding-bottom: calc(var(--bot-h) + 20px); overflo
       </div></div>
 
       <!-- Catégorie 3 -->
-      <div style="margin:0 14px 6px;background:#1e293b;border-left:4px solid #d97706;border-radius:9px;padding:9px 13px;display:flex;align-items:center;gap:10px;cursor:pointer" onclick="toggleSec('sec-vh-reco',this)"><i class="ti ti-star" style="color:#fbbf24;font-size:16px;flex-shrink:0"></i><div style="flex:1"><div style="margin-bottom:6px"><span style="background:#d97706;color:white;font-size:9.5px;font-weight:800;padding:2px 7px;border-radius:20px;letter-spacing:.06em;text-transform:uppercase">Recommandés</span></div><div style="font-size:12px;font-weight:700;color:white">Rassurer l'acheteur</div></div><i class="ti ti-chevron-right sec-chev" style="color:rgba(255,255,255,.4);font-size:14px;flex-shrink:0;transition:transform .25s;transform:rotate(90deg)"></i></div>
+      <div style="margin:0 14px 6px;background:#1e293b;border-left:4px solid #d97706;border-radius:9px;padding:9px 13px;display:flex;align-items:center;gap:10px;cursor:pointer" onclick="toggleSec('sec-vh-reco',this)"><i class="ti ti-star" style="color:#fbbf24;font-size:15px;flex-shrink:0"></i><div style="flex:1"><div style="margin-bottom:6px"><span style="background:#d97706;color:white;font-size:9.5px;font-weight:800;padding:2px 7px;border-radius:20px;letter-spacing:.06em;text-transform:uppercase">Recommandés</span></div><div style="font-size:12px;font-weight:700;color:white">Rassurer l'acheteur</div></div><i class="ti ti-chevron-right sec-chev" style="color:rgba(255,255,255,.4);font-size:14px;flex-shrink:0;transition:transform .25s;transform:rotate(90deg)"></i></div>
       <div id="sec-vh-reco"><div class="vh-checks" style="padding:0 14px 10px">
         <div class="vh-check" onclick="tc(this)" style="padding:10px 0">
           <div class="vh-check-box"></div>
@@ -551,9 +551,9 @@ body { background: var(--bg); padding-bottom: calc(var(--bot-h) + 20px); overflo
       <div class="vh-tip vh-tip-red"><i class="ti ti-shield-check"></i><span><strong>Important :</strong> Le bon de visite prouve que l'acheteur vous a trouvé via SansAgents et protège contre toute réclamation d'agent immobilier.</span></div>
       <div style="margin:14px 0 4px;font-size:11px;font-weight:700;color:#aaa;text-transform:uppercase;letter-spacing:.07em">Document à utiliser</div>
       <div onclick="openDoc('visite')" style="display:flex;align-items:center;gap:12px;padding:12px 14px;background:#f8f9fb;border:1.5px solid #e8e8eb;border-radius:10px;cursor:pointer">
-        <div style="width:36px;height:36px;border-radius:9px;background:#fff5f4;display:flex;align-items:center;justify-content:center;flex-shrink:0"><i class="ti ti-door-enter" style="color:#E84533;font-size:16px"></i></div>
+        <div style="width:36px;height:36px;border-radius:9px;background:#fff5f4;display:flex;align-items:center;justify-content:center;flex-shrink:0"><i class="ti ti-door-enter" style="color:#E84533;font-size:15px"></i></div>
         <div style="flex:1"><div style="font-size:13px;font-weight:700;color:#111">Bon de visite</div><div style="font-size:11.5px;color:#888;margin-top:2px">À faire signer à chaque visiteur — votre protection légale</div></div>
-        <i class="ti ti-chevron-right" style="color:#ccc;font-size:16px;flex-shrink:0"></i>
+        <i class="ti ti-chevron-right" style="color:#ccc;font-size:15px;flex-shrink:0"></i>
       </div>
       <div class="vh-actions"></div>
     </div>
@@ -619,9 +619,9 @@ body { background: var(--bg); padding-bottom: calc(var(--bot-h) + 20px); overflo
       <div class="vh-tip vh-tip-blue"><i class="ti ti-bulb"></i><span>Proposer du mobilier ou avancer la date de signature peut combler un écart de prix sans descendre sous votre plancher.</span></div>
       <div style="margin:14px 0 4px;font-size:11px;font-weight:700;color:#aaa;text-transform:uppercase;letter-spacing:.07em">Document à utiliser</div>
       <div onclick="openDoc('acceptation')" style="display:flex;align-items:center;gap:12px;padding:12px 14px;background:#f8f9fb;border:1.5px solid #e8e8eb;border-radius:10px;cursor:pointer">
-        <div style="width:36px;height:36px;border-radius:9px;background:#f0fdf4;display:flex;align-items:center;justify-content:center;flex-shrink:0"><i class="ti ti-circle-check" style="color:#16a34a;font-size:16px"></i></div>
+        <div style="width:36px;height:36px;border-radius:9px;background:#f0fdf4;display:flex;align-items:center;justify-content:center;flex-shrink:0"><i class="ti ti-circle-check" style="color:#16a34a;font-size:15px"></i></div>
         <div style="flex:1"><div style="font-size:13px;font-weight:700;color:#111">Lettre d'acceptation d'offre</div><div style="font-size:11.5px;color:#888;margin-top:2px">Confirmez votre accord par écrit — engage les deux parties</div></div>
-        <i class="ti ti-chevron-right" style="color:#ccc;font-size:16px;flex-shrink:0"></i>
+        <i class="ti ti-chevron-right" style="color:#ccc;font-size:15px;flex-shrink:0"></i>
       </div>
       <div class="vh-actions"></div>
     </div>
@@ -649,9 +649,9 @@ body { background: var(--bg); padding-bottom: calc(var(--bot-h) + 20px); overflo
       <div class="vh-tip vh-tip-blue"><i class="ti ti-info-circle"></i><span><strong>Délai SRU :</strong> L'acheteur a 10 jours pour se rétracter après le compromis. Après ce délai, la vente est ferme.</span></div>
       <div style="margin:14px 0 4px;font-size:11px;font-weight:700;color:#aaa;text-transform:uppercase;letter-spacing:.07em">Document à utiliser</div>
       <div onclick="openDoc('cles')" style="display:flex;align-items:center;gap:12px;padding:12px 14px;background:#f8f9fb;border:1.5px solid #e8e8eb;border-radius:10px;cursor:pointer;margin-bottom:8px">
-        <div style="width:36px;height:36px;border-radius:9px;background:#fefce8;display:flex;align-items:center;justify-content:center;flex-shrink:0"><i class="ti ti-key" style="color:#ca8a04;font-size:16px"></i></div>
+        <div style="width:36px;height:36px;border-radius:9px;background:#fefce8;display:flex;align-items:center;justify-content:center;flex-shrink:0"><i class="ti ti-key" style="color:#ca8a04;font-size:15px"></i></div>
         <div style="flex:1"><div style="font-size:13px;font-weight:700;color:#111">Procès-verbal de remise des clés</div><div style="font-size:11.5px;color:#888;margin-top:2px">Preuve officielle de la livraison du bien à l'acheteur</div></div>
-        <i class="ti ti-chevron-right" style="color:#ccc;font-size:16px;flex-shrink:0"></i>
+        <i class="ti ti-chevron-right" style="color:#ccc;font-size:15px;flex-shrink:0"></i>
       </div>
       <div class="vh-actions">
         <button class="vh-btn" style="background:#f0f9ff;color:#0284c7;border:1.5px solid #bae6fd" onclick="window.open('https://www.notaires.fr/fr/annuaire','_blank')"><i class="ti ti-external-link"></i> Trouver un notaire</button>
@@ -713,8 +713,8 @@ body { background: var(--bg); padding-bottom: calc(var(--bot-h) + 20px); overflo
 <div id="docActBar" style="display:none;position:fixed;bottom:0;left:0;right:0;z-index:700;background:#1e293b;border-top:1.5px solid #334155;padding:10px 16px;padding-bottom:calc(10px + env(safe-area-inset-bottom,0px))">
   <div style="display:flex;gap:8px">
     <button onclick="saveCurrentDoc()" style="flex:1;padding:12px;background:#E84533;color:white;border:none;border-radius:10px;font-size:13px;font-weight:700;cursor:pointer;font-family:inherit;display:flex;align-items:center;justify-content:center;gap:6px"><i class="ti ti-device-floppy"></i> Sauvegarder</button>
-    <button onclick="printCurrentDoc()" style="width:46px;padding:12px;background:rgba(255,255,255,.1);color:white;border:none;border-radius:10px;font-size:16px;cursor:pointer;display:flex;align-items:center;justify-content:center"><i class="ti ti-download"></i></button>
-    <button id="docActShare" onclick="shareCurrentDoc()" style="width:46px;padding:12px;background:rgba(255,255,255,.1);color:white;border:none;border-radius:10px;font-size:16px;cursor:pointer;display:flex;align-items:center;justify-content:center"><i class="ti ti-share"></i></button>
+    <button onclick="printCurrentDoc()" style="width:46px;padding:12px;background:rgba(255,255,255,.1);color:white;border:none;border-radius:10px;font-size:15px;cursor:pointer;display:flex;align-items:center;justify-content:center"><i class="ti ti-download"></i></button>
+    <button id="docActShare" onclick="shareCurrentDoc()" style="width:46px;padding:12px;background:rgba(255,255,255,.1);color:white;border:none;border-radius:10px;font-size:15px;cursor:pointer;display:flex;align-items:center;justify-content:center"><i class="ti ti-share"></i></button>
   </div>
 </div>
 
@@ -946,7 +946,7 @@ body { background: var(--bg); padding-bottom: calc(var(--bot-h) + 20px); overflo
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.121.0/dist/umd/supabase.js" integrity="sha384-8iyj9fdzaHyaEbnrpV+/XO7DfQDpyCLUCXjvf8ZUSCdo2V6Tl2aFEkgp+PKsaN+p" crossorigin="anonymous"></script>
 <script src="../sa-config.js"></script>
-<script src="../sa-shared.js?v=60"></script>
+<script src="../sa-shared.js?v=61"></script>
 <script>
 var done = JSON.parse(localStorage.getItem('sa_vendre_done')||'[]');
 var openSteps = new Set([1]);
