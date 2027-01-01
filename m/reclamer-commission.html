@@ -7,18 +7,18 @@
 <link rel="icon" type="image/svg+xml" href="../favicon.svg">
 <meta name="theme-color" content="#E84533">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.19.0/dist/tabler-icons.min.css" media="print" onload="this.media='all'"><noscript><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.19.0/dist/tabler-icons.min.css"></noscript>
-<link rel="stylesheet" href="m.css?v=2">
+<link rel="stylesheet" href="m.css?v=3">
 <style>
 .rc-hero { background: linear-gradient(135deg,#0c1622,#1c2e44); padding: 20px var(--pad) 24px; }
 .rc-hero-back { display: inline-flex; align-items: center; gap: 6px; background: rgba(255,255,255,0.1); border: none; border-radius: 8px; padding: 6px 12px; font-size: 12px; font-weight: 600; color: rgba(255,255,255,0.8); cursor: pointer; font-family: inherit; margin-bottom: 18px; }
 .rc-hero-target { display: flex; gap: 14px; align-items: center; }
-.rc-hero-avatar { width: 52px; height: 52px; border-radius: 14px; background: var(--red); color: white; font-size: 22px; font-weight: 800; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
-.rc-hero-name { font-size: 17px; font-weight: 800; color: white; margin-bottom: 2px; }
+.rc-hero-avatar { width: 52px; height: 52px; border-radius: 14px; background: var(--red); color: white; font-size: 20.5px; font-weight: 800; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+.rc-hero-name { font-size: 16px; font-weight: 800; color: white; margin-bottom: 2px; }
 .rc-hero-type { font-size: 12px; color: rgba(255,255,255,0.55); }
 
 .rc-guarantee { background: white; margin: -14px var(--pad) 0; border-radius: 16px; padding: 16px 18px; box-shadow: 0 10px 30px rgba(0,0,0,0.08); position: relative; z-index: 2; }
 .rc-guarantee-title { display: flex; align-items: center; gap: 8px; font-size: 13.5px; font-weight: 800; color: var(--text); margin-bottom: 8px; }
-.rc-guarantee-title i { color: #1a8c4e; font-size: 17px; }
+.rc-guarantee-title i { color: #1a8c4e; font-size: 16px; }
 .rc-guarantee p { font-size: 12.5px; color: var(--text2); line-height: 1.6; margin-bottom: 8px; }
 .rc-guarantee p:last-child { margin-bottom: 0; }
 .rc-tiers { display: flex; flex-direction: column; gap: 7px; margin: 2px 0 10px; }
@@ -35,7 +35,7 @@
 
 .rc-reward-preview { display: none; align-items: center; justify-content: space-between; background: #f0f9f2; border: 1px solid #cdecd6; border-radius: 12px; padding: 12px 16px; margin-top: 10px; }
 .rc-reward-preview span { font-size: 12.5px; color: #1a8c4e; font-weight: 600; }
-.rc-reward-preview strong { font-size: 18px; color: #1a8c4e; font-weight: 800; }
+.rc-reward-preview strong { font-size: 16.5px; color: #1a8c4e; font-weight: 800; }
 .rc-reward-preview.ineligible { background: #fbf3da; border-color: #f0dfa8; }
 .rc-reward-preview.ineligible span, .rc-reward-preview.ineligible strong { color: #7a5c10; }
 
@@ -49,7 +49,7 @@
 
 .rc-file { display: flex; flex-direction: column; align-items: center; justify-content: center; border: 1.5px dashed var(--border); border-radius: 12px; padding: 16px; text-align: center; cursor: pointer; }
 .rc-file.has-file { border-style: solid; border-color: #1a8c4e; background: #f0f9f2; }
-.rc-file i { font-size: 20px; color: #bbb; display: block; margin-bottom: 6px; }
+.rc-file i { font-size: 18.5px; color: #bbb; display: block; margin-bottom: 6px; }
 .rc-file.has-file i { color: #1a8c4e; }
 .rc-file-label { font-size: 12.5px; color: var(--text2); font-weight: 600; }
 .rc-file.has-file .rc-file-label { color: #1a8c4e; }
@@ -60,8 +60,8 @@
 <body>
 
 <div id="notLoggedIn" style="display:none;padding:60px var(--pad);text-align:center">
-  <i class="ti ti-lock" style="font-size:40px;color:#ddd;display:block;margin-bottom:14px"></i>
-  <h2 style="font-size:18px;font-weight:700;margin-bottom:8px">Connectez-vous</h2>
+  <i class="ti ti-lock" style="font-size:37px;color:#ddd;display:block;margin-bottom:14px"></i>
+  <h2 style="font-size:16.5px;font-weight:700;margin-bottom:8px">Connectez-vous</h2>
   <p style="font-size:13px;color:var(--text2);margin-bottom:20px">Nous devons pouvoir vous identifier pour vérifier votre contrat et organiser le virement.</p>
   <button class="m-btn m-btn-primary m-btn-full" onclick="window.top.location='/connexion?redirect='+encodeURIComponent(window.top.location.pathname+window.top.location.search)">
     <i class="ti ti-login"></i> Se connecter
@@ -140,8 +140,8 @@
 </div>
 
 <div id="successScreen" style="display:none;text-align:center;padding:60px var(--pad) 40px">
-  <div style="width:72px;height:72px;border-radius:50%;background:#ecfdf5;border:2px solid #6ee7b7;display:flex;align-items:center;justify-content:center;margin:0 auto 20px;font-size:32px;color:#1a8c4e"><i class="ti ti-check"></i></div>
-  <div style="font-size:20px;font-weight:800;color:var(--text);margin-bottom:10px">Demande envoyée !</div>
+  <div style="width:72px;height:72px;border-radius:50%;background:#ecfdf5;border:2px solid #6ee7b7;display:flex;align-items:center;justify-content:center;margin:0 auto 20px;font-size:30px;color:#1a8c4e"><i class="ti ti-check"></i></div>
+  <div style="font-size:18.5px;font-weight:800;color:var(--text);margin-bottom:10px">Demande envoyée !</div>
   <div style="font-size:14px;color:var(--text2);line-height:1.6;margin-bottom:32px">Nous vérifions votre contrat, puis nous contactons le professionnel. Vous recevrez un email quand le virement part.</div>
   <button onclick="history.back()" style="width:100%;background:var(--red);color:white;border:none;border-radius:14px;padding:14px;font-size:14px;font-weight:700;cursor:pointer;font-family:inherit"><i class="ti ti-arrow-left"></i> Retour</button>
   <button onclick="window.top.location='/'" style="width:100%;background:white;color:var(--text);border:1.5px solid var(--border);border-radius:14px;padding:14px;font-size:14px;font-weight:600;cursor:pointer;font-family:inherit;margin-top:10px">Accueil</button>
@@ -160,7 +160,7 @@
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.121.0/dist/umd/supabase.js" integrity="sha384-8iyj9fdzaHyaEbnrpV+/XO7DfQDpyCLUCXjvf8ZUSCdo2V6Tl2aFEkgp+PKsaN+p" crossorigin="anonymous"></script>
 <script src="../sa-config.js"></script>
-<script src="../sa-shared.js?v=60"></script>
+<script src="../sa-shared.js?v=61"></script>
 <script>
 var proId = '';
 var invoiceFile = null;

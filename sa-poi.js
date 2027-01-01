@@ -147,15 +147,15 @@ window.SAPOI = (function () {
       ".sapoi-info{font:500 11.5px/1.45 Figtree,-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Arial,sans-serif;color:#666;margin-top:8px;padding-top:8px;border-top:1px solid #eee;max-width:190px}.sapoi-info:empty{display:none}" +
       ".sapoi-pres{margin-top:14px;border:1px solid #e6e7ea;border-radius:16px;overflow:hidden auto;background:#fff}.sapoi-pres:empty{display:none}.sapoi-pres h3{font-size:13px;font-weight:700;margin:0;padding:16px 18px 6px;color:#5f646d}" +
       "button.sapoi-li{width:100%;border:none;background:none;font-family:inherit;text-align:left;cursor:pointer}button.sapoi-li:hover{background:#f6f7f9}button.sapoi-li.on{background:#eaf1ff}button.sapoi-li:focus-visible{outline:2px solid #1d4ed8;outline-offset:-2px}" +
-      ".sapoi-li{display:flex;align-items:center;gap:12px;padding:9px 18px;font-size:15px;font-weight:600;line-height:1.35;color:#16181d}.sapoi-li .sapoi{position:static;transform:none;box-shadow:none;border:none;flex-shrink:0;width:30px;height:30px;padding:0;border-radius:9px;font-size:13px}.sapoi-li .sapoi i{font-size:16px}" +
-      ".sapoi-li span.t{flex:1;min-width:0}.sapoi-li small{display:block;font-size:13px;font-weight:400;color:#5f646d;margin-top:1px}.sapoi-li em{font-style:normal;text-align:right;white-space:nowrap;flex-shrink:0}.sapoi-li em b{font-size:15px;font-weight:700}" +
-      ".sapoi-moi{padding:16px 18px 12px;background:#f6f7f9;position:relative}.sapoi-moi label{display:block;font-size:15px;font-weight:700;color:#16181d;margin-bottom:8px}.sapoi-moi .c{display:flex;align-items:center;gap:9px;background:#fff;border:1.5px solid #cfd2d8;border-radius:11px;padding:0 13px}.sapoi-moi .c:focus-within{border-color:#1d4ed8}.sapoi-moi .c i{color:#5f646d;font-size:17px}" +
-      ".sapoi-moi input{flex:1;min-width:0;border:none;outline:none;background:none;font-family:inherit;font-size:16px;height:44px;color:#16181d}.sapoi-moi input::placeholder{color:#6b7079}.sapoi-moi .s button{display:block;width:100%;text-align:left;border:none;background:#fff;border-bottom:1px solid #eee;padding:11px 13px;font-family:inherit;font-size:14.5px;color:#16181d;cursor:pointer}.sapoi-moi .s button:hover{background:#eaf1ff}.sapoi-moi .s p{padding:9px 0 0}" +
-      ".sapoi-moi .r{display:flex;align-items:center;margin:6px -18px 0}.sapoi-moi .r:empty{display:none}.sapoi-moi .r .sapoi-li{flex:1;min-width:0;padding-right:6px}.sapoi-moi .r .t{overflow-wrap:anywhere}.sapoi-moi .x{border:none;background:none;padding:10px 14px 10px 4px;color:#5f646d;cursor:pointer;font-size:16px}" +
+      ".sapoi-li{display:flex;align-items:center;gap:12px;padding:9px 18px;font-size:14px;font-weight:600;line-height:1.35;color:#16181d}.sapoi-li .sapoi{position:static;transform:none;box-shadow:none;border:none;flex-shrink:0;width:30px;height:30px;padding:0;border-radius:9px;font-size:13px}.sapoi-li .sapoi i{font-size:15px}" +
+      ".sapoi-li span.t{flex:1;min-width:0}.sapoi-li small{display:block;font-size:13px;font-weight:400;color:#5f646d;margin-top:1px}.sapoi-li em{font-style:normal;text-align:right;white-space:nowrap;flex-shrink:0}.sapoi-li em .d{display:flex;align-items:center;gap:6px;line-height:1.5}.sapoi-li em .d i{font-size:15px;color:#5f646d}.sapoi-li em .d b{min-width:44px;text-align:left}.sapoi-li em .d small{margin:0;min-width:44px;text-align:right}.sapoi-li em b{font-size:14px;font-weight:700}" +
+      ".sapoi-moi{padding:16px 18px 12px;background:#f6f7f9;position:relative}.sapoi-moi label{display:block;font-size:14px;font-weight:700;color:#16181d;margin-bottom:8px}.sapoi-moi .c{display:flex;align-items:center;gap:9px;background:#fff;border:1.5px solid #cfd2d8;border-radius:11px;padding:0 13px}.sapoi-moi .c:focus-within{border-color:#1d4ed8}.sapoi-moi .c i{color:#5f646d;font-size:15.5px}" +
+      ".sapoi-moi input{flex:1;min-width:0;border:none;outline:none;background:none;font-family:inherit;font-size:16px;height:44px;color:#16181d}.sapoi-moi input::placeholder{color:#6b7079}.sapoi-moi .s button{display:block;width:100%;text-align:left;border:none;background:#fff;border-bottom:1px solid #eee;padding:11px 13px;font-family:inherit;font-size:13.5px;color:#16181d;cursor:pointer}.sapoi-moi .s button:hover{background:#eaf1ff}.sapoi-moi .s p{padding:9px 0 0}" +
+      ".sapoi-moi .r{display:flex;align-items:center;margin:6px -18px 0}.sapoi-moi .r:empty{display:none}.sapoi-moi .r .sapoi-li{flex:1;min-width:0;padding-right:6px}.sapoi-moi .r .t{overflow-wrap:anywhere}.sapoi-moi .x{border:none;background:none;padding:10px 14px 10px 4px;color:#5f646d;cursor:pointer;font-size:15px}" +
       ".sapoi-pres p{margin:0;padding:12px 18px 16px;font-size:13px;line-height:1.5;color:#5f646d}";
-    st.textContent += ".sapoi-titre{display:flex;align-items:center;gap:6px;width:100%;border:none;background:none;padding:0;margin:0 0 6px;font:700 12.5px/1.3 Figtree,-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Arial,sans-serif;color:#222;cursor:pointer;text-align:left;min-height:28px;white-space:nowrap}@media(max-width:768px){.leaflet-bottom .sapoi-grand{margin-bottom:42px!important}.sapoi-titre{font-size:12px;gap:4px}}.sapoi-titre i{font-size:15px;color:#E84533}.sapoi-titre i:last-child{margin-left:auto;color:#555;transition:transform .15s}.sapoi-plie .sapoi-titre{margin:0}.sapoi-plie .sapoi-titre i:last-child{transform:rotate(180deg)}.sapoi-plie>:not(.sapoi-titre){display:none!important}" +
+    st.textContent += ".sapoi-titre{display:flex;align-items:center;gap:6px;width:100%;border:none;background:none;padding:0;margin:0 0 6px;font:700 12.5px/1.3 Figtree,-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Arial,sans-serif;color:#222;cursor:pointer;text-align:left;min-height:28px;white-space:nowrap}@media(max-width:768px){.leaflet-bottom .sapoi-grand{margin-bottom:42px!important}.sapoi-titre{font-size:12px;gap:4px}}.sapoi-titre i{font-size:14px;color:#E84533}.sapoi-titre i:last-child{margin-left:auto;color:#555;transition:transform .15s}.sapoi-plie .sapoi-titre{margin:0}.sapoi-plie .sapoi-titre i:last-child{transform:rotate(180deg)}.sapoi-plie>:not(.sapoi-titre){display:none!important}" +
       ".sapoi-oeil{display:none;align-items:center;gap:6px;width:100%;margin-top:8px;padding:7px 9px;border:1px solid #dcdde1;border-radius:8px;background:#fff;color:#333;font-weight:600;font-size:12px;line-height:1.3;text-align:left;font-family:inherit;cursor:pointer}.sapoi-oeil.oui{display:flex}" +
-      ".sapoi-grand{display:flex!important;align-items:center;gap:6px;height:38px;padding:0 13px;border:none;border-radius:10px;background:#fff;color:#222;font:700 12.5px/1 Figtree,-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Arial,sans-serif;box-shadow:0 2px 10px rgba(15,20,25,.25);cursor:pointer}.sapoi-grand i{font-size:17px}.sapoi-grand:hover{color:#E84533}" +
+      ".sapoi-grand{display:flex!important;align-items:center;gap:6px;height:38px;padding:0 13px;border:none;border-radius:10px;background:#fff;color:#222;font:700 12.5px/1 Figtree,-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Arial,sans-serif;box-shadow:0 2px 10px rgba(15,20,25,.25);cursor:pointer}.sapoi-grand i{font-size:15.5px}.sapoi-grand:hover{color:#E84533}" +
       ".sapoi-plein{position:fixed!important;inset:0!important;width:100%!important;height:100%!important;max-width:none!important;max-height:none!important;min-height:0!important;margin:0!important;border:none!important;border-radius:0!important;z-index:100000!important;background:#eef1f3}.sapoi-plein .leaflet-container{height:100%!important}body.sapoi-fixe{overflow:hidden!important}";
     document.head.appendChild(st);
   }
@@ -357,13 +357,17 @@ window.SAPOI = (function () {
       const z = map.getContainer(), r = z.getBoundingClientRect();
       if (r.bottom < 120 || r.top > innerHeight - 120) z.scrollIntoView({ behavior: "smooth", block: "center" });
     }
+    // À pied (jusqu'à 2,5 km) ET en voiture ; la carte dessine le plus logique des deux.
     function calculer(l, em, toujoursVoiture) {
-      const m = metres(lat, lng, l.lat, l.lng); l.pied = !toujoursVoiture && m < 1300;
-      return trajet(ici, [l.lat, l.lng], l.pied ? "pedestrian" : "car").then(function (r) {
-        if (!r.duration && r.duration !== 0) throw new Error("trajet");
-        l.trace = r.geometry;
-        em.innerHTML = '<b>' + duree(r.duration) + '</b><small><i class="ti ' + (l.pied ? "ti-walk" : "ti-car") + '"></i> ' + (l.pied ? "à pied" : "en voiture") + ", " + distance(r.distance) + "</small>";
-      }).catch(function () { em.innerHTML = "<b>" + distance(m) + "</b><small>en ligne droite</small>"; });
+      const m = metres(lat, lng, l.lat, l.lng), vers = [l.lat, l.lng]; l.pied = !toujoursVoiture && m < 1300;
+      const un = function (mode) { return trajet(ici, vers, mode).then(function (r) { return r && isFinite(r.duration) && r.geometry ? r : null; }).catch(function () { return null; }); };
+      const ecrire = function (r, icone, nom) { return r ? '<span class="d" title="' + nom + '"><i class="ti ' + icone + '" role="img" aria-label="' + nom + '"></i><b>' + duree(r.duration) + "</b><small>" + distance(r.distance) + "</small></span>" : ""; };
+      return Promise.all([m < 2500 ? un("pedestrian") : null, un("car")]).then(function (r) {
+        const p = r[0], v = r[1];
+        if (!p && !v) { em.innerHTML = "<b>" + distance(m) + "</b><small>en ligne droite</small>"; return; }
+        l.pied = !!p && (l.pied || !v); l.trace = (l.pied ? p : v).geometry;
+        em.innerHTML = ecrire(p, "ti-walk", "À pied") + ecrire(v, "ti-car", "En voiture");
+      });
     }
     function ligne(l) {
       const b = document.createElement("button"); b.type = "button"; b.className = "sapoi-li"; b.setAttribute("aria-pressed", "false"); b.title = "Voir le trajet sur la carte";
@@ -428,7 +432,7 @@ window.SAPOI = (function () {
         choix.forEach(function (l) { const b = ligne(l); el.appendChild(b); calculer(l, b.querySelector("em")); });
       });
       const p = document.createElement("p");
-      p.textContent = "Cliquez sur un lieu pour voir le trajet. Temps estimés sans les bouchons, depuis le centre de la zone affichée, car l'adresse exacte n'est pas publique. Sources : Éducation nationale, OpenStreetMap via Geoapify, itinéraires IGN.";
+      p.textContent = "Cliquez sur un lieu pour voir le trajet. Temps estimés à pied et en voiture, sans les bouchons ni le stationnement, depuis le centre de la zone affichée, car l'adresse exacte n'est pas publique. Sources : Éducation nationale, OpenStreetMap via Geoapify, itinéraires IGN.";
       el.appendChild(p);
     };
     if (!("IntersectionObserver" in window)) return lancer();

@@ -8,10 +8,10 @@
 <meta name="theme-color" content="#E84533">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.19.0/dist/tabler-icons.min.css" media="print" onload="this.media='all'"><noscript><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.19.0/dist/tabler-icons.min.css"></noscript>
 <!-- Leaflet est chargé à la demande (voir loadLeaflet()) une fois les données de l'annonce disponibles -->
-<link rel="stylesheet" href="m.css?v=2">
+<link rel="stylesheet" href="m.css?v=3">
 <style>
 .m-risque-summary { font-size: 14.5px; color: #444; line-height: 1.7; display: flex; gap: 8px; }
-.m-risque-summary i { color: #c98a00; font-size: 16px; flex-shrink: 0; margin-top: 2px; }
+.m-risque-summary i { color: #c98a00; font-size: 15px; flex-shrink: 0; margin-top: 2px; }
 .m-risque-summary b { color: #111; font-weight: 700; }
 .m-risque-note { font-size: 13px; color:#5f646d; line-height: 1.6; margin-top: 10px; }
 .m-risque-link { display: flex; align-items: center; justify-content: center; gap: 8px; margin-top: 14px; font-size: 14.5px; font-weight: 700; color: var(--red); background: #fff5f4; border: 1px solid #ffd8d3; text-decoration: none; padding: 12px 16px; border-radius: 11px; }
@@ -30,21 +30,21 @@
 }
 .m-gallery-bg { width: 100%; height: 100%; background-size: cover; background-position: center; transition: background-image .2s; }
 .m-gallery-count { position: absolute; bottom: 10px; right: 10px; background: rgba(0,0,0,0.55); color: white; font-size: 12.5px; font-weight: 600; padding: 4px 9px; border-radius: 6px; backdrop-filter: blur(4px); }
-.m-gallery-btn { position: absolute; top: 50%; transform: translateY(-50%); background: rgba(17,17,17,0.5); border: none; border-radius: 50%; width: 36px; height: 36px; display: flex; align-items: center; justify-content: center; font-size: 17px; color: #fff; cursor: pointer; backdrop-filter: blur(3px); -webkit-backdrop-filter: blur(3px); box-shadow: 0 2px 10px rgba(0,0,0,0.2); transition: background .15s, transform .1s; }
+.m-gallery-btn { position: absolute; top: 50%; transform: translateY(-50%); background: rgba(17,17,17,0.5); border: none; border-radius: 50%; width: 36px; height: 36px; display: flex; align-items: center; justify-content: center; font-size: 16px; color: #fff; cursor: pointer; backdrop-filter: blur(3px); -webkit-backdrop-filter: blur(3px); box-shadow: 0 2px 10px rgba(0,0,0,0.2); transition: background .15s, transform .1s; }
 .m-gallery-btn:active { background: rgba(232,69,51,0.9); transform: translateY(-50%) scale(0.94); }
 .m-gallery-prev { left: 8px; }
 .m-gallery-next { right: 8px; }
 .m-gallery-actions { position: absolute; top: 10px; left: 10px; right: 10px; display: flex; justify-content: space-between; align-items: flex-start; }
 .m-back { background: rgba(255,255,255,0.92); border: none; border-radius: 8px; padding: 6px 11px; font-size: 13.5px; font-weight: 600; display: flex; align-items: center; gap: 5px; cursor: pointer; backdrop-filter: blur(4px); font-family: inherit; color: var(--text); }
-.m-fav-top { background: rgba(255,255,255,0.92); border: none; border-radius: 50%; width: 34px; height: 34px; display: flex; align-items: center; justify-content: center; font-size: 17px; color:#5f646d; cursor: pointer; backdrop-filter: blur(4px); }
+.m-fav-top { background: rgba(255,255,255,0.92); border: none; border-radius: 50%; width: 34px; height: 34px; display: flex; align-items: center; justify-content: center; font-size: 16px; color:#5f646d; cursor: pointer; backdrop-filter: blur(4px); }
 .m-fav-top.active { color: var(--red); }
 
 /* Sticky bottom contact bar */
 .m-contact-bar { position: fixed; bottom: var(--bot-h); left: 0; right: 0; background: white; border-top: 1px solid var(--border); padding: 10px var(--pad); display: flex; gap: 8px; z-index: 200; box-shadow: 0 -2px 10px rgba(0,0,0,0.07); }
 
-.m-detail-price { font-size: 26px; font-weight: 800; color: #111; letter-spacing: -0.5px; }
+.m-detail-price { font-size: 24px; font-weight: 800; color: #111; letter-spacing: -0.5px; }
 .m-detail-price-m2 { font-size: 14.5px; color:#5f646d; font-weight: 500; margin-left: 6px; }
-.m-detail-title { font-size: 17px; font-weight: 700; color: var(--text); margin: 6px 0 4px; line-height: 1.3; }
+.m-detail-title { font-size: 16px; font-weight: 700; color: var(--text); margin: 6px 0 4px; line-height: 1.3; }
 .m-detail-loc { font-size: 14.5px; color: var(--text2); display: flex; align-items: center; gap: 5px; margin-bottom: 12px; }
 
 .m-specs { display: grid; grid-template-columns: 1fr 1fr; gap: 1px; background: var(--border); border: 1px solid var(--border); border-radius: var(--radius); overflow: hidden; margin: 0 0 16px; }
@@ -72,7 +72,7 @@
 
 .m-seller-card { border: 1.5px solid var(--border); border-radius: 12px; padding: 14px; margin: 28px var(--pad); }
 .m-seller-top { display: flex; align-items: center; gap: 10px; margin-bottom: 12px; }
-.m-seller-avatar { width: 44px; height: 44px; border-radius: 50%; background: var(--red); color: white; font-size: 18px; font-weight: 700; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+.m-seller-avatar { width: 44px; height: 44px; border-radius: 50%; background: var(--red); color: white; font-size: 16.5px; font-weight: 700; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
 .m-seller-name { font-size: 15px; font-weight: 700; }
 .m-seller-badge { font-size: 12.5px; color: var(--text2); display: flex; align-items: center; gap: 4px; }
 .m-seller-badges { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 6px; }
@@ -132,7 +132,7 @@
 
 <div id="pageContent" style="padding-top:16px;padding-bottom:8px">
   <div style="padding:60px var(--pad);text-align:center;color:var(--text3)">
-    <i class="ti ti-loader" style="font-size:30px;display:block;margin-bottom:10px"></i>
+    <i class="ti ti-loader" style="font-size:28px;display:block;margin-bottom:10px"></i>
     <p style="font-size:14.5px">Chargement de l'annonce…</p>
   </div>
 </div>
@@ -149,8 +149,8 @@
     <div style="padding:14px var(--pad) 12px;border-bottom:1px solid var(--border);flex-shrink:0">
       <div style="width:36px;height:4px;background:var(--border);border-radius:2px;margin:0 auto 12px"></div>
       <div style="display:flex;align-items:center;justify-content:space-between">
-        <div style="font-size:17px;font-weight:800;color:var(--text)">Caractéristiques</div>
-        <button onclick="closeFacts()" style="background:var(--bg);border:none;border-radius:50%;width:32px;height:32px;display:flex;align-items:center;justify-content:center;cursor:pointer;font-size:17px;color:var(--text2)"><i class="ti ti-x"></i></button>
+        <div style="font-size:16px;font-weight:800;color:var(--text)">Caractéristiques</div>
+        <button onclick="closeFacts()" style="background:var(--bg);border:none;border-radius:50%;width:32px;height:32px;display:flex;align-items:center;justify-content:center;cursor:pointer;font-size:16px;color:var(--text2)"><i class="ti ti-x"></i></button>
       </div>
     </div>
     <div id="factsModalBody" style="overflow-y:auto;padding:0 var(--pad) 40px"></div>
@@ -171,8 +171,8 @@
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.121.0/dist/umd/supabase.js" integrity="sha384-8iyj9fdzaHyaEbnrpV+/XO7DfQDpyCLUCXjvf8ZUSCdo2V6Tl2aFEkgp+PKsaN+p" crossorigin="anonymous"></script>
 <script src="../sa-config.js"></script>
-<script src="../sa-shared.js?v=60"></script>
-<script src="../sa-poi.js?v=4"></script>
+<script src="../sa-shared.js?v=61"></script>
+<script src="../sa-poi.js?v=5"></script>
 <script>
 var listingId = new URLSearchParams(window.location.search).get('id');
 var photos = [];
@@ -248,7 +248,7 @@ function render(l) {
     document.querySelector('.m-contact-bar').style.display = 'none';
     document.getElementById('pageContent').innerHTML =
       '<div style="padding:48px var(--pad);text-align:center">' +
-        '<i class="ti ti-building-off" style="font-size:40px;color:#ddd;display:block;margin-bottom:12px"></i>' +
+        '<i class="ti ti-building-off" style="font-size:37px;color:#ddd;display:block;margin-bottom:12px"></i>' +
         '<h3 style="margin-bottom:6px">Annonce introuvable</h3>' +
         '<p style="color:var(--text2)">Cette annonce n\'existe plus ou a été supprimée.</p><br>' +
         '<button class="m-btn m-btn-primary" onclick="window.top.location=\'/annonces\'">Voir les annonces</button>' +
@@ -297,7 +297,7 @@ function render(l) {
   if(l.charges) specs.push({icon:'ti-receipt', label:'Charges',val:l.charges.toLocaleString('fr-FR')+'€/mois'});
   if(l.taxe_fonciere) specs.push({icon:'ti-file-euro', label:'Taxe foncière',val:l.taxe_fonciere.toLocaleString('fr-FR')+'€/an'});
   if(l.depot_garantie||l.depot) specs.push({icon:'ti-lock', label:'Dépôt de garantie',val:fmt(l.depot_garantie||l.depot)});
-  if(l.honoraires) specs.push({icon:'ti-percent', label:'Honoraires',val:l.honoraires});
+  if(l.honoraires) specs.push({icon:'ti-percentage', label:'Honoraires',val:l.honoraires});
   if(l.chauffage) specs.push({icon:'ti-flame', label:'Chauffage',val:l.chauffage});
   if(l.exposition) specs.push({icon:'ti-sun', label:'Exposition',val:l.exposition});
   if(l.copropriete != null) specs.push({icon:'ti-building-community', label:'Copropriété',val:l.copropriete?'Oui':'Non'});
@@ -316,7 +316,7 @@ function render(l) {
     {key:'ascenseur', icon:'ti-elevator', label:'Ascenseur'},
     {key:'gardien', icon:'ti-shield', label:'Gardien'},
     {key:'interphone', icon:'ti-phone', label:'Interphone'},
-    {key:'digicode', icon:'ti-keypad', label:'Digicode'},
+    {key:'digicode', icon:'ti-password', label:'Digicode'},
     {key:'piscine', icon:'ti-swimming', label:'Piscine'},
     {key:'alarme', icon:'ti-alarm', label:'Alarme'},
     {key:'cuisine_equipee', icon:'ti-tools-kitchen-2', label:'Cuisine équipée'},
@@ -353,7 +353,7 @@ function render(l) {
   if(l.chambres) addF(0,'ti-bed',l.chambres+' chambre'+(l.chambres>1?'s':''));
   if(l.sdb) addF(0,'ti-bath',l.sdb+' salle'+(l.sdb>1?'s':'')+' de bain');
   if(l.sallesEau) addF(0,'ti-bath-filled',l.sallesEau+' salle'+(l.sallesEau>1?'s':'')+" d'eau");
-  if(l.wc) addF(0,'ti-toilet',l.wc+' WC séparé'+(l.wc>1?'s':''));
+  if(l.wc) addF(0,'ti-toilet-paper',l.wc+' WC séparé'+(l.wc>1?'s':''));
   var terr=l.terrain||l.surface_terrain; if(terr) addF(0,'ti-trees',terr+' m² de terrain');
   if(l.hauteurPlafond) addF(0,'ti-arrow-autofit-height',l.hauteurPlafond+' m sous plafond');
   // Bâtiment
@@ -387,7 +387,7 @@ function render(l) {
 
   function factRowHTML(f) {
     return '<div style="display:flex;align-items:center;gap:10px;padding:9px 0;border-bottom:1px solid var(--bg)">' +
-      '<i class="ti '+f.icon+'" style="color:var(--red);font-size:16px;flex-shrink:0;width:18px;text-align:center"></i>' +
+      '<i class="ti '+f.icon+'" style="color:var(--red);font-size:15px;flex-shrink:0;width:18px;text-align:center"></i>' +
       '<span style="font-size:14.5px;color:var(--text)">'+f.text+'</span></div>';
   }
 
@@ -510,7 +510,7 @@ function render(l) {
         '<div style="padding:14px">' +
           '<div style="display:flex;align-items:center;gap:8px;margin-bottom:10px">' +
             '<input type="number" min="0" id="offerInput" placeholder="Entrez un montant…" oninput="updateOfferSim()" style="flex:1;padding:10px 12px;border:1.5px solid var(--border);border-radius:10px;font-size:16px;font-family:inherit;outline:none">' +
-            '<span style="font-size:16px;color:var(--text2);font-weight:600">€</span>' +
+            '<span style="font-size:15px;color:var(--text2);font-weight:600">€</span>' +
           '</div>' +
           '<div id="offerResult"></div>' +
         '</div>' +
@@ -547,7 +547,7 @@ function render(l) {
     '<div class="m-section-block">' +
       '<h3><i class="ti ti-map-pin" style="color:var(--red);margin-right:6px"></i>Localisation</h3>' +
       '<div style="border:1px solid var(--border);border-radius:10px;padding:14px;display:flex;align-items:center;gap:12px">' +
-        '<div style="width:40px;height:40px;border-radius:50%;background:var(--red);display:flex;align-items:center;justify-content:center;flex-shrink:0"><i class="ti ti-map-pin" style="color:white;font-size:18px"></i></div>' +
+        '<div style="width:40px;height:40px;border-radius:50%;background:var(--red);display:flex;align-items:center;justify-content:center;flex-shrink:0"><i class="ti ti-map-pin" style="color:white;font-size:16.5px"></i></div>' +
         '<div>' +
           '<div style="font-size:14.5px;font-weight:700;color:var(--text);margin-bottom:2px">' + (l.ville||'') + (l.postal ? ' (' + l.postal + ')' : '') + '</div>' +
           '<div style="font-size:13px;color:var(--text3)">Zone approximative. L\'adresse exacte est communiquée par le propriétaire.</div>' +
@@ -568,7 +568,7 @@ function render(l) {
         '</div>' +
         '<div class="sapoi-pres" id="proximite"></div>'
       ) : '') +
-      '<button onclick="window.open(\'https://maps.google.com/?q=\'+encodeURIComponent(\'' + SA.jsArg((l.ville||'') + ' ' + (l.postal||'')) + '\'),\'_blank\')" style="width:100%;margin-top:12px;padding:18px 16px;background:var(--bg);border:1px solid var(--border);border-radius:12px;font-size:16px;font-weight:700;color:var(--text2);display:flex;align-items:center;justify-content:center;gap:8px;cursor:pointer;font-family:inherit"><i class="ti ti-map-2" style="color:var(--red)"></i> Voir sur Google Maps</button>' +
+      '<button onclick="window.open(\'https://maps.google.com/?q=\'+encodeURIComponent(\'' + SA.jsArg((l.ville||'') + ' ' + (l.postal||'')) + '\'),\'_blank\')" style="width:100%;margin-top:12px;padding:18px 16px;background:var(--bg);border:1px solid var(--border);border-radius:12px;font-size:15px;font-weight:700;color:var(--text2);display:flex;align-items:center;justify-content:center;gap:8px;cursor:pointer;font-family:inherit"><i class="ti ti-map-2" style="color:var(--red)"></i> Voir sur Google Maps</button>' +
     '</div>' +
 
     // ── Risques naturels et technologiques ──
@@ -611,7 +611,7 @@ function render(l) {
 
     // ── Avis vendeur ──
     '<div style="background:white;padding:28px var(--pad);border-top:1px solid var(--border)">' +
-      '<div style="font-size:16px;font-weight:700;color:var(--text);margin-bottom:4px">Vous avez visité ce bien ?</div>' +
+      '<div style="font-size:15px;font-weight:700;color:var(--text);margin-bottom:4px">Vous avez visité ce bien ?</div>' +
       '<div style="font-size:14px;color:var(--text2);margin-bottom:14px">Partagez votre expérience avec le vendeur ou bailleur.</div>' +
       '<div style="display:flex;gap:8px">' +
         '<button onclick="window.top.location=\'/avis?type=vendeur&id=' + safeId + '\'" style="flex:1;background:var(--red);color:white;border:none;border-radius:12px;padding:12px;font-size:14.5px;font-weight:700;cursor:pointer;font-family:inherit;display:flex;align-items:center;justify-content:center;gap:6px"><i class="ti ti-star"></i> Avis vendeur</button>' +
@@ -621,7 +621,7 @@ function render(l) {
 
     // ── Avis de la communauté ──
     '<div style="background:white;padding:24px var(--pad);border-top:1px solid var(--border)">' +
-      '<div style="font-size:16px;font-weight:700;color:var(--text);margin-bottom:12px"><i class="ti ti-messages" style="color:var(--red);margin-right:6px"></i>Avis sur cette annonce</div>' +
+      '<div style="font-size:15px;font-weight:700;color:var(--text);margin-bottom:12px"><i class="ti ti-messages" style="color:var(--red);margin-right:6px"></i>Avis sur cette annonce</div>' +
       '<div id="avisSummary"></div>' +
       '<div id="avisList"></div>' +
     '</div>' +
@@ -779,7 +779,7 @@ function loadAvisSectionListing(listingId) {
     var summaryStars = '';
     for (var i = 1; i <= 5; i++) summaryStars += '<i class="ti ti-star-filled" style="color:' + (i <= Math.round(avg) ? '#f59e0b' : '#ddd') + '"></i>';
     summary.innerHTML = '<div style="display:flex;align-items:center;gap:12px;margin-bottom:4px">' +
-      '<div style="font-size:28px;font-weight:800;color:var(--text)">' + avg.toFixed(1) + '</div>' +
+      '<div style="font-size:26px;font-weight:800;color:var(--text)">' + avg.toFixed(1) + '</div>' +
       '<div><div style="font-size:15px;letter-spacing:1px">' + summaryStars + '</div><div style="font-size:13px;color:var(--text2);margin-top:2px">' + reviews.length + ' avis</div></div>' +
     '</div>';
     list.innerHTML = reviews.map(function(r) {

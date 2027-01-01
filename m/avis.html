@@ -7,7 +7,7 @@
 <link rel="icon" type="image/svg+xml" href="../favicon.svg">
 <meta name="theme-color" content="#E84533">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.19.0/dist/tabler-icons.min.css" media="print" onload="this.media='all'"><noscript><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.19.0/dist/tabler-icons.min.css"></noscript>
-<link rel="stylesheet" href="m.css?v=2">
+<link rel="stylesheet" href="m.css?v=3">
 <style>
 .avis-hero {
   background: linear-gradient(135deg,#0c1622,#1c2e44);
@@ -27,10 +27,10 @@
 .avis-hero-avatar {
   width: 52px; height: 52px; border-radius: 14px;
   background: var(--red); color: white;
-  font-size: 22px; font-weight: 800;
+  font-size: 20.5px; font-weight: 800;
   display: flex; align-items: center; justify-content: center; flex-shrink: 0;
 }
-.avis-hero-name { font-size: 17px; font-weight: 800; color: white; margin-bottom: 2px; }
+.avis-hero-name { font-size: 16px; font-weight: 800; color: white; margin-bottom: 2px; }
 .avis-hero-type { font-size: 12px; color: rgba(255,255,255,0.55); }
 
 .avis-section { padding: 28px var(--pad) 0; }
@@ -39,7 +39,7 @@
 /* Star picker */
 .star-picker { display: flex; gap: 10px; margin-bottom: 6px; }
 .star-btn {
-  font-size: 36px; background: none; border: none; cursor: pointer;
+  font-size: 33.5px; background: none; border: none; cursor: pointer;
   color: #ddd; padding: 0; line-height: 1; transition: color .15s, transform .1s;
 }
 .star-btn.active { color: #f59e0b; }
@@ -85,7 +85,7 @@
   width: 72px; height: 72px; border-radius: 50%;
   background: #ecfdf5; border: 2px solid #6ee7b7;
   display: flex; align-items: center; justify-content: center;
-  margin: 0 auto 20px; font-size: 32px; color: #1a8c4e;
+  margin: 0 auto 20px; font-size: 30px; color: #1a8c4e;
 }
 </style>
 <link rel="stylesheet" href="/sa-type.css?v=1">
@@ -168,7 +168,7 @@
 <!-- SUCCESS -->
 <div class="avis-success" id="successScreen">
   <div class="avis-success-icon"><i class="ti ti-check"></i></div>
-  <div style="font-size:20px;font-weight:800;color:var(--text);margin-bottom:10px">Merci pour votre avis !</div>
+  <div style="font-size:18.5px;font-weight:800;color:var(--text);margin-bottom:10px">Merci pour votre avis !</div>
   <div style="font-size:14px;color:var(--text2);line-height:1.6;margin-bottom:32px">Il sera examiné et publié dans les 24h. Vos retours aident la communauté SansAgents à faire les bons choix.</div>
   <button onclick="history.back()" style="width:100%;background:var(--red);color:white;border:none;border-radius:14px;padding:14px;font-size:14px;font-weight:700;cursor:pointer;font-family:inherit">
     <i class="ti ti-arrow-left"></i> Retour
@@ -191,7 +191,7 @@
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.121.0/dist/umd/supabase.js" integrity="sha384-8iyj9fdzaHyaEbnrpV+/XO7DfQDpyCLUCXjvf8ZUSCdo2V6Tl2aFEkgp+PKsaN+p" crossorigin="anonymous"></script>
 <script src="../sa-config.js"></script>
-<script src="../sa-shared.js?v=60"></script>
+<script src="../sa-shared.js?v=61"></script>
 <script>
 var selectedStar = 0;
 var selectedRole = '';

@@ -7,7 +7,7 @@
 <link rel="icon" type="image/svg+xml" href="../favicon.svg">
 <meta name="theme-color" content="#E84533">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.19.0/dist/tabler-icons.min.css" media="print" onload="this.media='all'"><noscript><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.19.0/dist/tabler-icons.min.css"></noscript>
-<link rel="stylesheet" href="m.css?v=2">
+<link rel="stylesheet" href="m.css?v=3">
 <style>
 /* ── Cartes : même langage visuel que la version ordinateur ── */
 .m-my-card { background: white; border: 1px solid var(--border); border-radius: 16px; margin: 0 var(--pad) 16px; overflow: hidden; }
@@ -16,14 +16,14 @@
 .m-my-featured-alert { display: flex; align-items: center; gap: 8px; background: linear-gradient(135deg,#fff5f2,#ffe4de); color: #5c2a20; font-size: 12.5px; font-weight: 600; padding: 10px 14px; border-bottom: 1px solid #ffc5bd; }
 .m-my-featured-alert i { color: #E84533; }
 .m-my-photo { width: 100%; height: 180px; background: #e8e8e8; background-size: cover; background-position: center; position: relative; display: flex; align-items: center; justify-content: center; }
-.m-my-photo > i { font-size: 30px; color: rgba(255,255,255,.5); }
+.m-my-photo > i { font-size: 28px; color: rgba(255,255,255,.5); }
 .m-my-badge { position: absolute; top: 10px; left: 10px; color: #fff; font-size: 10.5px; font-weight: 700; padding: 4px 10px; border-radius: 6px; }
 .m-my-badge.vente { background: var(--red); }
 .m-my-badge.location { background: #1e6abf; }
 .m-my-badge.sold { background: rgba(0,0,0,0.65); }
 .m-my-body { padding: 14px 16px 15px; }
 .m-my-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; }
-.m-my-price { font-size: 19px; font-weight: 700; color: #111; letter-spacing: -0.3px; }
+.m-my-price { font-size: 17.5px; font-weight: 700; color: #111; letter-spacing: -0.3px; }
 .m-my-pricem2 { font-size: 12px; color: #999; font-weight: 500; margin-left: 6px; }
 .m-my-title { font-size: 13px; color: #666; margin-top: 3px; }
 .m-my-status { font-size: 10.5px; font-weight: 700; padding: 3px 10px; border-radius: 999px; white-space: nowrap; flex-shrink: 0; }
@@ -45,8 +45,8 @@
 .m-my-btn.boost.pending { background: #f5f5f5; border-color: #ddd; color: #999; cursor: default; }
 .m-boost-hero{position:relative;background:linear-gradient(135deg,#0c1622,#1c2e44);padding:26px var(--pad) 20px;color:#fff;text-align:center;flex-shrink:0}
 .m-boost-close{position:absolute;top:14px;right:var(--pad);background:rgba(255,255,255,0.12);border:none;width:30px;height:30px;border-radius:50%;cursor:pointer;color:#fff;font-size:13px;display:flex;align-items:center;justify-content:center}
-.m-boost-hero-icon{width:48px;height:48px;border-radius:13px;background:#E84533;display:flex;align-items:center;justify-content:center;font-size:22px;margin:0 auto 12px;box-shadow:0 6px 18px rgba(232,69,51,0.4)}
-.m-boost-hero h2{font-size:17px;font-weight:800;letter-spacing:-0.3px;margin-bottom:5px}
+.m-boost-hero-icon{width:48px;height:48px;border-radius:13px;background:#E84533;display:flex;align-items:center;justify-content:center;font-size:20.5px;margin:0 auto 12px;box-shadow:0 6px 18px rgba(232,69,51,0.4)}
+.m-boost-hero h2{font-size:16px;font-weight:800;letter-spacing:-0.3px;margin-bottom:5px}
 .m-boost-hero p{font-size:12.5px;color:rgba(255,255,255,0.6);margin-bottom:14px}
 .m-boost-perks{display:flex;justify-content:center;gap:8px;flex-wrap:wrap}
 .m-boost-perks span{display:flex;align-items:center;gap:5px;background:rgba(255,255,255,0.08);border-radius:999px;padding:6px 10px;font-size:10.5px;font-weight:600;color:rgba(255,255,255,0.85)}
@@ -59,7 +59,7 @@
 .m-boost-dur-radio{width:15px;height:15px;border-radius:50%;border:2px solid #ccc;margin:0 auto 8px}
 .m-boost-dur.selected .m-boost-dur-radio{border-color:#E84533;background:#E84533;box-shadow:inset 0 0 0 3px #fff}
 .m-boost-dur-days{font-weight:700;font-size:13.5px;color:#111}
-.m-boost-dur-price{font-weight:800;font-size:17px;color:#E84533;margin-top:3px}
+.m-boost-dur-price{font-weight:800;font-size:16px;color:#E84533;margin-top:3px}
 .m-boost-dur-sub{font-size:10.5px;color:#999;margin-top:2px}
 .m-boost-dur-tag{position:absolute;top:-8px;left:50%;transform:translateX(-50%);background:#111;color:#fff;font-size:9px;font-weight:700;text-transform:uppercase;padding:3px 8px;border-radius:999px;white-space:nowrap}
 .m-boost-pay-card{border:1px solid #eee;border-radius:12px;padding:12px 14px;background:#fafafa;margin:12px var(--pad) 0}
@@ -75,12 +75,12 @@
 .m-my-stat.c2 { background: linear-gradient(135deg,#eef9f1,#e3f5ea); }
 .m-my-stat.c3 { background: linear-gradient(135deg,#0c1622,#1c2e44); }
 .m-my-stat.c4 { background: linear-gradient(135deg,#f0f4ff,#e6ecff); }
-.m-my-stat-icon { width: 36px; height: 36px; border-radius: 10px; display: flex; align-items: center; justify-content: center; font-size: 16px; flex-shrink: 0; }
+.m-my-stat-icon { width: 36px; height: 36px; border-radius: 10px; display: flex; align-items: center; justify-content: center; font-size: 15px; flex-shrink: 0; }
 .m-my-stat.c1 .m-my-stat-icon { background: var(--red); color: #fff; }
 .m-my-stat.c2 .m-my-stat-icon { background: #1a8c4e; color: #fff; }
 .m-my-stat.c3 .m-my-stat-icon { background: rgba(255,255,255,0.15); color: #ff7a68; }
 .m-my-stat.c4 .m-my-stat-icon { background: #3b5bdb; color: #fff; }
-.m-my-stat-value { font-size: 17px; font-weight: 700; letter-spacing: -0.3px; color: #111; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.m-my-stat-value { font-size: 16px; font-weight: 700; letter-spacing: -0.3px; color: #111; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .m-my-stat.c3 .m-my-stat-value { color: #fff; }
 .m-my-stat.c4 .m-my-stat-value { color: #1e3a8a; }
 .m-my-stat-label { font-size: 10.5px; color: #888; font-weight: 600; }
@@ -128,7 +128,7 @@ body.em-open .m-bottom-nav{display:none!important}
 .em-photo-img.main{border-color:#E84533}
 .em-photo-badge{position:absolute;bottom:0;left:0;right:0;border-radius:0 0 8px 8px;text-align:center;font-size:8.5px;font-weight:700;color:white;background:rgba(232,69,51,.9);padding:2px 0;pointer-events:none}
 .em-add-photo{width:80px;height:80px;border-radius:10px;border:2px dashed #ddd;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;cursor:pointer;flex-shrink:0;color:#aaa;font-size:10px;font-weight:600;background:white}
-.em-add-photo i{font-size:20px}
+.em-add-photo i{font-size:18.5px}
 .em-dpe-row{display:flex;gap:5px;flex-wrap:wrap}
 .em-dpe-btn{width:36px;height:36px;border-radius:8px;border:2px solid transparent;font-size:13px;font-weight:800;cursor:pointer;display:flex;align-items:center;justify-content:center;color:white;opacity:.55;transition:opacity .15s,transform .15s}
 .em-dpe-btn.active{opacity:1;transform:scale(1.15);border-color:rgba(0,0,0,.2)}
@@ -153,8 +153,8 @@ body.em-open .m-bottom-nav{display:none!important}
 </nav>
 
 <div id="notLoggedIn" style="display:none;padding:60px var(--pad);text-align:center">
-  <i class="ti ti-home-off" style="font-size:40px;color:#ddd;display:block;margin-bottom:14px"></i>
-  <h2 style="font-size:18px;font-weight:700;margin-bottom:8px">Connectez-vous</h2>
+  <i class="ti ti-home-off" style="font-size:37px;color:#ddd;display:block;margin-bottom:14px"></i>
+  <h2 style="font-size:16.5px;font-weight:700;margin-bottom:8px">Connectez-vous</h2>
   <p style="font-size:13px;color:var(--text2);margin-bottom:20px">Connectez-vous pour gérer vos annonces.</p>
   <button class="m-btn m-btn-primary m-btn-full" onclick="window.top.location='/connexion?redirect=/mes-annonces'">
     <i class="ti ti-login"></i> Se connecter
@@ -163,7 +163,7 @@ body.em-open .m-bottom-nav{display:none!important}
 
 <div id="myContent" style="display:none">
   <div style="padding:16px var(--pad) 0">
-    <h1 style="font-size:20px;font-weight:800;color:var(--text);letter-spacing:-.3px;margin-bottom:4px;display:flex;align-items:center;gap:8px"><i class="ti ti-home" style="color:var(--red)"></i> Mes annonces</h1>
+    <h1 style="font-size:18.5px;font-weight:800;color:var(--text);letter-spacing:-.3px;margin-bottom:4px;display:flex;align-items:center;gap:8px"><i class="ti ti-home" style="color:var(--red)"></i> Mes annonces</h1>
     <p style="font-size:12.5px;color:var(--text2);line-height:1.55">Modifiez tout — prix, photos, description, caractéristiques — ou signalez une vente/location conclue.</p>
   </div>
   <div class="m-my-stats">
@@ -202,7 +202,7 @@ body.em-open .m-bottom-nav{display:none!important}
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.121.0/dist/umd/supabase.js" integrity="sha384-8iyj9fdzaHyaEbnrpV+/XO7DfQDpyCLUCXjvf8ZUSCdo2V6Tl2aFEkgp+PKsaN+p" crossorigin="anonymous"></script>
 <script src="../sa-config.js"></script>
-<script src="../sa-shared.js?v=60"></script>
+<script src="../sa-shared.js?v=61"></script>
 <script>
 SA.init().then(function(){
   var u = SA.getUser();
@@ -223,8 +223,8 @@ SA.init().then(function(){
   var el = document.getElementById('myList');
   if(!mine.length){
     el.innerHTML = '<div style="padding:40px var(--pad);text-align:center">' +
-      '<i class="ti ti-home-plus" style="font-size:40px;color:#ddd;display:block;margin-bottom:14px"></i>' +
-      '<h3 style="font-size:17px;font-weight:700;margin-bottom:8px">Aucune annonce</h3>' +
+      '<i class="ti ti-home-plus" style="font-size:37px;color:#ddd;display:block;margin-bottom:14px"></i>' +
+      '<h3 style="font-size:16px;font-weight:700;margin-bottom:8px">Aucune annonce</h3>' +
       '<p style="font-size:13px;color:var(--text2);margin-bottom:20px">Publiez votre premier bien gratuitement.</p>' +
       '<button class="m-btn m-btn-primary m-btn-full" onclick="window.top.location=\'/deposer-gate\'"><i class="ti ti-plus"></i> Déposer une annonce</button>' +
     '</div>';

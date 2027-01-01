@@ -31,13 +31,13 @@
   ];
 
   const DEMO_PROS = [
-    { id:"pr1",  name:"Maître Sophie Lefebvre",     job:"Notaire",            cat:"immobilier", city:"Lyon",      rating:4.9, reviews:127, color:"#2563eb", icon:"ti-stamp",        desc:"Spécialiste des actes de vente entre particuliers, accompagnement complet jusqu'à la signature.", verified:false,  longDesc:"Notaire installée à Lyon depuis plus de 15 ans, Maître Lefebvre accompagne chaque année plusieurs centaines de transactions entre particuliers.", services:["Rédaction et relecture de compromis de vente","Signature d'acte authentique","Vérification des diagnostics obligatoires","Séquestre et sécurisation des fonds","Conseil en succession et donation"], zone:"Lyon et métropole", siret:"", phone:"04 78 00 00 00", email:"contact@lefebvre-notaire.fr" },
-    { id:"pr2",  name:"Cabinet Roussel & Associés", job:"Notaire",            cat:"immobilier", city:"Paris",     rating:4.7, reviews:203, color:"#2563eb", icon:"ti-stamp",        desc:"Étude notariale familiale, plus de 20 ans d'expérience en transactions immobilières.", verified:false,  longDesc:"Étude familiale fondée il y a plus de 20 ans, le Cabinet Roussel & Associés intervient sur l'ensemble de la région parisienne.", services:["Compromis et actes de vente","Successions et donations","Conseil patrimonial","Vérification d'urbanisme"], zone:"Paris et Île-de-France", siret:"", phone:"01 42 00 00 00", email:"contact@roussel-notaires.fr" },
+    { id:"pr1",  name:"Maître Sophie Lefebvre",     job:"Notaire",            cat:"immobilier", city:"Lyon",      rating:4.9, reviews:127, color:"#2563eb", icon:"ti-rubber-stamp",        desc:"Spécialiste des actes de vente entre particuliers, accompagnement complet jusqu'à la signature.", verified:false,  longDesc:"Notaire installée à Lyon depuis plus de 15 ans, Maître Lefebvre accompagne chaque année plusieurs centaines de transactions entre particuliers.", services:["Rédaction et relecture de compromis de vente","Signature d'acte authentique","Vérification des diagnostics obligatoires","Séquestre et sécurisation des fonds","Conseil en succession et donation"], zone:"Lyon et métropole", siret:"", phone:"04 78 00 00 00", email:"contact@lefebvre-notaire.fr" },
+    { id:"pr2",  name:"Cabinet Roussel & Associés", job:"Notaire",            cat:"immobilier", city:"Paris",     rating:4.7, reviews:203, color:"#2563eb", icon:"ti-rubber-stamp",        desc:"Étude notariale familiale, plus de 20 ans d'expérience en transactions immobilières.", verified:false,  longDesc:"Étude familiale fondée il y a plus de 20 ans, le Cabinet Roussel & Associés intervient sur l'ensemble de la région parisienne.", services:["Compromis et actes de vente","Successions et donations","Conseil patrimonial","Vérification d'urbanisme"], zone:"Paris et Île-de-France", siret:"", phone:"01 42 00 00 00", email:"contact@roussel-notaires.fr" },
     { id:"pr3",  name:"Julie Marchand",             job:"Diagnostiqueur DPE", cat:"immobilier", city:"Paris",     rating:5.0, reviews:52,  color:"#1a8c4e", icon:"ti-ruler-2",      desc:"Diagnostics DPE, amiante, plomb et électricité réalisés en 48h, rapport détaillé fourni.", verified:false,  longDesc:"Diagnostiqueuse certifiée, Julie réalise l'ensemble des diagnostics obligatoires en moins de 48h.", services:["Diagnostic de performance énergétique (DPE)","Diagnostic amiante","Diagnostic plomb (CREP)","Diagnostic électricité et gaz","Mesurage loi Carrez / Boutin"], zone:"Paris et petite couronne", siret:"", phone:"06 00 00 00 01", email:"julie.marchand@diag-paris.fr" },
     { id:"pr4",  name:"Marc Dubreuil",              job:"Diagnostiqueur DPE", cat:"immobilier", city:"Nantes",    rating:4.6, reviews:38,  color:"#1a8c4e", icon:"ti-ruler-2",      desc:"Diagnostics immobiliers complets, certifié, intervention rapide sur Nantes et alentours.", verified:false, longDesc:"Diagnostiqueur certifié intervenant sur Nantes et sa périphérie.", services:["DPE","Diagnostic amiante et plomb","Diagnostic termites","Mesurage loi Carrez"], zone:"Nantes, Saint-Herblain, Rezé", siret:"", phone:"06 00 00 00 02", email:"marc.dubreuil@diagnostics44.fr" },
     { id:"pr5",  name:"Camille Faure",              job:"Géomètre",           cat:"immobilier", city:"Toulouse",  rating:4.8, reviews:45,  color:"#7c3aed", icon:"ti-map-2",        desc:"Bornage, division de terrain et levés topographiques pour particuliers et notaires.", verified:false,  longDesc:"Géomètre-expert basée à Toulouse, Camille intervient pour les particuliers comme pour les notaires.", services:["Bornage contradictoire","Division de terrain","Levé topographique","Implantation de construction"], zone:"Toulouse et Haute-Garonne", siret:"", phone:"06 00 00 00 03", email:"camille.faure@geometre31.fr" },
     { id:"pr6",  name:"Karim Benali",               job:"Électricien",        cat:"travaux",    city:"Bordeaux",  rating:4.8, reviews:84,  color:"#E84533", icon:"ti-bulb",         desc:"Mise aux normes, rénovation électrique complète, devis gratuit sous 24h.", verified:false,  longDesc:"Électricien indépendant depuis 12 ans, Karim réalise la mise aux normes et la rénovation électrique complète.", services:["Mise aux normes NF C 15-100","Rénovation électrique complète","Tableau électrique","Recherche de panne","Installation de bornes de recharge VE"], zone:"Bordeaux et métropole", siret:"", phone:"06 00 00 00 04", email:"karim.benali@elec-bordeaux.fr" },
-    { id:"pr7",  name:"Thomas Petit",               job:"Carreleur",          cat:"travaux",    city:"Lille",     rating:4.7, reviews:63,  color:"#9333ea", icon:"ti-brick",        desc:"Pose de carrelage et faïence, salles de bain et cuisines, finitions soignées.", verified:false, longDesc:"Carreleur de métier, Thomas réalise la pose de carrelage et de faïence.", services:["Pose de carrelage sol et mur","Pose de faïence","Rénovation de salle de bain","Chape et ragréage"], zone:"Lille et métropole", siret:"", phone:"06 00 00 00 05", email:"thomas.petit@carrelage-lille.fr" },
+    { id:"pr7",  name:"Thomas Petit",               job:"Carreleur",          cat:"travaux",    city:"Lille",     rating:4.7, reviews:63,  color:"#9333ea", icon:"ti-wall",        desc:"Pose de carrelage et faïence, salles de bain et cuisines, finitions soignées.", verified:false, longDesc:"Carreleur de métier, Thomas réalise la pose de carrelage et de faïence.", services:["Pose de carrelage sol et mur","Pose de faïence","Rénovation de salle de bain","Chape et ragréage"], zone:"Lille et métropole", siret:"", phone:"06 00 00 00 05", email:"thomas.petit@carrelage-lille.fr" },
     { id:"pr8",  name:"Nadia Cherif",               job:"Plaquiste",          cat:"travaux",    city:"Marseille", rating:4.5, reviews:41,  color:"#0891b2", icon:"ti-layout-board", desc:"Cloisons, faux plafonds et isolation, intervention rapide sur tout le département.", verified:false,  longDesc:"Plaquiste expérimentée, Nadia intervient sur tout le département.", services:["Cloisons placo","Faux plafonds","Isolation thermique et phonique","Doublage de mur"], zone:"Marseille et Bouches-du-Rhône", siret:"", phone:"06 00 00 00 06", email:"nadia.cherif@plaquiste13.fr" },
     { id:"pr9",  name:"Vincent Roy",                job:"Peintre",            cat:"travaux",    city:"Lyon",      rating:4.6, reviews:57,  color:"#d97706", icon:"ti-paint",        desc:"Peinture intérieure et extérieure, ravalement de façade, devis personnalisé.", verified:false, longDesc:"Peintre en bâtiment, Vincent réalise les travaux de peinture intérieure et extérieure.", services:["Peinture intérieure","Peinture extérieure","Ravalement de façade","Pose de revêtements muraux"], zone:"Lyon et région", siret:"", phone:"06 00 00 00 07", email:"vincent.roy@peinture-lyon.fr" },
     { id:"pr10", name:"Antoine Garcia",             job:"Plombier",           cat:"travaux",    city:"Toulouse",  rating:4.9, reviews:96,  color:"#0d9488", icon:"ti-droplet",      desc:"Dépannage, installation sanitaire et chauffage, disponible 7j/7 pour les urgences.", verified:false,  longDesc:"Plombier-chauffagiste disponible 7j/7 pour les urgences.", services:["Dépannage plomberie urgent","Installation sanitaire complète","Installation et entretien chaudière","Détection de fuite"], zone:"Toulouse et Haute-Garonne", siret:"", phone:"06 00 00 00 08", email:"antoine.garcia@plomberie31.fr" },
@@ -105,8 +105,8 @@
     style.textContent =
       "#saCookieBanner{position:fixed;left:50%;bottom:20px;transform:translateX(-50%) translateY(12px);opacity:0;transition:opacity .35s ease,transform .35s ease;z-index:999999;width:calc(100% - 32px);max-width:400px;background:#fff;border-radius:16px;box-shadow:0 12px 40px rgba(17,17,17,.16),0 0 0 1px rgba(17,17,17,.05);padding:22px 22px 18px;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif}" +
       "#saCookieBanner.sa-cb-in{opacity:1;transform:translateX(-50%) translateY(0)}" +
-      "#saCookieBanner .sa-cb-icon{width:38px;height:38px;border-radius:10px;background:#fdeceb;color:#E84533;display:flex;align-items:center;justify-content:center;font-size:19px;margin-bottom:12px}" +
-      "#saCookieBanner h3{margin:0 0 6px;font-size:15px;font-weight:700;color:#111}" +
+      "#saCookieBanner .sa-cb-icon{width:38px;height:38px;border-radius:10px;background:#fdeceb;color:#E84533;display:flex;align-items:center;justify-content:center;font-size:17px;margin-bottom:12px}" +
+      "#saCookieBanner h3{margin:0 0 6px;font-size:14px;font-weight:700;color:#111}" +
       "#saCookieBanner p{margin:0;color:#666;font-size:13px;line-height:1.55}" +
       "#saCookieBanner a{color:#E84533;text-decoration:underline}" +
       "#saCookieBanner .sa-cb-actions{display:flex;gap:8px;margin-top:16px}" +
@@ -714,10 +714,33 @@
   // Les annonces de démonstration ne sont plus affichées, ni dans les listes ni
   // par lien direct ; leur auteur les garde dans "Mes annonces". Rien n'est
   // supprimé. Pour les remontrer : MASQUER_DEMOS = false.
-  const MASQUER_DEMOS = true;
+  // Aperçu pour l'équipe : /?apercu=1 remontre les exemples sur cet appareil
+  // seulement, /?apercu=0 (ou "Quitter") les remasque.
+  const MASQUER_DEMOS = !_apercu();
+  function _apercu() {
+    try {
+      const v = new URLSearchParams(window.location.search).get("apercu");
+      if (v === "1") localStorage.setItem("sa_apercu", "1");
+      if (v === "0") localStorage.removeItem("sa_apercu");
+      return localStorage.getItem("sa_apercu") === "1";
+    } catch (e) { return false; }
+  }
+  function _bandeauApercu() {
+    if (MASQUER_DEMOS || !document.body || (window === window.top && window.innerWidth <= 768 && document.querySelector("iframe"))) return;
+    const d = document.createElement("div");
+    d.className = "sa-apercu";
+    d.style.cssText = "position:fixed;left:12px;bottom:" + (window.innerWidth <= 768 ? 84 : 14) + "px;z-index:5000;display:flex;align-items:center;gap:12px;background:#16181d;color:#fff;border-radius:12px;padding:9px 10px 9px 15px;font:500 13.5px/1.35 var(--font,sans-serif);box-shadow:0 6px 24px rgba(0,0,0,.25)";
+    d.innerHTML = '<span>Aperçu avec des exemples, visible sur cet appareil seulement</span><button type="button" style="border:none;border-radius:8px;background:#fff;color:#16181d;font:600 13.5px var(--font,sans-serif);padding:7px 12px;cursor:pointer">Quitter</button>';
+    d.querySelector("button").addEventListener("click", function () {
+      try { localStorage.removeItem("sa_apercu"); } catch (e) {}
+      window.top.location.href = "/";
+    });
+    document.body.appendChild(d);
+  }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", _bandeauApercu); else _bandeauApercu();
   function getAllListings() {
     const toutes = DEMO_LISTINGS.concat(_cache.dbListings);
-    return MASQUER_DEMOS ? toutes.filter((l) => !isDemoListing(l.id)) : toutes;
+    return toutes.filter((l) => !isDemoListing(l.id) || (!MASQUER_DEMOS && l.photos && l.photos.length));
   }
   function getListingById(id) {
     return getAllListings().find((l) => l.id === id) || getUserListings().find((l) => l.id === id) || null;
@@ -726,9 +749,9 @@
   function inviterAPublier(el) {
     if (!el || getAllListings().length >= 8) return;
     el.insertAdjacentHTML("beforeend", '<div class="sa-invite" style="flex:1 1 280px;min-width:0;box-sizing:border-box;display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:8px;background:#f6f7f9;border-radius:16px;padding:26px 28px">' +
-      '<strong style="font-size:21px;line-height:1.3;color:#16181d">Soyez parmi les premiers à publier</strong>' +
-      '<span style="font-size:16px;line-height:1.5;color:#3a3e46">SansAgents démarre. La publication est gratuite' + (isLaunchFree() ? ", sans aucune commission pendant l'offre de lancement" : "") + '.</span>' +
-      '<a href="/deposer" target="_top" style="margin-top:8px;background:#E84533;color:#fff;text-decoration:none;font-size:16px;font-weight:700;padding:13px 20px;border-radius:12px">Déposer mon annonce</a></div>');
+      '<strong style="font-size:18px;line-height:1.3;color:#16181d">Soyez parmi les premiers à publier</strong>' +
+      '<span style="font-size:15px;line-height:1.5;color:#3a3e46">SansAgents démarre. La publication est gratuite' + (isLaunchFree() ? ", sans aucune commission pendant l'offre de lancement" : "") + '.</span>' +
+      '<a href="/deposer" target="_top" style="margin-top:8px;background:#E84533;color:#fff;text-decoration:none;font-size:15px;font-weight:700;padding:13px 20px;border-radius:12px">Déposer mon annonce</a></div>');
   }
   function isDemoListing(id) {
     if (DEMO_LISTINGS.some((l) => l.id === id)) return true;
@@ -1220,9 +1243,9 @@
   function inviterPros(el) {
     if (!el) return;
     el.innerHTML = '<div class="sa-invite-pro" style="box-sizing:border-box;display:flex;flex-direction:column;align-items:flex-start;gap:8px;background:#f6f7f9;border-radius:16px;padding:26px 28px;text-align:left">' +
-      '<strong style="font-size:21px;line-height:1.3;color:#16181d">Notaire, diagnostiqueur, artisan : rejoignez l\'annuaire</strong>' +
-      '<span style="font-size:16px;line-height:1.5;color:#3a3e46">L\'annuaire vient d\'ouvrir et les premiers professionnels sont attendus. L\'inscription est gratuite, et il n\'y a aucune commission sur les contrats de moins de 3 000 €.</span>' +
-      '<a href="/inscription-pro" target="_top" style="margin-top:8px;background:#E84533;color:#fff;text-decoration:none;font-size:16px;font-weight:700;padding:13px 20px;border-radius:12px">Inscrire mon activité</a></div>';
+      '<strong style="font-size:18px;line-height:1.3;color:#16181d">Notaire, diagnostiqueur, artisan : rejoignez l\'annuaire</strong>' +
+      '<span style="font-size:15px;line-height:1.5;color:#3a3e46">L\'annuaire vient d\'ouvrir et les premiers professionnels sont attendus. L\'inscription est gratuite, et il n\'y a aucune commission sur les contrats de moins de 3 000 €.</span>' +
+      '<a href="/inscription-pro" target="_top" style="margin-top:8px;background:#E84533;color:#fff;text-decoration:none;font-size:15px;font-weight:700;padding:13px 20px;border-radius:12px">Inscrire mon activité</a></div>';
   }
   function getProById(id) { return getAllPros().find(p => p.id === id) || null; }
   function isDemoPro(id) { return DEMO_PROS.some((p) => p.id === id); }
@@ -1666,7 +1689,7 @@
     const root = ensureToastRoot();
     const el = document.createElement("div");
     el.style.cssText = "background:#111;color:white;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;font-size:13.5px;line-height:1.45;padding:12px 16px;border-radius:14px;box-shadow:0 6px 24px rgba(0,0,0,0.25);display:flex;align-items:flex-start;gap:9px;opacity:0;transition:opacity .2s, transform .2s;transform:translateY(8px);max-width:100%;box-sizing:border-box";
-    el.innerHTML = (icon ? '<i class="ti ' + icon + '" style="color:#ff7a68;font-size:15px;flex-shrink:0;margin-top:1px"></i>' : "") + "<span>" + escapeHtml(msg) + "</span>";
+    el.innerHTML = (icon ? '<i class="ti ' + icon + '" style="color:#ff7a68;font-size:14px;flex-shrink:0;margin-top:1px"></i>' : "") + "<span>" + escapeHtml(msg) + "</span>";
     root.appendChild(el);
     requestAnimationFrame(() => { el.style.opacity = "1"; el.style.transform = "translateY(0)"; });
     setTimeout(() => { el.style.opacity = "0"; el.style.transform = "translateY(8px)"; setTimeout(() => el.remove(), 250); }, 2400);

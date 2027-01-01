@@ -7,14 +7,14 @@
 <link rel="icon" type="image/svg+xml" href="../favicon.svg">
 <meta name="theme-color" content="#E84533">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.19.0/dist/tabler-icons.min.css" media="print" onload="this.media='all'"><noscript><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.19.0/dist/tabler-icons.min.css"></noscript>
-<link rel="stylesheet" href="m.css?v=2">
+<link rel="stylesheet" href="m.css?v=3">
 <style>
 body { background: var(--bg); padding-bottom: 0; }
 .m-auth-wrap { padding: 40px var(--pad) var(--pad); }
 .m-auth-logo { text-align: center; margin-bottom: 28px; }
 .m-auth-logo .icon { width: 52px; height: 52px; background: var(--red); border-radius: 14px; display: inline-flex; align-items: center; justify-content: center; margin-bottom: 10px; }
-.m-auth-logo .icon i { color: white; font-size: 24px; }
-.m-auth-logo h1 { font-size: 22px; font-weight: 800; margin-bottom: 4px; }
+.m-auth-logo .icon i { color: white; font-size: 22.5px; }
+.m-auth-logo h1 { font-size: 20.5px; font-weight: 800; margin-bottom: 4px; }
 .m-auth-logo p { font-size: 13px; color: var(--text2); }
 .m-auth-card { background: white; border-radius: 16px; padding: 22px 18px; box-shadow: 0 2px 12px rgba(0,0,0,0.06); }
 .m-auth-tabs { display: flex; background: var(--bg); border-radius: 10px; padding: 3px; margin-bottom: 20px; }
@@ -123,7 +123,7 @@ body { background: var(--bg); padding-bottom: 0; }
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.121.0/dist/umd/supabase.js" integrity="sha384-8iyj9fdzaHyaEbnrpV+/XO7DfQDpyCLUCXjvf8ZUSCdo2V6Tl2aFEkgp+PKsaN+p" crossorigin="anonymous"></script>
 <script src="../sa-config.js"></script>
-<script src="../sa-shared.js?v=60"></script>
+<script src="../sa-shared.js?v=61"></script>
 <script>
 var redirect = SA.safeRedirect(new URLSearchParams(window.location.search).get('redirect'), '/');
 var tab = new URLSearchParams(window.location.search).get('tab');
@@ -185,7 +185,7 @@ async function doSignup() {
     setLoading('signupBtn',false);
     if (e && e.code === 'email-confirmation-required') {
       document.getElementById('signupForm').innerHTML = '<div style="text-align:center;padding:14px 4px">'
-        + '<div style="width:52px;height:52px;background:#fff0ee;border-radius:14px;display:inline-flex;align-items:center;justify-content:center;margin-bottom:12px"><i class="ti ti-mail-check" style="font-size:24px;color:var(--red)"></i></div>'
+        + '<div style="width:52px;height:52px;background:#fff0ee;border-radius:14px;display:inline-flex;align-items:center;justify-content:center;margin-bottom:12px"><i class="ti ti-mail-check" style="font-size:22.5px;color:var(--red)"></i></div>'
         + '<div style="font-size:15px;font-weight:700;margin-bottom:6px">Vérifiez votre boîte mail</div>'
         + '<div style="font-size:12.5px;color:var(--text2);line-height:1.6">Nous venons d\'envoyer un lien d\'activation à <strong>' + email + '</strong>.<br>Un clic sur ce lien et votre compte sera activé — vous serez connecté automatiquement.</div>'
         + '</div>';
